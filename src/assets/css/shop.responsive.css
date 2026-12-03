@@ -6,30 +6,250 @@
    and components), so a rule here outranks a shared one of the same weight.
    ======================================================================== */
 
-@media (max-width: 860px) {
-  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+/* =========================================================================
+   A plugin card answers to its own width
 
-  .shop-controls { flex-wrap: wrap; }
-  .shop-controls .search { flex: 1 0 100%; width: 100%; }
-  .shop-controls__sort-label { margin-left: 0; }
+   The same card is 387px wide on a desktop, 250px three across on a small
+   laptop and 360px alone on a phone, so the screen does not say how much
+   room its last row has. Too narrow for rating, installs and price on one
+   line, it keeps the two a shopper compares cards by and lets the install
+   count go.
+   ====================================================================== */
 
-  .shop-tabs {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+@media (max-width: 1279px) {
+  .shop-card { container: shop-card / inline-size; }
 
-  .shop-tabs::-webkit-scrollbar { display: none; }
-  .shop-tab { white-space: nowrap; }
-
-  .shop-aa {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 36px;
+  @container shop-card (max-width: 299px) {
+    .shop-card__installs { display: none; }
   }
 }
 
+/* =========================================================================
+   1024px - tablets: the category tabs become a strip that scrolls
+   ====================================================================== */
+
+@media (max-width: 1279px) {
+  /* The label is one phrase, and the search field gives way before it. */
+  .shop-controls__sort-label { white-space: nowrap; }
+  .shop-controls .search { flex: 0 1 320px; min-width: 0; }
+}
+
+@media (max-width: 1024px) {
+  /* A scrolling box clips what hangs out of it, so the 1px by which the
+     tabs overlap the head's bottom edge moves from each tab to the strip.
+     The strip runs to both edges of the screen: a tab cut off by the edge
+     is what says there are more. */
+  .shop-tabs {
+    margin-inline: calc(-1 * var(--gutter-edge));
+    margin-bottom: -1px;
+    padding-inline: var(--gutter-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .shop-tabs::-webkit-scrollbar { display: none; }
+
+  .shop-tab {
+    flex: none;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  /* The ring is drawn inside the tab, where the strip cannot clip it. */
+  .shop-tab:focus-visible { outline-offset: -2px; }
+}
+
+/* =========================================================================
+   860px - two cards across
+   ====================================================================== */
+
+@media (max-width: 860px) {
+  .shop-head { padding-top: 40px; }
+  .shop-results { padding-block: 32px 64px; }
+
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* The band stacks: the price card runs the width of the band and reads
+     across, price on the left, button on the right. */
+  .shop-aa {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+    padding: 36px;
+  }
+
+  .shop-aa h2,
+  .shop-aa__lede { max-width: none; }
+}
+
+/* Between a phone and the stacking width the price card is a strip: price on
+   the left, button and guarantee on the right. Stacked like the desktop
+   card it would be a 600px-wide button under a centred price. */
+@media (min-width: 621px) and (max-width: 860px) {
+  .shop-aa__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+    column-gap: 32px;
+    align-items: center;
+    padding: 24px 28px;
+    text-align: left;
+  }
+
+  .shop-aa__plan { grid-area: 1 / 1; margin-bottom: 8px; }
+  .shop-aa__price { grid-area: 2 / 1; justify-content: flex-start; }
+  .shop-aa__save { grid-area: 3 / 1; justify-self: start; margin: 12px 0 0; }
+  .shop-aa__card .btn { grid-area: 1 / 2 / span 2; align-self: end; }
+
+  .shop-aa__guarantee {
+    grid-area: 3 / 2;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    align-self: center;
+  }
+}
+
+/* A thumb, whatever the width: the tabs and the Clear button are 44px. */
+@media (pointer: coarse) {
+  .shop-tab { padding-block: 13px; }
+  .shop-empty__clear { height: 44px; }
+}
+
+/* =========================================================================
+   620px - phone
+   ====================================================================== */
+
 @media (max-width: 620px) {
-  .shop-grid { grid-template-columns: 1fr; }
-  .shop-aa { padding: 28px 22px; }
-  .shop-aa__checks { flex-direction: column; gap: 8px; }
+  .shop-head { padding-top: 28px; }
+
+  .shop-head h1 {
+    margin-bottom: 6px;
+    font-size: 28px;
+    text-wrap: balance;
+  }
+
+  .shop-head__lede {
+    margin-bottom: 16px;
+    font-size: 14.5px;
+    text-wrap: pretty;
+  }
+
+  /* Search takes a row of its own; "Sort by" and its menu share the next. */
+  .shop-controls {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .shop-controls .search { flex: 1 0 100%; width: auto; max-width: none; }
+  .shop-controls .search .input,
+  .shop-controls .select { height: 44px; }
+  .shop-controls__sort-label { margin-left: 0; }
+  .shop-controls .select-wrap { flex: 1; }
+  .shop-controls .select { width: 100%; }
+
+  .shop-tab { padding: 13px 12px; }
+
+  .shop-results { padding-block: 20px 48px; }
+
+  /* Cards become list rows, as on Home: icon beside the name and its line,
+     rating and price underneath. Ten of them are four screens, not seven. */
+  .shop-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .shop-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding-block: 16px;
+  }
+
+  .shop-card__top { display: contents; }
+
+  .shop-card__icon {
+    grid-area: 1 / 1 / span 2;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* The badge has a column of its own beside the name, so a long name
+     wraps before it would run under the badge. */
+  .shop-card .chip-card { grid-area: 1 / 3; align-self: start; }
+  .shop-card__name { grid-area: 1 / 2; margin-bottom: 3px; }
+
+  .shop-card__tag {
+    grid-area: 2 / 2 / auto / -1;
+    margin-bottom: 14px;
+    text-wrap: pretty;
+  }
+
+  .shop-card__meta { grid-area: 3 / 1 / auto / -1; padding-top: 12px; }
+
+  .shop-empty { padding: 32px 0 8px; }
+  .shop-empty__body { text-wrap: pretty; }
+  .shop-empty__clear { height: 44px; }
+
+  /* All Access band ------------------------------------------------------ */
+  .shop-aa {
+    gap: 20px;
+    margin-top: 32px;
+    padding: 24px 16px 16px;
+  }
+
+  /* The glow belongs behind the price card when it sits to the right; here
+     only its edge would show, as a stain in the corner. */
+  .shop-aa__glow { display: none; }
+
+  .shop-aa__badge { margin-bottom: 14px; }
+
+  .shop-aa h2 {
+    margin-bottom: 8px;
+    font-size: 24px;
+    text-wrap: balance;
+  }
+
+  .shop-aa__lede {
+    margin-bottom: 16px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  /* Nine icons in a row shrink together rather than run out of the band. */
+  .shop-aa__icons {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .shop-aa__icons .ptile {
+    flex: 0 1 38px;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 24%;
+  }
+
+  .shop-aa__checks {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 8px 20px;
+  }
+
+  .shop-aa__price { margin-top: -4px; }
+  .shop-aa__amount { font-size: 36px; }
+  .shop-aa__plan { margin-bottom: 10px; }
+  .shop-aa__save { margin: 10px 0 14px; }
+}
+
+/* Too narrow for two columns of ticks with each on one line. */
+@media (max-width: 400px) {
+  .shop-aa__checks { grid-template-columns: minmax(0, 1fr); }
 }
