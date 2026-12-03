@@ -85,6 +85,9 @@
 
 .included__grid {
   display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
@@ -206,6 +209,14 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .04em;
+}
+
+/* Where fills are not painted the flag is still a box. */
+@media (forced-colors: active) {
+  .plan__flag {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
 }
 
 .plan__name {
@@ -343,10 +354,12 @@
 }
 
 .aa-quote__avatar {
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--dark-2) center / cover no-repeat;
+  object-fit: cover;
+  background: var(--dark-2);
 }
 
 .aa-quote__who div { text-align: left; }
