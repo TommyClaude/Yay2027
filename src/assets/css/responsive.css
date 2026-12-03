@@ -892,9 +892,12 @@
 }
 
 /* Thumb-sized hit areas follow the pointer, not a width: a tablet is a thumb
-   too. (The 620 step sets the same for every phone.) Nothing moves. A text
-   link's hit area is a pseudo-element laid over the space around it, so the
-   link's own box, and with it the focus ring, stays the size of its words. */
+   too. (The 620 step sets the same for every phone.) Nothing moves, with one
+   exception: the footer's link rows grow from 29px to 33px, since a column of
+   links 29px apart is where thumbs miss, so on a touch screen the footer is
+   16px taller than drawn. A text link's hit area is a pseudo-element laid
+   over the space around it, so the link's own box, and with it the focus
+   ring, stays the size of its words. */
 @media (pointer: coarse) and (min-width: 621px) {
   .section-head__link,
   .case-card__foot a,
