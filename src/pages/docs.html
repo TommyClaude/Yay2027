@@ -15,18 +15,21 @@
   <h1>How can we help?</h1>
   <p class="docs-hero__lede">Guides and answers for every YayCommerce plugin.</p>
 
-  <div class="search">
+  <div class="search" role="search">
     <icon name="search" size="18" color="#757575">
-    <input class="input" type="search" placeholder="Search the docs - try “license”, “email template”, “currency”…" aria-label="Search the documentation" data-docs-search>
+    <input class="input" type="search" placeholder="Search the docs - try “license”, “email template”, “currency”…" aria-label="Search the documentation" aria-controls="docs-results" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-short-placeholder="Search the docs" data-docs-search>
   </div>
 
-  <div class="docs-hero__popular">
-    <span>Popular:</span>
-    <button type="button" class="docs-chip" data-docs-chip>License activation</button>
-    <button type="button" class="docs-chip" data-docs-chip>Email template</button>
-    <button type="button" class="docs-chip" data-docs-chip>Currency rates</button>
-    <button type="button" class="docs-chip" data-docs-chip>Countdown timer</button>
+  <div class="docs-hero__popular" role="group" aria-labelledby="docs-popular">
+    <span id="docs-popular">Popular:</span>
+    <button type="button" class="docs-chip" aria-pressed="false" data-docs-chip>License activation</button>
+    <button type="button" class="docs-chip" aria-pressed="false" data-docs-chip>Email template</button>
+    <button type="button" class="docs-chip" aria-pressed="false" data-docs-chip>Currency rates</button>
+    <button type="button" class="docs-chip" aria-pressed="false" data-docs-chip>Countdown timer</button>
   </div>
+
+  <!-- Says what a search found to someone who cannot see the cards change. -->
+  <p class="visually-hidden" role="status" data-docs-status></p>
 </section>
 
 <!-- ====================================================================
@@ -60,7 +63,7 @@
 <section class="docs-plugins wrap--edge">
   <h2 class="docs-h2">Browse by plugin</h2>
 
-  <div class="docs-grid">
+  <div class="docs-grid" id="docs-results">
     <div class="docs-card" data-doc="YayMail" data-keywords="license activation install update email template">
       <a href="#" class="docs-card__head is-plain">
         <span class="docs-card__icon plugin-yaymail"></span>
@@ -190,9 +193,9 @@
   </div>
 
   <div class="docs-empty" data-docs-empty hidden>
-    <div class="docs-empty__title">No docs match “<span data-docs-empty-term></span>”</div>
+    <div class="docs-empty__title">No docs match "<span data-docs-empty-term></span>"</div>
     <p class="docs-empty__body">Try another keyword&nbsp;- or ask us directly, we answer 24/7.</p>
-    <button type="button" class="btn btn--secondary" style="height:40px; padding:0 18px; font-size:13.5px; font-weight:600;" data-docs-clear>Clear search</button>
+    <button type="button" class="btn btn--secondary" data-docs-clear>Clear search</button>
   </div>
 
   <div class="docs-help">
