@@ -168,6 +168,9 @@
   <h1>My account</h1>
   <p class="account__howdy">Howdy, Trung&nbsp;- manage your plugins, licenses, and profile.</p>
 
+  <!-- What a click changed, said aloud: "License key copied". -->
+  <p class="visually-hidden" role="status" data-account-status></p>
+
   <div class="account__layout">
     <!-- ================================================================
          Sidebar
@@ -177,19 +180,19 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
           <span>Dashboard</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="purchases" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="purchases">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg>
           <span>Purchases</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="downloads" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="downloads">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
           <span>Downloads</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="licenses" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="licenses">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
           <span>Licenses</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="profile" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="profile">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
           <span>Profile</span>
         </button>
@@ -204,7 +207,7 @@
       <!-- ==============================================================
            Dashboard
            =========================================================== -->
-      <div class="account-view" data-view="dashboard">
+      <section class="account-view" data-view="dashboard" aria-label="Dashboard" tabindex="-1">
         <div class="notice account-notice">
           <span><strong>Update available:</strong> YayPricing 3.2.1 is out&nbsp;- you're running 3.2.0. <a href="#" data-goto="downloads">Get the update →</a></span>
         </div>
@@ -252,15 +255,15 @@
             <span class="badge badge--success">Complete</span>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Purchases
            =========================================================== -->
-      <div class="account-view" data-view="purchases" hidden>
+      <section class="account-view" data-view="purchases" aria-label="Purchases" tabindex="-1" hidden>
         <div class="panel-card" style="overflow:hidden">
           <div class="panel-card__head"><strong>Purchase history</strong></div>
-          <table class="table">
+          <table class="table table--orders">
             <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Receipt</th></tr></thead>
             <tbody>
               <tr>
@@ -299,12 +302,12 @@
           </table>
         </div>
         <p class="panel-note">Receipts include EU VAT details. Need a correction? <a href="#">Contact billing support</a>.</p>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Order detail
            =========================================================== -->
-      <div class="account-view" data-order-view="0" hidden>
+      <section class="account-view" data-order-view="0" aria-label="Order #YC-10482" tabindex="-1" hidden>
         <div class="order-crumb">
           <a href="#" data-close-order><svg width="14" height="14" viewBox="-0.25 -0.75 25.25 25.25" fill="none" stroke="currentColor" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.05 5.85L7.9 12l6.15 6.15"/></svg>Purchases</a>
           <span>/</span><strong>Order #YC-10482</strong>
@@ -370,8 +373,8 @@
           <span>Need help with this order? Our team replies in minutes on live chat.</span>
           <a href="support.html" style="font-weight:600; white-space:nowrap">Get support →</a>
         </div>
-      </div>
-      <div class="account-view" data-order-view="1" hidden>
+      </section>
+      <section class="account-view" data-order-view="1" aria-label="Order #YC-10221" tabindex="-1" hidden>
         <div class="order-crumb">
           <a href="#" data-close-order><svg width="14" height="14" viewBox="-0.25 -0.75 25.25 25.25" fill="none" stroke="currentColor" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.05 5.85L7.9 12l6.15 6.15"/></svg>Purchases</a>
           <span>/</span><strong>Order #YC-10221</strong>
@@ -441,8 +444,8 @@
           <span>Need help with this order? Our team replies in minutes on live chat.</span>
           <a href="support.html" style="font-weight:600; white-space:nowrap">Get support →</a>
         </div>
-      </div>
-      <div class="account-view" data-order-view="2" hidden>
+      </section>
+      <section class="account-view" data-order-view="2" aria-label="Order #YC-09876" tabindex="-1" hidden>
         <div class="order-crumb">
           <a href="#" data-close-order><svg width="14" height="14" viewBox="-0.25 -0.75 25.25 25.25" fill="none" stroke="currentColor" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.05 5.85L7.9 12l6.15 6.15"/></svg>Purchases</a>
           <span>/</span><strong>Order #YC-09876</strong>
@@ -512,8 +515,8 @@
           <span>Need help with this order? Our team replies in minutes on live chat.</span>
           <a href="support.html" style="font-weight:600; white-space:nowrap">Get support →</a>
         </div>
-      </div>
-      <div class="account-view" data-order-view="3" hidden>
+      </section>
+      <section class="account-view" data-order-view="3" aria-label="Order #YC-09540" tabindex="-1" hidden>
         <div class="order-crumb">
           <a href="#" data-close-order><svg width="14" height="14" viewBox="-0.25 -0.75 25.25 25.25" fill="none" stroke="currentColor" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.05 5.85L7.9 12l6.15 6.15"/></svg>Purchases</a>
           <span>/</span><strong>Order #YC-09540</strong>
@@ -576,12 +579,12 @@
         </div>
 
         <div class="order-help">This order was refunded on Dec 9, 2025. The amount was returned to your original payment method and the license was deactivated.</div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Downloads
            =========================================================== -->
-      <div class="account-view" data-view="downloads" hidden>
+      <section class="account-view" data-view="downloads" aria-label="Downloads" tabindex="-1" hidden>
         <div class="panel-card">
           <div class="panel-card__head"><strong>Downloads</strong></div>
           <div class="download-row">
@@ -614,14 +617,14 @@
             <a href="#" class="btn btn--tertiary">Changelog</a>
             <a href="#" class="btn btn--primary">Download zip</a>
           </div>
-          <p style="padding:12px 20px; font-size:12.5px; color:var(--ink-2)">Updates also arrive automatically in wp-admin while your license is active.</p>
+          <p class="panel-card__foot">Updates also arrive automatically in wp-admin while your license is active.</p>
         </div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Licenses
            =========================================================== -->
-      <div class="account-view" data-view="licenses" hidden>
+      <section class="account-view" data-view="licenses" aria-label="Licenses" tabindex="-1" hidden>
         <div class="licence-list">
         <div class="licence-card">
           <div class="licence-card__head">
@@ -643,7 +646,7 @@
             </div>
             <div>
               <div class="licence-card__label">Activations</div>
-              <div class="licence-card__value">2 of 5 sites · <button type="button" class="licence-toggle" data-sites-toggle="sites-0" aria-expanded="false">Manage sites</button></div>
+              <div class="licence-card__value">2 of 5 sites<span class="licence-card__manage"> · <button type="button" class="licence-toggle" data-sites-toggle="sites-0" aria-expanded="false" aria-controls="sites-0">Manage sites</button></span></div>
             </div>
             <div>
               <div class="licence-card__label">Expires</div>
@@ -668,7 +671,7 @@
               </div>
             </div>
             <form class="sites__add" onsubmit="return false">
-              <input class="input" placeholder="https://yourstore.com" aria-label="Site URL">
+              <input class="input" name="site" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com" aria-label="Site URL to activate">
               <button type="submit" class="btn btn--secondary">Activate site</button>
               <span class="sites__slots">3 slots left</span>
             </form>
@@ -695,7 +698,7 @@
             </div>
             <div>
               <div class="licence-card__label">Activations</div>
-              <div class="licence-card__value">1 of 5 sites · <button type="button" class="licence-toggle" data-sites-toggle="sites-1" aria-expanded="false">Manage sites</button></div>
+              <div class="licence-card__value">1 of 5 sites<span class="licence-card__manage"> · <button type="button" class="licence-toggle" data-sites-toggle="sites-1" aria-expanded="false" aria-controls="sites-1">Manage sites</button></span></div>
             </div>
             <div>
               <div class="licence-card__label">Expires</div>
@@ -714,7 +717,7 @@
               </div>
             </div>
             <form class="sites__add" onsubmit="return false">
-              <input class="input" placeholder="https://yourstore.com" aria-label="Site URL">
+              <input class="input" name="site" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com" aria-label="Site URL to activate">
               <button type="submit" class="btn btn--secondary">Activate site</button>
               <span class="sites__slots">4 slots left</span>
             </form>
@@ -741,7 +744,7 @@
             </div>
             <div>
               <div class="licence-card__label">Activations</div>
-              <div class="licence-card__value">1 of 1 sites · <button type="button" class="licence-toggle" data-sites-toggle="sites-2" aria-expanded="false">Manage sites</button></div>
+              <div class="licence-card__value">1 of 1 sites<span class="licence-card__manage"> · <button type="button" class="licence-toggle" data-sites-toggle="sites-2" aria-expanded="false" aria-controls="sites-2">Manage sites</button></span></div>
             </div>
             <div>
               <div class="licence-card__label">Expires</div>
@@ -760,7 +763,7 @@
               </div>
             </div>
             <form class="sites__add" onsubmit="return false">
-              <input class="input" placeholder="https://yourstore.com" aria-label="Site URL">
+              <input class="input" name="site" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com" aria-label="Site URL to activate">
               <button type="submit" class="btn btn--secondary">Activate site</button>
               <span class="sites__slots">0 slots left&nbsp;- deactivate a site or upgrade</span>
             </form>
@@ -769,33 +772,33 @@
         </div>
           <p style="font-size:12.5px; color:var(--ink-2)">Renew before expiry to keep updates, support, and your renewal discount. <a href="#">Renewal policy →</a></p>
         </div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Profile
            =========================================================== -->
-      <div class="account-view" data-view="profile" hidden>
+      <section class="account-view" data-view="profile" aria-label="Profile" tabindex="-1" hidden>
         <div class="panel-card profile">
           <div class="panel-card__head"><strong>Profile</strong></div>
-          <form class="profile__body" onsubmit="return false">
+          <form class="profile__body" id="profile-form" onsubmit="return false">
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-first">First name</label>
-                <input class="input" id="p-first" value="Trung">
+                <input class="input" id="p-first" name="first_name" autocomplete="given-name" value="Trung">
               </div>
               <div class="field">
                 <label class="field-label" for="p-last">Last name</label>
-                <input class="input" id="p-last" value="Nguyen">
+                <input class="input" id="p-last" name="last_name" autocomplete="family-name" value="Nguyen">
               </div>
             </div>
             <div class="field">
               <label class="field-label" for="p-email">Email</label>
-              <input class="input" id="p-email" type="email" value="trung@yaystore.com">
-              <p class="help-text">Receipts, license reminders, and update notices go here.</p>
+              <input class="input" id="p-email" aria-describedby="p-email-help" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" type="email" value="trung@yaystore.com">
+              <p class="help-text" id="p-email-help">Receipts, license reminders, and update notices go here.</p>
             </div>
             <div class="field">
               <label class="field-label" for="p-company">Company (optional)</label>
-              <input class="input" id="p-company" value="YayStore">
+              <input class="input" id="p-company" name="company" autocomplete="organization" value="YayStore">
             </div>
 
             <div class="divider"></div>
@@ -806,43 +809,43 @@
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-a1">Address line 1</label>
-                <input class="input" id="p-a1" value="123 Nguyen Hue">
+                <input class="input" id="p-a1" name="address_1" autocomplete="address-line1" value="123 Nguyen Hue">
               </div>
               <div class="field">
                 <label class="field-label" for="p-a2">Address line 2</label>
-                <input class="input" id="p-a2" placeholder="Apartment, suite, unit…">
+                <input class="input" id="p-a2" name="address_2" autocomplete="address-line2" placeholder="Apartment, suite, unit…">
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-city">City</label>
-                <input class="input" id="p-city" value="Ho Chi Minh City">
+                <input class="input" id="p-city" name="city" autocomplete="address-level2" value="Ho Chi Minh City">
               </div>
               <div class="field">
                 <label class="field-label" for="p-zip">Postal / ZIP code</label>
-                <input class="input" id="p-zip" value="700000">
+                <input class="input" id="p-zip" name="postcode" autocomplete="postal-code" value="700000">
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-country">Country</label>
                 <span class="select-wrap" style="width:100%">
-                  <select class="select" id="p-country"><option>Vietnam</option><option>United States</option><option>Germany</option><option>France</option></select>
+                  <select class="select" id="p-country" name="country" autocomplete="country-name"><option>Vietnam</option><option>United States</option><option>Germany</option><option>France</option></select>
                   <svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
                 </span>
               </div>
               <div class="field">
                 <label class="field-label" for="p-state">State / Province</label>
                 <span class="select-wrap" style="width:100%">
-                  <select class="select" id="p-state"><option>Ho Chi Minh</option><option>Ha Noi</option><option>Da Nang</option></select>
+                  <select class="select" id="p-state" name="state" autocomplete="address-level1"><option>Ho Chi Minh</option><option>Ha Noi</option><option>Da Nang</option></select>
                   <svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
                 </span>
               </div>
             </div>
             <div class="field">
               <label class="field-label" for="p-vat">VAT number (optional)</label>
-              <input class="input" id="p-vat" placeholder="e.g. DE123456789">
-              <p class="help-text">EU businesses: add your VAT ID for reverse-charge invoicing.</p>
+              <input class="input" id="p-vat" aria-describedby="p-vat-help" name="vat" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. DE123456789">
+              <p class="help-text" id="p-vat-help">EU businesses: add your VAT ID for reverse-charge invoicing.</p>
             </div>
 
             <div class="divider"></div>
@@ -851,27 +854,27 @@
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-pw">New password</label>
-                <input class="input" id="p-pw" type="password" placeholder="••••••••">
+                <input class="input" id="p-pw" name="new_password" autocomplete="new-password" type="password" placeholder="••••••••">
               </div>
               <div class="field">
                 <label class="field-label" for="p-pw2">Confirm password</label>
-                <input class="input" id="p-pw2" type="password" placeholder="••••••••">
+                <input class="input" id="p-pw2" name="confirm_password" autocomplete="new-password" type="password" placeholder="••••••••">
               </div>
             </div>
 
             <label class="toggle">
-              <input type="checkbox" checked>
+              <input type="checkbox" role="switch" name="updates" checked>
               <span class="toggle__track"></span>
               <span>Email me product updates and release notes</span>
             </label>
           </form>
 
           <div class="profile__foot">
-            <button type="button" class="btn btn--primary">Save changes</button>
+            <button type="submit" form="profile-form" class="btn btn--primary">Save changes</button>
             <span class="help-text push">Last saved July 12, 2026</span>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </div>

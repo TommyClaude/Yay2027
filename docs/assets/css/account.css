@@ -32,6 +32,13 @@
   align-items: start;
 }
 
+/* Each view is a section that carries its name (aria-label): a named region
+   for assistive technology, and the heading the page shows without script
+   (below). The sidebar already names the view for the eye. A view takes
+   focus when a link inside another view opens it; it is not a control, so
+   no ring. */
+.account-view:focus { outline: none; }
+
 /* =========================================================================
    Sidebar
    ====================================================================== */
@@ -101,6 +108,12 @@
 }
 
 .panel-card__head strong { font-size: 14px; font-weight: 600; }
+
+.panel-card__foot {
+  padding: 12px 20px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
 
 .panel-note {
   margin-top: 10px;
@@ -179,6 +192,10 @@
   padding: 13px 20px;
   border-bottom: 1px solid var(--line-3);
 }
+
+/* The last row keeps its 1px (the card is the design's height) but not the
+   line, which would double the card's own bottom edge. */
+.order-row:last-child { border-bottom-color: transparent; }
 
 .order-row__id {
   width: 90px;
@@ -539,6 +556,9 @@
   gap: 8px;
 }
 
+.licence-card__key code,
+.order-keys code { white-space: nowrap; }
+
 .licence-card__key code {
   padding: 4px 8px;
   background: var(--surface-3);
@@ -722,9 +742,48 @@
 }
 
 /* =========================================================================
-   Shared: candidates for components.css
+   Without script
+   Nothing can switch views, so all of them are laid out one after another
+   under their headings, each order's detail and each licence's sites
+   included; the controls that only script can work are left out.
    ====================================================================== */
 
-/* A tertiary button that is a link darkens its label on hover, like every
-   other link in the design; the shared rule only fills it. */
-.download-row a.btn--tertiary:hover { color: var(--accent-hover); }
+/* (!important only to answer the reset's own "[hidden] { display: none
+   !important }".) */
+.no-js .account-view[hidden],
+.no-js .sites[hidden] { display: block !important; }
+
+.no-js .account-view + .account-view { margin-top: 36px; }
+
+.no-js .account-view::before {
+  content: attr(aria-label);
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.no-js .account-nav__item,
+.no-js .account-nav .menu-sep,
+.no-js .order-crumb,
+.no-js .licence-copy,
+.no-js .licence-card__manage { display: none; }
+
+/* =========================================================================
+   Motion and forced colours
+   ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle__track,
+  .toggle__track::after { transition: none; }
+}
+
+/* Fills vanish in forced colours: the current view and the switch are
+   drawn with edges instead. */
+@media (forced-colors: active) {
+  .account-nav__item.is-active { outline: 2px solid Highlight; outline-offset: -2px; }
+  .toggle__track { border: 1px solid CanvasText; }
+  .toggle__track::after { background: CanvasText; }
+  .toggle input:checked + .toggle__track { background: Highlight; }
+  .renew-save { border: 1px solid CanvasText; }
+}

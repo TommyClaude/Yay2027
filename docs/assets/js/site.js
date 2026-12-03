@@ -406,4 +406,17 @@
   /* Back to a page that was opened before the code arrived brings it out of
      history without running this file again. */
   window.addEventListener("pageshow", function (e) { if (e.persisted) carryCoupon(); });
+
+  /* -----------------------------------------------------------------------
+     Sample links
+
+     A link whose destination does not exist yet is written href="#".
+     Followed, it would jump to the top of the page and put a bare "#" in
+     the address, which My account reads as "show the dashboard". Such a
+     link still takes focus and looks like a link; it simply goes nowhere.
+     -------------------------------------------------------------------- */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest('a[href="#"]') : null;
+    if (link) e.preventDefault();
+  });
 })();

@@ -4,51 +4,302 @@
    account.css describes the page as designed, at 1280px and up. This sheet
    adapts it down to 320px. It loads after responsive.css (the shared chrome
    and components), so a rule here outranks a shared one of the same weight.
+
+     1279  the page takes the shared gutter and the sidebar narrows
+     1024  the sidebar becomes a row of five tabs above the view (the width
+           at which the header's own nav becomes a drawer); Log out moves up
+           beside the page title
+      860  two-column pieces inside a view stack
+      620  phone: every view takes its compact form
+      380  small phones
    ======================================================================== */
 
-@media (max-width: 860px) {
+@media (max-width: 1279px) {
+  .account { padding-inline: var(--gutter-edge); }
+
+  /* An order's cells stay on one line each; only the item's name may wrap.
+     Should the six columns still not fit, the table scrolls inside its
+     card instead of widening the page. */
+  .table--orders th,
+  .table--orders td { white-space: nowrap; }
+  .table--orders td:nth-child(3) { white-space: normal; }
+  .panel-card:has(> .table--orders) { overflow-x: auto; }
+
+  /* minmax(0, ...) so that nothing wide inside a view can widen the page. */
+  .account__layout { grid-template-columns: 208px minmax(0, 1fr); }
+}
+
+/* =========================================================================
+   1024 - the sidebar becomes tabs
+   A sidebar beside the view leaves the view about 500px at these widths:
+   too little for a licence card or an order table. The five views become a
+   row of tabs that all fit, at every width down to 320px, so the current
+   one is always in sight (a strip that scrolls sideways hid Licenses and
+   Profile off the edge of a phone, the current one included).
+   ====================================================================== */
+
+@media (max-width: 1024px) {
+  .account { position: relative; }
+
   .account__layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
   .account-nav {
-    position: static;
     display: flex;
-    overflow-x: auto;
     gap: 2px;
-    padding: 6px;
-    scrollbar-width: none;
+    padding: 4px;
   }
 
-  .account-nav::-webkit-scrollbar { display: none; }
-
+  /* Each tab is as wide as its label needs and shares what is left over. */
   .account-nav__item {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 8px;
     width: auto;
+    min-height: 44px;
+    padding: 10px 8px;
     white-space: nowrap;
   }
 
   .account-nav .menu-sep { display: none; }
 
-  .stat-row { grid-template-columns: 1fr; }
-  .order-foot { grid-template-columns: 1fr; }
-  .licence-card__grid { grid-template-columns: repeat(2, 1fr); }
-
-  /* Six columns of order history don't collapse into anything readable, so
-     the table scrolls inside its card rather than squeezing. */
-  .panel-card:has(> .table) { overflow-x: auto; }
-  .table { min-width: 560px; }
-  .order-detail__table { overflow-x: auto; }
+  /* Log out is not a view. It sits opposite the page title, where an
+     account page usually has it, with a thumb-sized box around its words. */
+  .account-nav .menu-item {
+    position: absolute;
+    top: 31px;
+    right: calc(var(--gutter-edge) - 10px);
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--ink-2);
+  }
 }
 
+/* =========================================================================
+   860 - pieces inside a view stack
+   ====================================================================== */
+
+@media (max-width: 860px) {
+  .order-foot { grid-template-columns: 1fr; }
+
+  /* The key gets a line to itself: beside two more columns it would run
+     into them. Activations and expiry share the line beneath. */
+  .licence-card__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+
+  .licence-card__grid > :first-child { grid-column: 1 / -1; }
+
+}
+
+/* =========================================================================
+   760 - the order table and the download rows run out of width
+   (not a step of the shared sheet: it is where these two rows stop fitting
+   on one line, 708px of table inside a 24px gutter)
+   ====================================================================== */
+
+@media (max-width: 760px) {
+  /* Purchase history: six columns do not fit and a table that scrolls
+     sideways hides the status and the receipt. Each order becomes the same
+     three-line block as on the dashboard, with its receipt links. */
+  .table--orders {
+    display: block;
+    min-width: 0;
+  }
+
+  .table--orders thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table--orders tbody { display: block; }
+
+  .table--orders tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 12px;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line-3);
+  }
+
+  .table--orders tbody tr:last-child { border-bottom: none; }
+
+  .table--orders tbody td {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .table--orders td:nth-child(1) { grid-area: 1 / 1; }
+  .table--orders td:nth-child(5) { grid-area: 1 / 2; justify-self: end; }
+  .table--orders td:nth-child(3) { grid-area: 2 / 1; }
+  .table--orders td:nth-child(4) { grid-area: 2 / 2; justify-self: end; }
+  .table--orders td:nth-child(2) { grid-area: 3 / 1; color: var(--ink-2); }
+  .table--orders td:nth-child(6) { grid-area: 3 / 2; justify-self: end; }
+}
+
+/* Downloads between a phone and that width: the licence drops under the
+   version line and the two buttons keep their place on the right. */
+@media (min-width: 621px) and (max-width: 760px) {
+  .download-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto auto;
+    gap: 0 14px;
+  }
+
+  .download-row__icon { grid-area: 1 / 1 / 3 / 2; }
+  .download-row__body { grid-area: 1 / 2; }
+  .download-row__lic { grid-area: 2 / 2; }
+  .download-row .btn--tertiary { grid-area: 1 / 3 / 3 / 4; }
+  .download-row .btn--primary { grid-area: 1 / 4 / 3 / 5; }
+}
+
+/* =========================================================================
+   Touch
+   Text links and text buttons that stand alone get a thumb-sized hit area
+   without moving: a pseudo-element over the space around the words, so the
+   control's own box, and with it the focus ring, stays the size of its
+   words. On phones, and on any wider screen that is touched.
+   ====================================================================== */
+
+@media (max-width: 620px), (pointer: coarse) {
+  .order-row__id,
+  .table__id,
+  .table--orders td:last-child a,
+  .panel-card__head a,
+  .order-crumb a,
+  .order-keys a,
+  .order-help a,
+  .order-detail__table td a,
+  .licence-copy,
+  .licence-toggle,
+  .site-row__off { position: relative; }
+
+  .order-row__id::after,
+  .table__id::after,
+  .table--orders td:last-child a::after,
+  .panel-card__head a::after,
+  .order-crumb a::after,
+  .order-keys a::after,
+  .order-help a::after,
+  .order-detail__table td a::after,
+  .licence-copy::after,
+  .licence-toggle::after,
+  .site-row__off::after {
+    content: "";
+    position: absolute;
+    inset: -15px -6px;
+  }
+
+  /* "View · Invoice" are two links a few pixels apart: each reaches out on
+     its own side only. */
+  .table--orders td:last-child a:first-child::after { inset: -15px -4px -15px -12px; }
+  .table--orders td:last-child a:last-child::after { inset: -15px -12px -15px -4px; }
+}
+
+/* =========================================================================
+   620 - phone
+   ====================================================================== */
+
 @media (max-width: 620px) {
-  .licence-card__grid { grid-template-columns: 1fr; }
-  .order-meta { grid-template-columns: 1fr; }
+  .account { padding: 24px var(--gutter-edge) 48px; }
+  .account h1 { font-size: 22px; }
+
+  .account__howdy {
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    text-wrap: pretty;
+  }
+
+  .account-nav .menu-item { top: 16px; }
+
+  /* Tabs: the icon over its label, all five across. */
+  .account-nav__item {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 52px;
+    padding: 8px 3px 7px;
+    font-size: 11px;
+  }
+
+  .account-notice,
+  .upsell,
+  .stat-row { margin-bottom: 12px; }
+
+  .upsell span,
+  .panel-note,
+  .sites__note { text-wrap: pretty; }
+
+  /* Dashboard: three tiles side by side cannot hold their labels, and three
+     tall tiles push the orders off the first screen. Each becomes a row,
+     what it counts on the left and the figure on the right. */
+  .stat-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stat-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    padding-block: 12px;
+  }
+
+  .stat-tile__label {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .stat-tile__note { grid-area: 2 / 1; margin: 0; }
+
+  .stat-tile__value {
+    grid-area: 1 / 2 / 3 / 3;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  /* Recent purchases: an id and a status on top, the plugin below, then
+     the date and the amount. */
+  .order-row {
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    padding: 12px 16px;
+  }
+
+  .order-row__id { width: auto; }
+  .order-row .badge { order: 2; margin-left: auto; }
+  .order-row__items { order: 3; flex: 1 0 100%; }
+  .order-row__date { order: 4; }
+  .order-row__total { order: 5; width: auto; margin-left: auto; }
+
+  /* Order detail ------------------------------------------------------- */
+  .order-crumb { margin-bottom: 12px; }
+  .order-detail { margin-bottom: 12px; }
+  .order-detail__head { padding-block: 16px; }
+
+  /* The invoice button beside the title forces the date onto two lines; it
+     reads better on a row of its own, as wide as the card. */
+  .order-detail__title { flex: 1 0 100%; }
+
+  .order-detail__invoice {
+    flex: 1 0 100%;
+    justify-content: center;
+    height: 44px;
+  }
 
   /* An order's line items are three columns on a desktop table. Here each
-     item is a block: product on top, files and price on the row beneath -
-     the purchase list keeps its scroll, this table has too few columns to
-     need one. */
+     item is a block: product on top, file and price on the row beneath. */
   .order-detail__table .table { min-width: 0; }
   .order-detail__table thead { display: none; }
 
@@ -72,33 +323,181 @@
   .order-detail__table tbody td:first-child { flex: 1 0 100%; }
   .order-detail__table tbody td:last-child { margin-left: auto; }
 
-  /* The invoice button squeezed beside the title fits by four pixels and
-     forces the date onto two lines; it reads better on its own row. */
-  .order-detail__title { flex: 1 0 100%; }
-
-  /* Licence key rows: the name gets a line, then the key takes the full
-     width so it never breaks mid-string, with Manage beside it. */
+  /* Licence key rows: the name gets a line, then the key (never broken
+     mid-string) with Manage beside it. */
   .order-keys__row {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
-    padding: 8px 0;
+    padding: 6px 0;
   }
 
   .order-keys__row > span:last-child { justify-content: space-between; }
-  .order-keys code { flex: 1; text-align: center; letter-spacing: .02em; }
 
-  /* The order table becomes a stack of rows: an id and a status on top, the
-     plugin and the amount below. */
-  .order-row {
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 14px 16px;
+  .order-foot {
+    gap: 16px;
+    padding-block: 16px;
   }
 
-  .order-row__id { width: auto; }
-  .order-row__items { flex: 1 0 100%; order: 3; }
-  .order-row__date { order: 4; }
-  .order-row__total { width: auto; margin-left: auto; order: 5; }
-  .order-row .badge { margin-left: auto; order: 2; }
+  .order-meta { gap: 12px 24px; }
+  .order-help { padding: 12px 16px; }
+
+  /* Downloads: the plugin and its version on top, then the two actions on
+     a row of their own, the download as wide as the row allows. */
+  .download-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 12px;
+    padding-block: 14px;
+  }
+
+  .download-row__body { flex: 1 1 0; }
+  .download-row__meta { text-wrap: pretty; }
+
+  .download-row__lic {
+    flex: 0 0 100%;
+    margin-top: -1px;
+    padding-left: 52px;
+  }
+
+  .download-row .btn--tertiary,
+  .download-row .btn--primary {
+    height: 44px;
+    margin-top: 12px;
+  }
+
+  .download-row .btn--tertiary {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .download-row .btn--primary {
+    flex: 1 1 0;
+    font-size: 14px;
+  }
+
+  .panel-card__foot { padding-inline: 16px; }
+
+  /* Licences: the name and its status share the top line, the key has the
+     full width, and the renewal button closes the card at full width
+     instead of squeezing the name onto two lines. */
+  .licence-list { gap: 12px; }
+
+  .licence-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    padding-block: 16px;
+  }
+
+  .licence-card__head { display: contents; }
+  .licence-card .badge { white-space: nowrap; }
+
+  .licence-card__grid,
+  .sites { grid-column: 1 / -1; }
+
+  .licence-card__grid { margin-top: 12px; }
+
+  .licence-card__cta {
+    grid-column: 1 / -1;
+    order: 1;
+    justify-content: center;
+    height: 44px;
+    margin: 16px 0 0;
+    font-size: 13.5px;
+  }
+
+  .licence-card__key { flex-wrap: wrap; }
+
+  /* An activated site: its address and Deactivate on one line, the date
+     beneath the address. */
+  .site-row {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    padding: 10px 12px;
+  }
+
+  .site-row__url {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .site-row__off { order: 1; }
+
+  .site-row__date {
+    order: 2;
+    flex: 0 0 100%;
+    padding-left: 28px;
+  }
+
+  .sites__add { flex-wrap: wrap; }
+
+  .sites__add .input {
+    flex: 1 1 100%;
+    max-width: none;
+    height: 44px;
+  }
+
+  .sites__add .btn { height: 44px; }
+  .sites__slots { flex: 1 1 0; text-wrap: balance; }
+
+  /* Profile: one field per line, and the save button as wide as the card
+     with the date it was last saved beneath it. */
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .profile__body { padding-block: 16px; }
+  .profile .field { margin-bottom: 14px; }
+  .profile .input,
+  .profile .select { height: 44px; }
+
+  .divider { margin: 18px -16px; }
+
+  .toggle {
+    display: flex;
+    align-items: flex-start;
+    padding-block: 4px;
+  }
+
+  .toggle__track { margin-top: 1px; }
+
+  .profile__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 16px 14px;
+  }
+
+  .profile__foot .btn {
+    justify-content: center;
+    height: 44px;
+  }
+
+  .profile__foot .help-text {
+    margin: 0;
+    text-align: center;
+  }
+}
+
+/* =========================================================================
+   380 - small phones
+   ====================================================================== */
+
+@media (max-width: 380px) {
+  /* Five labels across 288px: a size down, so that "Dashboard" and
+     "Downloads" keep clear of their neighbours in a wider system font. */
+  .account-nav__item {
+    padding-inline: 2px;
+    font-size: 10.5px;
+  }
+
+  /* The two facts under an order no longer fit side by side. */
+  .order-meta { grid-template-columns: 1fr; }
+
+  /* "Copied" with its tick is 3px wider than the room beside the key. */
+  .licence-copy.is-copied svg { display: none; }
 }

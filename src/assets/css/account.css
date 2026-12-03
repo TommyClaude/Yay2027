@@ -787,11 +787,3 @@
   .toggle input:checked + .toggle__track { background: Highlight; }
   .renew-save { border: 1px solid CanvasText; }
 }
-
-/* =========================================================================
-   Shared: candidates for components.css
-   ====================================================================== */
-
-/* A tertiary button that is a link darkens its label on hover, like every
-   other link in the design; the shared rule only fills it. */
-.download-row a.btn--tertiary:hover { color: var(--accent-hover); }

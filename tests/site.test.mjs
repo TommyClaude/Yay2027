@@ -730,6 +730,25 @@ await check('the footer signup field shows the same focus colour as every other 
   expect(colour === 'rgb(56, 88, 233)', `border is ${colour} while focused`);
 });
 
+await check('a sample link (href="#") leaves the visitor where they are: no jump to the top, no "#" in the address', async () => {
+  const bad = [];
+  for (const [name, selector] of [['index', '.site-footer a[href="#"]'], ['docs', '.docs-card a[href="#"]'], ['account', '.site-footer a[href="#"]']]) {
+    // A short window, so the link is always well below the top of the page.
+    const h = await open(browser, name, { height: 480, hash: name === 'account' ? '#licenses' : '' });
+    const link = h.page.locator(selector).last();
+    await link.scrollIntoViewIfNeeded();
+    const before = await h.page.evaluate(() => ({ y: scrollY, href: location.href }));
+    await link.click();
+    await h.page.waitForTimeout(150);
+    const after = await h.page.evaluate(() => ({ y: scrollY, href: location.href }));
+    await close(h);
+    if (before.y < 200) bad.push(`${name}: the link was not below the fold, the check proves nothing`);
+    if (after.y !== before.y) bad.push(`${name}: the page scrolled from ${before.y} to ${after.y}`);
+    if (after.href !== before.href) bad.push(`${name}: the address became ${after.href.split('/').pop()}`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
 // ---------------------------------------------------------------------------
 group('Home');
 await check('text links with an arrow still underline on hover, as every text link does', async () => {
