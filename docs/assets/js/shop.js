@@ -184,7 +184,7 @@
     // Enter has nothing left to do (results follow each keystroke); on a
     // phone it puts the keyboard away so the results can be seen.
     searchField.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") searchField.blur();
+      if (event.key === "Enter" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) searchField.blur();
     });
   }
 

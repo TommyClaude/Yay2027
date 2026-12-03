@@ -251,6 +251,12 @@
       else if (d.length >= 2 && d.charAt(0) === "1" && d.charAt(1) > "2") d = "0" + d;
     }
 
+    /* A four-digit year on its way in ("12/202") is let through until it is
+       whole, when the branch above shortens it; cut at four digits it read
+       as the year 20 and the card as expired. */
+    var partial = !deleting && raw.match(/^\s*(\d{2})\s*\/\s*(20\d)\s*$/);
+    if (partial) return partial[1] + " / " + partial[2];
+
     d = d.length === 6 ? d.slice(0, 2) + d.slice(4) : d.slice(0, 4);
 
     if (d.length > 2) return d.slice(0, 2) + " / " + d.slice(2);
@@ -370,6 +376,14 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+
+      /* Enter in a field submits the form even with the pay buttons gone:
+         an emptied cart has nothing to pay for. */
+      if (!state.bump && state.removed) {
+        el("[data-restore-cart]").focus();
+        announce("Your cart is empty.");
+        return;
+      }
 
       var firstBad = null;
 

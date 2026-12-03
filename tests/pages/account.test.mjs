@@ -133,6 +133,7 @@ group('My account: licences');
 await check('Copy says "Copied" and announces it, then goes back to "Copy"', async () => {
   const h = await open(browser, PAGE, { hash: '#licenses' });
   const { page } = h;
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }));
   await page.click('.licence-copy');
   await page.waitForTimeout(150);
   const during = await page.evaluate(() => ({
@@ -167,7 +168,9 @@ await check('a licence key never breaks or leaves its card, with "Copied" beside
   const bad = [];
   for (const hash of ['#licenses', '#order-YC-10221']) {
     const h = await open(browser, PAGE, { width: 320, hash });
+    await h.page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } } }));
     await h.page.evaluate(() => document.querySelectorAll('.licence-copy').forEach((b) => b.click()));
+    await h.page.waitForTimeout(50);
     for (let width = 320; width <= 1300; width += 20) {
       await h.page.setViewportSize({ width, height: 900 });
       const who = await h.page.evaluate(() => [...document.querySelectorAll('.account-view:not([hidden]) code')].filter((code) => {
@@ -442,6 +445,23 @@ await check('on a touch tablet the account buttons and fields are 44px tall and 
     if (got.some((g) => g.field && g.f < 16)) bad.push(`${hash}: a field under 16px`);
   }
   expect(bad.length === 0, bad.join(' ; '));
+});
+
+await check('when the clipboard refuses, Copy says so instead of claiming a copy', async () => {
+  const h = await open(browser, PAGE, { hash: '#licenses' });
+  await h.page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('no')) } }));
+  await h.page.click('.licence-copy');
+  await h.page.waitForTimeout(150);
+  const got = await h.page.evaluate(() => ({ label: document.querySelector('.licence-copy').textContent.trim(), said: document.querySelector('[data-account-status]').textContent, on: document.querySelector('.licence-copy').classList.contains('is-copied') }));
+  await h.context.close();
+  expect(got.label === 'Failed' && !got.on && /could not/.test(got.said), JSON.stringify(got));
+});
+
+await check('with script off on a phone no empty tab bar is left behind', async () => {
+  const h = await open(browser, PAGE, { width: 393, js: false });
+  const nav = await h.page.evaluate(() => document.querySelector('.account-nav').getBoundingClientRect().height);
+  await h.context.close();
+  expect(nav === 0, `the bar is ${nav}px tall`);
 });
 
 await browser.close();

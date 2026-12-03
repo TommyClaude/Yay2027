@@ -430,5 +430,29 @@ await check('on a phone held sideways every field is 16px and 44px tall, and the
   expect(btns.length === 2 && btns.every((b) => b.h >= 44) && Math.abs(btns[0].w - btns[1].w) <= 1, JSON.stringify(btns));
 });
 
+await check('an expiry in the past is refused, a four-digit year typed by hand is read as that year, and Enter with an emptied cart places no order', async () => {
+  const h = await open(browser, PAGE);
+  await h.page.fill('#cc-number', '4242 4242 4242 4242');
+  await h.page.fill('#cc-csc', '123');
+  await h.page.fill('#cc-exp', '01 / 20');
+  await h.page.click('[data-pay-card]');
+  await h.page.waitForTimeout(150);
+  const past = await h.page.evaluate(() => document.getElementById('cc-exp-error').textContent);
+  expect(/expired/i.test(past) && /checkout\.html/.test(h.page.url()), `01 / 20 gave "${past}" at ${h.page.url()}`);
+  await h.page.fill('#cc-exp', '');
+  await h.page.click('#cc-exp');
+  await h.page.keyboard.type('12/2040');
+  const typed = await h.page.inputValue('#cc-exp');
+  expect(typed === '12 / 40', `typing 12/2040 left "${typed}"`);
+  await h.page.click('.summary__remove');
+  await h.page.waitForTimeout(200);
+  await h.page.focus('#b-first');
+  await h.page.keyboard.press('Enter');
+  await h.page.waitForTimeout(300);
+  const where = { url: h.page.url(), focus: await h.page.evaluate(() => document.activeElement.hasAttribute('data-restore-cart')) };
+  await h.context.close();
+  expect(/checkout\.html/.test(where.url) && where.focus, `Enter with an empty cart went to ${where.url}, focus on Undo: ${where.focus}`);
+});
+
 await browser.close();
 process.exit(report());

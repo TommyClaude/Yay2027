@@ -247,5 +247,12 @@ await check('on a phone the form, from its heading to the Send button, is no tal
   await close(h);
 });
 
+await check('with script off there is no Send button to press, only the note and the address to write to', async () => {
+  const h = await open(browser, PAGE, { js: false });
+  const got = await h.page.evaluate(() => ({ send: document.querySelector('.contact-form button[type="submit"]').getBoundingClientRect().height, note: document.querySelector('.contact-form__noscript').getBoundingClientRect().height }));
+  await h.context.close();
+  expect(got.send === 0 && got.note > 0, JSON.stringify(got));
+});
+
 await browser.close();
 process.exit(report());

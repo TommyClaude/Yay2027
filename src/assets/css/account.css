@@ -787,3 +787,9 @@
   .toggle input:checked + .toggle__track { background: Highlight; }
   .renew-save { border: 1px solid CanvasText; }
 }
+
+/* Below 1025px the view tabs are a bar of their own: with its items gone
+   the empty bar goes too. */
+@media (max-width: 1024px) {
+  .no-js .account-nav { display: none; }
+}

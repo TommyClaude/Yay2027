@@ -155,7 +155,8 @@
   text-align: center;
 }
 
-.no-js .contact-form__mail { display: none; }
+.no-js .contact-form__mail,
+.no-js .contact-form button[type="submit"] { display: none; }
 .no-js .contact-form__noscript { display: block; }
 
 /* Sent state -------------------------------------------------------------- */

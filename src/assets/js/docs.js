@@ -25,6 +25,7 @@
   var status = document.querySelector("[data-docs-status]");
   var chips = Array.prototype.slice.call(document.querySelectorAll("[data-docs-chip]"));
   var start = document.querySelector(".docs-start");
+  var statusTimer = 0;
 
   /* What a card can be found by, worked out once: its plugin's name, its
      hidden keywords, and each article title. Each is matched on its own, so
@@ -72,12 +73,16 @@
       chip.setAttribute("aria-pressed", String(q !== "" && chipQuery(chip) === q));
     });
 
+    /* Said once the typing pauses, not once a letter. */
+    clearTimeout(statusTimer);
     if (status && announce) {
-      status.textContent = !q
-        ? "Showing all " + cards.length + " plugins."
-        : count === 0
-          ? "No docs match \"" + shown + "\"."
-          : count + (count === 1 ? " plugin matches \"" : " plugins match \"") + shown + "\".";
+      statusTimer = setTimeout(function () {
+        status.textContent = !q
+          ? "Showing all " + cards.length + " plugins."
+          : count === 0
+            ? "No docs match \"" + shown + "\"."
+            : count + (count === 1 ? " plugin matches \"" : " plugins match \"") + shown + "\".";
+      }, 350);
     }
 
     remember(shown);

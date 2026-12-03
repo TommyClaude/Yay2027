@@ -1427,3 +1427,16 @@
 
 .no-js .tier { cursor: default; }
 .no-js .tier__once { display: inline; }
+
+/* Without script the tiers cannot be chosen and the thumbnails cannot swap
+   the picture: the tiers read as a price list, the thumbnails go. */
+.no-js .gallery__thumbs,
+.no-js .tier__dot { display: none; }
+
+.no-js .tier,
+.no-js .tier.is-active {
+  pointer-events: none;
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}

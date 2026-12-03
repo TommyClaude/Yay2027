@@ -870,5 +870,17 @@ await check('from 621 to 860px each feature keeps its text beside its screenshot
   expect(bad.length === 0, bad.join(' ; '));
 });
 
+await check('with script off the tiers read as a price list and the thumbnails, which could do nothing, are gone', async () => {
+  const h = await open(browser, PAGE, { js: false });
+  const got = await h.page.evaluate(() => ({
+    thumbs: document.querySelector('.gallery__thumbs').getBoundingClientRect().height,
+    dots: [...document.querySelectorAll('.tier__dot')].filter((d) => d.getBoundingClientRect().height).length,
+    borders: new Set([...document.querySelectorAll('.tier')].map((t) => getComputedStyle(t).borderColor + getComputedStyle(t).backgroundColor)).size,
+    events: getComputedStyle(document.querySelector('.tier')).pointerEvents,
+  }));
+  await h.context.close();
+  expect(got.thumbs === 0 && got.dots === 0 && got.borders === 1 && got.events === 'none', JSON.stringify(got));
+});
+
 await browser.close();
 process.exit(report());

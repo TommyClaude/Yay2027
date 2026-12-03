@@ -162,21 +162,26 @@
 
     button.addEventListener("click", function () {
       // The displayed key is masked; the real one rides on the button.
-      try {
-        if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.copyKey).catch(function () {});
-      } catch (error) {
-        /* Clipboard unavailable - the visual confirmation still fires. */
+      // "Copied" only once the clipboard has taken it. The key on screen is
+      // masked, so when it cannot be copied the button says so.
+      function done(ok) {
+        // One "Copied" at a time, as in the design.
+        copyButtons.forEach(function (other) { if (other !== button) resetCopy(other); });
+
+        button.classList.toggle("is-copied", ok);
+        label.textContent = ok ? "Copied" : "Failed";
+        say(ok ? "License key copied" : "The license key could not be copied");
+
+        clearTimeout(button._timer);
+        button._timer = setTimeout(function () { resetCopy(button); }, 1800);
       }
 
-      // One "Copied" at a time, as in the design.
-      copyButtons.forEach(function (other) { if (other !== button) resetCopy(other); });
-
-      button.classList.add("is-copied");
-      label.textContent = "Copied";
-      say("License key copied");
-
-      clearTimeout(button._timer);
-      button._timer = setTimeout(function () { resetCopy(button); }, 1800);
+      try {
+        if (!navigator.clipboard) return done(false);
+        navigator.clipboard.writeText(button.dataset.copyKey).then(function () { done(true); }, function () { done(false); });
+      } catch (error) {
+        done(false);
+      }
     });
   });
 

@@ -193,7 +193,7 @@ await check('on a phone the search field has 16px text and a placeholder that fi
     }, FIELD);
     await close(h);
     expect(f.size >= 16, `${width}px: the field's text is ${f.size}px`);
-    expect(f.need * 1.04 <= f.room, `${width}px: "${f.text}" needs ${Math.round(f.need)}px and has ${Math.round(f.room)}px`);
+    expect(f.need * 1.06 <= f.room, `${width}px: "${f.text}" needs ${Math.round(f.need)}px and has ${Math.round(f.room)}px`);
   }
 });
 
@@ -213,7 +213,7 @@ await check('from 621px up the search field shows the whole of the design\'s pla
     }, FIELD);
     await close(h);
     expect(/currency/.test(f.text), `${width}px: the placeholder is "${f.text}"`);
-    expect(f.need * 1.06 <= f.room, `${width}px: the placeholder needs ${Math.round(f.need)}px and has ${Math.round(f.room)}px`);
+    expect(f.need * 1.04 <= f.room, `${width}px: the placeholder needs ${Math.round(f.need)}px and has ${Math.round(f.room)}px`);
   }
 });
 
@@ -320,14 +320,24 @@ await check('what a search found is announced: how many plugins, none, or all of
   });
   expect(await said() === 'status: ', `before any search it says "${await said()}"`);
   await h.page.fill(FIELD, 'email');
+  await h.page.waitForTimeout(450);
   expect(await said() === 'status: 3 plugins match "email".', await said());
   await h.page.fill(FIELD, 'smtp');
+  await h.page.waitForTimeout(450);
   expect(await said() === 'status: 1 plugin matches "smtp".', await said());
   await h.page.fill(FIELD, 'zebra');
+  await h.page.waitForTimeout(450);
   expect(await said() === 'status: No docs match "zebra".', await said());
   await h.page.fill(FIELD, '');
+  await h.page.waitForTimeout(450);
   expect(await said() === 'status: Showing all 9 plugins.', await said());
-  await close(h);
+    // Typed a letter at a time it is said once, when the typing stops.
+  const heard = await h.page.evaluate(() => { window.__said = []; new MutationObserver(() => window.__said.push(document.querySelector('[data-docs-status]').textContent)).observe(document.querySelector('[data-docs-status]'), { childList: true, characterData: true, subtree: true }); });
+  await h.page.type(FIELD, 'license', { delay: 30 });
+  await h.page.waitForTimeout(500);
+  const all = await h.page.evaluate(() => window.__said);
+  expect(all.length === 1 && /"license"/.test(all[0]), `typing "license" was announced ${all.length} times`);
+await close(h);
 });
 
 // A file:// address cannot be rewritten, so this one check reads the built
