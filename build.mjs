@@ -135,7 +135,7 @@ function renderIcon(icons, attrs, where) {
   if (unknown.length) throw new Error(`${where}: <icon> does not take "${unknown[0]}"`);
 
   const icon = icons[attrs.name];
-  if (!icon) throw new Error(`${where}: there is no icon named "${attrs.name}" in src/icons`);
+  if (!icon) throw new Error(`${where} (or a partial it includes): there is no icon named "${attrs.name}" in src/icons`);
 
   const size = Number(attrs.size);
   const glyph = Number(attrs.glyph || size);

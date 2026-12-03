@@ -221,11 +221,9 @@ rather than styling:
     "verified" seal is a solid scalloped badge. Each icon takes exactly the
     box, position and colour the design gave it, so nothing around an icon
     moves. The checks, the bold ticks in lists and the four social logos are
-    the design's own drawings, unchanged. One colour differs: the six icons
-    in the header's account menu are the grey the prototype writes on them
-    (#757575), as in the My account sidebar that lists the same destinations.
-    In the prototype a rule of the design system's menu component repainted
-    them in the text colour.
+    the design's own drawings, unchanged. The icons in the header's account menu
+    and the sidebar's Log out are drawn in the text colour, as the design
+    renders them.
 12. **Forms refuse what cannot be right.** In the prototypes every click on
     Pay or Send goes through, whatever the form holds. Here checkout asks for
     a name and a plausible card (or PayPal) and Contact for an email address;
@@ -420,13 +418,18 @@ wrapped labels, covered text and orphaned headings, run once more with
 scrollbars that take up width, and a 1280px window with such a scrollbar
 compared against the plain one.
 
-Each other page has its own file in `tests/pages` (157 checks between them:
-product 28, checkout 21, docs 21, My account 19, All Access 18, Shop 16,
-Contact 13, thank-you 11, Support 10). They cover what the page does (every
+Each other page has its own file in `tests/pages` (170 checks between them:
+product 31, checkout 23, docs 23, My account 23, All Access 19, Shop 16,
+Contact 14, thank-you 11, Support 10). They cover what the page does (every
 tab, filter, sort, plan, form state, dialog, copy button, address and Back),
 what it does without script, and its layout rules as sweeps across widths
 rather than at sample sizes. Every check in those files was seen to fail
-against a copy of the build with the thing it guards broken.
+against a copy of the build with the thing it guards broken, except the
+thirteen added after the independent review, which were written against the
+fault each one reports. The desktop match to the design (radii, shadows,
+type sizes) is not pinned by these checks: it was measured against the
+prototypes with a separate comparison tool and is guarded day to day only by
+`visual.mjs` before and after captures.
 
 `visual.mjs` is for changes to shared CSS: a page you did not mean to touch
 should come back identical.
