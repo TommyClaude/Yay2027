@@ -11,6 +11,9 @@
   <h1>My account</h1>
   <p class="account__howdy">Howdy, Trung&nbsp;- manage your plugins, licenses, and profile.</p>
 
+  <!-- What a click changed, said aloud: "License key copied". -->
+  <p class="visually-hidden" role="status" data-account-status></p>
+
   <div class="account__layout">
     <!-- ================================================================
          Sidebar
@@ -20,19 +23,19 @@
           <icon name="dashboard" size="18">
           <span>Dashboard</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="purchases" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="purchases">
           <icon name="receipt" size="18">
           <span>Purchases</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="downloads" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="downloads">
           <icon name="download" size="18">
           <span>Downloads</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="licenses" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="licenses">
           <icon name="key" size="18">
           <span>Licenses</span>
         </button>
-        <button type="button" class="account-nav__item" data-view-link="profile" aria-current="false">
+        <button type="button" class="account-nav__item" data-view-link="profile">
           <icon name="user" size="18">
           <span>Profile</span>
         </button>
@@ -47,7 +50,8 @@
       <!-- ==============================================================
            Dashboard
            =========================================================== -->
-      <div class="account-view" data-view="dashboard">
+      <section class="account-view" data-view="dashboard" aria-labelledby="view-dashboard" tabindex="-1">
+        <h2 class="account-view__title" id="view-dashboard">Dashboard</h2>
         <div class="notice account-notice">
           <span><strong>Update available:</strong> YayPricing 3.2.1 is out&nbsp;- you're running 3.2.0. <a href="#" data-goto="downloads">Get the update →</a></span>
         </div>
@@ -95,15 +99,16 @@
             <span class="badge badge--success">Complete</span>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Purchases
            =========================================================== -->
-      <div class="account-view" data-view="purchases" hidden>
+      <section class="account-view" data-view="purchases" aria-labelledby="view-purchases" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-purchases">Purchases</h2>
         <div class="panel-card" style="overflow:hidden">
           <div class="panel-card__head"><strong>Purchase history</strong></div>
-          <table class="table">
+          <table class="table table--orders">
             <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Receipt</th></tr></thead>
             <tbody>
               <tr>
@@ -142,12 +147,13 @@
           </table>
         </div>
         <p class="panel-note">Receipts include EU VAT details. Need a correction? <a href="#">Contact billing support</a>.</p>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Order detail
            =========================================================== -->
-      <div class="account-view" data-order-view="0" hidden>
+      <section class="account-view" data-order-view="0" aria-labelledby="view-order-0" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-order-0">Order #YC-10482</h2>
         <div class="order-crumb">
           <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-10482</strong>
@@ -213,8 +219,9 @@
           <span>Need help with this order? Our team replies in minutes on live chat.</span>
           <a href="support.html" style="font-weight:600; white-space:nowrap">Get support →</a>
         </div>
-      </div>
-      <div class="account-view" data-order-view="1" hidden>
+      </section>
+      <section class="account-view" data-order-view="1" aria-labelledby="view-order-1" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-order-1">Order #YC-10221</h2>
         <div class="order-crumb">
           <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-10221</strong>
@@ -284,8 +291,9 @@
           <span>Need help with this order? Our team replies in minutes on live chat.</span>
           <a href="support.html" style="font-weight:600; white-space:nowrap">Get support →</a>
         </div>
-      </div>
-      <div class="account-view" data-order-view="2" hidden>
+      </section>
+      <section class="account-view" data-order-view="2" aria-labelledby="view-order-2" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-order-2">Order #YC-09876</h2>
         <div class="order-crumb">
           <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-09876</strong>
@@ -355,8 +363,9 @@
           <span>Need help with this order? Our team replies in minutes on live chat.</span>
           <a href="support.html" style="font-weight:600; white-space:nowrap">Get support →</a>
         </div>
-      </div>
-      <div class="account-view" data-order-view="3" hidden>
+      </section>
+      <section class="account-view" data-order-view="3" aria-labelledby="view-order-3" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-order-3">Order #YC-09540</h2>
         <div class="order-crumb">
           <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-09540</strong>
@@ -419,12 +428,13 @@
         </div>
 
         <div class="order-help">This order was refunded on Dec 9, 2025. The amount was returned to your original payment method and the license was deactivated.</div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Downloads
            =========================================================== -->
-      <div class="account-view" data-view="downloads" hidden>
+      <section class="account-view" data-view="downloads" aria-labelledby="view-downloads" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-downloads">Downloads</h2>
         <div class="panel-card">
           <div class="panel-card__head"><strong>Downloads</strong></div>
           <div class="download-row">
@@ -457,14 +467,15 @@
             <a href="#" class="btn btn--tertiary">Changelog</a>
             <a href="#" class="btn btn--primary">Download zip</a>
           </div>
-          <p style="padding:12px 20px; font-size:12.5px; color:var(--ink-2)">Updates also arrive automatically in wp-admin while your license is active.</p>
+          <p class="panel-card__foot">Updates also arrive automatically in wp-admin while your license is active.</p>
         </div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Licenses
            =========================================================== -->
-      <div class="account-view" data-view="licenses" hidden>
+      <section class="account-view" data-view="licenses" aria-labelledby="view-licenses" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-licenses">Licenses</h2>
         <div class="licence-list">
         <div class="licence-card">
           <div class="licence-card__head">
@@ -486,7 +497,7 @@
             </div>
             <div>
               <div class="licence-card__label">Activations</div>
-              <div class="licence-card__value">2 of 5 sites · <button type="button" class="licence-toggle" data-sites-toggle="sites-0" aria-expanded="false">Manage sites</button></div>
+              <div class="licence-card__value">2 of 5 sites<span class="licence-card__manage"> · <button type="button" class="licence-toggle" data-sites-toggle="sites-0" aria-expanded="false" aria-controls="sites-0">Manage sites</button></span></div>
             </div>
             <div>
               <div class="licence-card__label">Expires</div>
@@ -511,7 +522,7 @@
               </div>
             </div>
             <form class="sites__add" onsubmit="return false">
-              <input class="input" placeholder="https://yourstore.com" aria-label="Site URL">
+              <input class="input" name="site" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com" aria-label="Site URL to activate">
               <button type="submit" class="btn btn--secondary">Activate site</button>
               <span class="sites__slots">3 slots left</span>
             </form>
@@ -538,7 +549,7 @@
             </div>
             <div>
               <div class="licence-card__label">Activations</div>
-              <div class="licence-card__value">1 of 5 sites · <button type="button" class="licence-toggle" data-sites-toggle="sites-1" aria-expanded="false">Manage sites</button></div>
+              <div class="licence-card__value">1 of 5 sites<span class="licence-card__manage"> · <button type="button" class="licence-toggle" data-sites-toggle="sites-1" aria-expanded="false" aria-controls="sites-1">Manage sites</button></span></div>
             </div>
             <div>
               <div class="licence-card__label">Expires</div>
@@ -557,7 +568,7 @@
               </div>
             </div>
             <form class="sites__add" onsubmit="return false">
-              <input class="input" placeholder="https://yourstore.com" aria-label="Site URL">
+              <input class="input" name="site" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com" aria-label="Site URL to activate">
               <button type="submit" class="btn btn--secondary">Activate site</button>
               <span class="sites__slots">4 slots left</span>
             </form>
@@ -584,7 +595,7 @@
             </div>
             <div>
               <div class="licence-card__label">Activations</div>
-              <div class="licence-card__value">1 of 1 sites · <button type="button" class="licence-toggle" data-sites-toggle="sites-2" aria-expanded="false">Manage sites</button></div>
+              <div class="licence-card__value">1 of 1 sites<span class="licence-card__manage"> · <button type="button" class="licence-toggle" data-sites-toggle="sites-2" aria-expanded="false" aria-controls="sites-2">Manage sites</button></span></div>
             </div>
             <div>
               <div class="licence-card__label">Expires</div>
@@ -603,7 +614,7 @@
               </div>
             </div>
             <form class="sites__add" onsubmit="return false">
-              <input class="input" placeholder="https://yourstore.com" aria-label="Site URL">
+              <input class="input" name="site" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com" aria-label="Site URL to activate">
               <button type="submit" class="btn btn--secondary">Activate site</button>
               <span class="sites__slots">0 slots left&nbsp;- deactivate a site or upgrade</span>
             </form>
@@ -612,33 +623,34 @@
         </div>
           <p style="font-size:12.5px; color:var(--ink-2)">Renew before expiry to keep updates, support, and your renewal discount. <a href="#">Renewal policy →</a></p>
         </div>
-      </div>
+      </section>
 
       <!-- ==============================================================
            Profile
            =========================================================== -->
-      <div class="account-view" data-view="profile" hidden>
+      <section class="account-view" data-view="profile" aria-labelledby="view-profile" tabindex="-1" hidden>
+        <h2 class="account-view__title" id="view-profile">Profile</h2>
         <div class="panel-card profile">
           <div class="panel-card__head"><strong>Profile</strong></div>
-          <form class="profile__body" onsubmit="return false">
+          <form class="profile__body" id="profile-form" onsubmit="return false">
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-first">First name</label>
-                <input class="input" id="p-first" value="Trung">
+                <input class="input" id="p-first" name="first_name" autocomplete="given-name" value="Trung">
               </div>
               <div class="field">
                 <label class="field-label" for="p-last">Last name</label>
-                <input class="input" id="p-last" value="Nguyen">
+                <input class="input" id="p-last" name="last_name" autocomplete="family-name" value="Nguyen">
               </div>
             </div>
             <div class="field">
               <label class="field-label" for="p-email">Email</label>
-              <input class="input" id="p-email" type="email" value="trung@yaystore.com">
-              <p class="help-text">Receipts, license reminders, and update notices go here.</p>
+              <input class="input" id="p-email" aria-describedby="p-email-help" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" type="email" value="trung@yaystore.com">
+              <p class="help-text" id="p-email-help">Receipts, license reminders, and update notices go here.</p>
             </div>
             <div class="field">
               <label class="field-label" for="p-company">Company (optional)</label>
-              <input class="input" id="p-company" value="YayStore">
+              <input class="input" id="p-company" name="company" autocomplete="organization" value="YayStore">
             </div>
 
             <div class="divider"></div>
@@ -649,43 +661,43 @@
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-a1">Address line 1</label>
-                <input class="input" id="p-a1" value="123 Nguyen Hue">
+                <input class="input" id="p-a1" name="address_1" autocomplete="address-line1" value="123 Nguyen Hue">
               </div>
               <div class="field">
                 <label class="field-label" for="p-a2">Address line 2</label>
-                <input class="input" id="p-a2" placeholder="Apartment, suite, unit…">
+                <input class="input" id="p-a2" name="address_2" autocomplete="address-line2" placeholder="Apartment, suite, unit…">
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-city">City</label>
-                <input class="input" id="p-city" value="Ho Chi Minh City">
+                <input class="input" id="p-city" name="city" autocomplete="address-level2" value="Ho Chi Minh City">
               </div>
               <div class="field">
                 <label class="field-label" for="p-zip">Postal / ZIP code</label>
-                <input class="input" id="p-zip" value="700000">
+                <input class="input" id="p-zip" name="postcode" autocomplete="postal-code" value="700000">
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-country">Country</label>
                 <span class="select-wrap" style="width:100%">
-                  <select class="select" id="p-country"><option>Vietnam</option><option>United States</option><option>Germany</option><option>France</option></select>
+                  <select class="select" id="p-country" name="country" autocomplete="country-name"><option>Vietnam</option><option>United States</option><option>Germany</option><option>France</option></select>
                   <icon name="chevron-down" size="18" color="#757575">
                 </span>
               </div>
               <div class="field">
                 <label class="field-label" for="p-state">State / Province</label>
                 <span class="select-wrap" style="width:100%">
-                  <select class="select" id="p-state"><option>Ho Chi Minh</option><option>Ha Noi</option><option>Da Nang</option></select>
+                  <select class="select" id="p-state" name="state" autocomplete="address-level1"><option>Ho Chi Minh</option><option>Ha Noi</option><option>Da Nang</option></select>
                   <icon name="chevron-down" size="18" color="#757575">
                 </span>
               </div>
             </div>
             <div class="field">
               <label class="field-label" for="p-vat">VAT number (optional)</label>
-              <input class="input" id="p-vat" placeholder="e.g. DE123456789">
-              <p class="help-text">EU businesses: add your VAT ID for reverse-charge invoicing.</p>
+              <input class="input" id="p-vat" aria-describedby="p-vat-help" name="vat" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. DE123456789">
+              <p class="help-text" id="p-vat-help">EU businesses: add your VAT ID for reverse-charge invoicing.</p>
             </div>
 
             <div class="divider"></div>
@@ -694,27 +706,27 @@
             <div class="field-row">
               <div class="field">
                 <label class="field-label" for="p-pw">New password</label>
-                <input class="input" id="p-pw" type="password" placeholder="••••••••">
+                <input class="input" id="p-pw" name="new_password" autocomplete="new-password" type="password" placeholder="••••••••">
               </div>
               <div class="field">
                 <label class="field-label" for="p-pw2">Confirm password</label>
-                <input class="input" id="p-pw2" type="password" placeholder="••••••••">
+                <input class="input" id="p-pw2" name="confirm_password" autocomplete="new-password" type="password" placeholder="••••••••">
               </div>
             </div>
 
             <label class="toggle">
-              <input type="checkbox" checked>
+              <input type="checkbox" role="switch" name="updates" checked>
               <span class="toggle__track"></span>
               <span>Email me product updates and release notes</span>
             </label>
           </form>
 
           <div class="profile__foot">
-            <button type="button" class="btn btn--primary">Save changes</button>
+            <button type="submit" form="profile-form" class="btn btn--primary">Save changes</button>
             <span class="help-text push">Last saved July 12, 2026</span>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </div>
