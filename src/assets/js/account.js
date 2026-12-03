@@ -1,8 +1,13 @@
 /* ===========================================================================
    YayCommerce - My account
 
-   View switching (sidebar + hash links from the header menu), order detail,
-   licence key copy and the per-licence "manage sites" panel.
+   View switching (the sidebar, the header menu's hash links and the links
+   inside the views), order detail, licence key copy and the per-licence
+   "manage sites" panel.
+
+   The address is the state: account.html#licenses is the licences view and
+   account.html#order-YC-10482 is that order, so a reload, a shared link and
+   the Back button all land where the visitor was.
    ======================================================================== */
 
 (function () {
@@ -13,95 +18,173 @@
 
   var VIEWS = ["dashboard", "purchases", "downloads", "licenses", "profile"];
 
-  var navItems = Array.prototype.slice.call(root.querySelectorAll("[data-view-link]"));
-  var views = Array.prototype.slice.call(root.querySelectorAll("[data-view]"));
-  var orderViews = Array.prototype.slice.call(root.querySelectorAll("[data-order-view]"));
+  var slice = Array.prototype.slice;
+  var navItems = slice.call(root.querySelectorAll("[data-view-link]"));
+  var views = slice.call(root.querySelectorAll("[data-view]"));
+  var orderViews = slice.call(root.querySelectorAll("[data-order-view]"));
+  var status = root.querySelector("[data-account-status]");
+
+  // "Order #YC-10482", an order view's name, is also its address.
+  var orderHashes = orderViews.map(function (panel) {
+    var name = panel.getAttribute("aria-label") || "";
+    var id = name.indexOf("#") !== -1 ? name.slice(name.indexOf("#") + 1).trim() : panel.dataset.orderView;
+    return "order-" + id;
+  });
+
+  var current = { view: "dashboard", order: null };
 
   /* -----------------------------------------------------------------------
      Views
      -------------------------------------------------------------------- */
 
-  function show(view, order) {
+  function panelFor(state) {
+    if (state.order != null) return orderViews[state.order];
+    return views.filter(function (panel) { return panel.dataset.view === state.view; })[0];
+  }
+
+  function render(state) {
+    current = state;
+
     views.forEach(function (panel) {
       // The purchases list gives way to the order detail when one is open.
-      var isPurchases = panel.dataset.view === "purchases";
-      panel.hidden = panel.dataset.view !== view || (isPurchases && order != null);
+      panel.hidden = panel.dataset.view !== state.view || state.order != null;
     });
 
-    orderViews.forEach(function (panel) {
-      panel.hidden = order == null || panel.dataset.orderView !== String(order);
+    orderViews.forEach(function (panel, index) {
+      panel.hidden = index !== state.order;
     });
 
     navItems.forEach(function (item) {
-      var on = item.dataset.viewLink === view;
+      var on = item.dataset.viewLink === state.view;
       item.classList.toggle("is-active", on);
-      item.setAttribute("aria-current", on ? "page" : "false");
+      if (on) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
     });
   }
 
   function fromHash() {
-    var hash = (location.hash || "").slice(1);
-    return VIEWS.indexOf(hash) !== -1 ? hash : "dashboard";
+    var hash = "";
+    try { hash = decodeURIComponent((location.hash || "").slice(1)); } catch (error) { /* a malformed hash is the dashboard */ }
+
+    var order = orderHashes.indexOf(hash);
+    if (order !== -1) return { view: "purchases", order: order };
+    return { view: VIEWS.indexOf(hash) !== -1 ? hash : "dashboard", order: null };
+  }
+
+  function urlFor(state) {
+    var base = location.pathname + location.search;
+    if (state.order != null) return base + "#" + orderHashes[state.order];
+    return state.view === "dashboard" ? base : base + "#" + state.view;
+  }
+
+  // A move made on the page is a step in the history, so Back undoes it.
+  // `focus` is for links inside a view: the link that was clicked is hidden
+  // with its view, and focus would otherwise fall back to the top of the
+  // document.
+  function go(state, focus) {
+    var changed = state.view !== current.view || state.order !== current.order;
+    if (changed) history.pushState(null, "", urlFor(state));
+    render(state);
+    if (!focus) return;
+
+    var panel = panelFor(state);
+    if (!panel) return;
+    panel.focus({ preventScroll: true });
+    // Bring the top of the new view into sight when it starts above the
+    // screen (a link at the foot of a long view).
+    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView();
   }
 
   navItems.forEach(function (item) {
     item.addEventListener("click", function () {
-      var view = item.dataset.viewLink;
-      history.replaceState(null, "", view === "dashboard" ? location.pathname : "#" + view);
-      show(view, null);
+      go({ view: item.dataset.viewLink, order: null }, false);
     });
   });
 
-  root.querySelectorAll("[data-goto]").forEach(function (link) {
-    link.addEventListener("click", function (e) {
+  root.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a") : null;
+    if (!link || !root.contains(link)) return;
+
+    if (link.hasAttribute("data-goto")) {
       e.preventDefault();
-      show(link.dataset.goto, null);
-    });
-  });
-
-  root.querySelectorAll("[data-open-order]").forEach(function (link) {
-    link.addEventListener("click", function (e) {
+      go({ view: link.dataset.goto, order: null }, true);
+    } else if (link.hasAttribute("data-open-order")) {
       e.preventDefault();
-      show("purchases", link.dataset.openOrder);
-    });
-  });
-
-  root.querySelectorAll("[data-close-order]").forEach(function (link) {
-    link.addEventListener("click", function (e) {
+      go({ view: "purchases", order: Number(link.dataset.openOrder) }, true);
+    } else if (link.hasAttribute("data-close-order")) {
       e.preventDefault();
-      show("purchases", null);
-    });
+      go({ view: "purchases", order: null }, true);
+    } else if (link.getAttribute("href") === "#") {
+      // A placeholder (Invoice, Changelog, Deactivate...). Followed, it would
+      // empty the hash, which reads as "dashboard", and jump to the top.
+      e.preventDefault();
+    }
   });
 
-  window.addEventListener("hashchange", function () { show(fromHash(), null); });
+  function onAddress() {
+    // A bare "#" comes from a placeholder link elsewhere on the page (the
+    // header, the footer): stay on the view and put its address back.
+    if (/#$/.test(location.href) && (current.view !== "dashboard" || current.order != null)) {
+      history.replaceState(null, "", urlFor(current));
+      return;
+    }
+    render(fromHash());
+  }
 
-  show(fromHash(), null);
+  window.addEventListener("hashchange", onAddress);
+  window.addEventListener("popstate", onAddress);
+
+  render(fromHash());
 
   /* -----------------------------------------------------------------------
      Licence keys
      -------------------------------------------------------------------- */
 
-  root.querySelectorAll("[data-copy-key]").forEach(function (button) {
+  function say(message) {
+    if (!status) return;
+    // Emptied first, so that copying the same key twice is announced twice.
+    status.textContent = "";
+    setTimeout(function () { status.textContent = message; }, 50);
+  }
+
+  var copyButtons = slice.call(root.querySelectorAll("[data-copy-key]"));
+
+  function resetCopy(button) {
+    clearTimeout(button._timer);
+    button.classList.remove("is-copied");
     var label = button.querySelector("span");
-    var timer;
+    if (label) label.textContent = "Copy";
+  }
+
+  copyButtons.forEach(function (button) {
+    var label = button.querySelector("span");
+    if (!label) return;
 
     button.addEventListener("click", function () {
       // The displayed key is masked; the real one rides on the button.
       try {
-        if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.copyKey);
+        if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.copyKey).catch(function () {});
       } catch (error) {
         /* Clipboard unavailable - the visual confirmation still fires. */
       }
 
+      // One "Copied" at a time, as in the design.
+      copyButtons.forEach(function (other) { if (other !== button) resetCopy(other); });
+
       button.classList.add("is-copied");
       label.textContent = "Copied";
+      say("License key copied");
 
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        button.classList.remove("is-copied");
-        label.textContent = "Copy";
-      }, 1800);
+      clearTimeout(button._timer);
+      button._timer = setTimeout(function () { resetCopy(button); }, 1800);
     });
+  });
+
+  // A page restored by Back must not come back still saying "Copied".
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    copyButtons.forEach(resetCopy);
+    render(fromHash());
   });
 
   /* -----------------------------------------------------------------------
