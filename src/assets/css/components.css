@@ -429,6 +429,23 @@ a.panel:hover {
 
 .input[disabled] { background: var(--surface-3); color: var(--ink-3); }
 
+/* A field that failed its check: the message under it says what to do, the
+   red edge only points at it. While the field has focus it looks like any
+   focused field. The prototypes draw no such state; it is this project's. */
+.field-error {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--danger);
+}
+
+.input[aria-invalid="true"]:not(:focus),
+.textarea[aria-invalid="true"]:not(:focus),
+.select[aria-invalid="true"]:not(:focus) {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 .5px var(--danger);
+}
+
 .select {
   appearance: none;
   padding-right: 32px;

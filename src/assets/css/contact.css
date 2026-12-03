@@ -122,20 +122,6 @@
   font-weight: 600;
 }
 
-/* A field that failed its check: the message says what to do, the edge only
-   points at it. While the field has focus it looks like any focused field. */
-.contact-form .field-error {
-  margin-top: 6px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--danger);
-}
-
-.contact-form .input[aria-invalid="true"]:not(:focus) {
-  border-color: var(--danger);
-  box-shadow: 0 0 0 .5px var(--danger);
-}
-
 .contact-form__mail {
   margin-top: 14px;
   font-size: 12.5px;

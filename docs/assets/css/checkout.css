@@ -124,21 +124,9 @@ body.is-checkout main { flex: 1; }
 /* The design system's own chevron: a 24px box, 6px in from the edge. */
 .step__country .select-wrap > svg { right: 6px; }
 
-/* A field that failed its check: the message says what to do, the edge only
-   points at it. While the field has focus it looks like any focused field.
-   (The coupon field is not one of these: its error was drawn, as a message
-   alone.) */
-.field-error {
-  margin-top: 6px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--danger);
-}
-
-.step .input[aria-invalid="true"]:not(:focus) {
-  border-color: var(--danger);
-  box-shadow: 0 0 0 .5px var(--danger);
-}
+/* A field that fails its check takes the shared error look (components.css).
+   The coupon field is not one of these: its error was drawn, as a message
+   alone. */
 
 /* =========================================================================
    Payment method tabs
