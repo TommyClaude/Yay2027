@@ -408,6 +408,19 @@ a.panel:hover {
   box-shadow: 0 0 0 .5px var(--accent);
 }
 
+/* A focused field is marked by its border colour and a hairline shadow. A
+   forced-colours mode repaints the border and drops the shadow, which leaves
+   the caret as the only sign of where the keyboard is. There the field takes
+   an outline, as buttons already do. */
+@media (forced-colors: active) {
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
+
 .input::placeholder,
 .textarea::placeholder { color: var(--ink-2); }
 

@@ -1083,6 +1083,37 @@
 }
 
 /* =========================================================================
+   Slim footer (checkout and thank-you) - by what its one row can hold
+   ====================================================================== */
+
+/* Copyright, three links and "Built for" need about 720px in a row. With
+   less, "Built for" takes a line of its own rather than break in two. */
+@media (max-width: 800px) {
+  .checkout-footer {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .checkout-footer > * { white-space: nowrap; }
+
+  .checkout-footer__built {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+/* On touch the three links are thumb-sized without moving. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .checkout-footer a { position: relative; }
+
+  .checkout-footer a::after {
+    content: "";
+    position: absolute;
+    inset: -13px -8px;
+  }
+}
+
+/* =========================================================================
    620 - phone
    ====================================================================== */
 
@@ -1221,14 +1252,24 @@
 
   .site-header--slim .account-chip__name { display: none; }
 
-  /* The slim footer of checkout and thank-you: its links wrap, and "Built
-     for" follows them instead of holding the far edge. */
+  /* The slim footer of checkout and thank-you: the links first, as one row
+     of 44px targets, then the two lines of small print. */
   .checkout-footer {
-    flex-wrap: wrap;
-    gap: 8px 16px;
+    gap: 0 20px;
+    padding-block: 4px 18px;
   }
 
-  .checkout-footer__built { margin-left: 0; }
+  .checkout-footer a { padding-block: 13px; }
+
+  .checkout-footer__legal {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .checkout-footer__built {
+    order: 2;
+    margin-top: 6px;
+  }
 
   .site-footer { padding-top: 48px; }
 

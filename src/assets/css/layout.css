@@ -195,6 +195,37 @@
   font-size: 13.5px;
 }
 
+/* Slim footer used on checkout and thank-you ----------------------------- */
+
+/* On the page's grey the design's top rule is the page colour itself: the
+   white band is its own edge. */
+.checkout-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--surface-2);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.checkout-footer a { color: var(--ink-2); }
+.checkout-footer a:hover { color: var(--accent); }
+
+.checkout-footer__built {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-footer__built img {
+  width: 15px;
+  height: 15px;
+  filter: invert(.35);
+}
+
 /* Nav pill -------------------------------------------------------------- */
 .nav-link {
   display: flex;

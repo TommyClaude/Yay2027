@@ -37,14 +37,16 @@
     <img src="assets/img/yaycommerce-logo.png" alt="YayCommerce" width="566" height="110">
   </a>
 
+  <!-- The second word is the part a small phone has no room for. -->
   <div class="secure-mark">
     <svg width="15" height="15" viewBox="-5.25 -5.25 34.5 34.5" fill="none" stroke="#4ab866" stroke-width="2.59" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    Secure checkout
+    <span>Secure<span class="secure-mark__more"> checkout</span></span>
   </div>
 
   <div class="site-header__actions">
     <span class="muted">Questions? <a href="support.html">Chat with us</a></span>
-    <a href="account.html" class="account-chip is-plain">
+    <!-- A phone shows the initials alone, so the link names itself. -->
+    <a href="account.html" class="account-chip is-plain" aria-label="Trung, my account">
       <span class="avatar">TN</span>
       <span class="account-chip__name">Trung</span>
     </a>
@@ -56,76 +58,82 @@
   <h1>Checkout</h1>
 
   <div class="checkout__grid">
-    <div class="checkout__steps">
+    <!-- The three steps are one form. Its button sits in the order summary
+         and is tied back to it with the form attribute. The card fields carry
+         no name: they stand in for Stripe's own, and nothing typed into them
+         may ever travel in an address. -->
+    <form class="checkout__steps" id="checkout-form" action="thank-you.html" method="get" data-checkout-form>
 
       <!-- Step 1 - account ------------------------------------------- -->
       <section class="step">
-        <div class="step__head">
+        <h2 class="step__head">
           <span class="step__num">1</span>
           <span class="step__title">Your account</span>
-        </div>
+        </h2>
 
         <div class="who">
-          <span class="who__avatar">TN</span>
+          <span class="who__avatar" aria-hidden="true">TN</span>
           <div class="who__body">
             <div class="who__name">Trung Nguyen</div>
             <div class="who__mail">trung@yaystore.com · licenses will be added to this account</div>
           </div>
-          <a href="#" style="font-size:13px">Switch account</a>
+          <a href="#" class="who__switch">Switch account</a>
         </div>
       </section>
 
       <!-- Step 2 - billing ------------------------------------------- -->
       <section class="step">
-        <div class="step__head">
+        <h2 class="step__head">
           <span class="step__num">2</span>
           <span class="step__title">Billing details</span>
-        </div>
+        </h2>
 
         <div class="field-row">
           <div class="field">
             <label class="field-label" for="b-first">First name</label>
-            <input class="input" id="b-first" value="Trung">
+            <input class="input" id="b-first" value="Trung" autocomplete="given-name" autocorrect="off" spellcheck="false" required data-check="first">
+            <p class="field-error" id="b-first-error" hidden></p>
           </div>
           <div class="field">
             <label class="field-label" for="b-last">Last name</label>
-            <input class="input" id="b-last" value="Nguyen">
+            <input class="input" id="b-last" value="Nguyen" autocomplete="family-name" autocorrect="off" spellcheck="false" required data-check="last">
+            <p class="field-error" id="b-last-error" hidden></p>
           </div>
         </div>
 
         <div class="field step__country">
           <label class="field-label" for="b-country">Country</label>
-          <span class="select-wrap" style="width:100%">
-            <select class="select" id="b-country">
+          <span class="select-wrap">
+            <select class="select" id="b-country" autocomplete="country-name">
               <option>Vietnam</option><option>United States</option><option>Germany</option><option>France</option><option>United Kingdom</option>
             </select>
-            <svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
+            <svg width="24" height="24" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="currentColor" stroke-width="1.59" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
           </span>
         </div>
       </section>
 
       <!-- Step 3 - payment ------------------------------------------- -->
       <section class="step">
-        <div class="step__head">
+        <h2 class="step__head">
           <span class="step__num">3</span>
           <span class="step__title">Payment</span>
-        </div>
+        </h2>
 
         <div class="paytabs" role="group" aria-label="Payment method">
           <button type="button" class="paytab is-active" data-pay="card" aria-pressed="true">
-            <span class="paytab__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
-            <span class="paytab__label">Credit / debit card</span>
+            <span class="paytab__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+            <span class="paytab__label"><span class="paytab__label-more">Credit / debit </span>card</span>
             <span class="paytab__cards">
-              <img src="assets/img/pay/visa.svg" alt="Visa">
-              <img src="assets/img/pay/mastercard.svg" alt="Mastercard">
-              <img src="assets/img/pay/amex.svg" alt="Amex">
-              <img src="assets/img/pay/discover.svg" alt="Discover">
+              <img src="assets/img/pay/visa.svg" alt="Visa" width="780" height="500">
+              <img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="780" height="500">
+              <img src="assets/img/pay/amex.svg" alt="Amex" width="780" height="500">
+              <img src="assets/img/pay/discover.svg" alt="Discover" width="780" height="500">
             </span>
           </button>
 
           <button type="button" class="paytab" data-pay="paypal" aria-pressed="false">
-            <span class="paytab__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
-            <img class="paytab__paypal" src="assets/img/pay/paypal-logo.svg" alt="PayPal">
+            <span class="paytab__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+            <img class="paytab__paypal" src="assets/img/pay/paypal-logo.svg" alt="PayPal" width="780" height="500">
             <span class="paytab__note">Pay with your PayPal balance</span>
           </button>
         </div>
@@ -133,33 +141,34 @@
         <div data-pay-panel="card">
           <div class="payfields">
             <div class="field">
-              <label class="field-label" for="p-num">Card number</label>
-              <input class="input input--card" id="p-num" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number">
+              <label class="field-label" for="cc-number">Card number</label>
+              <input class="input input--card" id="cc-number" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number" autocorrect="off" spellcheck="false" required data-check="number">
+              <p class="field-error" id="cc-number-error" hidden></p>
             </div>
             <div class="field">
-              <label class="field-label" for="p-exp">Expiry</label>
-              <input class="input" id="p-exp" placeholder="MM / YY" autocomplete="cc-exp">
+              <label class="field-label" for="cc-exp">Expiry</label>
+              <input class="input" id="cc-exp" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp" autocorrect="off" spellcheck="false" required data-check="expiry">
+              <p class="field-error" id="cc-exp-error" hidden></p>
             </div>
             <div class="field">
-              <label class="field-label" for="p-cvc">CVC</label>
-              <input class="input" id="p-cvc" placeholder="123" autocomplete="cc-csc">
+              <label class="field-label" for="cc-csc">CVC</label>
+              <input class="input" id="cc-csc" placeholder="123" inputmode="numeric" autocomplete="cc-csc" autocorrect="off" spellcheck="false" maxlength="4" required data-check="cvc">
+              <p class="field-error" id="cc-csc-error" hidden></p>
             </div>
           </div>
 
           <p class="paynote">
             <svg width="14" height="14" viewBox="-5.25 -5.25 34.5 34.5" fill="none" stroke="#757575" stroke-width="2.71" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Payments are processed by Stripe. Card details never touch our servers.
+            <span>Payments are processed by Stripe. Card details never touch our servers.</span>
           </p>
         </div>
 
-        <div class="payredirect" data-pay-panel="paypal" hidden>
-          After clicking the pay button you'll be redirected to PayPal to confirm your purchase, then returned here for instant access.
-        </div>
+        <p class="payredirect" data-pay-panel="paypal" hidden>After clicking the pay button you'll be redirected to PayPal to confirm your purchase, then returned here for instant access.</p>
       </section>
-    </div>
+    </form>
 
     <!-- Order summary ------------------------------------------------- -->
-    <aside class="summary">
+    <aside class="summary" aria-labelledby="summary-title">
       <div class="summary__card">
         <div class="summary__applied" data-auto-applied hidden>
           <svg width="15" height="15" viewBox="-2.5 -1.75 28.25 28.25" fill="none" stroke="#008a20" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
@@ -167,7 +176,7 @@
         </div>
 
         <div class="summary__head">
-          <strong>Order summary</strong>
+          <h2 id="summary-title">Order summary</h2>
           <span class="summary__count" data-summary-count>1 item</span>
         </div>
 
@@ -205,28 +214,28 @@
 
         <div data-order-body>
           <button type="button" class="bump" data-bump aria-pressed="false">
-            <span class="bump__box"><svg width="16" height="16" viewBox="-0.5 -0.5 24.75 24.75" fill="none" stroke="currentColor" stroke-width="1.86" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.65 11.6l3.4 2.9 5.9-7.85"/></svg></span>
-            <span>
+            <span class="bump__box"><svg width="18" height="18" viewBox="-0.5 -0.5 24.75 24.75" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.65 11.6l3.4 2.9 5.9-7.85"/></svg></span>
+            <span class="bump__text">
               <span class="bump__title">Upgrade to All Access&nbsp;- $299/yr</span>
-              <span class="bump__note">Get all 10 plugins on 25 sites instead. <span data-bump-note></span></span>
+              <span class="bump__note">Get all 10 plugins on 25 sites instead. <span data-bump-note>That's just $199.50 more than your current cart.</span></span>
             </span>
           </button>
 
           <div class="coupon">
             <div data-coupon-entry>
-              <button type="button" class="coupon__toggle" data-coupon-toggle>Have a coupon?</button>
+              <button type="button" class="coupon__toggle" data-coupon-toggle aria-expanded="false" aria-controls="coupon-form">Have a coupon?</button>
 
-              <form class="coupon__form" data-coupon-form hidden>
-                <input class="input" placeholder="Coupon code" aria-label="Coupon code" data-coupon-field>
+              <form class="coupon__form" id="coupon-form" data-coupon-form hidden>
+                <input class="input" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" data-coupon-field>
                 <button type="submit" class="btn btn--secondary">Apply</button>
               </form>
-              <p class="coupon__error" data-coupon-error hidden>That code isn't valid. Try <strong class="mono">SUNNY30</strong> from the sale banner.</p>
+              <p class="coupon__error" id="coupon-error" data-coupon-error hidden>That code isn't valid. Try <strong class="mono">SUNNY30</strong> from the sale banner.</p>
             </div>
 
             <div class="coupon__applied" data-coupon-applied hidden>
               <span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
               <span>Coupon <strong class="mono">SUNNY30</strong> applied</span>
-              <button type="button" class="coupon__remove" data-coupon-remove>Remove</button>
+              <button type="button" class="coupon__remove" aria-label="Remove coupon SUNNY30" data-coupon-remove>Remove</button>
             </div>
           </div>
 
@@ -243,19 +252,22 @@
           </dl>
 
           <div class="pay">
-            <a href="thank-you.html" class="btn btn--primary" data-pay-card><span data-pay-label>Pay $99.50</span></a>
-            <a href="thank-you.html" class="pay__paypal" data-pay-paypal hidden>
-              <img src="assets/img/pay/paypal-logo.svg" alt="Pay with PayPal">
-            </a>
+            <button type="submit" form="checkout-form" class="btn btn--primary" data-pay-card><span data-pay-label>Pay $99.50</span></button>
+            <button type="submit" form="checkout-form" class="pay__paypal" data-pay-paypal hidden>
+              <img src="assets/img/pay/paypal-logo.svg" alt="Pay with PayPal" width="780" height="500">
+            </button>
             <p class="pay__fineprint">By purchasing you agree to our <a href="#">license terms</a>. Annual licenses renew automatically&nbsp;- cancel anytime.</p>
           </div>
         </div>
+
+        <!-- What changed in the order, said aloud: the total, a coupon, the cart. -->
+        <p class="visually-hidden" role="status" data-status></p>
       </div>
 
       <!-- Risk reversal, right where the hesitation is ----------------- -->
       <div class="guarantee">
         <div class="guarantee__head">
-          <div class="guarantee__seal"><b>30</b><span>days</span></div>
+          <div class="guarantee__seal" aria-hidden="true"><b>30</b><span>days</span></div>
           <div>
             <div class="guarantee__title">100% risk-free&nbsp;- unconditional money-back guarantee</div>
             <div class="guarantee__note">Not a fit? Full refund within 30 days, no questions asked.</div>
@@ -263,50 +275,58 @@
         </div>
 
         <ul class="guarantee__points">
-          <li><span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>Instant delivery&nbsp;- download &amp; license keys in your inbox</li>
+          <li>
+            <span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+            <span>Instant delivery&nbsp;- download &amp; license keys in your inbox</span>
+          </li>
           <li>
             <span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
             <span>Secure payments</span>
             <span class="guarantee__cards">
-              <img src="assets/img/pay/visa.svg" alt="Visa">
-              <img src="assets/img/pay/mastercard.svg" alt="Mastercard">
-              <img src="assets/img/pay/amex.svg" alt="Amex">
-              <img src="assets/img/pay/paypal.svg" alt="PayPal">
+              <img src="assets/img/pay/visa.svg" alt="Visa" width="780" height="500" loading="lazy">
+              <img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="780" height="500" loading="lazy">
+              <img src="assets/img/pay/amex.svg" alt="Amex" width="780" height="500" loading="lazy">
+              <img src="assets/img/pay/paypal.svg" alt="PayPal" width="780" height="500" loading="lazy">
             </span>
           </li>
         </ul>
       </div>
 
-      <div class="proof">
-        <span class="stars">
+      <figure class="proof">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
         </span>
-        <p>“Support is the real feature. They debugged a conflict on a staging copy and shipped a patch in two days.”</p>
-        <div class="proof__who">
+        <blockquote>"Support is the real feature. They debugged a conflict on a staging copy and shipped a patch in two days."</blockquote>
+        <figcaption class="proof__who">
           <span class="proof__name">Alicia T.</span>
           <span class="proof__verified">
             <svg width="13" height="13" viewBox="1.6 0.8 20.8 20.8" fill="#008a20" aria-hidden="true"><path fill-rule="evenodd" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76zM7.26 12.74L9.76 15.24A1.05 1.05 0 0 0 11.24 15.24L16.74 9.74A1.05 1.05 0 0 0 15.26 8.26L10.5 13.02L8.74 11.26A1.05 1.05 0 0 0 7.26 12.74z"/></svg>
             Verified customer
           </span>
-        </div>
-      </div>
+        </figcaption>
+      </figure>
+
+      <!-- On a phone the header has no room for its support offer. It is
+           kept here, where a question is most likely to come up. -->
+      <p class="summary__help">Questions? <a href="support.html">Chat with us</a></p>
     </aside>
   </div>
 </div>
 </main>
 <!-- ====================================================================
      Slim checkout footer - policy links only
+     (shared by checkout and thank-you)
      ================================================================= -->
 <footer class="checkout-footer wrap--edge">
-  <span>© 2026 YayCommerce, Inc.</span>
+  <span class="checkout-footer__legal">© 2026 YayCommerce, Inc.</span>
   <a href="#">Refund policy</a>
   <a href="#">License terms</a>
   <a href="#">Privacy</a>
-  <span class="checkout-footer__built"><img src="assets/img/wordpress-logomark-mono.svg" alt="">Built for WordPress &amp; WooCommerce</span>
+  <span class="checkout-footer__built"><img src="assets/img/wordpress-logomark-mono.svg" alt="" width="15" height="15">Built for WordPress &amp; WooCommerce</span>
 </footer>
 
 <script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
