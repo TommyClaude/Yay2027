@@ -75,10 +75,10 @@ body.is-confirmation main { flex: 1; }
   align-items: center;
   justify-content: space-between;
   padding: 16px 24px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-2);
 }
 
-.order__head strong { font-size: 15px; font-weight: 600; }
+.order__head h2 { font-size: 15px; font-weight: 600; }
 .order__when { font-size: 12.5px; color: var(--ink-2); }
 
 .order__item {
@@ -110,6 +110,9 @@ body.is-confirmation main { flex: 1; }
 }
 
 .order__actions .btn { height: 38px; padding: 0 16px; font-size: 13px; font-weight: 600; }
+
+/* The design sets its arrow 12px from the label, twice a button's own gap. */
+.order__actions .btn svg { margin-right: 6px; }
 
 .order__docs {
   font-size: 12.5px;
@@ -144,11 +147,18 @@ body.is-confirmation main { flex: 1; }
 .licence__key {
   flex: 1;
   padding: 8px 12px;
-  background: var(--surface-3);
+  background: var(--surface-2);
   border-radius: var(--r-hair);
   font-family: var(--font-mono);
   font-size: 13px;
+  white-space: nowrap;
+  /* One click or one long press takes the whole key, with or without Copy. */
+  -webkit-user-select: all;
+  user-select: all;
 }
+
+/* Copy needs script; without it the key above is still there to select. */
+.no-js [data-copy-licence] { display: none; }
 
 .licence__row .btn { height: 36px; padding: 0 14px; font-size: 13px; font-weight: 600; }
 
@@ -166,18 +176,21 @@ body.is-confirmation main { flex: 1; }
   font-size: 13px;
 }
 
-.order__totals dt { color: var(--ink-2); }
+.order__totals dt,
+.order__totals dd { color: var(--ink-2); }
+
+.order__totals .code { padding: 2px 7px; background: var(--surface-2); }
 .order__discount dd { color: var(--danger); font-weight: 600; }
 
 .order__paid {
   align-items: baseline;
   margin-top: 2px;
   padding-top: 9px;
-  border-top: 1px solid var(--line-3);
+  border-top: 1px solid var(--surface-2);
 }
 
 .order__paid dt { font-size: 14px; font-weight: 600; color: var(--ink); }
-.order__paid dd { font-size: 18px; font-weight: 600; }
+.order__paid dd { font-size: 18px; font-weight: 600; color: var(--ink); }
 
 /* =========================================================================
    Three steps
@@ -189,7 +202,7 @@ body.is-confirmation main { flex: 1; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  box-shadow: var(--sh-soft);
 }
 
 .steps__title {
@@ -261,3 +274,11 @@ body.is-confirmation main { flex: 1; }
 .confirm-help__note { font-size: 12.5px; color: var(--ink-2); }
 
 .confirm-help .btn { flex-shrink: 0; height: 36px; padding: 0 14px; font-size: 13px; }
+
+/* Forced colours drop every fill: the step numbers and the key keep an edge
+   so they still read as a badge and a field. */
+@media (forced-colors: active) {
+  .steps__num,
+  .licence__key,
+  .confirmation__seal { outline: 1px solid; outline-offset: -1px; }
+}
