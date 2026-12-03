@@ -134,7 +134,7 @@
       var term = state.q.trim();
       status.textContent = count === 0
         ? "No plugins match \"" + term + "\"" + where + "."
-        : (count === 1 ? "1 plugin" : count + " plugins") + (term ? " match \"" + term + "\"" : "") + where + ".";
+        : (count === 1 ? "1 plugin" : count + " plugins") + (term ? (count === 1 ? " matches \"" : " match \"") + term + "\"" : "") + where + ".";
     }, 350);
   }
 

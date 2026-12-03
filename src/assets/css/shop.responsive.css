@@ -11,15 +11,16 @@
 
    The same card is 387px wide on a desktop, 250px three across on a small
    laptop and 360px alone on a phone, so the screen does not say how much
-   room its last row has. Too narrow for rating, installs and price on one
-   line, it keeps the two a shopper compares cards by and lets the install
-   count go.
+   room its last row has. With less than 260px inside its padding (the row
+   needs about 245px, and a wider font more), it keeps the two things a
+   shopper compares cards by, rating and price, and lets the install count
+   go.
    ====================================================================== */
 
 @media (max-width: 1279px) {
   .shop-card { container: shop-card / inline-size; }
 
-  @container shop-card (max-width: 299px) {
+  @container shop-card (max-width: 259px) {
     .shop-card__installs { display: none; }
   }
 }
@@ -85,6 +86,14 @@
 
   .shop-aa h2,
   .shop-aa__lede { max-width: none; }
+
+  /* Four ticks would wrap three and one: two rows of two instead. */
+  .shop-aa__checks {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: 32px;
+  }
 }
 
 /* Between a phone and the stacking width the price card is a strip: price on
@@ -93,8 +102,9 @@
 @media (min-width: 621px) and (max-width: 860px) {
   .shop-aa__card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
-    column-gap: 32px;
+    grid-template-columns: auto minmax(170px, 260px);
+    justify-content: space-between;
+    column-gap: 24px;
     align-items: center;
     padding: 24px 28px;
     text-align: left;
@@ -102,7 +112,7 @@
 
   .shop-aa__plan { grid-area: 1 / 1; margin-bottom: 8px; }
   .shop-aa__price { grid-area: 2 / 1; justify-content: flex-start; }
-  .shop-aa__save { grid-area: 3 / 1; justify-self: start; margin: 12px 0 0; }
+  .shop-aa__save { grid-area: 3 / 1; justify-self: start; margin: 12px 0 0; white-space: nowrap; }
   .shop-aa__card .btn { grid-area: 1 / 2 / span 2; align-self: end; }
 
   .shop-aa__guarantee {
@@ -236,12 +246,7 @@
     border-radius: 24%;
   }
 
-  .shop-aa__checks {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    gap: 8px 20px;
-  }
+  .shop-aa__checks { gap: 8px 20px; }
 
   .shop-aa__price { margin-top: -4px; }
   .shop-aa__amount { font-size: 36px; }
@@ -250,6 +255,6 @@
 }
 
 /* Too narrow for two columns of ticks with each on one line. */
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .shop-aa__checks { grid-template-columns: minmax(0, 1fr); }
 }
