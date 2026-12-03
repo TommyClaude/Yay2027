@@ -7,7 +7,7 @@
 // network. Exit code is the number of failed checks.
 
 import { pathToFileURL } from 'node:url';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { launch, open, overflowOffenders, PAGES, SITE, group, check, expect, report } from './lib.mjs';
 
@@ -77,6 +77,25 @@ await check('icons: none left unplaced, line icons have round ends, and all are 
     }
   }
   expect(bad.size === 0, [...bad].slice(0, 6).join(' ; '));
+});
+
+// A plugin's icon or a card mark comes from this site, never from wordpress.org
+// or a CDN: a page should not wait on another host, or tell it who is
+// visiting, for an icon.
+await check('plugin icons and payment marks are served by the site itself, and every icon box shows its image', async () => {
+  const bad = [];
+  for (const name of PAGES) {
+    const html = readFileSync(path.join(SITE, `${name}.html`), 'utf8');
+    for (const host of ['ps.w.org', 'cdn.jsdelivr.net']) if (html.includes(host)) bad.push(`${name}: still asks ${host} for an image`);
+    for (const [, src] of html.matchAll(/src="(assets\/img\/[^"]+)"/g)) if (!existsSync(path.join(SITE, src))) bad.push(`${name}: ${src} is missing`);
+    const h = await open(browser, name);
+    const empty = await h.page.evaluate(() => [...document.querySelectorAll('[class*="plugin-yay"]')]
+      .filter((el) => [...el.classList].some((c) => /^plugin-yay/.test(c)) && !/assets\/img\/plugins\//.test(getComputedStyle(el).backgroundImage))
+      .map((el) => el.className));
+    await close(h);
+    if (empty.length) bad.push(`${name}: ${empty.length} icon boxes paint no icon, e.g. "${empty[0]}"`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
 });
 
 // ---------------------------------------------------------------------------
@@ -1084,10 +1103,10 @@ await check('the closing band keeps its icons between the gutters and never ends
 
 await check('reduced motion: the animated plugin icon is replaced by its still frame', async () => {
   const moving = await open(browser, 'index');
-  const a = await moving.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-card .ptile--yaymail')).backgroundImage);
+  const a = await moving.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-card .plugin-yaymail')).backgroundImage);
   await close(moving);
   const still = await open(browser, 'index', { reducedMotion: 'reduce' });
-  const b = await still.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-card .ptile--yaymail')).backgroundImage);
+  const b = await still.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-card .plugin-yaymail')).backgroundImage);
   await close(still);
   expect(/yaymail\.gif/.test(a), `default icon is ${a}`);
   expect(/yaymail-still\.png/.test(b), `with reduced motion the icon is still ${b}`);

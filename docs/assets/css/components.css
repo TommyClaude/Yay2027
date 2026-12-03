@@ -240,7 +240,7 @@ a.panel:hover {
 }
 
 /* Plugin card ------------------------------------------------------------ */
-.plugin-card {
+.plugin-card[class] {
   display: flex;
   flex-direction: column;
   padding: 20px;
@@ -545,22 +545,24 @@ a.panel:hover {
 .ptile--32 { width: 32px; height: 32px; border-radius: 7px; }
 .ptile--44 { width: 44px; height: 44px; border-radius: 12px; }
 
-/* Which plugin a tile shows. The icons are served by the site itself, so a
-   page never waits on another host or tells it who is visiting. */
-.ptile--yaymail { background-image: url("../img/plugins/yaymail.gif"); }
-.ptile--yaypricing { background-image: url("../img/plugins/yaypricing.png"); }
-.ptile--yaysmtp { background-image: url("../img/plugins/yaysmtp.png"); }
-.ptile--yaycurrency { background-image: url("../img/plugins/yaycurrency.png"); }
-.ptile--yayswatches { background-image: url("../img/plugins/yayswatches.png"); }
-.ptile--yayextra { background-image: url("../img/plugins/yayextra.png"); }
-.ptile--yayreviews { background-image: url("../img/plugins/yayreviews.png"); }
-.ptile--yayboost { background-image: url("../img/plugins/yayboost.png"); }
-.ptile--yay-wholesale-b2b { background-image: url("../img/plugins/yay-wholesale-b2b.png"); }
+/* Which plugin an icon box shows: a tile here, or any page's own icon box.
+   The icons are served by the site itself, so a page never waits on another
+   host or tells it who is visiting. `[class]` adds no condition, only weight:
+   the image then survives the `background` shorthand of the box it is on. */
+.plugin-yaymail[class] { background-image: url("../img/plugins/yaymail.gif"); }
+.plugin-yaypricing[class] { background-image: url("../img/plugins/yaypricing.png"); }
+.plugin-yaysmtp[class] { background-image: url("../img/plugins/yaysmtp.png"); }
+.plugin-yaycurrency[class] { background-image: url("../img/plugins/yaycurrency.png"); }
+.plugin-yayswatches[class] { background-image: url("../img/plugins/yayswatches.png"); }
+.plugin-yayextra[class] { background-image: url("../img/plugins/yayextra.png"); }
+.plugin-yayreviews[class] { background-image: url("../img/plugins/yayreviews.png"); }
+.plugin-yayboost[class] { background-image: url("../img/plugins/yayboost.png"); }
+.plugin-yay-wholesale-b2b[class] { background-image: url("../img/plugins/yay-wholesale-b2b.png"); }
 
 /* YayMail's icon is an animation. Anyone who asks their device for less
    motion gets its resting frame instead. */
 @media (prefers-reduced-motion: reduce) {
-  .ptile--yaymail { background-image: url("../img/plugins/yaymail-still.png"); }
+  .plugin-yaymail[class] { background-image: url("../img/plugins/yaymail-still.png"); }
 }
 
 .ptile[data-name]:hover::after {

@@ -259,14 +259,19 @@ tooltip).
 
 ## Images
 
-Everything Home and the header show is served from `src/assets/img/`: the nine
-plugin icons, the testimonial portraits, the blog thumbnails and the team
-photograph. A plugin tile takes its icon from a class (`ptile--yaymail`), so
-the address lives in one place. YayMail's icon is an animation; anyone whose
-device asks for reduced motion gets its resting frame.
+Icons, portraits and marks are served from `src/assets/img/` on every page:
+the nine plugin icons, the testimonial portraits, the blog thumbnails, the
+team photograph and the payment marks (`img/pay`, with their licence). A box
+shows a plugin's icon by carrying its class (`plugin-yaymail`), so the address
+lives in one place. YayMail's icon is an animation; anyone whose device asks
+for reduced motion gets its resting frame, on every page.
 
-The other pages still load their icons, photography and card marks from
-`ps.w.org`, `yaycommerce.com` and jsDelivr. They move over page by page.
+What still comes from `yaycommerce.com` is the company's own photography: the
+product screenshots on the YayPricing page, the three illustrations on
+Support and the photograph on Contact. One review portrait on the YayPricing
+page comes from `randomuser.me`, as in the prototype. These files are not
+part of the design bundle; they move into `src/assets/img/` when the
+originals are to hand.
 
 ## Checks
 
@@ -279,7 +284,7 @@ node tests/visual.mjs diff before after
 Both need Playwright and its browser (`npm install`, then
 `npx playwright install chromium`; Node 20 or later, where the build alone
 runs on 18). They drive the built `docs/` and never touch the network.
-`site.test.mjs` (71 checks) covers every page for sideways scroll on either
+`site.test.mjs` (72 checks) covers every page for sideways scroll on either
 side of every breakpoint (and Home every 10px), the icon set, the header menus by mouse,
 keyboard, touch and a click from assistive technology, the drawer (dialog,
 focus, inert page, nothing focused out of sight), the skip link, the
