@@ -28,7 +28,8 @@
 
   <div class="site-header__actions">
     <span class="muted">Questions? <a href="support.html">Chat with us</a></span>
-    <a href="account.html" class="account-chip is-plain">
+    <!-- Named in full: on a phone only the initials are left to read. -->
+    <a href="account.html" class="account-chip is-plain" aria-label="My account (Trung)">
       <span class="avatar">TN</span>
       <span class="account-chip__name">Trung</span>
     </a>
@@ -48,20 +49,20 @@
   <!-- ==================================================================
        Order
        =============================================================== -->
-  <section class="order">
+  <section class="order" aria-labelledby="order-title">
     <div class="order__head">
-      <strong>Your order</strong>
+      <h2 id="order-title">Your order</h2>
       <span class="order__when">July 18, 2026 · Paid with PayPal</span>
     </div>
 
     <div class="order__item">
       <span class="order__icon plugin-yaypricing"></span>
       <div class="order__body">
-        <div class="order__name">YayPricing Pro</div>
+        <div class="order__name" id="order-name">YayPricing Pro</div>
         <div class="order__terms">5 sites · Annual license · renews Jul 18, 2027</div>
       </div>
       <div class="order__actions">
-        <a href="#" class="btn btn--primary">
+        <a href="#" class="btn btn--primary" aria-describedby="order-name">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
           Download zip
         </a>
@@ -70,11 +71,13 @@
     </div>
 
     <div class="licence">
-      <div class="licence__label">License key</div>
+      <div class="licence__label" id="licence-label">License key</div>
       <div class="licence__row">
         <code class="licence__key" data-licence-key>YAYP-8D4E-2K7M-Q1RX-5B9C</code>
-        <button type="button" class="btn btn--secondary" data-copy-licence>Copy</button>
+        <button type="button" class="btn btn--secondary" data-copy-licence aria-describedby="licence-label">Copy</button>
       </div>
+      <!-- Says what the button did: its own label changes back after two seconds. -->
+      <p class="visually-hidden" role="status" data-copy-status></p>
     </div>
 
     <dl class="order__totals">
@@ -96,33 +99,33 @@
   <!-- ==================================================================
        Time to value
        =============================================================== -->
-  <section class="steps">
-    <div class="steps__title">Get up and running in 3 steps</div>
-    <div class="steps__grid">
-      <div>
-        <div class="steps__num">1</div>
-        <div class="steps__name">Install the plugin</div>
+  <section class="steps" aria-labelledby="steps-title">
+    <h2 class="steps__title" id="steps-title">Get up and running in 3 steps</h2>
+    <ol class="steps__grid">
+      <li>
+        <div class="steps__num" aria-hidden="true">1</div>
+        <h3 class="steps__name">Install the plugin</h3>
         <p class="steps__note">Upload the zip in wp-admin → Plugins → Add New → Upload, then activate.</p>
-      </div>
-      <div>
-        <div class="steps__num">2</div>
-        <div class="steps__name">Activate your license</div>
+      </li>
+      <li>
+        <div class="steps__num" aria-hidden="true">2</div>
+        <h3 class="steps__name">Activate your license</h3>
         <p class="steps__note">In wp-admin, go to YayCommerce → License and paste your key.</p>
-      </div>
-      <div>
-        <div class="steps__num">3</div>
-        <div class="steps__name">Explore the settings</div>
+      </li>
+      <li>
+        <div class="steps__num" aria-hidden="true">3</div>
+        <h3 class="steps__name">Explore the settings</h3>
         <p class="steps__note">Find the plugin under the YayCommerce menu and dive in.</p>
-      </div>
-    </div>
+      </li>
+    </ol>
   </section>
 
-  <section class="confirm-help">
+  <section class="confirm-help" aria-labelledby="help-title">
     <span class="confirm-help__icon">
       <svg width="22" height="22" viewBox="-4.25 -4.25 32.75 32.75" fill="none" stroke="#3858e9" stroke-width="2.23" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
     </span>
     <div class="confirm-help__body">
-      <div class="confirm-help__title">Stuck on setup? Real engineers are on the queue 24/7</div>
+      <h2 class="confirm-help__title" id="help-title">Stuck on setup? Real engineers are on the queue 24/7</h2>
       <div class="confirm-help__note">Chat with us and we'll reply within 8 business hours&nbsp;- usually much faster.</div>
     </div>
     <a href="support.html" class="btn btn--secondary">Chat with us</a>

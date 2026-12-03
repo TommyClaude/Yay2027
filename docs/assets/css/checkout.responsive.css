@@ -242,15 +242,13 @@
   .summary__remove,
   .coupon__toggle,
   .coupon__remove,
-  .summary__help a,
-  .site-header--slim .account-chip { position: relative; }
+  .summary__help a { position: relative; }
 
   .who__switch::after,
   .summary__remove::after,
   .coupon__toggle::after,
   .coupon__remove::after,
-  .summary__help a::after,
-  .site-header--slim .account-chip::after {
+  .summary__help a::after {
     content: "";
     position: absolute;
   }
@@ -260,7 +258,6 @@
   .coupon__toggle::after { inset: -15px -8px; }
   .coupon__remove::after { inset: -14px -4px; }
   .summary__help a::after { inset: -15px -8px; }
-  .site-header--slim .account-chip::after { inset: -3px 0; }
 
   /* The coupon field and its button are drawn 36px tall, for a mouse. */
   .coupon__form .input,

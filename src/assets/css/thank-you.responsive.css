@@ -131,21 +131,3 @@
   /* 24 characters of the key need 217px at 15px; a 320px screen has 254. */
   .licence__key { font-size: 14px; }
 }
-
-/* Shared: candidates for responsive.css ----------------------------------
-   The slim header's two links on a touch screen: the logo is 28px tall and
-   the account chip 40px. Both get a 44px target without changing size
-   (checkout's header has the same two links). */
-@media (pointer: coarse) {
-  .is-confirmation .site-header__logo,
-  .is-confirmation .account-chip { position: relative; }
-
-  .is-confirmation .site-header__logo::after,
-  .is-confirmation .account-chip::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    min-height: 44px;
-    margin-block: auto;
-  }
-}

@@ -1086,7 +1086,7 @@
 }
 
 /* =========================================================================
-   Slim footer (checkout and thank-you) - by what its one row can hold
+   Slim header and footer (checkout and thank-you)
    ====================================================================== */
 
 /* Copyright, three links and "Built for" need about 720px in a row. With
@@ -1105,7 +1105,23 @@
   }
 }
 
-/* On touch the three links are thumb-sized without moving. */
+/* The slim header's two links on a touch screen: the logo is 28px tall and
+   the account chip 40px. Both get a 44px target without changing size. */
+@media (pointer: coarse) {
+  .site-header--slim .site-header__logo,
+  .site-header--slim .account-chip { position: relative; }
+
+  .site-header--slim .site-header__logo::after,
+  .site-header--slim .account-chip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    min-height: 44px;
+    margin-block: auto;
+  }
+}
+
+/* On touch the footer's three links are thumb-sized without moving. */
 @media (pointer: coarse) and (min-width: 621px) {
   .checkout-footer a { position: relative; }
 
@@ -1249,9 +1265,9 @@
   .site-header__logo img { height: 28px; }
   .no-js .site-header:not(.site-header--slim) .site-header__logo { height: 62px; }
 
-  /* Slim headers: the support offer is the line that has to give. */
-  .site-header--slim .site-header__actions > .muted,
-  .secure-mark { display: none; }
+  /* Slim headers: the support offer is the line that has to give. (On
+     checkout it leaves earlier, and "Secure checkout" stays: see its sheet.) */
+  .site-header--slim .site-header__actions > .muted { display: none; }
 
   .site-header--slim .account-chip__name { display: none; }
 
