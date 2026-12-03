@@ -176,8 +176,10 @@
      Form
      ================================================================= -->
 <section class="contact">
-  <div>
-    <div class="contact__photo" style="background-image:url(https://yaycommerce.com/wp-content/uploads/2020/10/marketing-contact-highlight-image.jpg)" aria-hidden="true"></div>
+  <div class="contact__aside">
+    <!-- The file is 800x900; the box takes the design's 4:4.5 from the sheet
+         and keeps it, in the placeholder grey, if the photograph never arrives. -->
+    <img class="contact__photo" src="https://yaycommerce.com/wp-content/uploads/2020/10/marketing-contact-highlight-image.jpg" alt="" width="800" height="900" decoding="async">
     <ul class="contact__points">
       <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>WordPress developers &amp; eCommerce experts&nbsp;- 10+ years of experience</span></li>
       <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>We reply to every message within 8 business hours</span></li>
@@ -186,38 +188,43 @@
   </div>
 
   <div class="contact-form">
-    <form data-contact-form>
+    <form data-contact-form aria-labelledby="c-title">
       <div class="contact-form__head">
-        <h2>Like our works?</h2>
+        <h2 id="c-title">Like our works?</h2>
         <p>We can be your friends or technical partner. Feel free to get in touch.</p>
       </div>
 
       <div class="field">
         <label class="field-label" for="c-name">Full name</label>
-        <input class="input" id="c-name" name="name" placeholder="Your name">
+        <input class="input" id="c-name" name="name" type="text" autocomplete="name" autocapitalize="words" placeholder="Your name">
       </div>
       <div class="field">
         <label class="field-label" for="c-email">Email address *</label>
-        <input class="input" id="c-email" name="email" type="email" required placeholder="you@store.com">
+        <input class="input" id="c-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@store.com">
+        <p class="field-error" id="c-email-error" hidden></p>
       </div>
-      <div class="field" style="margin-bottom:24px">
+      <div class="field contact-form__message">
         <label class="field-label" for="c-msg">Share your thoughts</label>
-        <textarea class="textarea" id="c-msg" name="message" rows="6" placeholder="Tell us about your store, your idea, or a partnership…"></textarea>
+        <textarea class="textarea" id="c-msg" name="message" rows="6" autocomplete="off" placeholder="Tell us about your store, your idea, or a partnership…"></textarea>
       </div>
 
       <button type="submit" class="btn btn--primary">Send message</button>
 
+      <!-- The address is written in by contact.js, so it is not in the markup
+           for harvesters. Without script the line has nothing to show and the
+           form has nothing to send with, so the note below takes their place. -->
       <p class="contact-form__mail">Prefer email? Write to us at <a href="#" data-contact-email>our inbox</a></p>
+      <p class="contact-form__noscript">This form needs JavaScript to send. Please turn it on and reload the page.</p>
       <p class="contact-form__redirect">Need product help? That's over at <a href="support.html">Support</a>&nbsp;- this form is for ideas &amp; partnerships.</p>
     </form>
 
-    <div class="contact-sent" data-contact-sent hidden>
+    <div class="contact-sent" data-contact-sent role="group" aria-labelledby="c-sent-title" aria-describedby="c-sent-note" hidden>
       <div class="contact-sent__icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#008a20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>
       </div>
-      <div class="contact-sent__title">Message sent&nbsp;- thank you!</div>
-      <p class="contact-sent__note">We'll get back to you within 8 business hours, usually much faster.</p>
-      <button type="button" class="btn btn--tertiary" style="height:40px; padding:0 18px; font-size:13.5px;" data-contact-again>Send another message</button>
+      <h2 class="contact-sent__title" id="c-sent-title" tabindex="-1">Message sent&nbsp;- thank you!</h2>
+      <p class="contact-sent__note" id="c-sent-note">We'll get back to you within 8 business hours, usually much faster.</p>
+      <button type="button" class="btn btn--tertiary" data-contact-again>Send another message</button>
     </div>
   </div>
 </section>
@@ -248,7 +255,7 @@
       <div class="stat-card">
         <div class="stat-card__row">
           <span class="stat-card__value">4.9</span>
-          <span class="stars"><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+          <span class="stars" aria-hidden="true"><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="15" height="15" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
         </div>
         <div class="stat-card__label">average rating on wordpress.org</div>
       </div>
