@@ -1,9 +1,9 @@
 /* ===========================================================================
-   YayCommerce — Docs search
+   YayCommerce - Docs search
 
    Filters the per-plugin cards. Each card carries hidden keywords so the
    "Popular" chips (license activation, countdown timer…) always land on
-   something — a suggestion that returns an empty page is worse than no
+   something - a suggestion that returns an empty page is worse than no
    suggestion at all.
    ======================================================================== */
 

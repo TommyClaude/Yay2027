@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Contact form
+   YayCommerce - Contact form
 
    Two jobs: swap the form for a confirmation on submit, and assemble the
    contact address in script so it isn't sitting in the markup for address

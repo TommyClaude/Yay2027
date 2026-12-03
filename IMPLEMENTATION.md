@@ -118,9 +118,9 @@ rather than styling:
 - **The auto-renewal line next to the pay button stays.** It is a disclosure
   requirement, which is why it is quiet rather than absent.
 - **Plain hyphens, never em dashes**, in everything a visitor or a reader of
-  the source can see. Done on Home, in the shared chrome and in every source
-  file touched so far; the other nine pages still carry em dashes and lose
-  them in their own pass.
+  the source can see, on all ten pages. This is also what the prototypes
+  write: they contain no em dash. In running copy the hyphen is tied to the
+  word before it, so a line never starts with one.
 
 ## Deliberate differences from the prototypes
 

@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — All Access bundle
+   YayCommerce - All Access bundle
    ======================================================================== */
 
 /* =========================================================================
@@ -88,7 +88,7 @@
   gap: 14px;
 }
 
-/* These are a checklist, not a set of cards — flat, no shadow. */
+/* These are a checklist, not a set of cards - flat, no shadow. */
 .included__item {
   display: flex;
   align-items: center;

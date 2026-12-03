@@ -1,8 +1,8 @@
 /* ===========================================================================
-   YayCommerce — Order confirmation
+   YayCommerce - Order confirmation
 
    The job here is time-to-value, not more selling: get the plugin installed
-   and the licence activated. Deliberately no refund reminder — that only
+   and the licence activated. Deliberately no refund reminder - that only
    makes the exit prominent at the moment of buyer's remorse.
    ======================================================================== */
 
@@ -152,7 +152,7 @@ body.is-confirmation main { flex: 1; }
 
 .licence__row .btn { height: 36px; padding: 0 14px; font-size: 13px; font-weight: 600; }
 
-/* Totals — the saving stays visible, so the purchase keeps feeling good --- */
+/* Totals - the saving stays visible, so the purchase keeps feeling good --- */
 .order__totals {
   display: flex;
   flex-direction: column;
@@ -231,7 +231,7 @@ body.is-confirmation main { flex: 1; }
 }
 
 /* =========================================================================
-   Support nudge — replaces the refund reminder
+   Support nudge - replaces the refund reminder
    ====================================================================== */
 
 .confirm-help {

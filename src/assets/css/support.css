@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Support
+   YayCommerce - Support
    ======================================================================== */
 
 /* =========================================================================
@@ -49,7 +49,7 @@
 
    Each card's fill is sampled from its illustration so the artwork and the
    card read as one surface rather than a photo dropped into a box. Static
-   cards — only the button inside is a link.
+   cards - only the button inside is a link.
    ====================================================================== */
 
 .channels { padding-block: 64px 24px; }

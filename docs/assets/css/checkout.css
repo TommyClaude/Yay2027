@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Checkout
+   YayCommerce - Checkout
 
    Single page, three numbered cards, sticky order summary. EDD Recurring only
    allows one subscription per order, so the cart holds a single item and the
@@ -111,8 +111,8 @@ body.is-checkout main { flex: 1; }
 /* =========================================================================
    Payment method tabs
 
-   The border width never changes between states — the heavier ring is an
-   inset shadow — so selecting a method doesn't nudge the layout.
+   The border width never changes between states - the heavier ring is an
+   inset shadow - so selecting a method doesn't nudge the layout.
    ====================================================================== */
 
 .paytabs {
@@ -381,7 +381,7 @@ body.is-checkout main { flex: 1; }
   border-top: 1px solid var(--line);
 }
 
-/* A quiet link, not an open field — an empty coupon box sends people off to
+/* A quiet link, not an open field - an empty coupon box sends people off to
    hunt for codes. */
 .coupon__toggle {
   padding: 0;
@@ -472,7 +472,7 @@ body.is-checkout main { flex: 1; }
   font-weight: 600;
 }
 
-/* PayPal's own button — their SDK renders this, so it is never restyled. */
+/* PayPal's own button - their SDK renders this, so it is never restyled. */
 .pay__paypal {
   display: flex;
   align-items: center;
@@ -486,7 +486,7 @@ body.is-checkout main { flex: 1; }
 .pay__paypal:hover { background: #f2ba36; }
 .pay__paypal img { height: 44px; }
 
-/* Auto-renewal disclosure — required next to the pay button, kept quiet. */
+/* Auto-renewal disclosure - required next to the pay button, kept quiet. */
 .pay__fineprint {
   margin-top: 10px;
   font-size: 11px;

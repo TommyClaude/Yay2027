@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — My account
+   YayCommerce - My account
 
    View switching (sidebar + hash links from the header menu), order detail,
    licence key copy and the per-licence "manage sites" panel.
@@ -90,7 +90,7 @@
       try {
         if (navigator.clipboard) navigator.clipboard.writeText(button.dataset.copyKey);
       } catch (error) {
-        /* Clipboard unavailable — the visual confirmation still fires. */
+        /* Clipboard unavailable - the visual confirmation still fires. */
       }
 
       button.classList.add("is-copied");

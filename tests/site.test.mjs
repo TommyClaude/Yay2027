@@ -7,7 +7,7 @@
 // network. Exit code is the number of failed checks.
 
 import { pathToFileURL } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { launch, open, overflowOffenders, PAGES, SITE, group, check, expect, report } from './lib.mjs';
 
@@ -716,22 +716,32 @@ await check('text links with an arrow still underline on hover, as every text li
   expect(plain.length === 0, plain.join(' ; '));
 });
 
-await check('copy uses plain hyphens, never em dashes (the design rule)', async () => {
-  const h = await open(browser, 'index');
-  const hits = await h.page.evaluate(() => {
-    const out = [];
-    const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
-    for (let n = w.nextNode(); n; n = w.nextNode()) {
-      if (['SCRIPT', 'STYLE'].includes(n.parentElement.tagName)) continue;
-      if (/\u2014/.test(n.textContent)) out.push(n.textContent.trim().slice(0, 50));
+await check('copy uses plain hyphens, never em dashes, on every page and in every script and stylesheet (the design rule)', async () => {
+  const hits = [];
+  for (const name of PAGES) {
+    const h = await open(browser, name);
+    const found = await h.page.evaluate(() => {
+      const out = [];
+      const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (['SCRIPT', 'STYLE'].includes(n.parentElement.tagName)) continue;
+        if (/\u2014/.test(n.textContent)) out.push(n.textContent.trim().slice(0, 50));
+      }
+      for (const el of document.querySelectorAll('[alt], [aria-label], [title], [placeholder], meta[content]')) {
+        for (const a of ['alt', 'aria-label', 'title', 'placeholder', 'content']) if (/\u2014/.test(el.getAttribute(a) || '')) out.push(`@${a}: ${el.getAttribute(a).slice(0, 50)}`);
+      }
+      if (/\u2014/.test(document.title)) out.push('title: ' + document.title);
+      return out;
+    });
+    await close(h);
+    hits.push(...found.map((f) => `${name}: ${f}`));
+  }
+  // Copy that a script writes into the page, and the comments a reader of the source sees.
+  for (const dir of ['js', 'css']) {
+    for (const file of readdirSync(path.join(SITE, 'assets', dir))) {
+      if (/\u2014/.test(readFileSync(path.join(SITE, 'assets', dir, file), 'utf8'))) hits.push(`assets/${dir}/${file}`);
     }
-    for (const el of document.querySelectorAll('[alt], [aria-label], [title], [placeholder], meta[content]')) {
-      for (const a of ['alt', 'aria-label', 'title', 'placeholder', 'content']) if (/\u2014/.test(el.getAttribute(a) || '')) out.push(`@${a}: ${el.getAttribute(a).slice(0, 50)}`);
-    }
-    if (/\u2014/.test(document.title)) out.push('title: ' + document.title);
-    return out;
-  });
-  await close(h);
+  }
   expect(hits.length === 0, `${hits.length} found: ${hits.slice(0, 4).join(' | ')}`);
 });
 

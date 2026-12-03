@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Order confirmation
+   YayCommerce - Order confirmation
 
    Copy-to-clipboard for the licence key. The button confirms in place, so
    there is no doubt about whether the copy worked.

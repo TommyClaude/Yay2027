@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Checkout
+   YayCommerce - Checkout
 
    Payment method, the All Access order bump, coupons and the running total.
 
@@ -69,7 +69,7 @@
     bump.classList.toggle("is-on", state.bump);
     bump.setAttribute("aria-pressed", String(state.bump));
     el("[data-bump-note]").textContent = state.bump
-      ? "Added — replaces the plugin in your cart."
+      ? "Added\u00a0- replaces the plugin in your cart."
       : "That's just " + money(Math.max(0, BUNDLE.price - ITEM.price)) + " more than your current cart.";
 
     /* Coupon */
@@ -77,7 +77,7 @@
     el("[data-coupon-entry]").hidden = !!state.coupon;
     el("[data-auto-applied]").hidden = !(state.coupon && state.autoApplied);
 
-    /* Totals — subtotal and discount only appear once there is a discount */
+    /* Totals - subtotal and discount only appear once there is a discount */
     el("[data-row-subtotal]").hidden = !state.coupon;
     el("[data-row-discount]").hidden = !state.coupon;
     el("[data-subtotal]").textContent = money(sub);
@@ -154,7 +154,7 @@
   /* -----------------------------------------------------------------------
      Campaign links
 
-     "Get the deal" promises 30% off — honour it on arrival rather than making
+     "Get the deal" promises 30% off - honour it on arrival rather than making
      people hunt for the code they were just shown.
      -------------------------------------------------------------------- */
 
@@ -165,7 +165,7 @@
       state.autoApplied = true;
     }
   } catch (error) {
-    /* No URLSearchParams — the page still works, just without auto-apply. */
+    /* No URLSearchParams - the page still works, just without auto-apply. */
   }
 
   render();

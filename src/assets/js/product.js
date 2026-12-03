@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Product page behaviour
+   YayCommerce - Product page behaviour
 
    Gallery, billing/tier selection (which drives both the buy box and the
    sticky bar), tabs, review pagination and the review modal. The FAQ
@@ -13,7 +13,7 @@
      Pricing
 
      Annual and lifetime each have three site tiers. The "5 sites" tier is the
-     one with an anchor price and a savings badge — it is the AOV lever.
+     one with an anchor price and a savings badge - it is the AOV lever.
      -------------------------------------------------------------------- */
 
   var PRICING = {
@@ -61,7 +61,7 @@
     });
 
     document.querySelectorAll("[data-cta-label]").forEach(function (el) {
-      el.textContent = "Purchase — " + plan.prices[state.tier];
+      el.textContent = "Purchase\u00a0- " + plan.prices[state.tier];
     });
 
     document.querySelectorAll("[data-bar-price]").forEach(function (el) {
@@ -72,7 +72,7 @@
     if (renew) {
       renew.textContent = state.billing === "annual"
         ? "Renews at the same price. Cancel anytime."
-        : "Pay once — updates & support forever.";
+        : "Pay once\u00a0- updates & support forever.";
     }
   }
 
@@ -95,7 +95,7 @@
   renderPricing();
 
   /* -----------------------------------------------------------------------
-     Gallery — feature graphic first, real screenshots behind it
+     Gallery - feature graphic first, real screenshots behind it
      -------------------------------------------------------------------- */
 
   var main = document.querySelector("[data-gallery-main]");

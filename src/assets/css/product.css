@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — Product (YayPricing)
+   YayCommerce - Product (YayPricing)
    ======================================================================== */
 
 /* =========================================================================
@@ -20,7 +20,7 @@
 .breadcrumb [aria-current] { color: var(--ink); font-weight: 500; }
 
 /* =========================================================================
-   Hero — gallery + buy box
+   Hero - gallery + buy box
    ====================================================================== */
 
 .product-hero {
@@ -379,7 +379,7 @@
 .buybox__specs dt { color: var(--ink-2); }
 
 /* =========================================================================
-   Sticky purchase bar — appears once the buy box scrolls away
+   Sticky purchase bar - appears once the buy box scrolls away
    ====================================================================== */
 
 .sticky-buy {
@@ -679,7 +679,7 @@
 
 .casestudy__link { color: #72aee6; font-size: 14px; font-weight: 500; }
 
-/* Keep the light blue on hover — the global link hover would drop it to
+/* Keep the light blue on hover - the global link hover would drop it to
    #2145e6, which is unreadable on the dark band. */
 .casestudy__link:hover { color: #72aee6; }
 
@@ -1111,7 +1111,7 @@
 }
 
 /* =========================================================================
-   Closing CTA — single product icon instead of the whole suite
+   Closing CTA - single product icon instead of the whole suite
    ====================================================================== */
 
 .cta-band__logo {

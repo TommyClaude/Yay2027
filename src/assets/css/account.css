@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce — My account
+   YayCommerce - My account
 
    Five views behind a sidebar (dashboard, purchases, downloads, licenses,
    profile) plus an order-detail view. Denser than the marketing pages: this
@@ -465,7 +465,7 @@
   white-space: nowrap;
 }
 
-/* Renewing early is a discount, not a chore — the saving rides the button */
+/* Renewing early is a discount, not a chore - the saving rides the button */
 .renew-save {
   padding: 2px 7px;
   border-radius: var(--r-pill);
