@@ -918,6 +918,12 @@
 
 .review__title { font-size: 15px; font-weight: 600; }
 
+/* When the row is short of room it is the title that wraps, never the badge. */
+.review__head .badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .review__body {
   margin: 0 0 10px;
   font-size: 14px;

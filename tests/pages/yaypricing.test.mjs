@@ -141,6 +141,8 @@ await check('at every 10px from 320px to 1300px nothing the design drew on one l
   for (const [billing, tier] of [['annual', 0], ['lifetime', 1]]) {
     await sweep(async (page, width) => {
       await setChoice(page, billing, tier);
+      // The second pass also looks at the second page of reviews, which has the longest title.
+      if (billing === 'lifetime') await page.evaluate(() => { if (document.querySelectorAll('.review')[5].hidden) document.querySelector('[data-review-page="2"]').click(); });
       const found = await page.evaluate(loose, { oneLine: ONE_LINE, rows: ROWS });
       if (found.length) bad.push(`${width}px ${billing}: ${found[0]}`);
     });
