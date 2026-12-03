@@ -235,8 +235,9 @@ On phones:
   while the list scrolls behind it;
 - the header buttons are 44px and stand-alone text links have 44px hit areas
   (on touch tablets too; the area is a pseudo-element, so a link's focus ring
-  stays the size of its words); footer rows are 33px and its icons 40px; footer
-  fields use 16px text so Safari does not zoom the page on focus.
+  stays the size of its words); footer rows are 33px and its icons 40px;
+- every field on every page has 16px text, so Safari does not zoom the page
+  when one takes focus (and leave it zoomed).
 
 On tablets a group of three cards that would leave one alone on its row gives
 that card the full row, category cards go two-up until four fit with their
@@ -287,7 +288,7 @@ node tests/visual.mjs diff before after
 Both need Playwright and its browser (`npm install`, then
 `npx playwright install chromium`; Node 20 or later, where the build alone
 runs on 18). They drive the built `docs/` and never touch the network.
-`site.test.mjs` (72 checks) covers every page for sideways scroll on either
+`site.test.mjs` (73 checks) covers every page for sideways scroll on either
 side of every breakpoint (and Home every 10px), the icon set, the header menus by mouse,
 keyboard, touch and a click from assistive technology, the drawer (dialog,
 focus, inert page, nothing focused out of sight), the skip link, the

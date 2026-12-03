@@ -1257,10 +1257,15 @@
   .site-footer__signup .input { flex: 1 1 180px; }
 
   /* Safari on an iPhone zooms the page when a field with text under 16px
-     takes focus, and leaves it zoomed. The picker grows to hold the larger
-     text without making its row any taller. */
-  .site-footer__signup .input,
-  .f-lang-sel { font-size: 16px; }
+     takes focus, and leaves it zoomed. So on a phone every field on every
+     page takes 16px text, whatever size its own page gives it: this is a
+     floor the device sets, and the one rule here that insists. No field
+     gets taller for it; the language picker grows to hold the larger text
+     without making its row any taller. */
+  .input,
+  .textarea,
+  .select,
+  .f-lang-sel { font-size: 16px !important; }
 
   .f-lang-sel {
     height: 36px;

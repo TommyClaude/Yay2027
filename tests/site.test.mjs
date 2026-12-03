@@ -98,6 +98,20 @@ await check('plugin icons and payment marks are served by the site itself, and e
   expect(bad.length === 0, bad.join(' ; '));
 });
 
+await check('on a phone no field has text under 16px (Safari would zoom the page on focus and leave it zoomed)', async () => {
+  const bad = [];
+  for (const name of PAGES) {
+    const h = await open(browser, name, { width: 393 });
+    const small = await h.page.evaluate(() => [...document.querySelectorAll('input, select, textarea')]
+      .filter((el) => !['checkbox', 'radio', 'hidden', 'range', 'file', 'submit', 'button'].includes(el.type))
+      .filter((el) => parseFloat(getComputedStyle(el).fontSize) < 16)
+      .map((el) => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${el.className} at ${getComputedStyle(el).fontSize}`));
+    await close(h);
+    if (small.length) bad.push(`${name}: ${small.slice(0, 3).join(', ')}`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
 // ---------------------------------------------------------------------------
 group('Header at desktop width');
 await check('the Plugins menu opens on hover, lists ten plugins, and closes on leave', async () => {
