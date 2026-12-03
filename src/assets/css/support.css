@@ -9,7 +9,9 @@
 .support-hero {
   padding-block: 72px 64px;
   background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
+  /* The elevated style fades a divider to the surface it sits on: the band
+     ends where its fill ends, and the line only keeps the height. */
+  border-bottom: 1px solid var(--surface-2);
   text-align: center;
 }
 
@@ -36,8 +38,7 @@
   color: var(--ink-2);
 }
 
-.support-status::before {
-  content: "";
+.support-status__dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -47,9 +48,12 @@
 /* =========================================================================
    Contact channels
 
-   Each card's fill is sampled from its illustration so the artwork and the
-   card read as one surface rather than a photo dropped into a box. Static
-   cards - only the button inside is a link.
+   A quiet grey card with the illustration across its top. The fill behind
+   each illustration is sampled from the drawing, so where the picture does
+   not reach the edge of its panel (or fails to load) the panel is still one
+   surface. The card keeps the design's 1px transparent edge: the grey shows
+   through it as a hairline frame around the artwork. Static cards - only
+   the button inside is a link.
    ====================================================================== */
 
 .channels { padding-block: 64px 24px; }
@@ -65,6 +69,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--surface-2);
+  border: 1px solid transparent;
   border-radius: var(--r-card);
   text-align: center;
 }
@@ -89,6 +94,7 @@
   margin-bottom: 6px;
   font-size: 17px;
   font-weight: 600;
+  line-height: inherit;
 }
 
 .channel__note {
@@ -115,7 +121,7 @@
 .answers__panel {
   padding: 26px 30px;
   background: var(--surface-2);
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line);
   border-radius: var(--r-card);
 }
 
@@ -123,6 +129,7 @@
   margin-bottom: 14px;
   font-size: 14.5px;
   font-weight: 600;
+  line-height: inherit;
 }
 
 .answers__grid {
