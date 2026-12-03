@@ -94,6 +94,9 @@
   }
 
   .statement__lede { max-width: 560px; }
+
+  /* The cards are wide again: the nine icons take one row, not five and four. */
+  .stat-card__icons { grid-template-columns: repeat(9, minmax(0, 26px)); }
 }
 
 /* =========================================================================
@@ -145,8 +148,15 @@
   .contact-form__redirect a::after {
     content: "";
     position: absolute;
-    inset: -12px -6px;
+    inset: 50% -6px auto;
+    height: 44px;
+    transform: translateY(-50%);
   }
+
+  /* The two lines stand further apart, so one link's target does not lie
+     over the other's. */
+  .contact-form__mail { margin-top: 16px; }
+  .contact-form__redirect { margin-top: 18px; }
 
   .contact-sent { padding: 24px 0; }
   .contact-sent__title { font-size: 20px; text-wrap: balance; }
@@ -194,10 +204,6 @@
   .stat-card__label { margin-top: 6px; }
 
   .stat-card:nth-child(n + 3) { grid-column: 1 / -1; }
-
-  .stat-card__icons {
-    grid-template-columns: repeat(9, minmax(0, 26px));
-  }
 
   .stat-card__icons + .stat-card__label { margin-top: 10px; }
 }
