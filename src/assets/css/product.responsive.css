@@ -252,7 +252,7 @@
 @media (max-width: 1024px) {
   .billing button { height: 44px; }
   .buybox__bundle { min-height: 44px; }
-  .tab { padding-block: 14px; }
+  .tab { padding-block: 14.5px; }
 
   .pager button {
     height: 44px;
@@ -314,6 +314,7 @@
   .related__all,
   .related__more a { position: relative; }
 
+  /* A line of 13px or 14px text is 15 to 16px tall. */
   .breadcrumb a::after,
   .buybox__score a::after,
   .buybox__demo a::after,
@@ -323,18 +324,23 @@
   .related__more a::after {
     content: "";
     position: absolute;
-    inset: -13px -4px;
+    inset: -15px -4px;
   }
+
+  /* "View live demo" sits 12px under the purchase button, whose face is not
+     to be taken from it: the link reaches up to the button and no further,
+     and makes up the rest below. */
+  .buybox__demo a::after { inset: -10px -8px -19px; }
 
   /* The two links of the spec list are 27px apart: each takes its half of
      the gap between them and the free space on its other side. */
   .buybox__specs a::after {
     content: "";
     position: absolute;
-    inset: -13px -8px -4.5px;
+    inset: -15px -8px -4.5px;
   }
 
-  .buybox__specs div:last-child a::after { inset: -4.5px -8px -13px; }
+  .buybox__specs div:last-child a::after { inset: -4.5px -8px -15px; }
 }
 
 /* =========================================================================
@@ -486,8 +492,15 @@
     margin-top: 10px;
   }
 
-  /* Small as buttons go, so each takes the space above and below it too. */
-  .gallery__thumb { position: relative; }
+  /* Small as buttons go, so each takes the space above and below it too.
+     That space is outside the button, which therefore cannot clip: the
+     picture rounds its own corners instead. */
+  .gallery__thumb {
+    position: relative;
+    overflow: visible;
+  }
+
+  .gallery__thumb img { border-radius: var(--r-inline); }
 
   .gallery__thumb::after {
     content: "";
@@ -595,6 +608,9 @@
 
   .tablist::-webkit-scrollbar { display: none; }
   .tab { white-space: nowrap; }
+
+  /* A strip that can scroll clips what is drawn outside it. */
+  .tab:focus-visible { outline-offset: -2px; }
 
   /* Reviews summary: score beside the bars, the button across the foot. */
   .reviews { gap: 24px; }

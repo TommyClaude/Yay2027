@@ -367,22 +367,23 @@
       if (rated) rated.focus();
     };
 
-    var closeDialog = function () {
-      if (typeof dialog.close === "function") {
-        if (dialog.open) dialog.close();
-      } else {
-        dialog.removeAttribute("open");
-        afterClose();
-      }
-    };
-
+    /* Release the page and hand focus back to what opened the dialog. */
     var afterClose = function () {
       root.classList.remove("is-modal-open");
       if (opener && typeof opener.focus === "function" && document.contains(opener)) opener.focus();
       opener = null;
     };
 
-    /* Fires however it was closed: the buttons, Escape, a click outside. */
+    var closeDialog = function () {
+      if (typeof dialog.close === "function") {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+      }
+      afterClose();
+    };
+
+    /* The browser closes it too, on Escape, and says so a moment later. */
     dialog.addEventListener("close", afterClose);
 
     document.querySelectorAll("[data-review-open]").forEach(function (button) {
@@ -405,6 +406,31 @@
     });
 
     stars.forEach(function (star) { star.addEventListener("change", paintStars); });
+
+    /* The browser lets Tab leave a modal dialog for its own toolbar and come
+       back. Here it goes round inside the dialog, as it does in the menu
+       drawer. A group of radio buttons is one stop: the chosen one. */
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+
+      var stops = Array.prototype.filter.call(
+        dialog.querySelectorAll("button, a[href], textarea, input:not([type='radio']), input[type='radio']:checked"),
+        function (el) { return !el.disabled && el.getClientRects().length > 0; }
+      );
+      if (!stops.length) return;
+
+      var first = stops[0];
+      var last = stops[stops.length - 1];
+      var active = document.activeElement;
+
+      if (e.shiftKey && (active === first || !dialog.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialog.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
 
     if (form) {
       form.addEventListener("submit", function (e) {
@@ -437,14 +463,24 @@
   var buybox = document.querySelector(".buybox");
   var footer = document.querySelector(".site-footer");
 
+  function keyboardIsOn(el) {
+    var active = document.activeElement;
+    if (!active || !el.contains(active)) return false;
+    try { return active.matches(":focus-visible"); } catch (error) { return false; }
+  }
+
   if (bar && buybox) {
     var sync = function () {
       var passed = buybox.getBoundingClientRect().bottom < 0;
       var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
       var show = passed && !nearFooter;
-      /* It does not go from under a keyboard that is on one of its buttons. */
-      if (!show && bar.contains(document.activeElement)) return;
+      /* It does not go from under a keyboard that is on one of its buttons.
+         (A button the pointer pressed keeps focus too, and must not keep
+         the bar up over the footer.) */
+      if (!show && keyboardIsOn(bar)) return;
       bar.hidden = !show;
+      /* The page keeps what the keyboard scrolls to clear of the bar. */
+      root.classList.toggle("has-sticky-buy", show);
     };
 
     window.addEventListener("scroll", sync, { passive: true });

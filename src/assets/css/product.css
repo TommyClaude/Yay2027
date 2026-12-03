@@ -208,6 +208,11 @@
 
 .billing small { font-size: 11px; font-weight: 500; opacity: .75; }
 
+/* The switch clips at its rounded corners, and a ring outside a button
+   would be clipped with them: it is drawn inside, white on the dark half. */
+.billing button:focus-visible { outline-offset: -4px; }
+.billing button.is-active:focus-visible { outline-color: #fff; }
+
 /* License tiers ---------------------------------------------------------- */
 .tiers {
   display: flex;
@@ -438,6 +443,10 @@
   align-items: center;
   gap: 16px;
 }
+
+/* While the bar is up (product.js names the page for it), whatever the
+   keyboard brings into view stops above the bar instead of underneath it. */
+.has-sticky-buy { scroll-padding-bottom: 88px; }
 
 .sticky-buy img {
   width: 36px;
@@ -887,6 +896,11 @@
   gap: 16px;
 }
 
+/* Turning a page moves focus here so that reading carries on from the
+   first new review. It is a place, not a control: no ring. */
+.reviews__list:focus,
+.reviews__list:focus-visible { outline: none; }
+
 .review {
   padding: 22px 24px;
   background: var(--surface);
@@ -1283,6 +1297,70 @@
 }
 
 .cta-band h2.is-product { font-size: 36px; line-height: 1.12; }
+
+/* =========================================================================
+   Forced colours (Windows High Contrast)
+
+   The mode paints every fill in one system colour and every border in
+   another, so anything that says "this one is chosen" with a fill or a
+   border colour alone stops saying it. Each such state is given back in the
+   system's own selection colours, or as an outline.
+   ====================================================================== */
+
+@media (forced-colors: active) {
+  .billing button.is-active,
+  .pager button.pager__page.is-active,
+  .pager button.pager__page.is-active:hover {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  /* The chosen tier: its dot is filled, as a radio button's is, and its
+     edge is doubled. Focus still moves the ring outside the box. */
+  .tier.is-active .tier__dot span {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .tier.is-active,
+  .sticky-buy__tier.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .tier.is-active:focus-visible,
+  .sticky-buy__tier.is-active:focus-visible { outline-offset: 2px; }
+
+  /* Every thumbnail has a 2px edge of the same colour here; the one on
+     show gets a second ring outside it. */
+  .gallery__thumb.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .gallery__thumb.is-active:focus-visible { outline-offset: 5px; }
+
+  .tab.is-active::after {
+    forced-color-adjust: none;
+    height: 3px;
+    background: Highlight;
+  }
+
+  /* Rating bars: an outlined track and a solid fill. */
+  .histogram__track { border: 1px solid CanvasText; }
+
+  .histogram__fill {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  /* The band's own edge, where its dark fill is gone. */
+  .casestudy { border-block: 1px solid CanvasText; }
+
+  .sticky-buy { border-top-color: CanvasText; }
+}
 
 /* =========================================================================
    Where script does not run
