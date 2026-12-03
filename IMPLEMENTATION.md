@@ -6,10 +6,12 @@ The YayCommerce design prototypes are built out as a plain static site.
 src/            source
   pages/        one file per page: front matter + <main> content
   partials/     shared chrome (head, promo bar, header, footer)
+  icons/        one file per icon, written inline by the build
   assets/       css, js, images, copied to the output as-is
 build.mjs       stamps the chrome around each page
 docs/           the built site: plain HTML/CSS/JS, served by GitHub Pages
-tests/          browser checks and a visual regression script
+tests/          browser checks (a shared suite and one file per page) and a
+                visual regression script
 ```
 
 Build with `node build.mjs` (Node 18+, no dependencies, no install step).
@@ -44,15 +46,21 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Page | File | Notes |
 |---|---|---|
 | Home | `index.html` | Hero storefront illustration, catalogue, All Access band, case studies, bento, testimonials, blog |
-| Shop | `shop.html` | Client-side search, category tabs and sort over the 10 cards in the HTML |
-| Product | `yaypricing.html` | Gallery, buy box, sticky purchase bar, tabs, paginated reviews, review modal |
-| All Access | `all-access.html` | Bundle contents, annual vs lifetime, comparison table, FAQ |
-| Checkout | `checkout.html` | Three numbered cards, order bump, coupons, PayPal / card |
-| Thank you | `thank-you.html` | Order, licence key, three setup steps |
-| My account | `account.html` | Dashboard · Purchases (+ order detail) · Downloads · Licenses · Profile |
-| Docs | `docs.html` | Search across plugins with hidden keywords behind the popular chips |
-| Support | `support.html` | Email / live chat / Messenger |
-| Contact | `contact.html` | Ideas and partnerships only; product help routes to Support |
+| Shop | `shop.html` | Search, category tabs and sort over the 10 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
+| Product | `yaypricing.html` | Gallery, buy box, purchase bar, tabs (`#reviews`, `#changelog`, `#faq`), paginated reviews, review dialog |
+| All Access | `all-access.html` | Bundle contents, annual vs lifetime, comparison, FAQ. No script of its own |
+| Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
+| Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |
+| My account | `account.html` | Dashboard · Purchases (+ order detail) · Downloads · Licenses · Profile, each with an address (`#licenses`, `#order-YC-10482`) |
+| Docs | `docs.html` | Search across plugins with hidden keywords behind the popular chips; the query lives in the address (`?q=`) |
+| Support | `support.html` | Email / live chat / Messenger. No script of its own |
+| Contact | `contact.html` | Ideas and partnerships only; product help routes to Support. The email field is checked |
+
+Each page was measured against its prototype word by word and box by box at
+1280, 1440 and 1920px, in its opening state and in every other state it has
+(each tab, search result, sort order, plan and tier, order, licence panel,
+dialog, sent form): text position, type and colour are the prototype's, and
+what still differs is listed under "Deliberate differences" below.
 
 Every page is reachable from every other, and the funnel clicks through end to
 end: Home → Shop → Product → Checkout → Thank you.
@@ -60,9 +68,44 @@ end: Home → Shop → Product → Checkout → Thank you.
 ## Behaviour
 
 `site.js` loads everywhere (skip link, header menus, mobile drawer, sale
-countdown, FAQ accordion, campaign coupon); each page adds at most one more
-file. Interactive state is rendered server-side first and adjusted by script,
-so the catalogue, reviews and docs are complete with JavaScript off.
+countdown, FAQ accordion, campaign coupon, sample links); each page adds at
+most one more file. Interactive state is written in the markup first and
+adjusted by script, so the catalogue, reviews and docs are complete with
+JavaScript off.
+
+What the pages' own scripts hold to, each in the simplest pattern that is
+correct:
+
+- **Every control works from the keyboard and says what it is.** Tabs on the
+  product page follow the tab pattern (one Tab stop, arrow keys); the review
+  form is a native modal dialog with a radio-group rating (focus goes in,
+  stays in, and comes back; Escape and a click outside close it); the
+  Shop's tabs, the Docs chips and the plan and tier choices state their
+  selection; "Manage sites" names the panel it opens.
+- **What changes is announced.** A result count after a filter or search, the
+  price a plan or tier leads to, a change to the order or a refused coupon,
+  "License key copied", a page of reviews: each goes through a status region.
+- **Forms are checked before they act.** Checkout and Contact say what is
+  wrong under the field (tied to it, and not by colour alone), move focus to
+  the first such field, and clear the message as it is corrected. Card
+  number, expiry and CVC format themselves and ask for the number pad;
+  fields carry `autocomplete`. Neither form has a server behind it: Pay
+  leads to the thank-you page and Contact shows its confirmation.
+- **The address restores the view.** Shop and Docs write their filter and
+  query to it; My account gives every view and every order an address and
+  makes each move a history entry; the product page names its open tab. A
+  reload, a shared link and the Back button land where the visitor was, and
+  a page restored from the Back cache is put back in a clean state.
+- **A link whose destination does not exist yet (`href="#"`) goes nowhere**
+  instead of jumping to the top of the page.
+- **Without script each page still reads.** Controls that only script can
+  work are left out and what they would have revealed is laid out: all ten
+  plugins, all nine docs cards, the three product tabs one after another
+  under headings with all ten reviews, every My account view and order, the
+  FAQ answers. A page script that fails to load drops the page to the same
+  layout.
+- **Reduced motion and forced colours** are honoured on every page: chosen
+  tabs, tiers, toggles and rating bars are drawn, not only filled.
 
 How the header behaves depends on the device, not just the width:
 
@@ -183,6 +226,37 @@ rather than styling:
     (#757575), as in the My account sidebar that lists the same destinations.
     In the prototype a rule of the design system's menu component repainted
     them in the text colour.
+12. **Forms refuse what cannot be right.** In the prototypes every click on
+    Pay or Send goes through, whatever the form holds. Here checkout asks for
+    a name and a plausible card (or PayPal) and Contact for an email address;
+    the look of a refused field (a message under it, a red edge) is this
+    project's, since no such state was drawn. The coupon error stays as
+    drawn, a message alone.
+13. **A control that can do nothing looks it.** "Prev" on the first page of
+    reviews and "Next" on the last are dimmed and do not lift; the prototype
+    shows them like live buttons.
+14. **Purchase goes straight to checkout.** The prototype holds the click for
+    0.9s to show a spinner; here the same ring shows while checkout loads.
+15. **Small behaviours the prototypes lack.** Turning a page of reviews brings
+    the list back into view; a pressed Docs chip keeps its colour and
+    releases on a second press; several "Manage sites" panels can be open at
+    once (closing the other would move the one just tapped); the Shop's empty
+    state prints the search term trimmed; focus follows a control that
+    replaces what it sits in.
+16. **Links go where their words say.** "Browse plugins" on All Access goes
+    to the Shop and "Start live chat" on Docs to Support; the prototypes
+    point them at Home or nowhere.
+17. **Photographs are `<img>` elements** on Contact and All Access as on
+    Home, with their space reserved.
+18. **Kept as rendered although they look like accidents** of the
+    prototypes' catch-all selectors, until the owner says otherwise: on
+    checkout the chosen payment tab has tighter corners (6px) than the other
+    (10px), the Billing card has 18px more room at its foot, and the upgrade
+    box loses its shadow when ticked; on All Access the recommended Lifetime
+    card is flat while Annual is lifted, and the "every future plugin" row is
+    white with a shadow; on thank-you the steps card has a softer shadow than
+    its neighbours; on the product page the case-study glow is blue where
+    Home's band has a yellow one.
 
 ## Below the design width
 
@@ -252,16 +326,60 @@ In running copy the hyphen that stands in for a dash is tied to the word
 before it with a no-break space, so it can end a line but never start one,
 where it would read as a list bullet.
 
-**Home is the page this has been worked through in full.** The other nine are
-responsive (no sideways scrolling, checked every 10px from 1300px down to
-320px; drawer; stacking) but have not yet had the same pass. Rules written for
-Home are scoped to it (`.is-home` on its body, or classes only Home uses), so
-those pages changed only through what they share with it: the promo bar, the
-header and drawer, the footer, the page shell, and three corrections to shared
-components that the design system asks for on every page (the divider and
-rating weight in a plugin card, which shows in the product page's related
-plugins; the hover colour of a secondary button; the corner radius of an icon
-tooltip).
+**All ten pages have had this pass.** What each of the other nine does
+below the design width, in its own `<page>.responsive.css`:
+
+- **Shop.** The tabs are an edge-to-edge strip that scrolls from 1024px
+  down, with the chosen tab brought into view. Cards go two across at 860px
+  and become list rows on a phone (icon beside name, rating and price
+  beneath). A card too narrow for its foot drops the install count, by its
+  own width, so rating and price never wrap. The All Access band's price
+  card is a strip on tablets.
+- **Product.** On a phone the hero reads screenshots, buy box, notes, copy.
+  The buy box's rating, tiers and guarantee take narrow forms by the box's
+  own width. The purchase bar has a form for every width (it used to run off
+  the screen between 640 and 900px and was missing on phones), holds only
+  for keyboard focus, and the page keeps keyboard scrolling clear of it.
+  Reviews put the score beside its bars; the review dialog fits a 320x568
+  screen and scrolls inside itself; related plugins are Home's list rows.
+- **All Access.** The two plans stay side by side down to 701px with their
+  rows aligned (subgrid), then stack. On a phone the comparison is each
+  question over its two answers, each under its own column heading, where
+  three columns broke answers mid-phrase. The closing band is a centred
+  headline over its buttons from 1024px down.
+- **Checkout.** One 640px column at 860px and below, the summary after the
+  three steps. The payment tabs stay side by side in a compact form, by the
+  card's own width. "Secure checkout" stays in the header on a phone
+  ("Secure" at 380px and below) and the support offer moves to the end of
+  the summary below 700px. Fields are 44px.
+- **Thank you.** The download button takes the full row, the licence key is
+  one centred line that never breaks, Copy sits under it. From 720px down
+  each setup step is a numbered row.
+- **My account.** At 1024px and below the sidebar is a row of five tabs that
+  all fit down to 320px (the old strip scrolled sideways and hid Licenses
+  and Profile), with Log out beside the page title. From 760px down orders
+  are three-line blocks instead of a sideways-scrolling table; stat tiles
+  become rows; a licence card keeps name and status on one line with its
+  renewal button across the foot; the profile form stacks.
+- **Docs.** On a phone the field shows a short placeholder ("Search the
+  docs": the sentence of examples cannot fit at 16px), "Popular:" takes its
+  own line over two rows of two chips, and the "getting started" tiles go
+  two across. From 681 to 1024px the ninth card, alone on its row, lies
+  across it with its articles beside its name.
+- **Support.** From 621 to 860px each channel is a row, illustration at the
+  side; on a phone a compact card with a half-depth illustration and a
+  full-width button. The status line breaks into two even lines when it
+  must, dot before the first word.
+- **Contact.** One column at 860px with the form first and the photograph a
+  4:3 band beside the three points (16:10 above them on a phone); the number
+  cards go two up with the rating and the icon row each on a full row.
+
+Common to all of them: 16px gutters and card padding on a phone, section
+paddings about half the desktop values, balanced headings, buttons that sat
+in a row as full-width stacks, 44px targets for anything tapped on its own,
+and no line that the design drew whole breaking mid-phrase. Each page was
+also rendered in a font 6% wider than the one used here, and lines that
+would have wrapped on a real phone were given room or a designed break.
 
 ## Images
 
@@ -300,8 +418,18 @@ no-script layout, the countdown, the coupon, and the Home layout rules above,
 including a sweep of Home every 5px from 621px to 1300px that looks for
 wrapped labels, covered text and orphaned headings, run once more with
 scrollbars that take up width, and a 1280px window with such a scrollbar
-compared against the plain one. `visual.mjs` is for changes to shared CSS: a
-page you did not mean to touch should come back identical.
+compared against the plain one.
+
+Each other page has its own file in `tests/pages` (157 checks between them:
+product 28, checkout 21, docs 21, My account 19, All Access 18, Shop 16,
+Contact 13, thank-you 11, Support 10). They cover what the page does (every
+tab, filter, sort, plan, form state, dialog, copy button, address and Back),
+what it does without script, and its layout rules as sweeps across widths
+rather than at sample sizes. Every check in those files was seen to fail
+against a copy of the build with the thing it guards broken.
+
+`visual.mjs` is for changes to shared CSS: a page you did not mean to touch
+should come back identical.
 
 ## Known limits
 
@@ -318,8 +446,16 @@ page you did not mean to touch should come back identical.
   deadline is midnight two days after the page is opened, so it never
   arrives. A real campaign needs its end date, and the bar taken down after.
 - **Placeholders.** "Blog", "Log out", most plugin and footer links, the
-  header search and the newsletter form lead nowhere yet, as in the
-  prototypes.
+  header search, the newsletter form, "Download zip", "Email us" and "Start
+  live chat" lead nowhere yet, as in the prototypes; such a link takes focus
+  and does nothing. The checkout and contact forms check what is typed but
+  send it nowhere: there is no server behind this build.
+- **What was not tested.** Everything was rendered in Chromium. Safari on an
+  iPhone (focus zoom, the moving toolbar, the keyboard over a dialog), the
+  real Back cache, a screen reader's speech and Windows' own forced-colours
+  mode were reasoned about and written for, not observed. The company's
+  photographs and screenshots load from yaycommerce.com and showed here as
+  grey boxes, so their crops below the design width are unseen.
 - **Design values kept although they miss a guideline.** Three text colours
   of the design are under the WCAG AA contrast ratio of 4.5:1: `#949494` on
   white (3.0:1: review counts, store names, the struck-through price), white
