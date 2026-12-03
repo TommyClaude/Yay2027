@@ -85,7 +85,7 @@
   gap: 10px 28px;
   margin-top: 22px;
   padding: 20px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
 }
 
 .product-compat li {
@@ -101,7 +101,7 @@
 
 .product-intro {
   padding-top: 28px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
 }
 
 .product-intro p:first-child {
@@ -168,6 +168,14 @@
 .buybox__rating a { color: var(--ink-2); }
 .buybox__rating a:hover { color: var(--accent); }
 
+/* The installs are a piece of their own so that a narrow box can move them
+   to a second line. Here they follow the score as running text: the gap of
+   the row is taken back and the space before the dot is kept. */
+.buybox__installs {
+  margin-left: -8px;
+  white-space: pre;
+}
+
 /* Billing switch --------------------------------------------------------- */
 .billing {
   display: flex;
@@ -190,6 +198,7 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+  line-height: normal;
   cursor: pointer;
 }
 
@@ -238,20 +247,22 @@
   border-radius: 50%;
 }
 
-.tier__dot::after {
-  content: "";
+.tier__dot span {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: transparent;
 }
 
 .tier.is-active .tier__dot { border-color: var(--accent); }
-.tier.is-active .tier__dot::after { background: var(--accent); }
+.tier.is-active .tier__dot span { background: var(--accent); }
 
 .tier__body { flex: 1; }
 .tier__sites { display: block; font-size: 14px; font-weight: 600; }
 .tier__note { display: block; font-size: 12px; color: var(--ink-2); }
+
+/* What the tier costs as a one-off: shown only where script does not run
+   and the Annual / Lifetime switch cannot. */
+.tier__once { display: none; }
 
 .tier__flag {
   padding: 2px 7px;
@@ -308,6 +319,29 @@
   font-weight: 600;
 }
 
+/* Pressed, the button shows that something is happening until checkout
+   arrives: its label gives way to a turning ring. */
+.btn.is-busy > span {
+  position: absolute;
+  opacity: 0;
+}
+
+.btn.is-busy::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(30, 30, 30, .25);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: buy-spin .7s linear infinite;
+}
+
+@keyframes buy-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-busy::before { animation: none; }
+}
+
 .buybox__save {
   position: absolute;
   top: -9px;
@@ -356,18 +390,22 @@
 }
 
 .buybox__pay img {
+  width: auto;
   height: 18px;
   border-radius: var(--r-hair);
 }
 
 .buybox__pay img:last-child { filter: brightness(.96); }
 
+/* A description list comes with margins of its own (1em above and below,
+   40px before each value); the design has none. */
 .buybox__specs {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  margin: 0;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
   font-size: 13px;
 }
 
@@ -377,6 +415,7 @@
 }
 
 .buybox__specs dt { color: var(--ink-2); }
+.buybox__specs dd { margin: 0; }
 
 /* =========================================================================
    Sticky purchase bar - appears once the buy box scrolls away
@@ -390,7 +429,7 @@
   z-index: 60;
   padding-block: 12px;
   background: var(--surface);
-  border-top: 1px solid var(--line-2);
+  border-top: 1px solid var(--surface-2);
   box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, .18);
 }
 
@@ -423,6 +462,9 @@
   gap: 6px;
 }
 
+/* A tier that is not the chosen one is a small lifted card, as every
+   hairline box is in this style, and lifts a little more under the pointer.
+   The chosen one lies flat in the selection colour. */
 .sticky-buy__tier {
   display: flex;
   align-items: center;
@@ -430,25 +472,38 @@
   height: 38px;
   padding: 0 14px;
   background: var(--surface);
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line);
   border-radius: var(--r-control);
+  box-shadow: var(--sh-card);
   color: var(--ink);
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+  line-height: normal;
   cursor: pointer;
-  transition: background .12s, border-color .12s;
+  transition: background .12s, border-color .12s, box-shadow .15s ease;
 }
 
-.sticky-buy__tier:hover { border-color: var(--ink); }
+.sticky-buy__tier:hover { box-shadow: var(--sh-card-hover); }
 
-.sticky-buy__tier.is-active { background: #eef2ff; border-color: var(--accent); }
+.sticky-buy__tier.is-active {
+  background: #eef2ff;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.sticky-buy__tier.is-active:hover { border-color: var(--ink); }
+
+.sticky-buy__tier .strike { font-size: 12px; font-weight: 400; }
 
 .sticky-buy__tier em {
   color: var(--ink-2);
   font-style: normal;
   font-weight: 500;
 }
+
+/* The chosen tier in words: the phone bar has no room for the three buttons. */
+.sticky-buy__choice { display: none; }
 
 .sticky-buy__price {
   display: flex;
@@ -482,7 +537,7 @@
    ====================================================================== */
 
 .product-why {
-  padding-block: 104px 32px;
+  padding-block: 104px 56px;
   text-align: center;
 }
 
@@ -578,7 +633,7 @@
 .inbox__head {
   margin-bottom: 14px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-2);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -600,8 +655,8 @@
 }
 
 .inbox__list .tick { margin-top: 2px; }
-.inbox__list strong { font-weight: 600; }
-.inbox__list span { color: var(--ink-2); }
+.inbox__list li > span:last-child { color: var(--ink-2); }
+.inbox__list strong { color: var(--ink); font-weight: 600; }
 
 /* =========================================================================
    Case study band
@@ -628,7 +683,7 @@
   width: 560px;
   height: 560px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 196, 33, .22), transparent 65%);
+  background: radial-gradient(circle, rgba(56, 88, 233, .28), transparent 65%);
   pointer-events: none;
 }
 
@@ -729,6 +784,7 @@
   color: var(--ink-2);
   font-family: inherit;
   font-size: 13px;
+  line-height: normal;
   cursor: pointer;
 }
 
@@ -791,11 +847,16 @@
   flex: 1;
   height: 8px;
   overflow: hidden;
-  background: var(--surface-3);
+  background: var(--surface-2);
   border-radius: var(--r-hair);
 }
 
-.histogram__fill { height: 100%; background: var(--warning); }
+/* A span has no width or height of its own until it is a block. */
+.histogram__fill {
+  display: block;
+  height: 100%;
+  background: var(--warning);
+}
 
 .histogram__pct {
   width: 34px;
@@ -866,21 +927,27 @@
   gap: 4px;
 }
 
+/* Like the tiers in the purchase bar: every button but the current page is
+   a small lifted card that lifts a little more under the pointer, and the
+   current page lies flat in ink. */
 .pager button {
   height: 32px;
   padding: 0 10px;
   background: var(--surface);
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line);
   border-radius: var(--r-control);
+  box-shadow: var(--sh-card);
   color: var(--ink);
   font-family: inherit;
   font-size: 13px;
+  line-height: normal;
   cursor: pointer;
-  transition: background .12s;
+  transition: background .12s, box-shadow .15s ease;
 }
 
-.pager button:hover:not(:disabled) { background: var(--surface-3); }
+.pager button:hover:not(:disabled) { box-shadow: var(--sh-card-hover); }
 
+/* The design leaves a button that can do nothing looking like one that can. */
 .pager button:disabled { opacity: .45; cursor: default; }
 
 .pager__page {
@@ -889,13 +956,17 @@
   font-weight: 600;
 }
 
-.pager__page.is-active {
+.pager button.pager__page.is-active {
   background: var(--ink);
   border-color: var(--ink);
+  box-shadow: none;
   color: #fff;
 }
 
-.pager button.pager__page.is-active:hover { background: var(--dark-2); }
+.pager button.pager__page.is-active:hover {
+  background: var(--dark-2);
+  box-shadow: none;
+}
 
 /* Changelog -------------------------------------------------------------- */
 .changelog {
@@ -935,6 +1006,8 @@
   line-height: 1.5;
 }
 
+/* The tag keeps the page's own leading; only the sentence beside it is set
+   looser. */
 .tag {
   flex-shrink: 0;
   margin-top: 1px;
@@ -942,6 +1015,12 @@
   border-radius: var(--r-badge);
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.4;
+}
+
+.changelog__more {
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .tag--fixed { background: var(--line-3); color: #2f2f2f; }
@@ -955,7 +1034,7 @@
 .related {
   padding-block: 80px;
   background: var(--surface-2);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
 }
 
 .related__head {
@@ -977,8 +1056,10 @@
   gap: 20px;
 }
 
-.related__grid .plugin-card__top { margin-bottom: 0; }
-.related__grid .ptile--44 { margin-bottom: 14px; }
+.related__all {
+  font-size: 14px;
+  font-weight: 500;
+}
 
 .related__more {
   margin-top: 28px;
@@ -990,35 +1071,49 @@
 .related__more a { font-weight: 600; }
 
 /* =========================================================================
-   Review modal
+   Review dialog
+
+   A native <dialog>, opened as a modal: the browser centres it, dims the
+   page behind it and takes care of focus. It is never taller than the
+   screen; its body scrolls instead.
    ====================================================================== */
 
 .modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, .5);
-}
-
-.modal__dialog {
-  width: 100%;
-  max-width: 520px;
+  width: min(520px, calc(100% - 48px));
+  max-width: none;
+  max-height: calc(100% - 48px);
+  padding: 0;
   overflow: hidden;
   background: var(--surface);
+  border: none;
   border-radius: 12px;
   box-shadow: 0 9px 30px rgba(0, 0, 0, .2);
+  color: var(--ink);
 }
+
+/* Only while open: a display of its own would also show it when closed. */
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal::backdrop { background: rgba(0, 0, 0, .5); }
+
+/* A forced-colours mode drops the shadow that separates it from the page. */
+@media (forced-colors: active) {
+  .modal { border: 1px solid CanvasText; }
+}
+
+/* The page behind an open dialog does not scroll. */
+.is-modal-open { overflow: hidden; }
 
 .modal__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
   padding: 18px 22px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .modal__title {
@@ -1037,6 +1132,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
+  padding: 0;
   background: none;
   border: none;
   border-radius: var(--r-control);
@@ -1044,9 +1140,22 @@
   cursor: pointer;
 }
 
-.modal__close:hover { background: var(--surface-3); color: var(--ink); }
+.modal__close:hover { background: var(--surface-2); color: var(--ink); }
 
-.modal__body { padding: 22px; }
+.modal__body {
+  padding: 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rating-picker__label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-2);
+}
 
 .rating-picker {
   display: flex;
@@ -1054,20 +1163,57 @@
   margin-bottom: 18px;
 }
 
-.rating-picker button {
+/* Each star is the label of a radio button laid invisibly over it, so a
+   click, the arrow keys and a screen reader all work as they do for any
+   group of radio buttons. */
+.rating-picker label {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
-  padding: 0;
-  background: none;
-  border: none;
+  cursor: pointer;
+}
+
+.rating-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
 
 .rating-picker svg { color: var(--line-2); }
-.rating-picker button.is-on svg { color: var(--warning); }
+.rating-picker label.is-on svg { color: var(--warning); }
+
+.rating-picker input:focus-visible + svg {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: var(--r-inline);
+}
+
+/* An unfilled star is #ddd on white; in a forced-colours mode the two
+   states would be the same system colour, so the chosen stars stay filled
+   and the rest are drawn as outlines. */
+@media (forced-colors: active) {
+  .rating-picker label:not(.is-on) svg {
+    fill: none;
+    stroke-width: .7;
+  }
+}
+
+.modal .input { font-size: 14px; }
+
+/* The design's field is 160px tall whatever its row count says. */
+.modal .textarea {
+  height: 160px;
+  min-height: 160px;
+  font-size: 14px;
+  line-height: 1.55;
+}
 
 .modal__foot {
   display: flex;
@@ -1076,6 +1222,16 @@
   gap: 10px;
   margin-top: 6px;
 }
+
+.modal__foot .btn,
+.modal__done .btn {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal__done .btn { padding: 0 22px; }
 
 .modal__byline { font-size: 12px; color: var(--ink-3); }
 .modal__byline strong { color: var(--ink); }
@@ -1102,6 +1258,9 @@
   font-weight: 600;
 }
 
+/* Focus is moved here so the message is read out; it is not a control. */
+.modal__done h3:focus { outline: none; }
+
 .modal__done p {
   max-width: 360px;
   margin: 0 auto 18px;
@@ -1125,3 +1284,55 @@
 }
 
 .cta-band h2.is-product { font-size: 36px; line-height: 1.12; }
+
+/* =========================================================================
+   Where script does not run
+
+   Nothing can switch a tab, turn a page of reviews, change the billing
+   period or open the review dialog, so nothing is left behind those
+   controls: the three panels follow one another under their own headings,
+   all ten reviews show, and each tier says what it costs as a one-off.
+   ====================================================================== */
+
+.no-js .tablist,
+.no-js .pager,
+.no-js .reviews__write,
+.no-js .billing { display: none; }
+
+.no-js .tabpanel[hidden],
+.no-js .review[hidden] { display: block !important; }
+
+.no-js .tabpanel + .tabpanel { margin-top: 72px; }
+
+/* The panel headings are there for screen readers at all times; here they
+   are shown. */
+.no-js .tabpanel__title {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 0 24px;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+  text-align: center;
+}
+
+.no-js .tier { cursor: default; }
+.no-js .tier__once { display: inline; }
+
+/* =========================================================================
+   Shared: candidates for components.css
+
+   Two values of the FAQ accordion that the design draws differently. They
+   are here so that this page is right today; they belong with the
+   component (see the notes for this page).
+   ====================================================================== */
+
+/* A question is a button, and the design leaves a button its own leading. */
+.faq__q { line-height: normal; }
+
+/* The elevated style fades the rule between two questions. */
+.faq__item { border-bottom-color: var(--surface-2); }
