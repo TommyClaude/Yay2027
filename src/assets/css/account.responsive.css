@@ -1,0 +1,104 @@
+/* ===========================================================================
+   My account - below the design width
+
+   account.css describes the page as designed, at 1280px and up. This sheet
+   adapts it down to 320px. It loads after responsive.css (the shared chrome
+   and components), so a rule here outranks a shared one of the same weight.
+   ======================================================================== */
+
+@media (max-width: 860px) {
+  .account__layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .account-nav {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 2px;
+    padding: 6px;
+    scrollbar-width: none;
+  }
+
+  .account-nav::-webkit-scrollbar { display: none; }
+
+  .account-nav__item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .account-nav .menu-sep { display: none; }
+
+  .stat-row { grid-template-columns: 1fr; }
+  .order-foot { grid-template-columns: 1fr; }
+  .licence-card__grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Six columns of order history don't collapse into anything readable, so
+     the table scrolls inside its card rather than squeezing. */
+  .panel-card:has(> .table) { overflow-x: auto; }
+  .table { min-width: 560px; }
+  .order-detail__table { overflow-x: auto; }
+}
+
+@media (max-width: 620px) {
+  .licence-card__grid { grid-template-columns: 1fr; }
+  .order-meta { grid-template-columns: 1fr; }
+
+  /* An order's line items are three columns on a desktop table. Here each
+     item is a block: product on top, files and price on the row beneath -
+     the purchase list keeps its scroll, this table has too few columns to
+     need one. */
+  .order-detail__table .table { min-width: 0; }
+  .order-detail__table thead { display: none; }
+
+  .order-detail__table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-3);
+  }
+
+  .order-detail__table tbody tr:last-child { border-bottom: none; }
+
+  .order-detail__table tbody td {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .order-detail__table tbody td:first-child { flex: 1 0 100%; }
+  .order-detail__table tbody td:last-child { margin-left: auto; }
+
+  /* The invoice button squeezed beside the title fits by four pixels and
+     forces the date onto two lines; it reads better on its own row. */
+  .order-detail__title { flex: 1 0 100%; }
+
+  /* Licence key rows: the name gets a line, then the key takes the full
+     width so it never breaks mid-string, with Manage beside it. */
+  .order-keys__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .order-keys__row > span:last-child { justify-content: space-between; }
+  .order-keys code { flex: 1; text-align: center; letter-spacing: .02em; }
+
+  /* The order table becomes a stack of rows: an id and a status on top, the
+     plugin and the amount below. */
+  .order-row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 14px 16px;
+  }
+
+  .order-row__id { width: auto; }
+  .order-row__items { flex: 1 0 100%; order: 3; }
+  .order-row__date { order: 4; }
+  .order-row__total { width: auto; margin-left: auto; order: 5; }
+  .order-row .badge { margin-left: auto; order: 2; }
+}

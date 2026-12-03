@@ -1,0 +1,35 @@
+/* ===========================================================================
+   Shop - below the design width
+
+   shop.css describes the page as designed, at 1280px and up. This sheet
+   adapts it down to 320px. It loads after responsive.css (the shared chrome
+   and components), so a rule here outranks a shared one of the same weight.
+   ======================================================================== */
+
+@media (max-width: 860px) {
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .shop-controls { flex-wrap: wrap; }
+  .shop-controls .search { flex: 1 0 100%; width: 100%; }
+  .shop-controls__sort-label { margin-left: 0; }
+
+  .shop-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shop-tabs::-webkit-scrollbar { display: none; }
+  .shop-tab { white-space: nowrap; }
+
+  .shop-aa {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 36px;
+  }
+}
+
+@media (max-width: 620px) {
+  .shop-grid { grid-template-columns: 1fr; }
+  .shop-aa { padding: 28px 22px; }
+  .shop-aa__checks { flex-direction: column; gap: 8px; }
+}

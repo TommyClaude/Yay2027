@@ -183,10 +183,11 @@ rather than styling:
 ## Below the design width
 
 The prototypes were only drawn at 1280px and up, so everything narrower was
-decided here rather than ported. It lives in `src/assets/css/responsive.css`,
-loaded after the page sheets, which keeps the desktop rendering identical to
-what was checked against the design and puts the whole adaptation in one
-readable file.
+decided here rather than ported. It is kept out of the page sheets and loaded
+after them, which keeps the desktop rendering identical to what was checked
+against the design: `src/assets/css/responsive.css` holds what the pages
+share and Home, and each other page has its own `<page>.responsive.css`,
+loaded last so that a page's rule outranks a shared one of the same weight.
 
 Steps by screen width, each named for what actually breaks there: **1279px**
 (just under the drawn width: Home's gutter eases in instead of jumping, and
@@ -276,7 +277,9 @@ originals are to hand.
 ## Checks
 
 ```bash
-node tests/site.test.mjs            # behaviour and layout, in headless Chromium
+node tests/run.mjs                  # every check: the shared suite, then each page's own
+node tests/site.test.mjs            # the shared suite alone: chrome, behaviour and Home
+node tests/pages/shop.test.mjs      # one page's checks
 node tests/visual.mjs snap before   # full-page captures of all ten pages
 node tests/visual.mjs diff before after
 ```

@@ -1,0 +1,19 @@
+/* ===========================================================================
+   Contact - below the design width
+
+   contact.css describes the page as designed, at 1280px and up. This sheet
+   adapts it down to 320px. It loads after responsive.css (the shared chrome
+   and components), so a rule here outranks a shared one of the same weight.
+   ======================================================================== */
+
+@media (max-width: 860px) {
+  .contact { grid-template-columns: 1fr; gap: 36px; }
+  .statement__grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 620px) {
+  .contact-form { padding: 26px 20px; }
+  .statement__stats { grid-template-columns: 1fr; }
+
+  .statement h2 { font-size: 26px; }
+}

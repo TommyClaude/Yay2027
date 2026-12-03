@@ -1,0 +1,69 @@
+/* ===========================================================================
+   Product page (YayPricing) - below the design width
+
+   product.css describes the page as designed, at 1280px and up. This sheet
+   adapts it down to 320px. It loads after responsive.css (the shared chrome
+   and components), so a rule here outranks a shared one of the same weight.
+   ======================================================================== */
+
+@media (max-width: 860px) {
+  .product-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* A sticky sidebar that is now a full-width block would pin the buy box
+     over the content it belongs to. */
+  .buybox { position: static; }
+
+  .feature,
+  .feature:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* Alternating sides stop meaning anything in one column; every feature
+     reads heading, list, then screenshot. */
+  .feature__text,
+  .feature:nth-child(even) .feature__text { order: 1; }
+
+  .feature__media,
+  .feature:nth-child(even) .feature__media { order: 2; }
+
+  .inbox__grid { grid-template-columns: 1fr; }
+
+  .casestudy { grid-template-columns: 1fr; }
+  .casestudy__stats { grid-template-columns: repeat(3, 1fr); }
+
+  .reviews { grid-template-columns: 1fr; }
+  .related__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .casestudy__stats { grid-template-columns: 1fr; }
+  .related__grid { grid-template-columns: 1fr; }
+  .gallery__thumbs { overflow-x: auto; scrollbar-width: none; }
+  .gallery__thumbs::-webkit-scrollbar { display: none; }
+  .gallery__thumb { flex: 0 0 96px; }
+
+  .tablist {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tablist::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; }
+
+  .sticky-buy { display: none; }
+
+  .buybox__rating { flex-wrap: wrap; }
+
+  /* Stars, title and badge on one line leaves the title two words wide. */
+  .review__head {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+  }
+
+  .review__title { flex: 1 0 100%; order: 3; }
+}

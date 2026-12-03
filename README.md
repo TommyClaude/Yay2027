@@ -35,11 +35,13 @@ docs/             generated output (published)
 tests/            browser checks and a visual regression script
 ```
 
-Layout is desktop-first: the page sheets describe the 1280px design, and
-`src/assets/css/responsive.css`, loaded last, adapts it down to 320px in steps
-at 1180, 1024 (where the nav becomes a drawer), 860 and 620, with smaller
-adjustments just under the design width and on small phones. A few Home
-components additionally adapt to the width of their own column.
+Layout is desktop-first. A page sheet (`shop.css`) describes the page as
+designed, at 1280px and up. What adapts it down to 320px is kept apart and
+loaded after it: `responsive.css` for everything the pages share and for
+Home, then the page's own `shop.responsive.css`. The steps are at 1180, 1024
+(where the nav becomes a drawer), 860 and 620px, with smaller adjustments
+just under the design width and on small phones. A few Home components
+additionally adapt to the width of their own column.
 
 Icons are a single soft line set. To restyle one everywhere, edit its file in
 `src/icons`; `src/icons/README.md` describes the style and where each drawing
@@ -56,7 +58,8 @@ npx http-server docs -p 8080
 ```bash
 npm install                        # once: Playwright, the only dev dependency
 npx playwright install chromium    # once: the browser it drives
-npm test                           # rebuilds, then runs tests/site.test.mjs in headless Chromium
+npm test                           # rebuilds, then runs every check in headless Chromium
+node tests/run.mjs shop account    # only those pages' checks (tests/pages/<page>.test.mjs)
 CHECKS='drawer' node tests/site.test.mjs   # only the checks whose title matches
 ```
 

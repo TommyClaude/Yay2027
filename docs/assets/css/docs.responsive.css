@@ -1,0 +1,28 @@
+/* ===========================================================================
+   Docs - below the design width
+
+   docs.css describes the page as designed, at 1280px and up. This sheet
+   adapts it down to 320px. It loads after responsive.css (the shared chrome
+   and components), so a rule here outranks a shared one of the same weight.
+   ======================================================================== */
+
+@media (max-width: 860px) {
+  .docs-start__grid { grid-template-columns: repeat(2, 1fr); }
+  .docs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .docs-hero__popular { flex-wrap: wrap; justify-content: center; }
+  .docs-chip { padding: 7px 14px; }
+
+  .docs-help {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 20px;
+  }
+
+  .docs-help .btn { width: 100%; justify-content: center; }
+
+  .docs-start__grid,
+  .docs-grid { grid-template-columns: 1fr; }
+}

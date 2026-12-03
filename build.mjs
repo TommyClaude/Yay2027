@@ -16,8 +16,9 @@
    Keys:
      title    <title> and og:title
      desc     meta description
-     css      extra stylesheets from assets/css (base/components/layout come
-              before it, responsive.css after it)
+     css      the page's stylesheets from assets/css. base, components and
+              layout come before them and responsive.css after; a sheet's
+              own <name>.responsive.css, if there is one, comes last
      js       extra scripts from assets/js (site.js is always included)
      nav      which top-level nav item to mark active
      header   true/omitted for the full site header, "none", or the name of
@@ -218,9 +219,12 @@ async function build() {
     if (headers[meta.header]) header = headers[meta.header];
     else if (meta.header !== "none") header = fill(headerFull, { ...navVars, search: meta.search ? search : "" });
 
-    // responsive.css is last so its media queries can override any page sheet
-    // at equal specificity.
-    const styles = ["base", "components", "layout", ...(meta.css || []), "responsive"]
+    // The page as designed, then how it adapts: responsive.css (the shared
+    // chrome and components) follows the page sheets so its media queries
+    // outrank them at equal weight, and a page's own adaptations follow that
+    // so they outrank the shared ones.
+    const own = (meta.css || []).filter((name) => existsSync(path.join(SRC, "assets", "css", `${name}.responsive.css`)));
+    const styles = ["base", "components", "layout", ...(meta.css || []), "responsive", ...own.map((name) => `${name}.responsive`)]
       .map((name) => `<link rel="stylesheet" href="assets/css/${name}.css">`)
       .join("\n");
 

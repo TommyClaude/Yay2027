@@ -1,0 +1,49 @@
+/* ===========================================================================
+   All Access - below the design width
+
+   all-access.css describes the page as designed, at 1280px and up. This sheet
+   adapts it down to 320px. It loads after responsive.css (the shared chrome
+   and components), so a rule here outranks a shared one of the same weight.
+   ======================================================================== */
+
+@media (max-width: 860px) {
+  .included__grid { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: minmax(0, 440px); justify-content: center; }
+}
+
+@media (max-width: 620px) {
+  .plans { grid-template-columns: 1fr; }
+
+  /* The closing band was a headline beside two buttons; here it is a
+     headline over them, centred like every other band on a phone. */
+  .cta-band--split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding-block: 56px;
+    text-align: center;
+  }
+
+  .cta-band--split h2 { font-size: 26px; }
+  .cta-band--split .cta-band__actions { flex-direction: column; align-items: stretch; }
+
+  /* The comparison table keeps three columns, but the label column gives
+     up its lead so the All Access answers stop breaking mid-phrase. */
+  .compare__row { grid-template-columns: 1fr 0.9fr 1.2fr; font-size: 12.5px; }
+  .compare__row > * { padding: 12px 10px; }
+
+  .aa-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aa-hero__actions .btn {
+    justify-content: center;
+    padding-inline: 16px;
+  }
+
+  /* The headline's no-wrap spans keep "One license." whole; at this width
+     the line has to be allowed to break wherever it can. */
+  .aa-hero h1 { font-size: 30px; }
+  .aa-hero h1 span { white-space: normal; }
+}
