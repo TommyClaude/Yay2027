@@ -471,9 +471,9 @@
 
   .trust-item { white-space: nowrap; }
 
-  /* Search fields drawn at a fixed width on the desktop comps. */
-  .docs-hero .search,
-  .shop-controls .search { width: 100%; max-width: 560px; }
+  /* A search field drawn at a fixed width on the desktop comp. (The Shop's
+     is sized in its own sheet.) */
+  .docs-hero .search { width: 100%; max-width: 560px; }
 }
 
 /* Between the drawer step and here the open Plugins menu hangs from the
