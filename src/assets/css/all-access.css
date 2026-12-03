@@ -9,7 +9,8 @@
 .aa-hero {
   padding-block: 112px 96px;
   background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
+  /* The elevated style fades a band's rule to the band's own grey. */
+  border-bottom: 1px solid var(--surface-2);
   text-align: center;
 }
 
@@ -94,6 +95,7 @@
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-control);
 }
@@ -121,16 +123,20 @@
   color: var(--ink-2);
 }
 
+/* A block, so its line is set by its own 12px and not by the 13px around it. */
 .included__flag {
+  display: block;
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 600;
   color: var(--success-badge-ink);
 }
 
 .included__future {
+  /* The one lifted row of the list: a white box with a dashed edge. */
   border-style: dashed;
   border-color: var(--ink-3);
-  background: var(--surface-2);
+  box-shadow: var(--sh-soft);
 }
 
 .included__future .included__icon {
@@ -147,8 +153,8 @@
 .aa-pricing {
   padding-block: 96px;
   background: var(--surface-2);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .aa-pricing__head {
@@ -184,7 +190,9 @@
   box-shadow: var(--sh-card);
 }
 
-.plan--best { border: 1.5px solid var(--accent); }
+/* The recommended plan is marked by its blue edge and sits flat; only the
+   plain card is lifted. */
+.plan--best { border: 1.5px solid var(--accent); box-shadow: none; }
 
 .plan__flag {
   position: absolute;
@@ -272,8 +280,10 @@
   max-width: 860px;
   margin: 0 auto;
   overflow: hidden;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
 }
 
 .compare__row {
@@ -284,13 +294,12 @@
   font-size: 14px;
 }
 
-.compare__row:last-child { border-bottom: none; }
-
 .compare__row > * { padding: 14px 20px; }
 
 .compare__row--head {
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
+  /* Inside a lifted card every fill drops one step and the rule fades. */
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--surface-2);
   font-size: 13px;
   font-weight: 600;
 }
@@ -375,7 +384,7 @@
   max-width: none;
   margin: 0 0 8px;
   font-size: 32px;
-  line-height: 1.2;
+  line-height: 1.4;
   letter-spacing: -.012em;
 }
 
