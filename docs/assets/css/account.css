@@ -56,6 +56,9 @@
   color: var(--ink);
   font-family: inherit;
   font-size: 13.5px;
+  /* The design's rows are buttons, which do not inherit the page's line
+     height: 18px of icon plus 20px of padding makes each row 38px. */
+  line-height: normal;
   text-align: left;
   cursor: pointer;
 }
@@ -74,6 +77,7 @@
 .account-nav__item.is-active svg { color: var(--accent); }
 
 .account-nav .menu-sep { margin: 6px 4px; }
+.account-nav .menu-item { padding: 10px 12px; }
 
 /* =========================================================================
    Panels
@@ -86,12 +90,14 @@
   box-shadow: var(--sh-card);
 }
 
+/* Inside a lifted card the design fades every divider to #f6f7f7 (and drops
+   every fill one step); a table's own header rule keeps its weight. */
 .panel-card__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .panel-card__head strong { font-size: 14px; font-weight: 600; }
@@ -174,14 +180,17 @@
   border-bottom: 1px solid var(--line-3);
 }
 
-.order-row:last-child { border-bottom: none; }
-
 .order-row__id {
   width: 90px;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* An order number stays the link blue under the pointer and only gains its
+   underline, here and in the purchases table, as in the design. */
+.order-row__id:hover,
+.table__id:hover { color: var(--accent); }
 
 .order-row__items { flex: 1; font-size: 13px; }
 .order-row__date { font-size: 13px; color: var(--ink-2); }
@@ -260,7 +269,22 @@
   gap: 14px;
   flex-wrap: wrap;
   padding: 18px 20px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-2);
+}
+
+/* The invoice button is the design's quiet outline: a #ddd edge that
+   darkens on hover, lighter than the shared neutral button. */
+.order-detail__invoice {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+.order-detail__invoice:hover {
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px var(--ink-3);
 }
 
 .order-detail__title {
@@ -300,7 +324,7 @@
 
 .order-keys {
   padding: 16px 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
   background: #fafafa;
 }
 
@@ -331,7 +355,7 @@
 
 .order-keys code {
   padding: 3px 8px;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: var(--r-badge);
   font-family: var(--font-mono);
@@ -343,7 +367,7 @@
   grid-template-columns: 1fr 280px;
   gap: 24px;
   padding: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
 }
 
 .order-meta {
@@ -357,7 +381,7 @@
 .order-meta__label { margin-bottom: 6px; }
 .order-meta div > div:last-child { font-size: 13.5px; }
 
-.order-sums { font-size: 13.5px; }
+.order-sums { margin: 0; font-size: 13.5px; }
 
 .order-sums > div {
   display: flex;
@@ -366,17 +390,27 @@
 }
 
 .order-sums dt { color: var(--ink-2); }
+.order-sums dd { margin: 0; }
 
-.order-sums__total {
+.order-sums > .order-sums__total {
   margin-top: 4px;
   padding: 9px 0 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
   font-size: 15px;
   font-weight: 600;
 }
 
 .order-sums__total dt { color: var(--ink); }
 .order-sums__discount dd { color: var(--danger); }
+
+/* The coupon is a small grey chip in the label's own colour. */
+.order-sums__discount code {
+  padding: 1px 5px;
+  background: var(--surface-3);
+  border-radius: var(--r-hair);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
 
 .order-help {
   display: flex;
@@ -385,9 +419,10 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 14px 16px;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-control);
+  box-shadow: var(--sh-soft);
   font-size: 13px;
   color: var(--ink-2);
 }
@@ -465,6 +500,13 @@
   white-space: nowrap;
 }
 
+/* "Renew early" darkens further than the shared neutral button: the design
+   gives it its own hover, a grey fill inside an ink edge. */
+.licence-card__cta.btn--neutral:hover {
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
 /* Renewing early is a discount, not a chore - the saving rides the button */
 .renew-save {
   padding: 2px 7px;
@@ -516,6 +558,7 @@
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
+  line-height: normal;
   cursor: pointer;
 }
 
@@ -536,14 +579,16 @@
   cursor: pointer;
 }
 
-.licence-toggle:hover { text-decoration: underline; }
+.licence-toggle:hover { color: var(--accent-hover); text-decoration: underline; }
 
 /* Activated sites -------------------------------------------------------- */
 .sites {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-2);
 }
+
+.sites > .licence-card__label { margin-bottom: 10px; }
 
 .sites__list {
   display: flex;
@@ -561,6 +606,8 @@
   border: 1px solid var(--line);
   border-radius: var(--r-control);
 }
+
+.site-row .tick { width: 18px; height: 18px; }
 
 .site-row__url {
   flex: 1;
@@ -604,6 +651,13 @@
 /* =========================================================================
    Profile
    ====================================================================== */
+
+/* The form is the design system's own card: a taller header, and rules at
+   full weight between its sections (the header's included). */
+.profile .panel-card__head {
+  padding: 16px 20px;
+  border-bottom-color: var(--line);
+}
 
 .profile__body { padding: 20px; }
 
@@ -666,3 +720,11 @@
 .toggle input:focus-visible + .toggle__track {
   box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px var(--accent);
 }
+
+/* =========================================================================
+   Shared: candidates for components.css
+   ====================================================================== */
+
+/* A tertiary button that is a link darkens its label on hover, like every
+   other link in the design; the shared rule only fills it. */
+.download-row a.btn--tertiary:hover { color: var(--accent-hover); }

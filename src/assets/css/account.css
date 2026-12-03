@@ -187,6 +187,11 @@
   white-space: nowrap;
 }
 
+/* An order number stays the link blue under the pointer and only gains its
+   underline, here and in the purchases table, as in the design. */
+.order-row__id:hover,
+.table__id:hover { color: var(--accent); }
+
 .order-row__items { flex: 1; font-size: 13px; }
 .order-row__date { font-size: 13px; color: var(--ink-2); }
 
@@ -495,6 +500,13 @@
   white-space: nowrap;
 }
 
+/* "Renew early" darkens further than the shared neutral button: the design
+   gives it its own hover, a grey fill inside an ink edge. */
+.licence-card__cta.btn--neutral:hover {
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
 /* Renewing early is a discount, not a chore - the saving rides the button */
 .renew-save {
   padding: 2px 7px;
@@ -567,7 +579,7 @@
   cursor: pointer;
 }
 
-.licence-toggle:hover { text-decoration: underline; }
+.licence-toggle:hover { color: var(--accent-hover); text-decoration: underline; }
 
 /* Activated sites -------------------------------------------------------- */
 .sites {
@@ -708,3 +720,11 @@
 .toggle input:focus-visible + .toggle__track {
   box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px var(--accent);
 }
+
+/* =========================================================================
+   Shared: candidates for components.css
+   ====================================================================== */
+
+/* A tertiary button that is a link darkens its label on hover, like every
+   other link in the design; the shared rule only fills it. */
+.download-row a.btn--tertiary:hover { color: var(--accent-hover); }
