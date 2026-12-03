@@ -132,9 +132,13 @@ rather than styling:
    the blog card's class by accident and pick up its heavy shadow.
 2. **The header shadow is on every page.** The prototype had it everywhere
    except Home, which was an oversight in a shared component.
-3. **Log out has the door-and-arrow icon in the header menu on every page.**
-   The request was for the header menu to use the same icons as the My account
-   sidebar; the Home prototype alone kept a back-chevron.
+3. **The header is Home's on every page.** The prototypes were drawn at
+   different times and four of them (Shop, Docs, Support, Contact) still carry
+   an earlier header, whose account chip has no chevron because it did not yet
+   open a menu; Home's is the one the owner signed off, so it is used
+   throughout. Log out has the door-and-arrow icon in its menu on every page:
+   the request was for the header menu to use the same icons as the My account
+   sidebar, and the Home prototype alone kept a back-chevron.
 4. **The "Add to cart" inside the hero illustration is part of a drawing.** It
    does not take the pointer or darken on hover, and assistive technology gets
    the whole illustration as one described image, with none of the words
