@@ -181,11 +181,14 @@ await check('on a phone the download button and Copy span the card and every con
         const a = getComputedStyle(el, '::after');
         if (a.content === 'none' || a.position !== 'absolute') return { top: b.top, bottom: b.bottom, left: b.left, right: b.right };
         const px = (v) => parseFloat(v) || 0;
-        return { top: b.top + px(a.top), bottom: b.bottom - px(a.bottom), left: b.left + px(a.left), right: b.right - px(a.right) };
+        const top = b.top + px(a.top), bottom = b.bottom - px(a.bottom);
+        // A target with a minimum height is centred on its control.
+        const grow = Math.max(0, px(a.minHeight) - (bottom - top)) / 2;
+        return { top: top - grow, bottom: bottom + grow, left: b.left + px(a.left), right: b.right - px(a.right) };
       };
       const item = document.querySelector('.order__item'), cs = getComputedStyle(item);
       const inner = item.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const controls = [...document.querySelectorAll('main a, main button')].map((el) => ({ name: el.textContent.trim(), ...target(el) }));
+      const controls = [...document.querySelectorAll('main a, main button, .site-header a')].filter((el) => el.getClientRects().length).map((el) => ({ name: el.textContent.trim() || el.className, ...target(el) }));
       const out = [];
       for (const c of controls) if (c.bottom - c.top < 43.5) out.push(`"${c.name}" is ${(c.bottom - c.top).toFixed(1)}px tall`);
       for (let i = 0; i < controls.length; i++) for (let j = i + 1; j < controls.length; j++) {
