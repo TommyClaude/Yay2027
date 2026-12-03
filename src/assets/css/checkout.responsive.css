@@ -367,3 +367,26 @@
   /* Logo, "Secure checkout" and the account need 358px. */
   .secure-mark__more { display: none; }
 }
+
+/* The emptied cart's two buttons: equal halves, 44px, on a phone and on
+   anything touched. */
+@media (pointer: coarse), (max-width: 620px) {
+  .summary__empty .btn {
+    flex: 1 1 0;
+    justify-content: center;
+    height: 44px;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 621px) {
+  .checkout .input,
+  .checkout .select { height: 44px; }
+  .summary__empty .btn { flex: 0 1 auto; }
+}
+
+/* At the 16px a touched field carries, sixteen digits need a row of their
+   own here as they do on a phone. */
+@media (pointer: coarse) and (min-width: 621px) and (max-width: 1024px) {
+  .payfields { grid-template-columns: 1fr 1fr; }
+  .payfields > :first-child { grid-column: 1 / -1; }
+}

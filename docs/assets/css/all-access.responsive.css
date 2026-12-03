@@ -318,3 +318,16 @@
   .included__item { gap: 10px; }
   .included__icon { width: 36px; height: 36px; border-radius: 10px; }
 }
+
+/* Between the phone form and the full width the comparison keeps its three
+   columns, with the room moved to the answers: at the design's shares the
+   All Access column is about 150px here and "25 for everything" breaks. */
+@media (min-width: 621px) and (max-width: 1023px) {
+  .compare__row { grid-template-columns: minmax(0, .9fr) minmax(0, .8fr) minmax(0, 1.3fr); }
+  .compare__row > * { padding-inline: 16px; }
+}
+
+@media (min-width: 621px) and (max-width: 700px) {
+  .compare__row { font-size: 13px; }
+  .compare__row > * { padding-inline: 12px; }
+}

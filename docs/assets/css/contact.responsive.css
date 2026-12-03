@@ -156,7 +156,7 @@
   /* The two lines stand further apart, so one link's target does not lie
      over the other's. */
   .contact-form__mail { margin-top: 16px; }
-  .contact-form__redirect { margin-top: 18px; }
+  .contact-form__redirect { margin-top: 26px; }
 
   .contact-sent { padding: 24px 0; }
   .contact-sent__title { font-size: 20px; text-wrap: balance; }

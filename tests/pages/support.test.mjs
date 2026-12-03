@@ -123,14 +123,21 @@ await check('from 621px to 860px each channel is a row: illustration on the left
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('on a phone each channel is one compact card: a shallow illustration, 16px padding and a full-width 44px button', async () => {
+await check('on a phone each channel is one compact row: a narrow illustration beside the copy from 381px, stacked and shallow below, with a full-width 44px button', async () => {
   const bad = await sweep(320, 620, 20, (w, m) => {
     for (const k of m.cards) {
       if (Math.abs(k.card.x - 16) > 0.6 || Math.abs(k.card.r - (w - 16)) > 0.6) return 'a card is not 16px from the screen edges';
-      if (k.art.b > k.body.y + 0.6) return 'the illustration is not above the copy';
-      if (k.art.h > k.art.w * 0.51) return `the illustration is ${Math.round(k.art.h)}px deep`;
+      if (w > 380) {
+        if (k.art.r > k.body.x + 0.6) return 'the illustration is not beside the copy';
+        if (k.art.w > 120) return `the illustration is ${Math.round(k.art.w)}px wide`;
+        if (k.art.h < k.card.h - 3) return 'the illustration panel is shorter than its card';
+        if (k.card.h > 200) return `a card is ${Math.round(k.card.h)}px tall`;
+      } else {
+        if (k.art.b > k.body.y + 0.6) return 'the illustration is not above the copy';
+        if (k.art.h > k.art.w * 0.51) return `the illustration is ${Math.round(k.art.h)}px deep`;
+      }
       if (k.btn.h < 44) return `button is ${k.btn.h}px tall`;
-      if (Math.abs(k.btn.x - (k.card.x + 17)) > 0.6 || Math.abs(k.btn.r - (k.card.r - 17)) > 0.6) return 'button is not full width with 16px padding';
+      if (Math.abs(k.btn.r - (k.card.r - 17)) > 0.6 || Math.abs(k.btn.x - (k.body.x + 16)) > 1.6) return 'button does not fill the copy column';
     }
     if (m.answers[1].y < m.answers[0].b) return 'the two answer links are not stacked';
     return '';

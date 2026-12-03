@@ -24,6 +24,7 @@
   var clearButton = document.querySelector("[data-docs-clear]");
   var status = document.querySelector("[data-docs-status]");
   var chips = Array.prototype.slice.call(document.querySelectorAll("[data-docs-chip]"));
+  var start = document.querySelector(".docs-start");
 
   /* What a card can be found by, worked out once: its plugin's name, its
      hidden keywords, and each article title. Each is matched on its own, so
@@ -58,6 +59,9 @@
       grid.hidden = count === 0;
       grid.classList.toggle("is-filtered", q !== "");
     }
+    /* While a search is showing, a phone sets the Getting started tiles
+       aside (in the stylesheet): they sat between the field and its results. */
+    if (start) start.classList.toggle("is-set-aside", q !== "");
     if (empty) {
       if (emptyTerm) emptyTerm.textContent = shown;
       empty.hidden = count !== 0;

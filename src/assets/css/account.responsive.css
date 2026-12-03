@@ -211,7 +211,7 @@
 
 @media (max-width: 620px) {
   .account { padding: 24px var(--gutter-edge) 48px; }
-  .account h1 { font-size: 22px; }
+  .account h1 { font-size: 24px; }
 
   .account__howdy {
     margin-bottom: 16px;
@@ -405,7 +405,7 @@
     justify-content: center;
     height: 44px;
     margin: 16px 0 0;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .licence-card__key { flex-wrap: wrap; }
@@ -475,6 +475,8 @@
   .profile__foot .btn {
     justify-content: center;
     height: 44px;
+    font-size: 14px;
+    font-weight: 600;
   }
 
   .profile__foot .help-text {
@@ -500,4 +502,46 @@
 
   /* "Copied" with its tick is 3px wider than the room beside the key. */
   .licence-copy.is-copied svg { display: none; }
+}
+
+/* Licenses on a phone: the activations column is as wide as its line needs
+   ("1 of 5 sites · Manage sites" fitted a half-width column by 2px), and the
+   expiry takes the rest. On a small phone that line cannot fit beside the
+   expiry, so the link always sits under the count, with no dot left
+   hanging at the end of a line. */
+@media (max-width: 620px) {
+  .licence-card__grid { grid-template-columns: max-content minmax(0, 1fr); }
+  .profile .panel-card__head { padding-inline: 16px; }
+}
+
+@media (max-width: 380px) {
+  .licence-card__grid { grid-template-columns: 1fr 1fr; }
+
+  .licence-card__manage {
+    display: block;
+    font-size: 0;
+  }
+
+  .licence-card__manage .licence-toggle { font-size: 13px; }
+}
+
+/* A touched tablet keeps the desktop layout, with the buttons 44px tall and
+   the one text-sized link given the same to aim at. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .download-row .btn:not(.btn--tertiary),
+  .licence-card .btn,
+  .profile__foot .btn,
+  .order-detail__head .btn,
+  .sites__add .btn,
+  .sites__add .input,
+  .profile .input,
+  .profile .select { height: 44px; }
+
+  .download-row .btn--tertiary { position: relative; }
+
+  .download-row .btn--tertiary::after {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
 }

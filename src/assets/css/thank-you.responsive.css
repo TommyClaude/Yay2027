@@ -78,7 +78,7 @@
   .order__item { flex-wrap: wrap; gap: 14px; padding: 16px; }
   .order__body { flex: 1 1 calc(100% - 58px); }
   .order__actions { flex: 1 0 100%; align-items: stretch; gap: 0; }
-  .order__actions .btn { height: 46px; font-size: 15px; }
+  .order__actions .btn { height: 48px; font-size: 15px; }
 
   /* The link under it is a 44px row of its own, so a thumb aiming at one
      never lands on the other. */
@@ -130,4 +130,17 @@
 @media (max-width: 380px) {
   /* 24 characters of the key need 217px at 15px; a 320px screen has 254. */
   .licence__key { font-size: 14px; }
+}
+
+/* A touched tablet: the desktop layout with 44px buttons. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .order__actions .btn,
+  .licence__row .btn,
+  .confirm-help .btn { height: 44px; }
+}
+
+/* Full-width bars carry a 600 label: the design's 400 is for a small
+   button and reads thin across a whole row. */
+@media (max-width: 620px) {
+  .confirm-help .btn { font-weight: 600; }
 }

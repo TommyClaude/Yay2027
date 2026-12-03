@@ -389,5 +389,19 @@ await check('in forced colours the plans, the bundle rows and the comparison kee
   expect(bare.length === 0, `no edge on: ${bare.join(', ')}`);
 });
 
+group('After review');
+
+await check('from 621 to 1023px every comparison answer stays on one line', async () => {
+  const bad = [];
+  const h = await open(browser, PAGE, { width: 621 });
+  for (const width of [621, 660, 700, 768, 860, 1023]) {
+    await h.page.setViewportSize({ width, height: 900 });
+    const two = await h.page.evaluate(() => [...document.querySelectorAll('.compare__row:not(.compare__row--head) > *')].filter((e) => e.getBoundingClientRect().height > 60).map((e) => e.textContent.trim()));
+    if (two.length) bad.push(`${width}px: ${two[0]}`);
+  }
+  await h.context.close();
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
 await browser.close();
 process.exit(report());

@@ -415,5 +415,20 @@ await check('the page has one outline: an h1, a heading per step and for the sum
   expect(m.unlabelled === 0 && m.status === 1 && m.aside === 'summary-title' && /5 out of 5/.test(m.stars || '') && m.alts === 0, `unlabelled fields ${m.unlabelled}, status region ${m.status}, summary labelled by ${m.aside}, stars "${m.stars}", images without alt ${m.alts}`);
 });
 
+group('Checkout: after review');
+
+await check('on a phone held sideways every field is 16px and 44px tall, and the emptied cart offers two 44px buttons on a phone', async () => {
+  const h = await open(browser, PAGE, { width: 852, height: 393, touch: true });
+  const got = await h.page.evaluate(() => [...document.querySelectorAll('.checkout .input, .checkout .select')].filter((e) => e.getBoundingClientRect().height).map((e) => ({ id: e.id, h: e.getBoundingClientRect().height, f: parseFloat(getComputedStyle(e).fontSize) })));
+  await h.context.close();
+  expect(got.length >= 6 && got.every((g) => g.f >= 16 && g.h >= 44), got.filter((g) => g.f < 16 || g.h < 44).map((g) => `${g.id} ${g.h}px/${g.f}px`).join(' ; ') || `${got.length} fields`);
+  const p = await open(browser, PAGE, { width: 393 });
+  await p.page.click('.summary__remove');
+  await p.page.waitForTimeout(300);
+  const btns = await p.page.evaluate(() => [...document.querySelectorAll('.summary__empty .btn')].map((b) => b.getBoundingClientRect()).map((r) => ({ h: r.height, w: Math.round(r.width) })));
+  await p.context.close();
+  expect(btns.length === 2 && btns.every((b) => b.h >= 44) && Math.abs(btns[0].w - btns[1].w) <= 1, JSON.stringify(btns));
+});
+
 await browser.close();
 process.exit(report());

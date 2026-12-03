@@ -78,6 +78,7 @@
   .docs-hero h1 {
     margin-bottom: 6px;
     font-size: 28px;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
@@ -118,6 +119,10 @@
 
   /* Getting started -------------------------------------------------------- */
   .docs-start { padding-block: 28px 0; }
+
+  /* A search puts its results straight under the field: the tiles are not
+     part of what was asked for, and come back when the search is cleared. */
+  .docs-start.is-set-aside { display: none; }
 
   .docs-h2 {
     margin-bottom: 12px;

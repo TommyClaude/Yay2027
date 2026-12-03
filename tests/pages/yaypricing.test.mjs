@@ -841,5 +841,34 @@ await check('reduced motion: the purchase ring does not turn, and turning a page
   expect(top >= 0 && top < 60, `two frames after the tap the list starts at ${Math.round(top)}px`);
 });
 
+group('After review');
+
+await check('the "(113 reviews)" link in the buy box opens the Reviews tab and leaves it selected', async () => {
+  for (const width of [393, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    await h.page.click('[data-tab-link="reviews"]');
+    await h.page.waitForTimeout(250);
+    const got = await h.page.evaluate(() => [...document.querySelectorAll('[role="tab"][data-tab]')].map((t) => `${t.dataset.tab}:${t.getAttribute('aria-selected')}:${t.getAttribute('tabindex') ?? '0'}`).join(' '));
+    await h.context.close();
+    expect(/reviews:true:0/.test(got) && (got.match(/:true:/g) || []).length === 1, `${width}px: ${got}`);
+  }
+});
+
+await check('from 621 to 860px each feature keeps its text beside its screenshot, so the page is not longer than on a phone', async () => {
+  const bad = [];
+  for (const width of [621, 768, 860]) {
+    const h = await open(browser, PAGE, { width });
+    const got = await h.page.evaluate(() => [...document.querySelectorAll('.feature')].map((f) => {
+      const t = f.querySelector('.feature__text').getBoundingClientRect(); const m = f.querySelector('.feature__media').getBoundingClientRect();
+      return t.top < m.bottom && m.top < t.bottom && Math.min(t.width, m.width) > 250;
+    }));
+    const sw = await h.page.evaluate(() => document.documentElement.scrollWidth);
+    await h.context.close();
+    if (!got.length || got.some((x) => !x)) bad.push(`${width}px: a feature is stacked or squeezed`);
+    if (sw > width) bad.push(`${width}px: page is ${sw}px wide`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
 await browser.close();
 process.exit(report());

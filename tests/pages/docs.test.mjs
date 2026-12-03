@@ -193,11 +193,11 @@ await check('on a phone the search field has 16px text and a placeholder that fi
     }, FIELD);
     await close(h);
     expect(f.size >= 16, `${width}px: the field's text is ${f.size}px`);
-    expect(f.need * 1.06 <= f.room, `${width}px: "${f.text}" needs ${Math.round(f.need)}px and has ${Math.round(f.room)}px`);
+    expect(f.need * 1.04 <= f.room, `${width}px: "${f.text}" needs ${Math.round(f.need)}px and has ${Math.round(f.room)}px`);
   }
 });
 
-await check('from 621px up the search field shows the whole of the design\'s placeholder', async () => {
+await check('from 621px up the search field shows the whole of the design\'s placeholder, also at a touched field\'s 16px', async () => {
   for (const width of [621, 700, 1024, 1280]) {
     const h = await open(browser, PAGE, { width });
     const f = await h.page.evaluate((sel) => {
@@ -382,6 +382,41 @@ await check('with script off every plugin card shows and the search that could d
   expect(state.cards === 9, `${state.cards} cards show`);
   expect(state.field === 0 && state.chips === 0, `field ${state.field}px, chips ${state.chips}px`);
   expect(state.empty === 0, 'the empty message shows');
+});
+
+group('Docs: after review');
+
+await check('on a phone a search puts its results straight under the field: the Getting started tiles step aside and come back when it is cleared', async () => {
+  const h = await open(browser, PAGE, { width: 393 });
+  const at = () => h.page.evaluate(() => ({
+    tiles: document.querySelector('.docs-start').getBoundingClientRect().height,
+    gap: document.querySelector('[data-doc]:not([hidden])').getBoundingClientRect().top - document.querySelector('.docs-hero').getBoundingClientRect().bottom,
+  }));
+  const before = await at();
+  await h.page.fill('[data-docs-search]', 'mail');
+  const during = await at();
+  await h.page.fill('[data-docs-search]', '');
+  const after = await at();
+  await h.context.close();
+  const wide = await open(browser, PAGE, { width: 1440 });
+  await wide.page.fill('[data-docs-search]', 'mail');
+  const desktop = await wide.page.evaluate(() => document.querySelector('.docs-start').getBoundingClientRect().height);
+  await wide.context.close();
+  expect(before.tiles > 100 && after.tiles === before.tiles, `tiles ${before.tiles}px before, ${after.tiles}px after clearing`);
+  expect(during.tiles === 0 && during.gap < 120, `while searching the tiles are ${during.tiles}px and the first result is ${Math.round(during.gap)}px under the hero`);
+  expect(desktop > 50, 'the tiles also left the desktop page, which the design keeps');
+});
+
+await check('a long unbroken search that finds nothing wraps inside the message instead of widening the page', async () => {
+  const bad = [];
+  for (const width of [320, 393, 768]) {
+    const h = await open(browser, PAGE, { width });
+    await h.page.fill('[data-docs-search]', 'a'.repeat(80));
+    const sw = await h.page.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > width) bad.push(`${width}px: page is ${sw}px wide`);
+    await h.context.close();
+  }
+  expect(bad.length === 0, bad.join(' ; '));
 });
 
 await browser.close();

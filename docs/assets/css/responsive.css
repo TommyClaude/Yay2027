@@ -1606,3 +1606,13 @@
 @media (max-width: 340px) {
   .is-home .cta-band__icons { gap: 8px; }
 }
+
+/* A phone held sideways and a tablet are wider than the phone step and are
+   still iOS: a field under 16px makes Safari zoom the page on focus. The
+   same floor as on a phone, for anything touched up to 1024px. */
+@media (pointer: coarse) and (max-width: 1024px) {
+  .input,
+  .textarea,
+  .select,
+  .f-lang-sel { font-size: 16px !important; }
+}

@@ -224,6 +224,8 @@
 
 .docs-empty__title {
   margin-bottom: 6px;
+  /* The title quotes the search, which may be one long unbroken string. */
+  overflow-wrap: anywhere;
   font-size: 16px;
   font-weight: 600;
 }

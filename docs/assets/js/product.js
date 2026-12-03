@@ -180,6 +180,10 @@
   function selectTab(name, focus) {
     var found = false;
 
+    /* A name that is no tab's (the address "#tabs", which the reviews link
+       in the buy box goes to) changes nothing. */
+    if (!tabs.some(function (tab) { return tab.dataset.tab === name; })) return false;
+
     tabs.forEach(function (tab) {
       var on = tab.dataset.tab === name;
       found = found || on;

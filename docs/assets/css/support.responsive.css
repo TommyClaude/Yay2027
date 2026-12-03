@@ -125,14 +125,31 @@
     gap: 12px;
   }
 
-  /* Half as deep as designed: the drawing keeps the design's scale against
-     the panel's height and is centred, with the sampled colour either side
-     where it does not reach. */
-  .channel__art { aspect-ratio: 16 / 8; }
+  /* A channel is a row: its drawing in a narrow panel on the left, the
+     words and the button beside it. Stacked, each drawing took a third of
+     a screen and the three channels ran to three screens. */
+  .channel {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    text-align: left;
+  }
 
-  .channel__body { padding: 16px 16px 18px; }
+  /* The whole drawing, small, on its sampled colour: nothing of it is cut
+     off whatever the panel's height turns out to be. */
+  .channel__art {
+    aspect-ratio: auto;
+    min-height: 100%;
+    background-position: center;
+    background-size: contain;
+  }
+
+  .channel__body {
+    align-items: flex-start;
+    padding: 14px 16px 16px;
+  }
+
   .channel__title { margin-bottom: 4px; }
-  .channel__note { margin-bottom: 14px; }
+  .channel__note { flex: none; margin-bottom: 12px; }
 
   .channel .btn {
     width: 100%;
@@ -148,4 +165,22 @@
     grid-template-columns: 1fr;
     gap: 10px;
   }
+}
+
+/* Small phones: beside a 112px drawing the words would have about 150px.
+   The channel stacks again, the drawing half as deep as designed. */
+@media (max-width: 380px) {
+  .channel {
+    display: flex;
+    text-align: center;
+  }
+
+  .channel__art {
+    aspect-ratio: 16 / 8;
+    min-height: 0;
+    background-position: center 18%;
+    background-size: auto 125%;
+  }
+
+  .channel__body { align-items: center; }
 }

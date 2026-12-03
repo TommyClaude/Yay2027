@@ -406,5 +406,43 @@ await check('with script off every view, every order and every list of sites is 
   expect(r.length === 0, r.slice(0, 6).join(' ; '));
 });
 
+group('My account: after review');
+
+await check('on a phone the activations line is one line with its link from 381px, and count over link on smaller phones, open or closed', async () => {
+  const bad = [];
+  for (const width of [320, 360, 380, 381, 393, 430, 600]) {
+    const h = await open(browser, PAGE, { width, hash: '#licenses' });
+    await h.page.waitForTimeout(150);
+    await h.page.click('.licence-toggle');
+    await h.page.waitForTimeout(150);
+    const got = await h.page.evaluate(() => [...document.querySelectorAll('.licence-card')].map((c) => {
+      const t = c.querySelector('.licence-toggle').getBoundingClientRect();
+      const v = t && c.querySelector('.licence-toggle').closest('.licence-card__value').getBoundingClientRect();
+      return { h: Math.round(v.height), sameLine: t.top - v.top < 6 };
+    }));
+    const sw = await h.page.evaluate(() => document.documentElement.scrollWidth);
+    await h.context.close();
+    if (sw > width) bad.push(`${width}px: page is ${sw}px wide`);
+    if (width > 380 && got.some((g) => !g.sameLine)) bad.push(`${width}px: a link dropped under its count`);
+    if (width <= 380 && got.some((g) => g.sameLine)) bad.push(`${width}px: cards disagree about where the link sits`);
+    if (new Set(got.map((g) => g.h)).size !== 1) bad.push(`${width}px: line heights ${got.map((g) => g.h).join('/')}`);
+  }
+  expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
+});
+
+await check('on a touch tablet the account buttons and fields are 44px tall and fields are 16px', async () => {
+  const bad = [];
+  for (const [hash, sel] of [['#downloads', '.download-row .btn:not(.btn--tertiary)'], ['#licenses', '.licence-card .btn'], ['#profile', '.profile__foot .btn, .profile .input, .profile .select']]) {
+    const h = await open(browser, PAGE, { width: 768, touch: true, hash });
+    await h.page.waitForTimeout(150);
+    const got = await h.page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getBoundingClientRect().height).map((e) => ({ h: e.getBoundingClientRect().height, f: parseFloat(getComputedStyle(e).fontSize), field: e.matches('input, select') })), sel);
+    await h.context.close();
+    if (!got.length) bad.push(`${hash}: nothing measured`);
+    if (got.some((g) => g.h < 44)) bad.push(`${hash}: ${Math.min(...got.map((g) => g.h))}px tall`);
+    if (got.some((g) => g.field && g.f < 16)) bad.push(`${hash}: a field under 16px`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
 await browser.close();
 process.exit(report());
