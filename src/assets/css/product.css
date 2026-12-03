@@ -1116,6 +1116,21 @@
   flex-direction: column;
 }
 
+/* A browser from before 2022 does not know the element and would print
+   the closed form at the foot of the page; opened there, it is at least a
+   box in the middle of the screen. */
+.modal:not([open]) { display: none; }
+
+@supports not selector(dialog:modal) {
+  .modal[open] {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    height: fit-content;
+    margin: auto;
+  }
+}
+
 .modal::backdrop { background: rgba(0, 0, 0, .5); }
 
 /* A forced-colours mode drops the shadow that separates it from the page. */
@@ -1203,7 +1218,6 @@
   margin: 0;
   background: none;
   border: 0;
-  border-radius: var(--r-badge);
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
@@ -1212,7 +1226,10 @@
 .rating-picker svg { color: var(--line-2); }
 .rating-picker label.is-on svg { color: var(--warning); }
 
-.rating-picker input:focus-visible { outline-offset: 0; }
+.rating-picker input:focus-visible {
+  outline-offset: 0;
+  border-radius: var(--r-badge);
+}
 
 /* An unfilled star is #ddd on white; in a forced-colours mode the two
    states would be the same system colour, so the chosen stars stay filled

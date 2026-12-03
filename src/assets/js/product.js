@@ -134,6 +134,9 @@
     });
   });
 
+  /* Back from checkout the page is shown as it was left, ring and all. */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) settleBuyLinks(); });
+
   /* -----------------------------------------------------------------------
      Gallery - feature graphic first, real screenshots behind it
      -------------------------------------------------------------------- */
@@ -445,6 +448,13 @@
       });
     }
 
+    /* Where the browser has no dialog of its own, Escape is ours to hear. */
+    if (typeof dialog.showModal !== "function") {
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dialog.hasAttribute("open")) closeDialog();
+      });
+    }
+
     /* Back to this page from history shows it as it was left. An open
        dialog would come back without the page behind it being inert. */
     window.addEventListener("pageshow", function (e) {
@@ -488,10 +498,6 @@
     bar.addEventListener("focusout", function () { setTimeout(sync, 0); });
     sync();
 
-    window.addEventListener("pageshow", function (e) {
-      if (!e.persisted) return;
-      settleBuyLinks();
-      sync();
-    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) sync(); });
   }
 })();
