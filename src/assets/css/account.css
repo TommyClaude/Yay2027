@@ -757,8 +757,10 @@
    included; the controls that only script can work are left out.
    ====================================================================== */
 
+/* (!important only to answer the reset's own "[hidden] { display: none
+   !important }".) */
 .no-js .account-view[hidden],
-.no-js .sites[hidden] { display: block; }
+.no-js .sites[hidden] { display: block !important; }
 
 .no-js .account-view + .account-view { margin-top: 36px; }
 

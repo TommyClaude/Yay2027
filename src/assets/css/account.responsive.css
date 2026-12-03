@@ -196,13 +196,13 @@
   .site-row__off::after {
     content: "";
     position: absolute;
-    inset: -13px -6px;
+    inset: -15px -6px;
   }
 
   /* "View · Invoice" are two links a few pixels apart: each reaches out on
      its own side only. */
-  .table--orders td:last-child a:first-child::after { inset: -13px -4px -13px -12px; }
-  .table--orders td:last-child a:last-child::after { inset: -13px -12px -13px -4px; }
+  .table--orders td:last-child a:first-child::after { inset: -15px -4px -15px -12px; }
+  .table--orders td:last-child a:last-child::after { inset: -15px -12px -15px -4px; }
 }
 
 /* =========================================================================
@@ -295,7 +295,7 @@
   .order-detail__invoice {
     flex: 1 0 100%;
     justify-content: center;
-    height: 40px;
+    height: 44px;
   }
 
   /* An order's line items are three columns on a desktop table. Here each
@@ -362,7 +362,7 @@
 
   .download-row .btn--tertiary,
   .download-row .btn--primary {
-    height: 40px;
+    height: 44px;
     margin-top: 12px;
   }
 
@@ -403,7 +403,7 @@
     grid-column: 1 / -1;
     order: 1;
     justify-content: center;
-    height: 40px;
+    height: 44px;
     margin: 16px 0 0;
     font-size: 13.5px;
   }
