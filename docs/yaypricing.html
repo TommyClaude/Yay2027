@@ -169,8 +169,8 @@
 
 <main id="main">
 <nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
-  <a href="index.html">Home</a>
-  <svg width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg>
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <svg class="breadcrumb__first" width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg>
   <a href="shop.html">Plugins</a>
   <svg width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg>
   <a href="shop.html?cat=Marketing%20%26%20Sales">Marketing &amp; Sales</a>
@@ -182,27 +182,27 @@
      Hero - screenshots next to the buy box, the way app stores do it
      ================================================================= -->
 <section class="product-hero wrap--edge">
-  <div>
+  <div class="product-hero__main">
     <div class="gallery">
       <div class="gallery__frame">
-        <img src="https://yaycommerce.com/wp-content/uploads/2025/06/woocommerce-discount-rules-yaypricing.png" alt="YayPricing - dynamic pricing &amp; automated discounts for WooCommerce" data-gallery-main>
+        <img src="https://yaycommerce.com/wp-content/uploads/2025/06/woocommerce-discount-rules-yaypricing.png" alt="YayPricing - dynamic pricing &amp; automated discounts for WooCommerce" decoding="async" data-gallery-main>
       </div>
-      <p class="gallery__caption" data-gallery-caption>YayPricing&nbsp;- dynamic pricing &amp; automated discounts for WooCommerce</p>
-      <div class="gallery__thumbs">
-      <button type="button" class="gallery__thumb is-active" data-gallery-thumb aria-label="Show screenshot 1">
-        <img src="https://yaycommerce.com/wp-content/uploads/2025/06/woocommerce-discount-rules-yaypricing.png" alt="YayPricing - dynamic pricing &amp; automated discounts for WooCommerce">
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>YayPricing&nbsp;- dynamic pricing &amp; automated discounts for WooCommerce</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="https://yaycommerce.com/wp-content/uploads/2025/06/woocommerce-discount-rules-yaypricing.png" alt="YayPricing - dynamic pricing &amp; automated discounts for WooCommerce" decoding="async">
       </button>
-      <button type="button" class="gallery__thumb" data-gallery-thumb aria-label="Show screenshot 2">
-        <img src="https://yaycommerce.com/wp-content/uploads/2023/10/WooCommerce-Discount-rules-list.jpg" alt="Discount rules list - drag to prioritize, toggle to enable">
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="https://yaycommerce.com/wp-content/uploads/2023/10/WooCommerce-Discount-rules-list.jpg" alt="Discount rules list - drag to prioritize, toggle to enable" decoding="async">
       </button>
-      <button type="button" class="gallery__thumb" data-gallery-thumb aria-label="Show screenshot 3">
-        <img src="https://yaycommerce.com/wp-content/uploads/2023/06/Product-sale-display.jpg" alt="What customers see - sale price and offer description on the product page">
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="https://yaycommerce.com/wp-content/uploads/2023/06/Product-sale-display.jpg" alt="What customers see - sale price and offer description on the product page" decoding="async">
       </button>
-      <button type="button" class="gallery__thumb" data-gallery-thumb aria-label="Show screenshot 4">
-        <img src="https://yaycommerce.com/wp-content/uploads/2023/06/YayPricing-countdown-timer-end-time.png" alt="Countdown timer - schedule a campaign&#x27;s start and end time">
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="https://yaycommerce.com/wp-content/uploads/2023/06/YayPricing-countdown-timer-end-time.png" alt="Countdown timer - schedule a campaign&#x27;s start and end time" decoding="async">
       </button>
-      <button type="button" class="gallery__thumb" data-gallery-thumb aria-label="Show screenshot 5">
-        <img src="https://yaycommerce.com/wp-content/uploads/2023/06/countdown-banner.jpg" alt="Countdown banner on the storefront during a flash sale">
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="https://yaycommerce.com/wp-content/uploads/2023/06/countdown-banner.jpg" alt="Countdown banner on the storefront during a flash sale" decoding="async">
       </button>
       </div>
     </div>
@@ -215,21 +215,24 @@
 
     <div class="product-intro">
       <p>YayPricing puts every kind of discount in one rule builder&nbsp;- BOGO deals, bulk and tiered pricing, cart discounts, scheduled flash sales and role-based prices&nbsp;- and applies them automatically at checkout.</p>
-      <p>Write rules the way you'd say them (“if the cart is over $80, take 15% off”), decide how they stack with coupons and sale prices, and let campaigns start and stop themselves.</p>
+      <p>Write rules the way you'd say them ("if the cart is over $80, take 15% off"), decide how they stack with coupons and sale prices, and let campaigns start and stop themselves.</p>
     </div>
   </div>
 
-  <aside class="buybox">
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox">
     <div class="buybox__head">
-      <img src="assets/img/plugins/yaypricing.png" alt="">
+      <img src="assets/img/plugins/yaypricing.png" alt="" width="40" height="40">
       <h1>YayPricing</h1>
       <span class="chip-card chip-card--best">Bestseller</span>
     </div>
     <p class="buybox__tagline">Dynamic pricing &amp; discounts for WooCommerce</p>
 
+    <!-- Three pieces, so a narrow box can put the installs on a line of their own. -->
     <div class="buybox__rating">
-      <span class="stars"><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-      <span><strong>4.9</strong> <a href="#tabs">(113 reviews)</a> · 30,000+ active installs</span>
+      <span class="stars" role="img" aria-label="Rated 4.9 out of 5"><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+      <span class="buybox__score"><strong>4.9</strong> <a href="#tabs" data-tab-link="reviews">(113 reviews)</a></span>
+      <span class="buybox__installs"><span class="buybox__sep" aria-hidden="true"> · </span>30,000+ active installs</span>
     </div>
 
     <div class="billing" role="group" aria-label="Billing period">
@@ -237,29 +240,31 @@
       <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
     </div>
 
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
     <div class="tiers" role="group" aria-label="License tier">
       <button type="button" class="tier is-active" aria-pressed="true">
-        <span class="tier__dot" aria-hidden="true"></span>
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
         <span class="tier__body">
           <span class="tier__sites">Single site</span>
-          <span class="tier__note">For one store</span>
+          <span class="tier__note">For one store<span class="tier__once">, or $299 once</span></span>
         </span>
         <span class="tier__price"><strong data-tier-price>$99</strong></span>
       </button>
       <button type="button" class="tier" aria-pressed="false">
-        <span class="tier__dot" aria-hidden="true"></span>
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
         <span class="tier__body">
           <span class="tier__sites">5 sites</span>
-          <span class="tier__note">Up to 5 stores</span>
+          <span class="tier__note">Up to 5 stores<span class="tier__once">, or $499 once</span></span>
         </span>
         <span class="tier__flag">Most popular</span>
-        <span class="tier__price"><span class="strike" data-tier-anchor>$495</span><strong data-tier-price>$199</strong></span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><strong data-tier-price>$199</strong></span>
       </button>
       <button type="button" class="tier" aria-pressed="false">
-        <span class="tier__dot" aria-hidden="true"></span>
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
         <span class="tier__body">
           <span class="tier__sites">Unlimited sites</span>
-          <span class="tier__note">For agencies</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $999 once</span></span>
         </span>
         <span class="tier__price"><strong data-tier-price>$499</strong></span>
       </button>
@@ -271,27 +276,29 @@
     </a>
 
     <div class="buybox__cta">
-      <a href="checkout.html" class="btn btn--primary"><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <a href="checkout.html" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
       <span class="buybox__save" data-save-badge hidden></span>
     </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
 
     <p class="buybox__demo"><a href="#" target="_blank" rel="noopener">View live demo ↗</a></p>
 
     <div class="buybox__guarantee">
       <span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
-      <span>30-day money-back guarantee&nbsp;- no questions asked</span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
     </div>
 
-    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa"><img src="assets/img/pay/mastercard.svg" alt="Mastercard"><img src="assets/img/pay/amex.svg" alt="Amex"><img src="assets/img/pay/discover.svg" alt="Discover"><img src="assets/img/pay/paypal.svg" alt="Paypal"></div>
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
       <div><dt>Version</dt><dd class="mono">3.2.1</dd></div>
       <div><dt>Last updated</dt><dd>July 9, 2026</dd></div>
-      <div><dt>Requires</dt><dd>WooCommerce 7.0+ · WP 6.2+</dd></div>
+      <div><dt>Requires</dt><dd><span class="keep-together">WooCommerce 7.0+</span> · <span class="keep-together">WP 6.2+</span></dd></div>
       <div><dt>Documentation</dt><dd><a href="docs.html">Read the docs</a></dd></div>
       <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
     </dl>
-  </aside>
+  </div>
 </section>
 
 <!-- ====================================================================
@@ -308,46 +315,46 @@
       <div class="feature__text">
         <h3>Dynamic pricing &amp; automated discounts</h3>
         <ul>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Create unlimited discounts with unique pricing rules.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Auto-apply gift items or discounted prices when conditions are met.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Run time-based offers during Black Friday with a countdown timer.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Create unlimited discounts with unique pricing rules.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Auto-apply gift items or discounted prices when conditions are met.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Run time-based offers during Black Friday with a countdown timer.</span></li>
         </ul>
       </div>
-      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/YayPricing-Dynamic-Pricing-Automated-Discounts.png" alt="Dynamic pricing &amp; automated discounts"></div>
+      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/YayPricing-Dynamic-Pricing-Automated-Discounts.png" alt="Dynamic pricing &amp; automated discounts" decoding="async"></div>
     </div>
     <div class="feature">
       <div class="feature__text">
         <h3>Personalized discounts</h3>
         <ul>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Trigger discounts based on WordPress user roles.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Offer related-product discounts based on items ordered in the past.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Show an offer only when the customer has placed more than 5 orders.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Trigger discounts based on WordPress user roles.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Offer related-product discounts based on items ordered in the past.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Show an offer only when the customer has placed more than 5 orders.</span></li>
         </ul>
       </div>
-      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/WooCommerce-Personalized-Discounts.png" alt="Personalized discounts"></div>
+      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/WooCommerce-Personalized-Discounts.png" alt="Personalized discounts" decoding="async"></div>
     </div>
     <div class="feature">
       <div class="feature__text">
         <h3>Effective upsell funnel</h3>
         <ul>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Display upsell notices suggesting the closest possible discount in real time.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Encourage existing customers to buy more and increase order value.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Reward repeat purchases to improve customer loyalty.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Display upsell notices suggesting the closest possible discount in real time.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Encourage existing customers to buy more and increase order value.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Reward repeat purchases to improve customer loyalty.</span></li>
         </ul>
       </div>
-      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/YayPricing-Upsell-Funnel.png" alt="Effective upsell funnel"></div>
+      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/YayPricing-Upsell-Funnel.png" alt="Effective upsell funnel" decoding="async"></div>
     </div>
     <div class="feature">
       <div class="feature__text">
         <h3>Smart coupons</h3>
         <ul>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Create advanced buy X get Y deals&nbsp;- auto-apply or coupon-based.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Display dynamic cart notices that guide customers to unlock rewards.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Choose whether a coupon combines with other coupons, pricing rules, or sale discounts.</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Send personalized smart coupons directly to customers via email.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Create advanced buy X get Y deals&nbsp;- auto-apply or coupon-based.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Display dynamic cart notices that guide customers to unlock rewards.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Choose whether a coupon combines with other coupons, pricing rules, or sale discounts.</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Send personalized smart coupons directly to customers via email.</span></li>
         </ul>
       </div>
-      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/WooCommerce-Smart-Coupons.png" alt="Smart coupons"></div>
+      <div class="feature__media"><img src="https://yaycommerce.com/wp-content/uploads/2023/10/WooCommerce-Smart-Coupons.png" alt="Smart coupons" decoding="async"></div>
     </div>
 </section>
 
@@ -356,35 +363,35 @@
   <p class="inbox__lede">Every license includes all features&nbsp;- no add-ons to buy later.</p>
   <div class="inbox__grid">
       <div>
-        <div class="inbox__head">Discount types</div>
+        <h3 class="inbox__head">Discount types</h3>
         <ul class="inbox__list">
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Percentage, fixed &amp; tiered discounts</strong>&nbsp;- on products, categories, or the whole cart</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>BOGO &amp; “buy X get Y”</strong>&nbsp;- including cheapest-item-free logic</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Quantity-break tables</strong>&nbsp;- shown right on the product page</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Percentage, fixed &amp; tiered discounts</strong><span class="inbox__gap">&nbsp;</span>- on products, categories, or the whole cart</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>BOGO &amp; “buy X get Y”</strong><span class="inbox__gap">&nbsp;</span>- including cheapest-item-free logic</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Quantity-break tables</strong><span class="inbox__gap">&nbsp;</span>- shown right on the product page</span></li>
         </ul>
       </div>
       <div>
-        <div class="inbox__head">Campaigns</div>
+        <h3 class="inbox__head">Campaigns</h3>
         <ul class="inbox__list">
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Scheduled flash sales</strong>&nbsp;- with automatic start and cleanup</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Countdown timers</strong>&nbsp;- on product pages and the cart</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>First-order &amp; win-back offers</strong>&nbsp;- based on purchase history</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Scheduled flash sales</strong><span class="inbox__gap">&nbsp;</span>- with automatic start and cleanup</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Countdown timers</strong><span class="inbox__gap">&nbsp;</span>- on product pages and the cart</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>First-order &amp; win-back offers</strong><span class="inbox__gap">&nbsp;</span>- based on purchase history</span></li>
         </ul>
       </div>
       <div>
-        <div class="inbox__head">Control &amp; targeting</div>
+        <h3 class="inbox__head">Control &amp; targeting</h3>
         <ul class="inbox__list">
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Role-based &amp; B2B pricing</strong>&nbsp;- by user role or customer group</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Coupon-stacking controls</strong>&nbsp;- combine, override, or exclude</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Exclusions &amp; priorities</strong>&nbsp;- decide exactly which rule wins</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Role-based &amp; B2B pricing</strong><span class="inbox__gap">&nbsp;</span>- by user role or customer group</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Coupon-stacking controls</strong><span class="inbox__gap">&nbsp;</span>- combine, override, or exclude</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Exclusions &amp; priorities</strong><span class="inbox__gap">&nbsp;</span>- decide exactly which rule wins</span></li>
         </ul>
       </div>
       <div>
-        <div class="inbox__head">Confidence &amp; insights</div>
+        <h3 class="inbox__head">Confidence &amp; insights</h3>
         <ul class="inbox__list">
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Live cart preview</strong>&nbsp;- test any rule before you publish</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Performance dashboard</strong>&nbsp;- revenue and orders per rule</span></li>
-          <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Currency, tax, WPML &amp; HPOS aware</strong>&nbsp;- works with your whole stack</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Live cart preview</strong><span class="inbox__gap">&nbsp;</span>- test any rule before you publish</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Performance dashboard</strong><span class="inbox__gap">&nbsp;</span>- revenue and orders per rule</span></li>
+          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span><strong>Currency, tax, WPML &amp; HPOS aware</strong><span class="inbox__gap">&nbsp;</span>- works with your whole stack</span></li>
         </ul>
       </div>
   </div>
@@ -402,7 +409,7 @@
     <h2>“We stopped guessing at discounts. AOV went up 23% in two months.”</h2>
     <p class="casestudy__lede">Maison Linen replaced site-wide sales with tiered quantity breaks and a $120 free-shipping goal built in YayPricing. Margins went up, discounting went down.</p>
     <div class="casestudy__who">
-      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
       <div>
         <strong>Claire Fontaine</strong>
         <span>Founder, Maison Linen&nbsp;- Lyon, France</span>
@@ -422,33 +429,37 @@
      Reviews · Changelog · FAQ
      ================================================================= -->
 <section id="tabs" class="product-tabs wrap--edge">
-  <div class="tablist" role="tablist">
-    <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="reviews">Reviews (113)</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="changelog">Changelog</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="faq">FAQ</button>
+  <!-- Each panel carries a heading that only shows where script does not
+       run: there the tabs are left out and the three panels follow one
+       another. -->
+  <div class="tablist" role="tablist" aria-label="About YayPricing">
+    <button type="button" class="tab is-active" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="true" data-tab="reviews">Reviews (113)</button>
+    <button type="button" class="tab" role="tab" id="tab-changelog" aria-controls="panel-changelog" aria-selected="false" tabindex="-1" data-tab="changelog">Changelog</button>
+    <button type="button" class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1" data-tab="faq">FAQ</button>
   </div>
 
-  <div class="tabpanel" role="tabpanel" data-tabpanel="reviews">
+  <div class="tabpanel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" data-tabpanel="reviews">
+    <h2 class="tabpanel__title visually-hidden">Reviews</h2>
     <div class="reviews">
       <div class="reviews__summary">
         <div class="reviews__score">4.9</div>
-        <span class="stars"><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+        <span class="stars" aria-hidden="true"><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
         <div class="reviews__count">113 verified reviews</div>
         <ul class="histogram">
-            <li><span class="histogram__label">5★</span><span class="histogram__track"><span class="histogram__fill" style="width:92%"></span></span><span class="histogram__pct">92%</span></li>
-            <li><span class="histogram__label">4★</span><span class="histogram__track"><span class="histogram__fill" style="width:6%"></span></span><span class="histogram__pct">6%</span></li>
-            <li><span class="histogram__label">3★</span><span class="histogram__track"><span class="histogram__fill" style="width:1%"></span></span><span class="histogram__pct">1%</span></li>
-            <li><span class="histogram__label">2★</span><span class="histogram__track"><span class="histogram__fill" style="width:0.5%"></span></span><span class="histogram__pct">&lt;1%</span></li>
-            <li><span class="histogram__label">1★</span><span class="histogram__track"><span class="histogram__fill" style="width:0.5%"></span></span><span class="histogram__pct">&lt;1%</span></li>
+            <li><span class="histogram__label">5★</span><span class="histogram__track" aria-hidden="true"><span class="histogram__fill" style="width:92%"></span></span><span class="histogram__pct">92%</span></li>
+            <li><span class="histogram__label">4★</span><span class="histogram__track" aria-hidden="true"><span class="histogram__fill" style="width:6%"></span></span><span class="histogram__pct">6%</span></li>
+            <li><span class="histogram__label">3★</span><span class="histogram__track" aria-hidden="true"><span class="histogram__fill" style="width:1%"></span></span><span class="histogram__pct">1%</span></li>
+            <li><span class="histogram__label">2★</span><span class="histogram__track" aria-hidden="true"><span class="histogram__fill" style="width:0.5%"></span></span><span class="histogram__pct">&lt;1%</span></li>
+            <li><span class="histogram__label">1★</span><span class="histogram__track" aria-hidden="true"><span class="histogram__fill" style="width:0.5%"></span></span><span class="histogram__pct">&lt;1%</span></li>
         </ul>
-        <button type="button" class="btn reviews__write" data-review-open>Write a review</button>
+        <button type="button" class="btn reviews__write" aria-haspopup="dialog" data-review-open>Write a review</button>
       </div>
 
       <div class="reviews__list">
           <article class="review">
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Great design, simple to set up</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Great design, simple to set up</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">I love YayPricing! Great design, simple to set up, and quick and nice support! Would recommend this plugin for small and medium businesses.</p>
@@ -456,8 +467,8 @@
           </article>
           <article class="review">
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Easy to get, even for non-developers</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Easy to get, even for non-developers</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">I was far from a developer but this one is just easy to get. Totally recommended!</p>
@@ -465,8 +476,8 @@
           </article>
           <article class="review">
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Clean design, simple tabs</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Clean design, simple tabs</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">Very easy to understand! I really like its clean design and simple tabs in a single user interface.</p>
@@ -474,8 +485,8 @@
           </article>
           <article class="review">
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">2x better than I expected</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">2x better than I expected</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">This plugin has helped me a lot! It is 2x better than I expected to create bundles of my products. And after the help from Trace from the customer support team, I was able to get it up and running quickly.</p>
@@ -483,72 +494,73 @@
           </article>
           <article class="review">
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Wonderful plugin and awesome support</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Wonderful plugin and awesome support</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">Can recommend for all those who are in need of a quick cross &amp; upsell plan!</p>
             <div class="review__meta">Nirmaan&nbsp;- Instructor · March 2026</div>
           </article>
-          <article class="review">
+          <article class="review" hidden>
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Cart discounts finally work the way I want</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Cart discounts finally work the way I want</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">Tiered cart discounts with exclusions for sale items&nbsp;- set up in ten minutes. Support answered a question about stacking within the hour.</p>
             <div class="review__meta">Daniel&nbsp;- Store owner · Apr 2026</div>
           </article>
-          <article class="review">
+          <article class="review" hidden>
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Replaced three plugins</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Replaced three plugins</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">BOGO, bulk pricing and scheduled promos used to need three separate plugins. Now one. Fewer conflicts, faster checkout.</p>
             <div class="review__meta">Priya&nbsp;- Agency lead · Mar 2026</div>
           </article>
-          <article class="review">
+          <article class="review" hidden>
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Solid, well-maintained</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Solid, well-maintained</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">Updates land regularly and nothing has broken across two WooCommerce major versions. That&#x27;s rare.</p>
             <div class="review__meta">Marco&nbsp;- Developer · Feb 2026</div>
           </article>
-          <article class="review">
+          <article class="review" hidden>
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Clear reporting</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Clear reporting</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">The performance dashboard shows exactly which rule drove revenue. Helped us kill two campaigns that weren&#x27;t working.</p>
             <div class="review__meta">Sofia&nbsp;- Marketing · Jan 2026</div>
           </article>
-          <article class="review">
+          <article class="review" hidden>
             <div class="review__head">
-              <span class="stars"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
-              <span class="review__title">Good, one small wish</span>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+              <h3 class="review__title">Good, one small wish</h3>
               <span class="badge badge--success push">Verified buyer</span>
             </div>
             <p class="review__body">Everything works. Would love per-variation exclusions in the rule builder&nbsp;- told support and it&#x27;s on the roadmap.</p>
             <div class="review__meta">Tom&nbsp;- Merchant · Dec 2025</div>
           </article>
         <div class="pager">
-          <span class="pager__count">Showing <span data-review-range>1–5 of 113</span> reviews</span>
-          <div class="pager__nav">
-            <button type="button" data-review-prev>‹ Prev</button>
-            <button type="button" class="pager__page is-active" data-review-page="1">1</button>
-            <button type="button" class="pager__page" data-review-page="2">2</button>
-            <button type="button" data-review-next>Next ›</button>
-          </div>
+          <span class="pager__count" role="status">Showing <span data-review-range>1–5</span> of 113 reviews</span>
+          <nav class="pager__nav" aria-label="Review pages">
+            <button type="button" aria-label="Previous page" data-review-prev disabled>‹ Prev</button>
+            <button type="button" class="pager__page is-active" aria-label="Page 1" aria-current="page" data-review-page="1">1</button>
+            <button type="button" class="pager__page" aria-label="Page 2" data-review-page="2">2</button>
+            <button type="button" aria-label="Next page" data-review-next>Next ›</button>
+          </nav>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="tabpanel" role="tabpanel" data-tabpanel="changelog" hidden>
+  <div class="tabpanel" role="tabpanel" id="panel-changelog" aria-labelledby="tab-changelog" data-tabpanel="changelog" hidden>
+    <h2 class="tabpanel__title visually-hidden">Changelog</h2>
     <div class="changelog">
         <div>
           <div class="changelog__ver"><strong>3.2.1</strong><span>July 9, 2026</span></div>
@@ -573,11 +585,12 @@
             <li><span class="tag tag--improved">Improved</span><span>WPML string registration for rule labels.</span></li>
           </ul>
         </div>
-      <a href="#" style="font-size:14px; font-weight:500;">Full changelog →</a>
+      <a href="#" class="changelog__more">Full changelog →</a>
     </div>
   </div>
 
-  <div class="tabpanel" role="tabpanel" data-tabpanel="faq" hidden>
+  <div class="tabpanel" role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" data-tabpanel="faq" hidden>
+    <h2 class="tabpanel__title visually-hidden">FAQ</h2>
     <div class="faq">
         <div class="faq__item is-open">
           <button type="button" class="faq__q" aria-expanded="true">
@@ -631,46 +644,47 @@
 <section class="related wrap--edge">
   <div class="related__head">
     <h2>Pairs well with YayPricing</h2>
-    <a href="shop.html" style="font-size:14px; font-weight:500;">View all plugins →</a>
+    <a href="shop.html" class="related__all">View all plugins →</a>
   </div>
-  <div class="related__grid">
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
       <a href="#" class="plugin-card">
-        <span class="ptile ptile--44 plugin-yayboost"></span>
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayboost"></span></div>
         <div class="plugin-card__name">YayBoost</div>
         <p class="plugin-card__tag">10+ sales boosters: order bumps, cart goals &amp; trust badges.</p>
         <div class="plugin-card__meta">
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-          <strong>5.0</strong><span style="color:var(--ink-3)">(146)</span>
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(146)</span><span class="visually-hidden">Rated 5.0 out of 5 from 146 reviews.</span>
           <span class="plugin-card__price">From $49<span>/yr</span></span>
         </div>
       </a>
       <a href="#" class="plugin-card">
-        <span class="ptile ptile--44 plugin-yaycurrency"></span>
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaycurrency"></span></div>
         <div class="plugin-card__name">YayCurrency</div>
         <p class="plugin-card__tag">Multi-currency switcher&nbsp;- show local prices, win global buyers.</p>
         <div class="plugin-card__meta">
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-          <strong>4.8</strong><span style="color:var(--ink-3)">(976)</span>
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(976)</span><span class="visually-hidden">Rated 4.8 out of 5 from 976 reviews.</span>
           <span class="plugin-card__price">From $49<span>/yr</span></span>
         </div>
       </a>
       <a href="#" class="plugin-card">
-        <span class="ptile ptile--44 plugin-yaymail"></span>
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
         <div class="plugin-card__name">YayMail</div>
         <p class="plugin-card__tag">Design pro WooCommerce emails&nbsp;- premade patterns &amp; 80+ integrations.</p>
         <div class="plugin-card__meta">
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-          <strong>4.8</strong><span style="color:var(--ink-3)">(1,842)</span>
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(1,842)</span><span class="visually-hidden">Rated 4.8 out of 5 from 1,842 reviews.</span>
           <span class="plugin-card__price">From $59<span>/yr</span></span>
         </div>
       </a>
       <a href="#" class="plugin-card">
-        <span class="ptile ptile--44 plugin-yayswatches"></span>
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayswatches"></span></div>
         <div class="plugin-card__name">YaySwatches</div>
         <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
         <div class="plugin-card__meta">
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-          <strong>5.0</strong><span style="color:var(--ink-3)">(734)</span>
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(734)</span><span class="visually-hidden">Rated 5.0 out of 5 from 734 reviews.</span>
           <span class="plugin-card__price">From $39<span>/yr</span></span>
         </div>
       </a>
@@ -692,29 +706,36 @@
   </div>
   <p class="cta-band__trust">
     <span><svg width="13" height="13" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>4.9/5 from 113 reviews</span>
-    <span>·</span><span>Instant download</span><span>·</span><span>30-day money-back guarantee</span>
+    <span class="cta-band__sep" aria-hidden="true">·</span>
+    <span>Instant download</span>
+    <span class="cta-band__sep cta-band__refund" aria-hidden="true">·</span>
+    <span class="cta-band__refund">30-day money-back guarantee</span>
   </p>
 </section>
 
 <!-- ====================================================================
      Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
      ================================================================= -->
-<div class="sticky-buy" hidden>
+<div class="sticky-buy" role="region" aria-label="Purchase YayPricing" hidden>
   <div class="sticky-buy__inner wrap--edge">
-    <img src="assets/img/plugins/yaypricing.png" alt="">
-    <div>
+    <img src="assets/img/plugins/yaypricing.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
       <div class="sticky-buy__name">YayPricing</div>
       <div class="sticky-buy__note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
     </div>
 
-    <div class="sticky-buy__tiers">
-        <button type="button" class="sticky-buy__tier is-active">
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
           <span>Single site</span><em data-tier-price>$99</em>
         </button>
-        <button type="button" class="sticky-buy__tier">
-          <span>5 sites</span><span class="strike" data-tier-anchor style="font-size:12px">$495</span><em data-tier-price>$199</em>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><em data-tier-price>$199</em>
         </button>
-        <button type="button" class="sticky-buy__tier">
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
           <span>Unlimited sites</span><em data-tier-price>$499</em>
         </button>
     </div>
@@ -724,55 +745,58 @@
       <span data-bar-price>$99/yr</span>
     </div>
 
-    <a href="checkout.html" class="btn btn--primary">Purchase</a>
+    <a href="checkout.html" class="btn btn--primary" data-buy><span>Purchase</span></a>
   </div>
 </div>
 
 <!-- ====================================================================
-     Review modal
+     Review dialog
+
+     A native dialog: the browser keeps focus inside it, makes the page
+     behind it inert, closes it on Escape and hands focus back.
      ================================================================= -->
-<div class="modal" data-review-modal hidden>
-  <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Review YayPricing">
-    <div class="modal__head">
-      <div class="modal__title"><img src="assets/img/plugins/yaypricing.png" alt="">Review YayPricing</div>
-      <button type="button" class="modal__close" aria-label="Close" data-review-close><svg width="20" height="20" viewBox="1.35 1.35 21.3 21.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg></button>
-    </div>
+<dialog class="modal" aria-labelledby="rv-heading" data-review-modal>
+  <div class="modal__head">
+    <h2 class="modal__title" id="rv-heading"><img src="assets/img/plugins/yaypricing.png" alt="" width="28" height="28">Review YayPricing</h2>
+    <button type="button" class="modal__close" aria-label="Close" data-review-close><svg width="20" height="20" viewBox="1.35 1.35 21.3 21.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg></button>
+  </div>
 
-    <div class="modal__body">
-      <div data-review-form>
-        <div class="field-label">Your rating</div>
-        <div class="rating-picker">
-          <button type="button" class="is-on" aria-label="1 star"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></button>
-          <button type="button" class="is-on" aria-label="2 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></button>
-          <button type="button" class="is-on" aria-label="3 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></button>
-          <button type="button" class="is-on" aria-label="4 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></button>
-          <button type="button" class="is-on" aria-label="5 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></button>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="rv-title">Title</label>
-          <input class="input" id="rv-title" placeholder="Sum it up in a line" style="height:40px; font-size:14px;">
-        </div>
-        <div class="field">
-          <label class="field-label" for="rv-body">Review</label>
-          <textarea class="textarea" id="rv-body" rows="7" placeholder="What did YayPricing help you do?" style="font-size:14px; min-height:160px; line-height:1.55;"></textarea>
-        </div>
-
-        <div class="modal__foot">
-          <span class="modal__byline">Posting as <strong>Trung Nguyen</strong> · verified customer</span>
-          <button type="button" class="btn btn--primary" style="height:40px; padding:0 20px; font-size:14px; font-weight:600;" data-review-submit>Submit review</button>
-        </div>
+  <div class="modal__body">
+    <form data-review-form novalidate>
+      <div class="rating-picker__label" id="rv-rating-label">Your rating</div>
+      <!-- Radio buttons under the stars: the arrow keys change the rating and
+           a screen reader says which one is chosen. -->
+      <div class="rating-picker" role="radiogroup" aria-labelledby="rv-rating-label">
+        <label class="is-on"><input type="radio" name="rating" value="1" aria-label="1 star"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></label>
+        <label class="is-on"><input type="radio" name="rating" value="2" aria-label="2 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></label>
+        <label class="is-on"><input type="radio" name="rating" value="3" aria-label="3 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></label>
+        <label class="is-on"><input type="radio" name="rating" value="4" aria-label="4 stars"><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></label>
+        <label class="is-on"><input type="radio" name="rating" value="5" aria-label="5 stars" checked><svg width="30" height="30" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></label>
       </div>
 
-      <div class="modal__done" data-review-done hidden>
-        <div class="modal__done-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></div>
-        <h3>Thanks&nbsp;- your review is in.</h3>
-        <p>It appears here once a moderator approves it, usually within a day.</p>
-        <button type="button" class="btn btn--primary" style="height:40px; padding:0 22px; font-size:14px; font-weight:600;" data-review-close>Done</button>
+      <div class="field">
+        <label class="field-label" for="rv-title">Title</label>
+        <input class="input" id="rv-title" name="title" type="text" placeholder="Sum it up in a line" autocomplete="off" enterkeyhint="next">
       </div>
+      <div class="field">
+        <label class="field-label" for="rv-body">Review</label>
+        <textarea class="textarea" id="rv-body" name="review" rows="7" placeholder="What did YayPricing help you do?"></textarea>
+      </div>
+
+      <div class="modal__foot">
+        <span class="modal__byline">Posting as <strong>Trung Nguyen</strong> · verified customer</span>
+        <button type="submit" class="btn btn--primary" data-review-submit>Submit review</button>
+      </div>
+    </form>
+
+    <div class="modal__done" data-review-done hidden>
+      <div class="modal__done-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></div>
+      <h3 tabindex="-1" data-review-thanks>Thanks&nbsp;- your review is in.</h3>
+      <p>It appears here once a moderator approves it, usually within a day.</p>
+      <button type="button" class="btn btn--primary" data-review-close>Done</button>
     </div>
   </div>
-</div>
+</dialog>
 </main>
 <!-- ====================================================================
      Footer
@@ -857,6 +881,6 @@
 </footer>
 
 <script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
-<script src="assets/js/product.js"></script>
+<script src="assets/js/product.js" onerror="document.documentElement.className='no-js'"></script>
 </body>
 </html>

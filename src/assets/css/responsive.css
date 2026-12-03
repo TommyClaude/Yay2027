@@ -1063,18 +1063,18 @@
     gap: 12px 16px;
   }
 
-  /* Closing band: its heading steps down with the others, and the proof
-     line breaks between items, never inside one. */
-  .is-home .cta-band { padding-block: 72px 64px; }
-  .is-home .cta-band h2 { font-size: 30px; }
-  .is-home .cta-band__trust svg { flex-shrink: 0; }
+  /* Closing band, on every page that has one: its heading steps down with
+     the others, and the proof line breaks between items, never inside one. */
+  .cta-band { padding-block: 72px 64px; }
+  .cta-band h2 { font-size: 30px; }
+  .cta-band__trust svg { flex-shrink: 0; }
 
-  .is-home .cta-band p.cta-band__trust {
+  .cta-band p.cta-band__trust {
     flex-wrap: wrap;
     gap: 6px 16px;
   }
 
-  .is-home .cta-band__trust > span { white-space: nowrap; }
+  .cta-band__trust > span { white-space: nowrap; }
 
   /* The short wording of the second fact until the long one fits the row. */
   @media (max-width: 760px) {
@@ -1496,17 +1496,18 @@
     }
   }
 
-  /* Closing band: the arc of icons fits between the gutters, and the proof
-     line keeps the two facts the paragraph above does not already give (it
-     has just promised the refund). */
-  .is-home .cta-band { padding-block: 56px 48px; }
+  /* Closing band (the band's own rules apply on every page that has one;
+     the arc of icons is Home's): the arc fits between the gutters, and the
+     proof line keeps the two facts the paragraph above does not already
+     give (it has just promised the refund). */
+  .cta-band { padding-block: 56px 48px; }
 
-  .is-home .cta-band h2 {
+  .cta-band h2 {
     font-size: 26px;
     text-wrap: balance;
   }
 
-  .is-home .cta-band p { margin-bottom: 26px; font-size: 15px; }
+  .cta-band p { margin-bottom: 26px; font-size: 15px; }
 
   .is-home .cta-band__icons {
     gap: 10px;
@@ -1526,13 +1527,13 @@
 
   /* The proof line keeps the size it was drawn at; the rule above is for
      the paragraph. */
-  .is-home .cta-band p.cta-band__trust {
+  .cta-band p.cta-band__trust {
     gap: 6px 10px;
     margin-bottom: 0;
     font-size: 13px;
   }
 
-  .is-home .cta-band__trust > .cta-band__refund { display: none; }
+  .cta-band__trust > .cta-band__refund { display: none; }
 
   /* Four rows in a list need less air between them than four tiles, and
      pad like every other card on a phone. */
@@ -1568,12 +1569,12 @@
 @media (max-width: 359px) {
   /* Closing band: the two facts get a line each, so nothing needs
      separating. */
-  .is-home .cta-band p.cta-band__trust {
+  .cta-band p.cta-band__trust {
     flex-direction: column;
     gap: 4px;
   }
 
-  .is-home .cta-band__trust > .cta-band__sep { display: none; }
+  .cta-band__trust > .cta-band__sep { display: none; }
 }
 
 @media (max-width: 351px) {

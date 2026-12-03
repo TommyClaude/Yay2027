@@ -829,24 +829,15 @@
 }
 
 /* =========================================================================
-   Shared: candidates for responsive.css
+   The closing band
 
-   The closing band below the design width. Home has these same rules, but
-   written for Home alone (.is-home); they belong to the band on every page.
+   The band adapts in responsive.css, for every page. What is this page's
+   own: its heading carries a size of its own, a plugin logo sits above it,
+   and its button label is the longest on the site.
    ====================================================================== */
 
 @media (max-width: 860px) {
-  .cta-band { padding-block: 72px 64px; }
   .cta-band h2.is-product { font-size: 30px; }
-  .cta-band__trust svg { flex-shrink: 0; }
-
-  /* The proof line breaks between items, never inside one. */
-  .cta-band p.cta-band__trust {
-    flex-wrap: wrap;
-    gap: 6px 16px;
-  }
-
-  .cta-band__trust > span { white-space: nowrap; }
 }
 
 @media (max-width: 620px) {
@@ -863,21 +854,6 @@
     font-size: 26px;
     text-wrap: balance;
   }
-
-  .cta-band p {
-    margin-bottom: 26px;
-    font-size: 15px;
-  }
-
-  /* The proof line keeps the two facts the paragraph above does not already
-     give (it has just promised the refund), at the size it was drawn. */
-  .cta-band p.cta-band__trust {
-    gap: 6px 10px;
-    margin-bottom: 0;
-    font-size: 13px;
-  }
-
-  .cta-band__trust > .cta-band__refund { display: none; }
 }
 
 @media (max-width: 380px) {
@@ -885,14 +861,4 @@
      button; the buttons give up some of their side padding. */
   .cta-band__actions .cta-solid,
   .cta-band__actions .cta-ghost { padding-inline: 14px; }
-}
-
-@media (max-width: 359px) {
-  /* The two facts get a line each, so nothing needs separating. */
-  .cta-band p.cta-band__trust {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .cta-band__trust > .cta-band__sep { display: none; }
 }

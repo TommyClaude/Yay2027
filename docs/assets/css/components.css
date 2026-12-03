@@ -650,8 +650,11 @@ a.panel:hover {
   margin: 0 auto;
 }
 
-.faq__item { border-bottom: 1px solid var(--line); }
+/* The elevated style fades the rule between two questions. */
+.faq__item { border-bottom: 1px solid var(--surface-2); }
 
+/* A question is a button, and the design leaves a button its own leading:
+   a row is 56px. */
 .faq__q {
   display: flex;
   align-items: center;
@@ -661,6 +664,7 @@ a.panel:hover {
   background: none;
   border: none;
   font-family: inherit;
+  line-height: normal;
   text-align: left;
   cursor: pointer;
 }

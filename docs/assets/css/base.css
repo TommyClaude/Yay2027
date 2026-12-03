@@ -158,7 +158,7 @@ svg { display: block; }
    The content itself is not something to draw a ring around. */
 main:focus { outline: none; }
 
-h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 
 ul, ol { margin: 0; padding: 0; list-style: none; }
 

@@ -1,13 +1,20 @@
 /* ===========================================================================
    YayCommerce - Product page behaviour
 
-   Gallery, billing/tier selection (which drives both the buy box and the
-   sticky bar), tabs, review pagination and the review modal. The FAQ
-   accordion is shared, so it lives in site.js.
+   Billing and tier selection (which drives both the buy box and the sticky
+   bar), the gallery, the tabs, review pagination, the review dialog and the
+   sticky purchase bar. The FAQ accordion is shared, so it lives in site.js.
+
+   The page is complete before this file runs: the first tab is open, the
+   first five reviews show, the dialog and the bar are closed. Where script
+   does not run at all, product.css lays everything out in the open instead.
    ======================================================================== */
 
 (function () {
   "use strict";
+
+  var root = document.documentElement;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* -----------------------------------------------------------------------
      Pricing
@@ -17,40 +24,41 @@
      -------------------------------------------------------------------- */
 
   var PRICING = {
-    annual: { prices: ["$99", "$199", "$499"], anchor: "$495", save: "Save $296", suffix: "/yr" },
-    lifetime: { prices: ["$299", "$499", "$999"], anchor: "$1,495", save: "Save $996", suffix: " once" },
+    annual: { prices: ["$99", "$199", "$499"], anchor: "$495", save: "Save $296", suffix: "/yr", said: " a year" },
+    lifetime: { prices: ["$299", "$499", "$999"], anchor: "$1,495", save: "Save $996", suffix: " once", said: " once" }
   };
+
+  var TIERS = ["Single site", "5 sites", "Unlimited sites"];
 
   var state = { billing: "annual", tier: 0 };
 
   var billingButtons = document.querySelectorAll("[data-billing]");
-  var tiers = document.querySelectorAll(".tier");
-  var stickyTiers = document.querySelectorAll(".sticky-buy__tier");
+  var tierGroups = [document.querySelectorAll(".tier"), document.querySelectorAll(".sticky-buy__tier")];
+  var priceStatus = document.querySelector("[data-price-status]");
 
-  function renderPricing() {
+  /* `spoken` is set when a visitor made the change: a screen reader then
+     hears what the choice costs, which otherwise changes without a word in
+     a button somewhere else on the page. */
+  function renderPricing(spoken) {
     var plan = PRICING[state.billing];
 
     billingButtons.forEach(function (button) {
-      button.classList.toggle("is-active", button.dataset.billing === state.billing);
-      button.setAttribute("aria-pressed", String(button.dataset.billing === state.billing));
+      var on = button.dataset.billing === state.billing;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", String(on));
     });
 
-    tiers.forEach(function (tier, index) {
-      tier.classList.toggle("is-active", index === state.tier);
-      tier.setAttribute("aria-pressed", String(index === state.tier));
+    tierGroups.forEach(function (group) {
+      group.forEach(function (tier, index) {
+        var on = index === state.tier;
+        tier.classList.toggle("is-active", on);
+        tier.setAttribute("aria-pressed", String(on));
 
-      var price = tier.querySelector("[data-tier-price]");
-      var anchor = tier.querySelector("[data-tier-anchor]");
-      if (price) price.textContent = plan.prices[index];
-      if (anchor) anchor.textContent = plan.anchor;
-    });
-
-    stickyTiers.forEach(function (tier, index) {
-      tier.classList.toggle("is-active", index === state.tier);
-      var price = tier.querySelector("[data-tier-price]");
-      var anchor = tier.querySelector("[data-tier-anchor]");
-      if (price) price.textContent = plan.prices[index];
-      if (anchor) anchor.textContent = plan.anchor;
+        var price = tier.querySelector("[data-tier-price]");
+        var anchor = tier.querySelector("[data-tier-anchor]");
+        if (price) price.textContent = plan.prices[index];
+        if (anchor) anchor.textContent = plan.anchor;
+      });
     });
 
     // Savings badge only exists on the middle tier.
@@ -61,38 +69,73 @@
     });
 
     document.querySelectorAll("[data-cta-label]").forEach(function (el) {
-      el.textContent = "Purchase\u00a0- " + plan.prices[state.tier];
+      el.textContent = "Purchase - " + plan.prices[state.tier];
     });
 
     document.querySelectorAll("[data-bar-price]").forEach(function (el) {
       el.textContent = plan.prices[state.tier] + plan.suffix;
     });
 
-    var renew = document.querySelector("[data-renew-note]");
-    if (renew) {
-      renew.textContent = state.billing === "annual"
-        ? "Renews at the same price. Cancel anytime."
-        : "Pay once\u00a0- updates & support forever.";
+    document.querySelectorAll("[data-bar-choice]").forEach(function (el) {
+      el.textContent = TIERS[state.tier];
+    });
+
+    if (spoken && priceStatus) {
+      priceStatus.textContent = TIERS[state.tier] + ", " + state.billing + ": " +
+        plan.prices[state.tier] + plan.said + "." + (saving ? " " + saving + "." : "");
     }
   }
 
   billingButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       state.billing = button.dataset.billing;
-      renderPricing();
+      renderPricing(true);
     });
   });
 
-  [tiers, stickyTiers].forEach(function (group) {
+  tierGroups.forEach(function (group) {
     group.forEach(function (tier, index) {
       tier.addEventListener("click", function () {
         state.tier = index;
-        renderPricing();
+        renderPricing(true);
       });
     });
   });
 
-  renderPricing();
+  renderPricing(false);
+
+  /* -----------------------------------------------------------------------
+     Purchase buttons
+
+     The label gives way to a turning ring until checkout arrives, so a slow
+     connection does not look like a button that did nothing. A click that
+     opens another tab leaves this page as it is.
+     -------------------------------------------------------------------- */
+
+  var buyLinks = document.querySelectorAll("[data-buy]");
+  var busyTimer = 0;
+
+  function settleBuyLinks() {
+    clearTimeout(busyTimer);
+    buyLinks.forEach(function (link) {
+      link.classList.remove("is-busy");
+      link.removeAttribute("aria-busy");
+    });
+  }
+
+  buyLinks.forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      link.classList.add("is-busy");
+      link.setAttribute("aria-busy", "true");
+      /* If the page never leaves (the visitor stopped it), the button comes back. */
+      clearTimeout(busyTimer);
+      busyTimer = setTimeout(settleBuyLinks, 8000);
+    });
+  });
+
+  /* Back from checkout the page is shown as it was left, ring and all. */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) settleBuyLinks(); });
 
   /* -----------------------------------------------------------------------
      Gallery - feature graphic first, real screenshots behind it
@@ -109,32 +152,102 @@
         main.src = img.src;
         main.alt = img.alt;
       }
-      if (caption) caption.textContent = img.alt;
-      thumbs.forEach(function (other) { other.classList.toggle("is-active", other === thumb); });
+      /* In the caption the hyphen stays with the word before it, as
+         everywhere in running copy. */
+      if (caption) caption.textContent = img.alt.replace(/ - /g, " - ");
+
+      thumbs.forEach(function (other) {
+        var on = other === thumb;
+        other.classList.toggle("is-active", on);
+        if (on) other.setAttribute("aria-current", "true");
+        else other.removeAttribute("aria-current");
+      });
     });
   });
 
   /* -----------------------------------------------------------------------
      Tabs
+
+     One tab is in the Tab order; the arrow keys, Home and End move between
+     them and open the one they land on. The address names the open tab
+     (#changelog, #faq), so a link or a reload arrives on it.
      -------------------------------------------------------------------- */
 
-  var tabButtons = document.querySelectorAll("[data-tab]");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[role='tab'][data-tab]"));
+  var panels = document.querySelectorAll("[data-tabpanel]");
+  var tabSection = document.getElementById("tabs");
 
-  tabButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      var target = button.dataset.tab;
+  function selectTab(name, focus) {
+    var found = false;
 
-      tabButtons.forEach(function (other) {
-        var on = other === button;
-        other.classList.toggle("is-active", on);
-        other.setAttribute("aria-selected", String(on));
-      });
+    tabs.forEach(function (tab) {
+      var on = tab.dataset.tab === name;
+      found = found || on;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+      if (on) tab.removeAttribute("tabindex");
+      else tab.setAttribute("tabindex", "-1");
+      if (on && focus) tab.focus();
+    });
 
-      document.querySelectorAll("[data-tabpanel]").forEach(function (panel) {
-        panel.hidden = panel.dataset.tabpanel !== target;
-      });
+    if (!found) return false;
+    panels.forEach(function (panel) { panel.hidden = panel.dataset.tabpanel !== name; });
+    return true;
+  }
+
+  /* Without adding a step to the history: Back should leave the page, not
+     walk through the tabs that were looked at. */
+  function rememberTab(name) {
+    try { history.replaceState(null, "", "#" + name); } catch (error) { /* an address that cannot be rewritten is not worth failing for */ }
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      selectTab(tab.dataset.tab, false);
+      rememberTab(tab.dataset.tab);
+    });
+
+    tab.addEventListener("keydown", function (e) {
+      var to = -1;
+      if (e.key === "ArrowRight") to = (index + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") to = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = tabs.length - 1;
+      if (to < 0) return;
+      e.preventDefault();
+      selectTab(tabs[to].dataset.tab, true);
+      rememberTab(tabs[to].dataset.tab);
     });
   });
+
+  /* A link to the reviews ("113 reviews" in the buy box) opens their tab on
+     the way down. */
+  document.querySelectorAll("[data-tab-link]").forEach(function (link) {
+    link.addEventListener("click", function () { selectTab(link.dataset.tabLink, false); });
+  });
+
+  function tabFromAddress(scroll) {
+    var name = window.location.hash.slice(1);
+    if (!name || !tabSection || !selectTab(name, false)) return;
+    if (scroll) tabSection.scrollIntoView();
+  }
+
+  if (tabs.length) {
+    tabFromAddress(true);
+    window.addEventListener("hashchange", function () { tabFromAddress(true); });
+
+    /* Screenshots above the tabs arrive after this has run and push them
+       down. Once everything is in, go there again, unless the visitor has
+       already moved on. */
+    if (document.readyState !== "complete" && window.location.hash) {
+      var moved = false;
+      var noteMove = function () { moved = true; };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) {
+        window.addEventListener(type, noteMove, { passive: true, once: true });
+      });
+      window.addEventListener("load", function () { if (!moved) tabFromAddress(true); });
+    }
+  }
 
   /* -----------------------------------------------------------------------
      Review pagination
@@ -144,10 +257,10 @@
      -------------------------------------------------------------------- */
 
   var PER_PAGE = 5;
-  var TOTAL_REVIEWS = 113;
+  var reviewList = document.querySelector(".reviews__list");
   var reviewItems = Array.prototype.slice.call(document.querySelectorAll(".review"));
 
-  if (reviewItems.length) {
+  if (reviewList && reviewItems.length) {
     var pageButtons = document.querySelectorAll("[data-review-page]");
     var prev = document.querySelector("[data-review-prev]");
     var next = document.querySelector("[data-review-next]");
@@ -155,7 +268,13 @@
     var lastPage = Math.ceil(reviewItems.length / PER_PAGE);
     var page = 1;
 
-    var showPage = function (n) {
+    /* `turned` is set when a visitor asked for the page. The new reviews
+       start at the top of the list, which on a phone is two screens above
+       the button that was pressed: the list is brought back into view, and
+       focus goes to it, so that a keyboard or a screen reader carries on
+       from the first new review (and is not left on a button that has just
+       been disabled). */
+    var showPage = function (n, turned) {
       page = Math.min(Math.max(1, n), lastPage);
 
       reviewItems.forEach(function (item, index) {
@@ -163,75 +282,183 @@
       });
 
       pageButtons.forEach(function (button) {
-        button.classList.toggle("is-active", Number(button.dataset.reviewPage) === page);
+        var on = Number(button.dataset.reviewPage) === page;
+        button.classList.toggle("is-active", on);
+        if (on) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
       });
 
       if (prev) prev.disabled = page === 1;
       if (next) next.disabled = page === lastPage;
 
       if (range) {
-        range.textContent = ((page - 1) * PER_PAGE + 1) + "–" +
-          Math.min(page * PER_PAGE, reviewItems.length) + " of " + TOTAL_REVIEWS.toLocaleString();
+        range.textContent = ((page - 1) * PER_PAGE + 1) + "–" + Math.min(page * PER_PAGE, reviewItems.length);
+      }
+
+      if (!turned) return;
+
+      reviewList.setAttribute("tabindex", "-1");
+      reviewList.focus({ preventScroll: true });
+
+      var top = reviewList.getBoundingClientRect().top;
+      if (top < 0) {
+        window.scrollTo({ top: window.pageYOffset + top - 16, behavior: calm.matches ? "auto" : "smooth" });
       }
     };
 
     pageButtons.forEach(function (button) {
-      button.addEventListener("click", function () { showPage(Number(button.dataset.reviewPage)); });
+      button.addEventListener("click", function () { showPage(Number(button.dataset.reviewPage), true); });
     });
 
-    if (prev) prev.addEventListener("click", function () { showPage(page - 1); });
-    if (next) next.addEventListener("click", function () { showPage(page + 1); });
+    if (prev) prev.addEventListener("click", function () { showPage(page - 1, true); });
+    if (next) next.addEventListener("click", function () { showPage(page + 1, true); });
 
-    showPage(1);
+    showPage(1, false);
   }
 
   /* -----------------------------------------------------------------------
-     Review modal
+     Review dialog
+
+     A native <dialog> opened with showModal(): the browser moves focus in,
+     keeps it there, makes the rest of the page inert, closes on Escape and
+     hands focus back to "Write a review". What is left to do here is to
+     stop the page behind from scrolling, close on a click outside, and
+     switch from the form to the thank-you.
      -------------------------------------------------------------------- */
 
-  var modal = document.querySelector("[data-review-modal]");
+  var dialog = document.querySelector("[data-review-modal]");
 
-  if (modal) {
-    var form = modal.querySelector("[data-review-form]");
-    var done = modal.querySelector("[data-review-done]");
+  if (dialog) {
+    var form = dialog.querySelector("[data-review-form]");
+    var done = dialog.querySelector("[data-review-done]");
+    var thanks = dialog.querySelector("[data-review-thanks]");
+    var stars = Array.prototype.slice.call(dialog.querySelectorAll(".rating-picker input"));
+    var opener = null;
 
-    var openModal = function () {
-      modal.hidden = false;
-      if (form) form.hidden = false;
-      if (done) done.hidden = true;
+    var paintStars = function () {
+      var chosen = -1;
+      stars.forEach(function (star, index) { if (star.checked) chosen = index; });
+      stars.forEach(function (star, index) {
+        star.parentNode.classList.toggle("is-on", index <= chosen);
+      });
     };
 
-    var closeModal = function () { modal.hidden = true; };
+    var showForm = function (yes) {
+      if (form) form.hidden = !yes;
+      if (done) done.hidden = yes;
+    };
+
+    var openDialog = function (e) {
+      opener = e && e.currentTarget ? e.currentTarget : document.activeElement;
+      showForm(true);
+      paintStars();
+
+      if (typeof dialog.showModal === "function") {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        /* A browser from before 2022: shown in place, without the modal
+           behaviour, rather than not at all. */
+        dialog.setAttribute("open", "");
+      }
+
+      root.classList.add("is-modal-open");
+
+      /* Start on the rating, not on the close button the browser would
+         pick, and not on a text field, which would bring up a phone's
+         keyboard over a form nobody has looked at yet. */
+      var rated = dialog.querySelector(".rating-picker input:checked") || stars[0];
+      if (rated) rated.focus();
+    };
+
+    /* Release the page and hand focus back to what opened the dialog. */
+    var afterClose = function () {
+      root.classList.remove("is-modal-open");
+      if (opener && typeof opener.focus === "function" && document.contains(opener)) opener.focus();
+      opener = null;
+    };
+
+    var closeDialog = function () {
+      if (typeof dialog.close === "function") {
+        if (dialog.open) dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+      }
+      afterClose();
+    };
+
+    /* The browser closes it too, on Escape, and says so a moment later. */
+    dialog.addEventListener("close", afterClose);
 
     document.querySelectorAll("[data-review-open]").forEach(function (button) {
-      button.addEventListener("click", openModal);
+      button.addEventListener("click", openDialog);
     });
 
-    modal.querySelectorAll("[data-review-close]").forEach(function (button) {
-      button.addEventListener("click", closeModal);
+    dialog.querySelectorAll("[data-review-close]").forEach(function (button) {
+      button.addEventListener("click", closeDialog);
     });
 
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) closeModal();
+    /* The dimmed page around the dialog belongs to the dialog element, and
+       nothing else in it does: its children cover it edge to edge. The press
+       has to start out there too, so that selecting text in a field and
+       letting go outside does not close the form on its writer. */
+    var pressedOutside = false;
+    dialog.addEventListener("mousedown", function (e) { pressedOutside = e.target === dialog; });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog && pressedOutside) closeDialog();
+      pressedOutside = false;
     });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
+    stars.forEach(function (star) { star.addEventListener("change", paintStars); });
+
+    /* The browser lets Tab leave a modal dialog for its own toolbar and come
+       back. Here it goes round inside the dialog, as it does in the menu
+       drawer. A group of radio buttons is one stop: the chosen one. */
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+
+      var stops = Array.prototype.filter.call(
+        dialog.querySelectorAll("button, a[href], textarea, input:not([type='radio']), input[type='radio']:checked"),
+        function (el) { return !el.disabled && el.getClientRects().length > 0; }
+      );
+      if (!stops.length) return;
+
+      var first = stops[0];
+      var last = stops[stops.length - 1];
+      var active = document.activeElement;
+
+      if (e.shiftKey && (active === first || !dialog.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialog.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
-    var submit = modal.querySelector("[data-review-submit]");
-    if (submit) {
-      submit.addEventListener("click", function () {
-        if (form) form.hidden = true;
-        if (done) done.hidden = false;
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        showForm(false);
+        /* The form is sent: the next review starts from an empty one. */
+        form.reset();
+        paintStars();
+        /* Focus moves to the message so that it is read out; the form it
+           was in has just gone. */
+        if (thanks) thanks.focus();
       });
     }
 
-    var starButtons = Array.prototype.slice.call(modal.querySelectorAll(".rating-picker button"));
-    starButtons.forEach(function (button, index) {
-      button.addEventListener("click", function () {
-        starButtons.forEach(function (other, i) { other.classList.toggle("is-on", i <= index); });
+    /* Where the browser has no dialog of its own, Escape is ours to hear. */
+    if (typeof dialog.showModal !== "function") {
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dialog.hasAttribute("open")) closeDialog();
       });
+    }
+
+    /* Back to this page from history shows it as it was left. An open
+       dialog would come back without the page behind it being inert. */
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted && dialog.open) closeDialog();
     });
   }
 
@@ -246,15 +473,31 @@
   var buybox = document.querySelector(".buybox");
   var footer = document.querySelector(".site-footer");
 
+  function keyboardIsOn(el) {
+    var active = document.activeElement;
+    if (!active || !el.contains(active)) return false;
+    try { return active.matches(":focus-visible"); } catch (error) { return false; }
+  }
+
   if (bar && buybox) {
     var sync = function () {
       var passed = buybox.getBoundingClientRect().bottom < 0;
       var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
-      bar.hidden = !(passed && !nearFooter);
+      var show = passed && !nearFooter;
+      /* It does not go from under a keyboard that is on one of its buttons.
+         (A button the pointer pressed keeps focus too, and must not keep
+         the bar up over the footer.) */
+      if (!show && keyboardIsOn(bar)) return;
+      bar.hidden = !show;
+      /* The page keeps what the keyboard scrolls to clear of the bar. */
+      root.classList.toggle("has-sticky-buy", show);
     };
 
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
+    bar.addEventListener("focusout", function () { setTimeout(sync, 0); });
     sync();
+
+    window.addEventListener("pageshow", function (e) { if (e.persisted) sync(); });
   }
 })();

@@ -228,13 +228,12 @@ async function build() {
       .map((name) => `<link rel="stylesheet" href="assets/css/${name}.css">`)
       .join("\n");
 
-    // If site.js itself fails to arrive, the page falls back to the same
-    // no-script layout as a browser with script turned off (see page.html).
+    // If a script fails to arrive, the page falls back to the same no-script
+    // layout as a browser with script turned off (see page.html): site.js
+    // runs the menus and the drawer, and a page's own script runs controls
+    // that its no-script layout replaces.
     const scripts = ["site", ...(meta.js || [])]
-      .map((name) => {
-        const fallback = name === "site" ? ` onerror="document.documentElement.className='no-js'"` : "";
-        return `<script src="assets/js/${name}.js"${fallback}></script>`;
-      })
+      .map((name) => `<script src="assets/js/${name}.js" onerror="document.documentElement.className='no-js'"></script>`)
       .join("\n");
 
     const html = fill(shell, {
