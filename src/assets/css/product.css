@@ -1066,8 +1066,8 @@
   cursor: pointer;
 }
 
-.rating-picker svg { fill: var(--line-2); }
-.rating-picker button.is-on svg { fill: var(--warning); }
+.rating-picker svg { color: var(--line-2); }
+.rating-picker button.is-on svg { color: var(--warning); }
 
 .modal__foot {
   display: flex;

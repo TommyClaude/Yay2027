@@ -7,6 +7,7 @@
 // network. Exit code is the number of failed checks.
 
 import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { launch, open, overflowOffenders, PAGES, SITE, group, check, expect, report } from './lib.mjs';
 
@@ -60,6 +61,22 @@ await check('index: no sideways scroll at every 10px from 320 to 1300', async ()
     if (who.length) bad.push(`${width}px: ${who[0]}`);
   }
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
+});
+
+// The icons are a soft line set by the owner's request: a line icon ends in
+// round caps and joins, and every one of them is placed by the build from
+// src/icons, next to the words it illustrates.
+await check('icons: none left unplaced, line icons have round ends, and all are hidden from assistive technology', async () => {
+  const bad = new Set();
+  for (const name of PAGES) {
+    const html = readFileSync(path.join(SITE, `${name}.html`), 'utf8');
+    if (/<icon\b/.test(html)) bad.add(`${name}: an <icon> tag reached the page unplaced`);
+    for (const tag of html.match(/<svg\b[^>]*>/g) || []) {
+      if (!/aria-hidden="true"/.test(tag)) bad.add(`${name}: an icon is not aria-hidden: ${tag.slice(0, 90)}`);
+      if (/\bstroke="/.test(tag) && !(/stroke-linecap="round"/.test(tag) && /stroke-linejoin="round"/.test(tag))) bad.add(`${name}: a line icon with square ends: ${tag.slice(0, 90)}`);
+    }
+  }
+  expect(bad.size === 0, [...bad].slice(0, 6).join(' ; '));
 });
 
 // ---------------------------------------------------------------------------

@@ -274,7 +274,7 @@
   background: rgba(30, 30, 30, .12);
 }
 
-.shop-aa__checks svg { stroke: var(--brand-ink); }
+.shop-aa__checks svg { color: var(--brand-ink); }
 
 /* Price card ------------------------------------------------------------- */
 .shop-aa__card {

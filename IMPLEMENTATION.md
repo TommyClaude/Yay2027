@@ -164,6 +164,21 @@ rather than styling:
     them as backgrounds. A background is snapped to whole pixels and an image
     is not, so a thumbnail can sit half a pixel from the design's. Nothing
     shows at normal size; text and boxes are identical.
+11. **The icons are redrawn as one soft line set**, at the owner's request
+    ("the icons need to be softer, for example the ones in the My account
+    menu"). The prototypes mix two families: solid, square-cornered Material
+    glyphs in the account menu and sidebar, and thin WordPress outlines with
+    mitred corners everywhere else. Here every icon is a line drawing with
+    round caps and joins and eased corners, about 1.1 to 1.5px thick on screen;
+    rating stars keep their solid fill and get rounded points, and the
+    "verified" seal is a solid scalloped badge. Each icon takes exactly the
+    box, position and colour the design gave it, so nothing around an icon
+    moves. The checks, the bold ticks in lists and the four social logos are
+    the design's own drawings, unchanged. One colour differs: the six icons
+    in the header's account menu are the grey the prototype writes on them
+    (#757575), as in the My account sidebar that lists the same destinations.
+    In the prototype a rule of the design system's menu component repainted
+    them in the text colour.
 
 ## Below the design width
 
@@ -264,8 +279,8 @@ node tests/visual.mjs diff before after
 Both need Playwright and its browser (`npm install`, then
 `npx playwright install chromium`; Node 20 or later, where the build alone
 runs on 18). They drive the built `docs/` and never touch the network.
-`site.test.mjs` (70 checks) covers every page for sideways scroll on either
-side of every breakpoint (and Home every 10px), the header menus by mouse,
+`site.test.mjs` (71 checks) covers every page for sideways scroll on either
+side of every breakpoint (and Home every 10px), the icon set, the header menus by mouse,
 keyboard, touch and a click from assistive technology, the drawer (dialog,
 focus, inert page, nothing focused out of sight), the skip link, the
 no-script layout, the countdown, the coupon, and the Home layout rules above,

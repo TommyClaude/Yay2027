@@ -28,8 +28,9 @@ straight from `main`, so pushing a rebuild publishes the site.
 ```
 src/pages/        one file per page: front matter + the <main> content
 src/partials/     shared chrome: head, promo bar, header, footer
+src/icons/        one file per icon, placed with <icon name="..." size="18">
 src/assets/       css, js, images
-build.mjs         stamps the chrome around each page
+build.mjs         stamps the chrome around each page and writes the icons inline
 docs/             generated output (published)
 tests/            browser checks and a visual regression script
 ```
@@ -39,6 +40,10 @@ Layout is desktop-first: the page sheets describe the 1280px design, and
 at 1180, 1024 (where the nav becomes a drawer), 860 and 620, with smaller
 adjustments just under the design width and on small phones. A few Home
 components additionally adapt to the width of their own column.
+
+Icons are a single soft line set. To restyle one everywhere, edit its file in
+`src/icons`; `src/icons/README.md` describes the style and where each drawing
+comes from.
 
 To preview locally, serve the folder rather than opening the files directly:
 

@@ -363,14 +363,14 @@ body.is-checkout main { flex: 1; }
   border-radius: var(--r-hair);
 }
 
-.bump__box svg { fill: transparent; }
+.bump__box svg { color: transparent; }
 
 .bump.is-on .bump__box {
   background: var(--accent);
   border-color: var(--accent);
 }
 
-.bump.is-on .bump__box svg { fill: #fff; }
+.bump.is-on .bump__box svg { color: #fff; }
 
 .bump__title { display: block; font-size: 13px; font-weight: 600; }
 .bump__note { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }

@@ -17,28 +17,28 @@
          ============================================================= -->
     <nav class="account-nav" aria-label="Account sections">
         <button type="button" class="account-nav__item is-active" data-view-link="dashboard" aria-current="page">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <icon name="dashboard" size="18">
           <span>Dashboard</span>
         </button>
         <button type="button" class="account-nav__item" data-view-link="purchases" aria-current="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5zM18 9H6V7h12v2zm0 4H6v-2h12v2zm0 4H6v-2h12v2z"/></svg>
+          <icon name="receipt" size="18">
           <span>Purchases</span>
         </button>
         <button type="button" class="account-nav__item" data-view-link="downloads" aria-current="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          <icon name="download" size="18">
           <span>Downloads</span>
         </button>
         <button type="button" class="account-nav__item" data-view-link="licenses" aria-current="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.65 10A5.99 5.99 0 007 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 005.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+          <icon name="key" size="18">
           <span>Licenses</span>
         </button>
         <button type="button" class="account-nav__item" data-view-link="profile" aria-current="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <icon name="user" size="18">
           <span>Profile</span>
         </button>
       <div class="menu-sep"></div>
       <a href="#" class="menu-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#757575" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        <icon name="log-out" size="18" color="#757575">
         <span style="font-size:13.5px">Log out</span>
       </a>
     </nav>
@@ -71,7 +71,7 @@
         </div>
 
         <div class="upsell">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="#3858e9" aria-hidden="true"><path d="M12 5l2.1 4.6 5 .5-3.7 3.4 1 4.9L12 15.8 7.6 18.4l1-4.9L4.9 10.1l5-.5L12 5z"/></svg>
+          <icon name="star" size="17" glyph="11" color="#3858e9">
           <span>You own 3 plugins ($188/yr). <strong>All Access</strong> unlocks all 10 for $299/yr — upgrade any time and we credit your unused license term. <a href="all-access.html" style="font-weight:600">Compare →</a></span>
         </div>
 
@@ -149,7 +149,7 @@
            =========================================================== -->
       <div class="account-view" data-order-view="0" hidden>
         <div class="order-crumb">
-          <a href="#" data-close-order><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 6.4L13.5 5.3 6.8 12l6.7 6.7 1.1-1.1L9 12z"/></svg>Purchases</a>
+          <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-10482</strong>
         </div>
 
@@ -176,7 +176,7 @@
                       </div>
                     </div>
                   </td>
-                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>yaysmtp-pro-2.0.3.zip</a></td>
+                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><icon name="download" size="14">yaysmtp-pro-2.0.3.zip</a></td>
                   <td style="text-align:right; font-weight:600">$29.00</td>
                 </tr>
               </tbody>
@@ -216,7 +216,7 @@
       </div>
       <div class="account-view" data-order-view="1" hidden>
         <div class="order-crumb">
-          <a href="#" data-close-order><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 6.4L13.5 5.3 6.8 12l6.7 6.7 1.1-1.1L9 12z"/></svg>Purchases</a>
+          <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-10221</strong>
         </div>
 
@@ -243,7 +243,7 @@
                       </div>
                     </div>
                   </td>
-                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>yaymail-pro-4.1.0.zip</a></td>
+                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><icon name="download" size="14">yaymail-pro-4.1.0.zip</a></td>
                   <td style="text-align:right; font-weight:600">$199.00</td>
                 </tr>
               </tbody>
@@ -287,7 +287,7 @@
       </div>
       <div class="account-view" data-order-view="2" hidden>
         <div class="order-crumb">
-          <a href="#" data-close-order><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 6.4L13.5 5.3 6.8 12l6.7 6.7 1.1-1.1L9 12z"/></svg>Purchases</a>
+          <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-09876</strong>
         </div>
 
@@ -314,7 +314,7 @@
                       </div>
                     </div>
                   </td>
-                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>yaypricing-pro-3.2.1.zip</a></td>
+                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><icon name="download" size="14">yaypricing-pro-3.2.1.zip</a></td>
                   <td style="text-align:right; font-weight:600">$199.00</td>
                 </tr>
               </tbody>
@@ -358,7 +358,7 @@
       </div>
       <div class="account-view" data-order-view="3" hidden>
         <div class="order-crumb">
-          <a href="#" data-close-order><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.6 6.4L13.5 5.3 6.8 12l6.7 6.7 1.1-1.1L9 12z"/></svg>Purchases</a>
+          <a href="#" data-close-order><icon name="chevron-left" size="14">Purchases</a>
           <span>/</span><strong>Order #YC-09540</strong>
         </div>
 
@@ -385,7 +385,7 @@
                       </div>
                     </div>
                   </td>
-                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>yayrecover-pro-1.4.2.zip</a></td>
+                  <td><a href="#" style="display:inline-flex; align-items:center; gap:5px; white-space:nowrap"><icon name="download" size="14">yayrecover-pro-1.4.2.zip</a></td>
                   <td style="text-align:right; font-weight:600">$59.00</td>
                 </tr>
               </tbody>
@@ -479,7 +479,7 @@
               <div class="licence-card__key">
                 <code>YAYP-4F2A-****-****-9C1D</code>
                 <button type="button" class="licence-copy" data-copy-key="YAYP-4F2A-XXXX-XXXX-9C1D">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>
+                  <icon name="check-bold" size="13" color="#00a32a">
                   <span>Copy</span>
                 </button>
               </div>
@@ -498,13 +498,13 @@
             <div class="licence-card__label">Activated sites</div>
             <div class="sites__list">
               <div class="site-row">
-                <span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+                <span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span>
                 <span class="site-row__url">yaystore.com</span>
                 <span class="site-row__date">Activated Jan 18, 2026</span>
                 <a href="#" class="site-row__off">Deactivate</a>
               </div>
               <div class="site-row">
-                <span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+                <span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span>
                 <span class="site-row__url">shop.maisonlinen.fr</span>
                 <span class="site-row__date">Activated Feb 3, 2026</span>
                 <a href="#" class="site-row__off">Deactivate</a>
@@ -531,7 +531,7 @@
               <div class="licence-card__key">
                 <code>YAYM-8B31-****-****-E204</code>
                 <button type="button" class="licence-copy" data-copy-key="YAYM-8B31-XXXX-XXXX-E204">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>
+                  <icon name="check-bold" size="13" color="#00a32a">
                   <span>Copy</span>
                 </button>
               </div>
@@ -550,7 +550,7 @@
             <div class="licence-card__label">Activated sites</div>
             <div class="sites__list">
               <div class="site-row">
-                <span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+                <span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span>
                 <span class="site-row__url">yaystore.com</span>
                 <span class="site-row__date">Activated Mar 4, 2026</span>
                 <a href="#" class="site-row__off">Deactivate</a>
@@ -577,7 +577,7 @@
               <div class="licence-card__key">
                 <code>YAYS-C7D9-****-****-1A6F</code>
                 <button type="button" class="licence-copy" data-copy-key="YAYS-C7D9-XXXX-XXXX-1A6F">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>
+                  <icon name="check-bold" size="13" color="#00a32a">
                   <span>Copy</span>
                 </button>
               </div>
@@ -596,7 +596,7 @@
             <div class="licence-card__label">Activated sites</div>
             <div class="sites__list">
               <div class="site-row">
-                <span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+                <span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span>
                 <span class="site-row__url">yaystore.com</span>
                 <span class="site-row__date">Activated Aug 2, 2025</span>
                 <a href="#" class="site-row__off">Deactivate</a>
@@ -671,14 +671,14 @@
                 <label class="field-label" for="p-country">Country</label>
                 <span class="select-wrap" style="width:100%">
                   <select class="select" id="p-country"><option>Vietnam</option><option>United States</option><option>Germany</option><option>France</option></select>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#757575" aria-hidden="true"><path d="M17.5 11.6L12 16l-5.5-4.4.9-1.2L12 14l4.5-3.6 1 1.2z"/></svg>
+                  <icon name="chevron-down" size="18" color="#757575">
                 </span>
               </div>
               <div class="field">
                 <label class="field-label" for="p-state">State / Province</label>
                 <span class="select-wrap" style="width:100%">
                   <select class="select" id="p-state"><option>Ho Chi Minh</option><option>Ha Noi</option><option>Da Nang</option></select>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#757575" aria-hidden="true"><path d="M17.5 11.6L12 16l-5.5-4.4.9-1.2L12 14l4.5-3.6 1 1.2z"/></svg>
+                  <icon name="chevron-down" size="18" color="#757575">
                 </span>
               </div>
             </div>

@@ -27,6 +27,9 @@
      search   show the header search field (home + product only)
      bodyClass extra class on <body>
 
+   Icons are single files in src/icons, placed with <icon name="..." size="18">
+   and written out as inline <svg> (see "Icons" below).
+
    Usage: node build.mjs
    ======================================================================== */
 
@@ -66,6 +69,118 @@ function parseFrontMatter(source) {
   return [meta, source.slice(match[0].length)];
 }
 
+/* ------------------------------------------------------------------------
+   Icons
+
+   Every icon is one file in src/icons. A page or partial places one with
+
+     <icon name="download" size="18">
+     <icon name="check" size="18" color="#00a32a">
+
+   and the build writes it out as an inline <svg>: the pages stay plain HTML
+   that needs no script, and each drawing has exactly one source.
+
+     name    the file in src/icons, without .svg
+     size    the square box the icon takes up, in px
+     glyph   optional: draw the icon at this size, centred in the box
+     color   optional: a fixed colour. Without it the icon takes the text
+             colour of the place it sits in (currentColor), so a CSS
+             `color` and its hover states restyle it
+     weight  optional: stroke width in the icon's own units, instead of
+             the rule below
+     class   optional
+
+   Line icons are drawn about 1.1 to 1.5px thick on screen, by the size of
+   their box (strokePx), so icons that sit in a row weigh the same however
+   much of its box each drawing fills. Scaled like a letter instead, the
+   same drawing would turn spindly at 14px and heavy at 36px. A file whose
+   stroke is part of its shape (the star's rounded points, the bold tick)
+   carries data-weight="scale" and is scaled exactly as drawn.
+   --------------------------------------------------------------------- */
+
+async function loadIcons() {
+  const dir = path.join(SRC, "icons");
+  const icons = {};
+
+  for (const file of (await readdir(dir)).filter((f) => f.endsWith(".svg"))) {
+    const source = await readFile(path.join(dir, file), "utf8");
+    const open = source.match(/<svg\b([^>]*)>/);
+    const attr = (name) => (open[1].match(new RegExp(`\\b${name}="([^"]*)"`)) || [])[1];
+
+    icons[file.slice(0, -4)] = {
+      viewBox: attr("viewBox").split(/\s+/).map(Number),
+      stroked: attr("stroke") === "currentColor",
+      filled: attr("fill") === "currentColor",
+      scales: attr("data-weight") === "scale",
+      strokeWidth: Number(attr("stroke-width") || 0),
+      body: source
+        .slice(open.index + open[0].length, source.lastIndexOf("</svg>"))
+        .replace(/\s*\n\s*/g, "")
+        .trim(),
+    };
+  }
+  return icons;
+}
+
+/* On-screen stroke, in px, for an icon in a box `size` px square. */
+function strokePx(size) {
+  return size > 30 ? size / 20 : Math.min(1.5, Math.max(1.1, size * 0.075));
+}
+
+const ICON_ATTRS = ["name", "size", "glyph", "color", "weight", "class"];
+
+function renderIcon(icons, attrs, where) {
+  const unknown = Object.keys(attrs).filter((key) => !ICON_ATTRS.includes(key));
+  if (unknown.length) throw new Error(`${where}: <icon> does not take "${unknown[0]}"`);
+
+  const icon = icons[attrs.name];
+  if (!icon) throw new Error(`${where}: there is no icon named "${attrs.name}" in src/icons`);
+
+  const size = Number(attrs.size);
+  const glyph = Number(attrs.glyph || size);
+  if (!(size > 0) || !(glyph > 0)) throw new Error(`${where}: <icon name="${attrs.name}"> needs a size`);
+
+  // A glyph smaller (or larger) than its box is the same drawing seen
+  // through a wider (or tighter) window, centred.
+  let [x, y, w, h] = icon.viewBox;
+  if (glyph !== size) {
+    const k = size / glyph;
+    x -= (w * k - w) / 2;
+    y -= (h * k - h) / 2;
+    w *= k;
+    h *= k;
+  }
+
+  const num = (n) => String(Math.round(n * 100) / 100);
+  const color = attrs.color || "currentColor";
+  const out = [];
+
+  if (attrs.class) out.push(`class="${attrs.class}"`);
+  out.push(`width="${size}"`, `height="${size}"`, `viewBox="${[x, y, w, h].map(num).join(" ")}"`);
+  out.push(`fill="${icon.filled ? color : "none"}"`);
+
+  if (icon.stroked) {
+    const width = attrs.weight
+      ? Number(attrs.weight)
+      : icon.scales
+        ? icon.strokeWidth
+        : (strokePx(Math.min(size, glyph)) * w) / size;
+    out.push(`stroke="${color}"`, `stroke-width="${num(width)}"`, 'stroke-linecap="round"', 'stroke-linejoin="round"');
+  }
+
+  // Icons here always sit next to the words they illustrate.
+  out.push('aria-hidden="true"');
+  return `<svg ${out.join(" ")}>${icon.body}</svg>`;
+}
+
+function placeIcons(html, icons, where) {
+  return html.replace(/<icon\b([^>]*?)\s*\/?>/g, (_, raw) => {
+    const attrs = {};
+    for (const [, key, value] of raw.matchAll(/([\w-]+)="([^"]*)"/g)) attrs[key] = value;
+    return renderIcon(icons, attrs, where);
+  });
+}
+
 /* ------------------------------------------------------------------------ */
 
 async function build() {
@@ -80,6 +195,7 @@ async function build() {
     checkout: await partial("footer-checkout"),
   };
   const search = await partial("header-search");
+  const icons = await loadIcons();
 
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
@@ -128,7 +244,7 @@ async function build() {
       footer: meta.footer === false ? "" : footers[meta.footer || "default"],
     });
 
-    await writeFile(path.join(OUT, file), html);
+    await writeFile(path.join(OUT, file), placeIcons(html, icons, `src/pages/${file}`));
     console.log(`built  docs/${file}`);
   }
 

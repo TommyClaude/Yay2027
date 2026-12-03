@@ -45,8 +45,6 @@
   .btn { border: 1px solid; }
 }
 
-.btn svg { fill: currentColor; }
-
 .btn--primary {
   background: var(--brand);
   color: var(--brand-ink);
@@ -483,7 +481,7 @@ a.panel:hover {
   gap: 2px;
 }
 
-.stars svg { fill: var(--warning); }
+.stars svg { color: var(--warning); }
 
 /* =========================================================================
    Green check bullet - circle + thick rounded tick

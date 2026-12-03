@@ -502,9 +502,6 @@
 
 .menu-item svg { flex-shrink: 0; }
 
-/* In the header dropdown the icons take the row's text colour. */
-.account-menu .menu-item svg { fill: currentColor; }
-
 .menu-sep {
   height: 1px;
   margin: 4px 0;
