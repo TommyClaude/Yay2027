@@ -4,31 +4,400 @@
    checkout.css describes the page as designed, at 1280px and up. This sheet
    adapts it down to 320px. It loads after responsive.css (the shared chrome
    and components), so a rule here outranks a shared one of the same weight.
+
+   Steps by screen width:
+
+     1279px  the summary column narrows with the page instead of squeezing
+             the form; wrapped copy is balanced
+      860px  one column, the summary after the steps, held to a readable
+             measure on a tablet
+      620px  phone: 16px gutters and card padding, 44px fields, the summary
+             card padded once, the support offer moved out of the header
+      380px  small phones: "Secure" alone in the header
+
+   What is inside a step card goes by the card's own width instead (the
+   account row, the payment tabs, the card fields): the same card is 564px
+   wide beside the summary on a laptop, 372px beside it on a small tablet
+   and 325px on a phone.
    ======================================================================== */
 
+/* =========================================================================
+   1279 - just under the drawn width
+   ====================================================================== */
+
+@media (max-width: 1279px) {
+  /* The summary keeps the share of the row it was drawn with (400 of 1040)
+     down to 330px, the least its rows need. */
+  .checkout__grid { grid-template-columns: minmax(0, 1fr) clamp(330px, calc(100% * 400 / 1040), 400px); }
+
+  /* The design leaves 18px under the Country field. Where nothing was
+     drawn, the Billing card ends as the other two do. */
+  .step__country { margin-bottom: 0; }
+
+  /* Copy that wraps at other places than drawn should not end on a word of
+     its own, and a title should break into even lines. */
+  .bump__title,
+  .guarantee__title { text-wrap: balance; }
+
+  .who__mail,
+  .summary__meta,
+  .bump__note,
+  .paynote,
+  .payredirect,
+  .pay__fineprint,
+  .guarantee__note,
+  .guarantee__points li,
+  .proof blockquote,
+  .summary__empty p { text-wrap: pretty; }
+
+  /* A bullet that takes two lines keeps its tick on the first, and the
+     Stripe note its padlock. */
+  .guarantee__points li { align-items: flex-start; }
+  .guarantee__points .guarantee__cards { align-self: center; }
+
+  .paynote { align-items: flex-start; }
+  .paynote svg { margin-top: 2px; }
+
+  /* Step cards answer to their own width from here down. */
+  .step { container: step / inline-size; }
+}
+
+/* =========================================================================
+   Step cards - by their own width
+   ====================================================================== */
+
+@media (max-width: 1279px) {
+  /* Account row. Avatar, two lines of text and the link need 510px in a row
+     to keep the second line whole. Below 400px the link moves up beside
+     the name, so the address has the full width under them. */
+  @container step (max-width: 399px) {
+    .who {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 0 12px;
+      align-items: baseline;
+    }
+
+    .who__body { display: contents; }
+
+    .who__avatar {
+      grid-row: 1 / span 2;
+      align-self: start;
+      margin-top: 2px;
+    }
+
+    .who__name { grid-area: 1 / 2; }
+    .who__switch { grid-area: 1 / 3; }
+    .who__mail { grid-area: 2 / 2 / auto / -1; }
+
+    /* Half a card this narrow cuts "United Kingdom" short. */
+    .step__country { width: 100%; }
+  }
+
+  /* On the narrowest phones name and link no longer share a line. */
+  @container step (max-width: 289px) {
+    .who__switch {
+      grid-area: 3 / 2 / auto / -1;
+      justify-self: start;
+      margin-top: 6px;
+    }
+  }
+
+  /* Payment tabs stay side by side, as drawn, at any width. In a card under
+     460px (where "Pay with your PayPal balance" is out of room) they take a
+     tighter form: less padding, the PayPal line left to the panel below
+     (which says the same at length), card marks that shrink together
+     instead of running out of the tab, and the tick on the tab's corner,
+     where it cannot sit on the label. */
+  @container step (max-width: 459px) {
+    /* (Tracks that may go under their content's own width: the marks'
+       drawn size would otherwise hold the first tab wider than the
+       second.) */
+    .paytabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .paytab {
+      gap: 6px;
+      min-width: 0;
+      padding: 14px 10px;
+    }
+
+    .paytab__note { display: none; }
+
+    .paytab__check {
+      top: -7px;
+      right: -7px;
+      box-shadow: 0 0 0 2px var(--surface);
+    }
+
+    .paytab__cards { max-width: 100%; }
+
+    .paytab__cards img {
+      flex: 0 1 28.08px;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: 39 / 25;
+    }
+  }
+
+  /* "Credit / debit card" needs 117px. A tab too narrow to give it room to
+     spare says "Card", with the four marks under it to say which. */
+  @container step (max-width: 317px) {
+    .paytab__label-more { display: none; }
+    .paytab__label { text-transform: capitalize; }
+  }
+
+  /* Card fields. Three across leave "MM / YY" room to spare down to about
+     460px; below that the number takes a row of its own. */
+  @container step (max-width: 459px) {
+    .payfields { grid-template-columns: 1fr 1fr; }
+    .payfields > :first-child { grid-column: 1 / -1; }
+  }
+}
+
+/* A browser without container queries (Safari before 16, 2022) gets the
+   narrow forms by screen width: one column below the drawer step, where the
+   card beside the summary would be too narrow for the wide forms, and the
+   compact tabs and fields on a phone. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 1024px) {
+    .checkout { max-width: 720px; }
+    .checkout__grid { grid-template-columns: minmax(0, 1fr); }
+    .summary { position: static; }
+  }
+
+  @media (max-width: 620px) {
+    .who { flex-wrap: wrap; }
+    .who__body { flex: 1 0 calc(100% - 44px); }
+    .who__switch { margin-left: 44px; }
+
+    .step__country { width: 100%; }
+
+    .paytabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .paytab { gap: 6px; min-width: 0; padding: 14px 10px; }
+    .paytab__note,
+    .paytab__label-more { display: none; }
+    .paytab__label { text-transform: capitalize; }
+    .paytab__check { top: -7px; right: -7px; box-shadow: 0 0 0 2px var(--surface); }
+    .paytab__cards { max-width: 100%; }
+    .paytab__cards img { flex: 0 1 28.08px; min-width: 0; height: auto; aspect-ratio: 39 / 25; }
+
+    .payfields { grid-template-columns: 1fr 1fr; }
+    .payfields > :first-child { grid-column: 1 / -1; }
+  }
+}
+
+/* =========================================================================
+   860 - one column
+   ====================================================================== */
+
 @media (max-width: 860px) {
+  /* 640px of column: wide enough for the form, narrow enough that the pay
+     button and a one-line review do not stretch across a tablet. */
+  .checkout { max-width: 720px; }
+
   .checkout__grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .summary { position: static; }
 }
 
+/* =========================================================================
+   Touch - thumb-sized targets
+
+   Follows the pointer, not a width: a tablet is a thumb too. Nothing moves:
+   each hit area is a pseudo-element over the space around the control, so
+   the control's own box, and with it the focus ring, stays the size drawn.
+   ====================================================================== */
+
+@media (pointer: coarse), (max-width: 620px) {
+  .who__switch,
+  .summary__remove,
+  .coupon__toggle,
+  .coupon__remove,
+  .summary__help a,
+  .site-header--slim .account-chip { position: relative; }
+
+  .who__switch::after,
+  .summary__remove::after,
+  .coupon__toggle::after,
+  .coupon__remove::after,
+  .summary__help a::after,
+  .site-header--slim .account-chip::after {
+    content: "";
+    position: absolute;
+  }
+
+  .who__switch::after { inset: -13px -8px; }
+  .summary__remove::after { inset: -9px; }
+  .coupon__toggle::after { inset: -15px -8px; }
+  .coupon__remove::after { inset: -14px -4px; }
+  .summary__help a::after { inset: -13px -8px; }
+  .site-header--slim .account-chip::after { inset: -3px 0; }
+}
+
+/* =========================================================================
+   620 - phone
+   ====================================================================== */
+
 @media (max-width: 620px) {
-  .who { flex-wrap: wrap; }
-  .who__body { flex: 1 0 calc(100% - 44px); }
-  .who > a { flex: 1 0 100%; padding-left: 44px; }
+  /* Slim header. On the page where a card number is typed, "Secure
+     checkout" is worth its place: it stays, a size smaller, between the
+     logo and the account. */
+  .site-header--slim { gap: 12px; }
 
-  .step__country { width: 100%; }
-  .paytabs { grid-template-columns: 1fr; }
-  .payfields { grid-template-columns: 1fr 1fr; }
-  .payfields > :first-child { grid-column: 1 / -1; }
-  .guarantee__points li { flex-wrap: wrap; }
+  .site-header--slim .secure-mark {
+    display: flex;
+    gap: 6px;
+    height: 24px;
+    padding-left: 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
 
+  .site-header--slim .site-header__actions { flex-shrink: 0; }
+
+  /* Page frame: half the desktop's air above and below. */
+  .checkout { padding-block: 24px 40px; }
+
+  .checkout h1 {
+    margin-bottom: 16px;
+    font-size: 24px;
+  }
+
+  .checkout__grid,
+  .checkout__steps,
+  .summary { gap: 12px; }
+
+  .step { padding-block: 18px; }
+  .step__head { margin-bottom: 14px; }
+  .who { padding: 12px; }
+  .field-row { gap: 12px; }
+
+  /* Fields are thumb-sized where they are filled in with a thumb. */
+  .checkout .input,
+  .checkout .select,
+  .coupon__form .btn { height: 44px; }
+
+  .payfields {
+    gap: 12px 10px;
+    padding: 12px;
+  }
+
+  /* Order summary. The shared phone rule pads every card 16px, but this
+     card has no padding of its own: each of its rows is padded, so that the
+     rules between them run edge to edge. The rows take the 16px instead. */
+  .summary__card { padding-inline: 0; }
+
+  .summary__applied,
+  .summary__head,
+  .summary__line,
+  .summary__empty,
+  .coupon,
+  .totals { padding-inline: 16px; }
+
+  .summary__line { gap: 10px; }
+
+  .bump {
+    width: calc(100% - 32px);
+    margin-inline: 16px;
+    padding: 12px;
+  }
+
+  .pay { padding: 0 16px 16px; }
+
+  .guarantee,
+  .proof { padding-block: 16px; }
+
+  .guarantee__head { gap: 14px; }
+
+  /* The card marks give way before "Secure payments" has to wrap. */
   .guarantee__cards {
-    flex-shrink: 1;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .guarantee__cards img {
+    flex: 0 1 25px;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 39 / 25;
+  }
+
+  /* The support offer the header has no room for. */
+  .summary__help {
+    display: block;
+    padding-top: 6px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    text-align: center;
+  }
+}
+
+/* =========================================================================
+   380 - small phones
+   ====================================================================== */
+
+@media (max-width: 380px) {
+  /* Logo, "Secure checkout" and the account need 358px. */
+  .secure-mark__more { display: none; }
+}
+
+/* =========================================================================
+   Shared: candidates for responsive.css
+
+   The slim footer of checkout and thank-you below the design width (its
+   base rules are at the end of checkout.css, see the note there).
+   ====================================================================== */
+
+/* Copyright, three links and "Built for" need about 720px in a row. With
+   less, "Built for" takes a line of its own rather than break in two. */
+@media (max-width: 800px) {
+  .checkout-footer {
     flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .checkout-footer > * { white-space: nowrap; }
+
+  .checkout-footer__built {
+    flex-basis: 100%;
     margin-left: 0;
+  }
+}
+
+/* On touch the three links are thumb-sized without moving. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .checkout-footer a { position: relative; }
+
+  .checkout-footer a::after {
+    content: "";
+    position: absolute;
+    inset: -13px -8px;
+  }
+}
+
+/* Phone: the links first, as one row of 44px targets, then the two lines of
+   small print. */
+@media (max-width: 620px) {
+  .checkout-footer {
+    gap: 0 20px;
+    padding-block: 4px 18px;
+  }
+
+  .checkout-footer a { padding-block: 13px; }
+
+  .checkout-footer__legal {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .checkout-footer__built {
+    order: 2;
+    margin-top: 6px;
   }
 }
