@@ -4,9 +4,148 @@
    support.css describes the page as designed, at 1280px and up. This sheet
    adapts it down to 320px. It loads after responsive.css (the shared chrome
    and components), so a rule here outranks a shared one of the same weight.
+
+   The three channel cards take three forms:
+     861px and up   three across, as designed (tighter inside below 1180px)
+     621 to 860px   one per row, the illustration beside the copy
+     620px and down one per row, a shallower illustration above the copy
    ======================================================================== */
 
-@media (max-width: 860px) {
-  .channels__grid { grid-template-columns: 1fr; }
-  .answers__grid { grid-template-columns: 1fr; }
+/* A headline or a card title that has to break breaks evenly, and the notes
+   never leave one word on a last line. */
+@media (max-width: 1279px) {
+  .support-hero h1,
+  .channel__title,
+  .answers__title { text-wrap: balance; }
+
+  .channel__note { text-wrap: pretty; }
+}
+
+/* 1180: a third of the column is under 360px. The body gives its side
+   padding to the copy so "Live chat on Messenger" stays on one line down to
+   861px. */
+@media (max-width: 1180px) {
+  .channel__body { padding: 22px 18px 26px; }
+}
+
+/* On a touch tablet the 42px buttons get a 44px target; the button itself
+   stays as drawn. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .channel .btn { position: relative; }
+
+  .channel .btn::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+}
+
+/* =========================================================================
+   860 - a channel is a row: illustration on the left, copy on the right
+
+   Three across would squeeze the titles onto two lines, and three stacked
+   cards with full-width artwork would each fill a tablet screen. The
+   illustration fills its panel here (cover) since the panel's shape now
+   follows the copy beside it.
+   ====================================================================== */
+
+@media (min-width: 621px) and (max-width: 860px) {
+  .channels { padding-block: 40px 16px; }
+
+  .channels__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .channel {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .channel__art {
+    flex: none;
+    width: 42%;
+    min-height: 190px;
+    aspect-ratio: auto;
+    background-size: cover;
+  }
+
+  .channel__body {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 28px;
+  }
+
+  .channel__note {
+    flex: none;
+    margin-bottom: 16px;
+  }
+
+  .support-hero { padding-block: 56px 48px; }
+  .answers { padding-block: 24px 64px; }
+  .answers__panel { padding: 22px 24px; }
+}
+
+/* =========================================================================
+   620 - phone
+   ====================================================================== */
+
+@media (max-width: 620px) {
+  .support-hero { padding-block: 36px 32px; }
+
+  .support-hero h1 {
+    margin-bottom: 8px;
+    font-size: 31px;
+    line-height: 1.15;
+  }
+
+  .support-hero__lede {
+    font-size: 15px;
+    text-wrap: balance;
+  }
+
+  /* The status line is a sentence with its dot in front, so when it has to
+     break (under about 380px) it breaks as centred text, evenly, and the
+     dot stays against the first word. */
+  .support-status {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .support-status__dot {
+    display: inline-block;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+
+  .channels { padding-block: 24px 8px; }
+
+  .channels__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Half as deep as designed: the drawing keeps the design's scale against
+     the panel's height and is centred, with the sampled colour either side
+     where it does not reach. */
+  .channel__art { aspect-ratio: 16 / 8; }
+
+  .channel__body { padding: 16px 16px 18px; }
+  .channel__title { margin-bottom: 4px; }
+  .channel__note { margin-bottom: 14px; }
+
+  .channel .btn {
+    width: 100%;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .answers { padding-block: 12px 44px; }
+  .answers__panel { padding: 16px; }
+  .answers__title { margin-bottom: 12px; }
+
+  .answers__grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 }

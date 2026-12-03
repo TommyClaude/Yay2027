@@ -10,39 +10,39 @@
 <!-- ====================================================================
      Hero
      ================================================================= -->
-<section class="support-hero wrap--edge">
-  <h1>Hi! We're here to help!</h1>
+<section class="support-hero wrap--edge" aria-labelledby="support-title">
+  <h1 id="support-title">Hi! We're here to help!</h1>
   <p class="support-hero__lede">Connect with the right Yay! expert for your store. We're all ears!</p>
-  <p class="support-status">Support is online&nbsp;- 24/7, replies within 8 business hours</p>
+  <p class="support-status"><span class="support-status__dot" aria-hidden="true"></span>Support is online&nbsp;- 24/7, replies within 8 business hours</p>
 </section>
 
 <!-- ====================================================================
      Channels
      ================================================================= -->
-<section class="channels wrap--edge">
+<section class="channels wrap--edge" aria-label="Ways to reach us">
   <div class="channels__grid">
-    <div class="channel" style="background:#d3f1dc">
-      <div class="channel__art" style="background-image:url(https://yaycommerce.com/wp-content/uploads/2022/05/yaycommerce-support-mail.png)" aria-hidden="true"></div>
+    <div class="channel">
+      <div class="channel__art" style="background-color:#d3f1dc;background-image:url(https://yaycommerce.com/wp-content/uploads/2022/05/yaycommerce-support-mail.png)" aria-hidden="true"></div>
       <div class="channel__body">
-        <div class="channel__title">Get help via email</div>
+        <h2 class="channel__title">Get help via email</h2>
         <p class="channel__note">Best for detailed questions with screenshots, site info, or license issues. We reply to every email.</p>
         <a href="#" class="btn btn--secondary">Email us</a>
       </div>
     </div>
 
-    <div class="channel" style="background:#f1efd3">
-      <div class="channel__art" style="background-image:url(https://yaycommerce.com/wp-content/uploads/2022/05/yaycommerce-live-chat.png)" aria-hidden="true"></div>
+    <div class="channel">
+      <div class="channel__art" style="background-color:#f1efd3;background-image:url(https://yaycommerce.com/wp-content/uploads/2022/05/yaycommerce-live-chat.png)" aria-hidden="true"></div>
       <div class="channel__body">
-        <div class="channel__title">Live chat on chat box</div>
+        <h2 class="channel__title">Live chat on chat box</h2>
         <p class="channel__note">The fastest way to reach a real engineer&nbsp;- right here on the site, 24/7.</p>
         <a href="#" class="btn btn--primary">Start live chat</a>
       </div>
     </div>
 
-    <div class="channel" style="background:#d3e6f1">
-      <div class="channel__art" style="background-image:url(https://yaycommerce.com/wp-content/uploads/2020/12/yaycommerce-support-messenger.png)" aria-hidden="true"></div>
+    <div class="channel">
+      <div class="channel__art" style="background-color:#d3e6f1;background-image:url(https://yaycommerce.com/wp-content/uploads/2020/12/yaycommerce-support-messenger.png)" aria-hidden="true"></div>
       <div class="channel__body">
-        <div class="channel__title">Live chat on Messenger</div>
+        <h2 class="channel__title">Live chat on Messenger</h2>
         <p class="channel__note">Prefer Facebook? Message us on Messenger and continue the conversation anywhere.</p>
         <a href="https://m.me/YayCommercePlugins" class="btn btn--secondary">Open Messenger</a>
       </div>
@@ -53,13 +53,13 @@
 <!-- ====================================================================
      Self-serve first - cuts the duplicate tickets
      ================================================================= -->
-<section class="answers wrap--edge">
+<section class="answers wrap--edge" aria-labelledby="answers-title">
   <div class="answers__panel">
-    <div class="answers__title">Answers might already be waiting for you</div>
+    <h2 class="answers__title" id="answers-title">Answers might already be waiting for you</h2>
     <div class="answers__grid">
       <a href="docs.html" class="answer">
         <icon name="file" size="19" color="#3858e9">
-        <div>
+        <div class="answer__text">
           <div class="answer__title">Documentation</div>
           <div class="answer__note">Guides for every plugin</div>
         </div>
@@ -67,7 +67,7 @@
 
       <a href="account.html#licenses" class="answer">
         <icon name="lock" size="19" color="#3858e9">
-        <div>
+        <div class="answer__text">
           <div class="answer__title">License &amp; downloads</div>
           <div class="answer__note">Manage keys in My Account</div>
         </div>
