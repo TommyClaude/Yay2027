@@ -6,35 +6,193 @@
    and components), so a rule here outranks a shared one of the same weight.
    ======================================================================== */
 
-@media (max-width: 860px) {
-  .included__grid { grid-template-columns: 1fr; }
-  .plans { grid-template-columns: minmax(0, 440px); justify-content: center; }
+/* =========================================================================
+   1279 - just under the drawn width
+   ====================================================================== */
+
+@media (max-width: 1279px) {
+  .aa-hero h1,
+  .included__head h2,
+  .aa-pricing__head h2,
+  .compare h2,
+  .aa-faq h2,
+  .cta-band--split h2 { text-wrap: balance; }
+
+  .included__lede,
+  .aa-pricing__head p,
+  .included__tag,
+  .plan__note,
+  .plan__feats li,
+  .aa-quote blockquote,
+  .cta-band--split p { text-wrap: pretty; }
+
+  /* The three guarantees stay whole phrases and take a second row together
+     rather than one of them breaking in two. */
+  .aa-hero__trust {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .aa-hero__trust > span { white-space: nowrap; }
+
+  /* The heading and the bundle's value share a line while both fit; the
+     value drops under the heading when they do not, and never breaks. */
+  .included__head {
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+
+  .included__value { white-space: nowrap; }
+
+  /* A price, its "Included" and a plan's flag are single lines. */
+  .included__price,
+  .included__flag,
+  .plan__flag,
+  .plan__price { white-space: nowrap; }
 }
 
-@media (max-width: 620px) {
-  .plans { grid-template-columns: 1fr; }
+/* =========================================================================
+   1024 - the nav is a drawer; the page tightens
+   ====================================================================== */
 
-  /* The closing band was a headline beside two buttons; here it is a
-     headline over them, centred like every other band on a phone. */
+@media (max-width: 1024px) {
+  .aa-hero { padding-block: 88px 80px; }
+  .aa-hero h1 { font-size: 46px; }
+
+  .included,
+  .aa-pricing,
+  .compare,
+  .aa-quote,
+  .aa-faq { padding-block: 80px; }
+
+  /* The closing band's headline no longer fits on a line beside its two
+     buttons, so the band is a headline over them, centred like the closing
+     band of every other page. */
   .cta-band--split {
     flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-    padding-block: 56px;
+    gap: 28px;
+    padding-block: 72px;
     text-align: center;
   }
 
-  .cta-band--split h2 { font-size: 26px; }
-  .cta-band--split .cta-band__actions { flex-direction: column; align-items: stretch; }
+  .cta-band--split p { margin: 0 auto; }
+}
 
-  /* The comparison table keeps three columns, but the label column gives
-     up its lead so the All Access answers stop breaking mid-phrase. */
-  .compare__row { grid-template-columns: 1fr 0.9fr 1.2fr; font-size: 12.5px; }
-  .compare__row > * { padding: 12px 10px; }
+/* =========================================================================
+   860 - side-by-side layouts stack
+   ====================================================================== */
+
+@media (max-width: 860px) {
+  .aa-hero { padding-block: 64px; }
+  .aa-hero h1 { font-size: 40px; }
+
+  .aa-hero__lede {
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+
+  .included,
+  .aa-pricing,
+  .compare,
+  .aa-quote,
+  .aa-faq { padding-block: 64px; }
+
+  .included__head h2,
+  .aa-pricing__head h2,
+  .compare h2,
+  .aa-faq h2 { font-size: 26px; }
+
+  .included__lede,
+  .compare h2,
+  .aa-faq h2 { margin-bottom: 24px; }
+
+  .aa-pricing__head { margin-bottom: 32px; }
+
+  /* The bundle is one list. "Every future plugin" closes it across the
+     whole width while there are two columns (it was alone on its row). */
+  .included__grid { gap: 12px; }
+  .included__future { grid-column: 1 / -1; }
+
+  /* The two plans stay side by side, which is what makes them a choice.
+     Their rows are shared, so a note that wraps in one card cannot push
+     its list out of line with the other's. */
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .plan { padding: 24px; }
+  .plan__flag { left: 20px; }
+
+  @supports (grid-template-rows: subgrid) {
+    .plan {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 5;
+      row-gap: 0;
+    }
+  }
+
+  .aa-quote blockquote { font-size: 20px; }
+
+  .cta-band--split { padding-block: 64px; }
+  .cta-band--split h2 { font-size: 28px; line-height: 1.25; }
+}
+
+/* Too narrow for two plans: one column, no wider than the cards were drawn. */
+@media (max-width: 700px) {
+  .included__grid { grid-template-columns: 1fr; }
+
+  .plans {
+    grid-template-columns: minmax(0, 480px);
+    gap: 24px;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .plan {
+      display: flex;
+      grid-row: auto;
+    }
+  }
+}
+
+/* On touch the one text link of the page is thumb-sized without moving. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .aa-pricing__alt a { position: relative; }
+
+  .aa-pricing__alt a::after {
+    content: "";
+    position: absolute;
+    inset: -14px 0;
+  }
+}
+
+/* =========================================================================
+   620 - phone
+   ====================================================================== */
+
+@media (max-width: 620px) {
+  /* Hero ----------------------------------------------------------------- */
+  .aa-hero { padding-block: 40px 44px; }
+  .aa-hero .eyebrow { margin-bottom: 12px; }
+
+  .aa-hero h1 {
+    margin-bottom: 14px;
+    font-size: 31px;
+    line-height: 1.12;
+  }
+
+  .aa-hero__lede {
+    margin-bottom: 24px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
 
   .aa-hero__actions {
     flex-direction: column;
     align-items: stretch;
+    margin-bottom: 18px;
   }
 
   .aa-hero__actions .btn {
@@ -42,8 +200,121 @@
     padding-inline: 16px;
   }
 
-  /* The headline's no-wrap spans keep "One license." whole; at this width
-     the line has to be allowed to break wherever it can. */
-  .aa-hero h1 { font-size: 30px; }
-  .aa-hero h1 span { white-space: normal; }
+  /* Sections ------------------------------------------------------------- */
+  .included,
+  .aa-pricing,
+  .compare,
+  .aa-quote,
+  .aa-faq { padding-block: 48px; }
+
+  .included__head h2,
+  .aa-pricing__head h2,
+  .compare h2,
+  .aa-faq h2 {
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  .included__lede,
+  .compare h2,
+  .aa-faq h2 { margin-bottom: 20px; }
+
+  .aa-pricing__head { margin-bottom: 28px; }
+
+  /* The bundle ----------------------------------------------------------- */
+  .included__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .included__lede { font-size: 14.5px; }
+  .included__grid { gap: 8px; }
+
+  .included__item {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  /* Plans ---------------------------------------------------------------- */
+  .plan { padding: 20px 16px; }
+  .plan__flag { left: 16px; }
+  .plan__name { margin-bottom: 8px; }
+  .plan__amount { font-size: 40px; line-height: 1.2; }
+  .plan__note { margin-bottom: 16px; }
+
+  .plan__feats {
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .aa-pricing__alt { margin-top: 20px; }
+  .aa-pricing__alt a { position: relative; white-space: nowrap; }
+
+  .aa-pricing__alt a::after {
+    content: "";
+    position: absolute;
+    inset: -14px 0;
+  }
+
+  /* Comparison ------------------------------------------------------------
+     Three columns leave each answer 100px and break "25 for everything" in
+     two. Here a row is its question on one line and the two answers under
+     it, each beneath its own column heading. */
+  .compare__row {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .compare__row > * {
+    padding: 0 14px 12px;
+    text-align: left;
+  }
+
+  .compare__row--head > * { padding-block: 10px; }
+  .compare__row--head > :first-child { display: none; }
+  .compare__row--head span:nth-child(n) { text-align: left; }
+
+  .compare__row > .compare__key {
+    grid-column: 1 / -1;
+    padding-block: 12px 2px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .compare__single,
+  .compare__aa { text-wrap: balance; }
+
+  /* Testimonial ---------------------------------------------------------- */
+  .aa-quote .stars { margin-bottom: 14px; }
+
+  .aa-quote blockquote {
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  /* Closing band --------------------------------------------------------- */
+  .cta-band--split {
+    align-items: stretch;
+    gap: 22px;
+    padding-block: 48px;
+  }
+
+  .cta-band--split h2 { font-size: 24px; }
+  .cta-band--split p { margin: 0; }
+}
+
+/* =========================================================================
+   380 - small phones
+   ====================================================================== */
+
+@media (max-width: 380px) {
+  .aa-hero h1 { font-size: 28px; }
+
+  /* A little more of the row goes to the plugin's name and what it does. */
+  .included__item { gap: 10px; }
+  .included__icon { width: 36px; height: 36px; border-radius: 10px; }
 }
