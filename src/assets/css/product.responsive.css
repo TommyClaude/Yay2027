@@ -307,7 +307,8 @@
     position: absolute;
   }
 
-  .pager button::before { inset: -6px -2px; }
+  /* (Measured from inside the button's 1px edge.) */
+  .pager button::before { inset: -7px -3px; }
   .tab::before { inset: -3px 0; }
   .modal__close::before { inset: -6px; }
   .rating-picker label::before { inset: -5px -3px; }

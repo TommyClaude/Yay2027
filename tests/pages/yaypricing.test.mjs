@@ -112,11 +112,14 @@ group('Layout at every width');
 
 // One window per kind of device, resized through every width: a layout that
 // "just fits" at the usual test widths comes apart between them.
-await check('no sideways scroll at every 10px from 320px to 1300px', async () => {
+await check('no sideways scroll at every 10px from 320px to 1300px, with each of the three tabs open', async () => {
   const bad = [];
   await sweep(async (page, width) => {
-    const who = await overflowOffenders(page);
-    if (who.length) bad.push(`${width}px: ${who[0]}`);
+    for (const tab of ['reviews', 'changelog', 'faq']) {
+      await page.evaluate((tab) => document.getElementById(`tab-${tab}`).click(), tab);
+      const who = await overflowOffenders(page);
+      if (who.length) bad.push(`${width}px, ${tab}: ${who[0]}`);
+    }
   });
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
@@ -316,6 +319,27 @@ await check('phone: every button is at least 44px tall, every link that stands a
     await close(h);
   }
   expect(bad.length === 0, bad.slice(0, 5).join(' ; '));
+});
+
+await check('a wide touch screen shows the drawn page with nothing moved, and its small controls and lone links still answer in a 44px band', async () => {
+  const measure = (page) => page.evaluate(() => ({
+    coarse: matchMedia('(pointer: coarse)').matches,
+    // The page's own content: the shared footer below it has touch rules of its own.
+    height: document.querySelector('main').getBoundingClientRect().height,
+    boxes: [...document.querySelectorAll('.billing button, .tier, .tab, .pager button, .reviews__write, .buybox__demo a, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
+  }));
+  const mouse = await open(browser, PAGE, { width: 1366, touch: false });
+  const drawn = await measure(mouse.page);
+  await close(mouse);
+  const h = await open(browser, PAGE, { width: 1366, touch: true });
+  const touched = await measure(h.page);
+  const tight = await h.page.evaluate(reach, { selector: '.tab, .pager button:not(:disabled), .breadcrumb a, .buybox__score a, .buybox__demo a, .casestudy__link, .related__all, .related__more a', min: 44 });
+  await h.page.evaluate(() => document.querySelector('[data-review-open]').click());
+  const inside = await h.page.evaluate(reach, { selector: '.modal__close, .rating-picker label', min: 44 });
+  await close(h);
+  expect(touched.coarse && !drawn.coarse, `pointer: coarse is ${touched.coarse} with touch and ${drawn.coarse} without`);
+  expect(touched.height === drawn.height && touched.boxes === drawn.boxes, `the content is ${touched.height}px tall with touch and ${drawn.height}px without, or a control moved`);
+  expect(tight.length === 0 && inside.length === 0, [...tight, ...inside].slice(0, 4).join(' ; '));
 });
 
 // ---------------------------------------------------------------------------
