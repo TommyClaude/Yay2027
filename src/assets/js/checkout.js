@@ -322,13 +322,13 @@
 
     expiry: function (value) {
       var d = digits(value);
-      if (!d) return "Enter the expiry date.";
+      if (!d) return "Enter the expiry.";
       var month = Number(d.slice(0, 2));
       if (d.length !== 4 || month < 1 || month > 12) return "Use MM / YY.";
       var now = new Date();
       var year = 2000 + Number(d.slice(2));
       var past = year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth() + 1);
-      return past ? "This card has expired." : "";
+      return past ? "Card has expired." : "";
     },
 
     cvc: function (value) {
@@ -364,8 +364,6 @@
     });
   });
 
-  var ordered = false;
-
   if (form) {
     /* With script running the messages above replace the browser's own. */
     form.noValidate = true;
@@ -393,19 +391,15 @@
       }
 
       /* The page is static: the order "goes through" by moving on. The
-         fields have no name, so nothing typed here travels with it. */
-      ordered = true;
+         fields have no name, so nothing typed here travels with it, and the
+         card fields are emptied on the way out: Back from the thank-you
+         page shows this page as it was left (or the browser fills the form
+         in again from its history), and a card number must not be waiting
+         there. */
+      cardFields.forEach(function (field) { field.value = ""; });
       window.location.assign(form.getAttribute("action"));
     });
   }
-
-  /* Back from the thank-you page, the browser shows this page as it was
-     left. A card number must not be waiting there. */
-  window.addEventListener("pageshow", function (e) {
-    if (!e.persisted || !ordered) return;
-    ordered = false;
-    cardFields.forEach(function (field) { field.value = ""; });
-  });
 
   /* -----------------------------------------------------------------------
      Campaign links

@@ -11,8 +11,9 @@
              the form; wrapped copy is balanced
       860px  one column, the summary after the steps, held to a readable
              measure on a tablet
+       700px  the header's support offer moves to the end of the summary
       620px  phone: 16px gutters and card padding, 44px fields, the summary
-             card padded once, the support offer moved out of the header
+             card padded once
       380px  small phones: "Secure" alone in the header
 
    What is inside a step card goes by the card's own width instead (the
@@ -207,6 +208,28 @@
 }
 
 /* =========================================================================
+   700 - the header's support offer moves
+
+   Logo, "Secure checkout", "Questions? Chat with us" and the account need
+   about 680px in a row. With less, the offer leaves the header (the shared
+   sheet lets it go at 620px, which is 60px too late with the secure mark in
+   the row) and stands at the end of the summary instead, where a question is
+   most likely to come up.
+   ====================================================================== */
+
+@media (max-width: 700px) {
+  .site-header--slim .site-header__actions > .muted { display: none; }
+
+  .summary__help {
+    display: block;
+    padding-top: 6px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    text-align: center;
+  }
+}
+
+/* =========================================================================
    Touch - thumb-sized targets
 
    Follows the pointer, not a width: a tablet is a thumb too. Nothing moves:
@@ -236,8 +259,12 @@
   .summary__remove::after { inset: -9px; }
   .coupon__toggle::after { inset: -15px -8px; }
   .coupon__remove::after { inset: -14px -4px; }
-  .summary__help a::after { inset: -13px -8px; }
+  .summary__help a::after { inset: -15px -8px; }
   .site-header--slim .account-chip::after { inset: -3px 0; }
+
+  /* The coupon field and its button are drawn 36px tall, for a mouse. */
+  .coupon__form .input,
+  .coupon__form .btn { height: 44px; }
 }
 
 /* =========================================================================
@@ -280,13 +307,18 @@
 
   /* Fields are thumb-sized where they are filled in with a thumb. */
   .checkout .input,
-  .checkout .select,
-  .coupon__form .btn { height: 44px; }
+  .checkout .select { height: 44px; }
 
+  /* At a phone's 16px a sixteen-digit number needs 210px of field, which
+     three across never leave it: the number takes its own row whatever the
+     card's width. */
   .payfields {
+    grid-template-columns: 1fr 1fr;
     gap: 12px 10px;
     padding: 12px;
   }
+
+  .payfields > :first-child { grid-column: 1 / -1; }
 
   /* Order summary. The shared phone rule pads every card 16px, but this
      card has no padding of its own: each of its rows is padded, so that the
@@ -328,14 +360,6 @@
     aspect-ratio: 39 / 25;
   }
 
-  /* The support offer the header has no room for. */
-  .summary__help {
-    display: block;
-    padding-top: 6px;
-    font-size: 13.5px;
-    color: var(--ink-2);
-    text-align: center;
-  }
 }
 
 /* =========================================================================

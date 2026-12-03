@@ -191,9 +191,23 @@ body.is-checkout main { flex: 1; }
   height: 18px;
   border-radius: 50%;
   background: var(--accent);
+  color: #fff;
 }
 
 .paytab:not(.is-active) .paytab__check { display: none; }
+
+/* A forced-colours mode drops the blue fills and the ring, which is all
+   that told the two tabs apart: the chosen one keeps its tick, on the
+   system's own highlight, and takes that colour for its edge. */
+@media (forced-colors: active) {
+  .paytab.is-active { border-color: Highlight; }
+
+  .paytab__check {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
 
 .paytab__label {
   font-size: 14.5px;
@@ -422,6 +436,10 @@ body.is-checkout main { flex: 1; }
   background: var(--surface);
   border: 1.5px solid var(--ink-2);
   border-radius: var(--r-hair);
+  /* The tick's colour is set here, on the box, and not on the icon: a
+     forced-colours mode repaints a box's colour but leaves an icon's own
+     alone, and a tick that stayed white would vanish with the blue. */
+  color: #fff;
 }
 
 /* The tick fills the box and is white, as in the design: unseen until the
@@ -429,7 +447,6 @@ body.is-checkout main { flex: 1; }
 .bump__box svg {
   width: 100%;
   height: 100%;
-  color: #fff;
 }
 
 .bump.is-on .bump__box {
@@ -437,10 +454,11 @@ body.is-checkout main { flex: 1; }
   border-color: var(--accent);
 }
 
-/* A forced-colours mode repaints the tick in the text colour and drops the
-   blue: there an empty box has to be empty, and a ticked one keeps its tick. */
+/* In a forced-colours mode the tick is drawn in the text colour whether
+   the box is ticked or not: there an empty box has to be empty. */
 @media (forced-colors: active) {
   .bump:not(.is-on) .bump__box svg { visibility: hidden; }
+  .bump.is-on { border-color: Highlight; }
 }
 
 .bump__text { min-width: 0; }
@@ -579,6 +597,18 @@ body.is-checkout main { flex: 1; }
 }
 
 .pay__paypal:hover { background: #f2ba36; }
+
+/* Without its yellow the button is a logo afloat: it keeps an edge. */
+@media (forced-colors: active) {
+  .pay__paypal { border: 1px solid ButtonText; }
+}
+
+/* PayPal's wordmark is navy. On a dark forced-colours theme it is drawn in
+   white instead, in the tab and in the button, or half of it is lost. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .paytab__paypal,
+  .pay__paypal img { filter: brightness(0) invert(1); }
+}
 
 .pay__paypal img {
   width: auto;
@@ -738,6 +768,24 @@ body.is-checkout main { flex: 1; }
 .no-js .bump,
 .no-js .coupon,
 .no-js .summary__remove { display: none; }
+
+/* =========================================================================
+   Shared: candidates for components.css
+
+   A focused field is marked by its border colour and a hairline shadow. A
+   forced-colours mode repaints the border and drops the shadow, which leaves
+   the caret as the only sign of where the keyboard is. There the field takes
+   an outline, as buttons already do.
+   ====================================================================== */
+
+@media (forced-colors: active) {
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
 
 /* =========================================================================
    Shared: candidates for layout.css
