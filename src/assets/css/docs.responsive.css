@@ -4,25 +4,179 @@
    docs.css describes the page as designed, at 1280px and up. This sheet
    adapts it down to 320px. It loads after responsive.css (the shared chrome
    and components), so a rule here outranks a shared one of the same weight.
+
+   The widths below come from the page's own longest lines (measured, with
+   6% in hand for a wider system font): the longest article title needs a
+   card 297px wide at 16px of padding, and "Activate your license" needs a
+   tile 216px wide.
    ======================================================================== */
 
-@media (max-width: 860px) {
+@media (max-width: 1279px) {
+  /* The field is 560px wide by design and never wider than its column. */
+  .docs-hero .search { width: min(560px, 100%); }
+
+  .docs-help__note { text-wrap: pretty; }
+}
+
+/* Three cards across hold every article title on one line down to 1025px
+   once the card pads a little less. */
+@media (max-width: 1180px) {
+  .docs-card { padding: 18px; }
+}
+
+/* 1024px: four tiles no longer hold their labels on one line, and three
+   cards no longer hold an article title. Both go two across. */
+@media (max-width: 1024px) {
   .docs-start__grid { grid-template-columns: repeat(2, 1fr); }
   .docs-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 620px) {
-  .docs-hero__popular { flex-wrap: wrap; justify-content: center; }
-  .docs-chip { padding: 7px 14px; }
-
-  .docs-help {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 22px 20px;
+/* Two across leaves the ninth card alone on its row. With every plugin
+   showing it takes the whole row and lies on its side, plugin on the left
+   and articles on the right, so the row reads as finished. A search shows
+   any number of cards, and they stay as they are. */
+@media (min-width: 681px) and (max-width: 1024px) {
+  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    align-items: center;
   }
 
-  .docs-help .btn { width: 100%; justify-content: center; }
+  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(odd) .docs-card__head { margin-bottom: 0; }
+}
 
-  .docs-start__grid,
+@media (max-width: 860px) {
+  .docs-hero { padding-block: 48px 44px; }
+  .docs-start { padding-block: 44px 0; }
+  .docs-plugins { padding-block: 40px 64px; }
+  .docs-grid { gap: 16px; }
+  .docs-card { padding: 16px; }
+  .docs-help { margin-top: 40px; padding: 24px; }
+}
+
+/* Under 681px two cards across would break the longer article titles. */
+@media (max-width: 680px) {
   .docs-grid { grid-template-columns: 1fr; }
+}
+
+/* On a touch screen wider than a phone the chips keep their drawn size and
+   get a 44px target. */
+@media (pointer: coarse) and (min-width: 621px) {
+  .docs-chip::after {
+    content: "";
+    position: absolute;
+    inset: -10px -2px;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Search ---------------------------------------------------------------- */
+  .docs-hero { padding-block: 32px 28px; }
+
+  .docs-hero h1 {
+    margin-bottom: 6px;
+    font-size: 28px;
+    text-wrap: balance;
+  }
+
+  .docs-hero__lede {
+    margin-bottom: 18px;
+    font-size: 15px;
+    text-wrap: balance;
+  }
+
+  .docs-hero .search { margin-bottom: 12px; }
+
+  /* "Popular:" takes its own line and the four chips make two rows of two
+     on every phone, each pair the same width, instead of a label with two
+     chips and a ragged second row. A chip is 36px tall with a 44px target;
+     the rows are 8px apart, so the targets meet and do not overlap. */
+  .docs-hero__popular {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 8px;
+  }
+
+  .docs-hero__popular > span {
+    grid-column: 1 / -1;
+    margin-bottom: -2px;
+  }
+
+  .docs-chip {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .docs-chip::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  /* Getting started -------------------------------------------------------- */
+  .docs-start { padding-block: 28px 0; }
+
+  .docs-h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+  }
+
+  /* Two tiles across: four full-width tiles would fill a screen before the
+     first plugin. A label may take two lines here, balanced. */
+  .docs-start__grid { gap: 10px; }
+
+  .gs-card {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .gs-card span { text-wrap: balance; }
+
+  /* Browse by plugin --------------------------------------------------------- */
+  .docs-plugins { padding-block: 28px 44px; }
+  .docs-grid { gap: 12px; }
+  .docs-card__head { margin-bottom: 8px; }
+
+  /* An article title that has to wrap (a 320px screen with a wide font)
+     keeps its icon beside the first line. */
+  .docs-card__links a { align-items: flex-start; }
+  .docs-card__links svg { margin-top: 2px; }
+
+  .docs-empty { padding: 32px 0 8px; }
+  .docs-empty__body { text-wrap: balance; }
+
+  /* Help band: icon and words side by side, the button a full-width row. */
+  .docs-help {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 16px;
+  }
+
+  .docs-help__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .docs-help__body { flex: 1 1 0; min-width: 0; }
+
+  .docs-help .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Small phones: a tile is too narrow for icon and label side by side in two
+   columns, so the tiles become four short rows. */
+@media (max-width: 380px) {
+  .docs-start__grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .gs-card { padding: 10px 12px; }
 }

@@ -39,7 +39,24 @@
   height: 50px;
   padding-left: 44px;
   font-size: 14.5px;
+  /* A search field: without this an iPhone draws its own rounded field in
+     place of the design's. */
+  -webkit-appearance: none;
+  appearance: none;
 }
+
+/* The design's field has no clear button; Escape, the pressed chip and
+   "Clear search" take a search away. */
+.docs-hero .search .input::-webkit-search-cancel-button,
+.docs-hero .search .input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+
+/* A placeholder too long for its field ends in an ellipsis, not mid-letter. */
+.docs-hero .search .input:placeholder-shown { text-overflow: ellipsis; }
+
+/* Without script the field and the chips could do nothing: every card is on
+   the page, so they are left out rather than shown dead. */
+.no-js .docs-hero .search,
+.no-js .docs-hero__popular { display: none; }
 
 .docs-hero__popular {
   display: flex;
@@ -76,6 +93,16 @@
 
 /* The chip whose search is the one showing. */
 .docs-chip[aria-pressed="true"] { color: var(--accent); }
+
+/* Forced colours repaint every chip alike; the pressed one is filled. */
+@media (forced-colors: active) {
+  .docs-chip[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
 
 /* =========================================================================
    Getting started
@@ -205,6 +232,13 @@
   margin-bottom: 16px;
   font-size: 14px;
   color: var(--ink-2);
+}
+
+.docs-empty .btn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
 /* =========================================================================
