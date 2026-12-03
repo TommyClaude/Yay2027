@@ -668,6 +668,11 @@
 .inbox__list li > span:last-child { color: var(--ink-2); }
 .inbox__list strong { color: var(--ink); font-weight: 600; }
 
+/* The space between the two parts of a line is set a size smaller in the
+   design (it belongs to neither part), which puts the rest of the line a
+   quarter of a pixel further left. */
+.inbox__gap { font-size: 13px; }
+
 /* =========================================================================
    Case study band
    ====================================================================== */
