@@ -9,7 +9,9 @@
 .shop-head {
   padding-block: 56px 0;
   background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
+  /* The elevated style fades every bottom rule to the surface colour, so the
+     head ends where its fill does; the 1px is kept for the tabs to sit on. */
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .shop-head h1 {
@@ -25,6 +27,9 @@
   font-size: 15.5px;
   color: var(--ink-2);
 }
+
+/* "30-day" stays in one piece when the line is short enough to break there. */
+.shop-nb { white-space: nowrap; }
 
 .shop-controls {
   display: flex;
@@ -67,12 +72,12 @@
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 400;
+  /* A button's own line height, as drawn: the tab is 42px tall. */
+  line-height: normal;
   cursor: pointer;
 }
 
 .shop-tab span { color: var(--ink-3); font-weight: 400; }
-
-.shop-tab:hover { color: var(--ink); }
 
 .shop-tab.is-active {
   border-bottom-color: var(--accent);
@@ -99,12 +104,13 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  box-shadow: var(--sh-soft);
   color: inherit;
   transition: box-shadow .15s ease;
 }
 
 .shop-card:hover {
+  border-color: #d5d5d5;
   box-shadow: var(--sh-card-hover);
   color: inherit;
 }
@@ -127,6 +133,7 @@
   margin-bottom: 5px;
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .shop-card__tag {
@@ -142,9 +149,11 @@
   align-items: center;
   gap: 5px;
   padding-top: 14px;
-  border-top: 1px solid var(--line-3);
+  border-top: 1px solid var(--surface-2);
   font-size: 13px;
 }
+
+.shop-card__meta strong { font-weight: 600; }
 
 .shop-card__installs { color: var(--ink-3); }
 .shop-card__price { margin-left: auto; font-weight: 600; }
@@ -160,12 +169,23 @@
   margin-bottom: 6px;
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.4;
+  /* The search term is the visitor's: a long one breaks rather than pushing
+     the page sideways. */
+  overflow-wrap: anywhere;
 }
 
 .shop-empty__body {
   margin-bottom: 16px;
   font-size: 14px;
   color: var(--ink-2);
+}
+
+.shop-empty__clear {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
 /* =========================================================================
@@ -345,3 +365,31 @@
 }
 
 .shop-aa__guarantee .tick { width: 16px; height: 16px; }
+
+/* =========================================================================
+   Without script, and in forced colours
+   ====================================================================== */
+
+/* Search, sort and the tabs only work with script. Without it all ten
+   plugins are simply listed, and controls that do nothing are left out. */
+.no-js .shop-controls,
+.no-js .shop-tabs { display: none; }
+
+.no-js .shop-head { padding-bottom: 16px; }
+
+@media (forced-colors: active) {
+  /* A transparent border is painted in the text colour there, which would
+     underline every tab: only the chosen one keeps its line. */
+  .shop-tab { border-bottom-color: Canvas; }
+  .shop-tab.is-active { border-bottom-color: Highlight; }
+
+  /* The head's bottom rule is drawn there too, and tabs overlapping it by
+     1px would break it under each unchosen one: they stand on it instead. */
+  .shop-head .shop-tabs,
+  .shop-head .shop-tab { margin-bottom: 0; }
+
+  /* Fills and shadows are dropped: the band and its price card keep an
+     edge, and the tick circles are not missed. */
+  .shop-aa,
+  .shop-aa__card { outline: 1px solid CanvasText; outline-offset: -1px; }
+}
