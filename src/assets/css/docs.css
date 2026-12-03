@@ -9,7 +9,9 @@
 .docs-hero {
   padding-block: 64px 56px;
   background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
+  /* The elevated style fades a divider on a grey surface into the surface:
+     the line keeps its pixel of height and is not seen. */
+  border-bottom: 1px solid var(--surface-2);
   text-align: center;
 }
 
@@ -48,21 +50,32 @@
   color: var(--ink-2);
 }
 
+/* A chip is a lifted control in the elevated style: a white pill on the grey
+   band with the card shadow, which deepens under the pointer while the label
+   turns blue. */
 .docs-chip {
+  position: relative;
   padding: 4px 12px;
   background: var(--surface);
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
+  box-shadow: var(--sh-card);
   color: var(--ink);
   font-family: inherit;
   font-size: 12.5px;
+  line-height: normal;
+  white-space: nowrap;
   cursor: pointer;
+  transition: box-shadow .15s ease;
 }
 
 .docs-chip:hover {
-  border-color: var(--accent);
+  box-shadow: var(--sh-card-hover);
   color: var(--accent);
 }
+
+/* The chip whose search is the one showing. */
+.docs-chip[aria-pressed="true"] { color: var(--accent); }
 
 /* =========================================================================
    Getting started
@@ -131,6 +144,7 @@
 
 .docs-card {
   padding: 22px;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-card);
 }
