@@ -521,6 +521,7 @@
   color: #fff;
   font-size: 11px;
   font-weight: 600;
+  letter-spacing: normal;
   white-space: nowrap;
 }
 
@@ -956,16 +957,14 @@
   font-weight: 600;
 }
 
-.pager button.pager__page.is-active {
+/* The page being shown does not answer the pointer: there is nowhere for
+   it to take anyone. */
+.pager button.pager__page.is-active,
+.pager button.pager__page.is-active:hover {
   background: var(--ink);
   border-color: var(--ink);
   box-shadow: none;
   color: #fff;
-}
-
-.pager button.pager__page.is-active:hover {
-  background: var(--dark-2);
-  box-shadow: none;
 }
 
 /* Changelog -------------------------------------------------------------- */
@@ -1140,7 +1139,7 @@
   cursor: pointer;
 }
 
-.modal__close:hover { background: var(--surface-2); color: var(--ink); }
+.modal__close:hover { background: var(--surface-3); color: var(--ink); }
 
 .modal__body {
   padding: 22px;
@@ -1163,9 +1162,9 @@
   margin-bottom: 18px;
 }
 
-/* Each star is the label of a radio button laid invisibly over it, so a
-   click, the arrow keys and a screen reader all work as they do for any
-   group of radio buttons. */
+/* Each star is the label of a radio button laid over it with nothing of
+   its own to show, so a click, the arrow keys and a screen reader all work
+   as they do for any group of radio buttons. */
 .rating-picker label {
   position: relative;
   display: flex;
@@ -1182,18 +1181,18 @@
   width: 100%;
   height: 100%;
   margin: 0;
-  opacity: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--r-badge);
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .rating-picker svg { color: var(--line-2); }
 .rating-picker label.is-on svg { color: var(--warning); }
 
-.rating-picker input:focus-visible + svg {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  border-radius: var(--r-inline);
-}
+.rating-picker input:focus-visible { outline-offset: 0; }
 
 /* An unfilled star is #ddd on white; in a forced-colours mode the two
    states would be the same system colour, so the chosen stars stay filled
