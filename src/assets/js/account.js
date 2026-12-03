@@ -24,10 +24,10 @@
   var orderViews = slice.call(root.querySelectorAll("[data-order-view]"));
   var status = root.querySelector("[data-account-status]");
 
-  // "Order #YC-10482" in an order's heading names it in the address.
+  // "Order #YC-10482", an order view's name, is also its address.
   var orderHashes = orderViews.map(function (panel) {
-    var title = panel.querySelector(".account-view__title");
-    var id = title ? title.textContent.replace(/^[^#]*#/, "").trim() : panel.dataset.orderView;
+    var name = panel.getAttribute("aria-label") || "";
+    var id = name.indexOf("#") !== -1 ? name.slice(name.indexOf("#") + 1).trim() : panel.dataset.orderView;
     return "order-" + id;
   });
 

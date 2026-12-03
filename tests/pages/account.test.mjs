@@ -101,13 +101,12 @@ await check('a placeholder link (Invoice, Changelog, a footer link) leaves the v
   await close(h);
 });
 
-await check('a link that replaces the view moves focus to the new view, which is named by its heading', async () => {
+await check('a link that replaces the view moves focus to the new view, which carries its name', async () => {
   const h = await open(browser, PAGE);
   const { page } = h;
   const focused = () => page.evaluate(() => {
     const el = document.activeElement;
-    const title = el && el.getAttribute('aria-labelledby') && document.getElementById(el.getAttribute('aria-labelledby'));
-    return (el.dataset.view || (el.dataset.orderView ? 'order-' + el.dataset.orderView : el.tagName)) + ':' + (title ? title.textContent : '');
+    return (el.dataset.view || (el.dataset.orderView ? 'order-' + el.dataset.orderView : el.tagName)) + ':' + (el.getAttribute('aria-label') || '');
   });
   await page.click('.account-notice [data-goto="downloads"]');
   expect(await focused() === 'downloads:Downloads', `after "Get the update" focus is on ${await focused()}`);
@@ -395,7 +394,8 @@ await check('with script off every view, every order and every list of sites is 
     const out = [];
     document.querySelectorAll('.account-view').forEach((v) => {
       if (!shown(v)) out.push((v.dataset.view || 'order ' + v.dataset.orderView) + ' is hidden');
-      if (!shown(v.querySelector('.account-view__title'))) out.push((v.dataset.view || 'order') + ' has no visible heading');
+      const head = getComputedStyle(v, '::before');
+      if (head.content !== JSON.stringify(v.getAttribute('aria-label')) || head.display === 'none') out.push((v.dataset.view || 'order') + ' has no visible heading');
     });
     document.querySelectorAll('.sites').forEach((s) => { if (!shown(s)) out.push(s.id + ' is hidden'); });
     document.querySelectorAll('.account-nav__item, .licence-copy, .licence-toggle, [data-close-order]').forEach((b) => { if (shown(b)) out.push('a dead control is shown: ' + b.textContent.trim()); });

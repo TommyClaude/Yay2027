@@ -32,21 +32,12 @@
   align-items: start;
 }
 
-/* Each view is a section with a heading of its own. The heading is for
-   assistive technology (and for the page without script, below): the
-   sidebar already names the view for the eye. A view takes focus when a
-   link inside another view opens it; it is not a control, so no ring. */
+/* Each view is a section that carries its name (aria-label): a named region
+   for assistive technology, and the heading the page shows without script
+   (below). The sidebar already names the view for the eye. A view takes
+   focus when a link inside another view opens it; it is not a control, so
+   no ring. */
 .account-view:focus { outline: none; }
-
-.account-view__title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 /* =========================================================================
    Sidebar
@@ -764,12 +755,10 @@
 
 .no-js .account-view + .account-view { margin-top: 36px; }
 
-.no-js .account-view__title {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0 0 12px;
-  clip: auto;
+.no-js .account-view::before {
+  content: attr(aria-label);
+  display: block;
+  margin-bottom: 12px;
   font-size: 18px;
   font-weight: 600;
 }
