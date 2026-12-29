@@ -74,7 +74,8 @@
 
   .goals { padding-block: 64px; }
   .goals__head { margin-bottom: 32px; }
-  .goals__more { gap: 24px; margin-top: 36px; }
+  .basics { padding-block: 56px 0; }
+  .basics ul { gap: 28px; }
   .versus { padding-block: 64px 0; }
   .versus__head { margin-bottom: 28px; }
   .versus th,
@@ -140,10 +141,22 @@
   .goals { margin-top: 24px; padding-block: 48px; }
 
   .goals__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .goal { padding: 22px 20px 24px; }
-  .goal ul { margin-top: 14px; padding-top: 16px; }
 
-  .goals__more { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  /* On a phone the icon stands beside the goal and its boosters. */
+  .goal {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    padding: 22px 20px 24px;
+  }
+
+  .goal__icon { width: 48px; height: 48px; margin-bottom: 0; }
+  .goal ul { grid-column: 2; gap: 7px; margin-top: 8px; }
+
+  .basics { padding-block: 44px 0; }
+  .basics ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .basics li { padding-top: 16px; }
 
   /* Three columns would break every answer mid-phrase: each booster becomes
      a block of its own, Free and Pro one under the other, each labelled. */
