@@ -189,7 +189,8 @@
 }
 
 /* =========================================================================
-   All Access band - brand yellow, sits inside the results column
+   All Access band - the pale yellow of the feature pictures, so the button is
+   the one strong yellow in it
    ====================================================================== */
 
 .shop-aa {
@@ -201,8 +202,8 @@
   align-items: center;
   margin-top: 56px;
   padding: 52px;
-  border-radius: 12px;
-  background: var(--brand);
+  border-radius: 20px;
+  background: #fff3c6;
   color: var(--brand-ink);
 }
 
@@ -213,7 +214,7 @@
   width: 640px;
   height: 640px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .16), transparent 62%);
+  background: radial-gradient(circle, rgba(255, 228, 138, .7), transparent 62%);
   pointer-events: none;
 }
 
@@ -266,7 +267,7 @@
   height: 38px;
   border-radius: 9px;
   background-color: #fff;
-  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .35);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .2);
 }
 
 .shop-aa__checks {
@@ -302,7 +303,7 @@
   padding: 28px 28px 24px;
   background: var(--surface);
   border-radius: 12px;
-  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, .4);
+  box-shadow: var(--sh-card);
   color: var(--ink);
   text-align: center;
 }

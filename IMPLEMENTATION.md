@@ -45,10 +45,10 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 
 | Page | File | Notes |
 |---|---|---|
-| Home | `index.html` | Hero storefront illustration, catalogue, All Access band, case studies, bento, testimonials, blog |
+| Home | `index.html` | Hero storefront illustration, catalogue, All Access band, three plugins at work, bento, testimonials, blog |
 | Shop | `shop.html` | Search, category tabs and sort over the 10 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
-| Product | `yaypricing.html` | Gallery, buy box, purchase bar, tabs (`#reviews`, `#changelog`, `#faq`), paginated reviews, review dialog |
-| Product | `yayboost.html` | The YayPricing pattern with the plugin's own facts; its 18 features are laid out by `showcase.css` (panels, cards, goals, Free against Pro) instead of rows: feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
+| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
+| Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | All Access | `all-access.html` | Bundle contents, annual vs lifetime, comparison, FAQ. No script of its own |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
 | Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |
@@ -69,7 +69,7 @@ end: Home → Shop → Product → Checkout → Thank you.
 ## Behaviour
 
 `site.js` loads everywhere (skip link, header menus, mobile drawer, sale
-countdown, FAQ accordion, campaign coupon, sample links); each page adds at
+countdown while a sale is on, FAQ accordion, campaign coupon, sample links); each page adds at
 most one more file. Interactive state is written in the markup first and
 adjusted by script, so the catalogue, reviews and docs are complete with
 JavaScript off.
@@ -77,15 +77,13 @@ JavaScript off.
 What the pages' own scripts hold to, each in the simplest pattern that is
 correct:
 
-- **Every control works from the keyboard and says what it is.** Tabs on the
-  product page follow the tab pattern (one Tab stop, arrow keys); the review
-  form is a native modal dialog with a radio-group rating (focus goes in,
-  stays in, and comes back; Escape and a click outside close it); the
-  Shop's tabs, the Docs chips and the plan and tier choices state their
+- **Every control works from the keyboard and says what it is.** The
+  changelog of a product page is a native modal dialog (focus goes in and
+  comes back; Escape and a click outside close it); the Shop's tabs, the Docs chips and the plan and tier choices state their
   selection; "Manage sites" names the panel it opens.
 - **What changes is announced.** A result count after a filter or search, the
   price a plan or tier leads to, a change to the order or a refused coupon,
-  "License key copied", a page of reviews: each goes through a status region.
+  "License key copied": each goes through a status region.
 - **Forms are checked before they act.** Checkout and Contact say what is
   wrong under the field (tied to it, and not by colour alone), move focus to
   the first such field, and clear the message as it is corrected. Card
@@ -94,19 +92,18 @@ correct:
   leads to the thank-you page and Contact shows its confirmation.
 - **The address restores the view.** Shop and Docs write their filter and
   query to it; My account gives every view and every order an address and
-  makes each move a history entry; the product page names its open tab. A
+  makes each move a history entry; `#changelog` opens a product page's changelog. A
   reload, a shared link and the Back button land where the visitor was, and
   a page restored from the Back cache is put back in a clean state.
 - **A link whose destination does not exist yet (`href="#"`) goes nowhere**
   instead of jumping to the top of the page.
 - **Without script each page still reads.** Controls that only script can
   work are left out and what they would have revealed is laid out: all ten
-  plugins, all nine docs cards, the three product tabs one after another
-  under headings with all ten reviews, every My account view and order, the
+  plugins, all nine docs cards, every My account view and order, the
   FAQ answers. A page script that fails to load drops the page to the same
   layout.
 - **Reduced motion and forced colours** are honoured on every page: chosen
-  tabs, tiers, toggles and rating bars are drawn, not only filled.
+  tabs, tiers and toggles are drawn, not only filled.
 
 How the header behaves depends on the device, not just the width:
 
@@ -146,8 +143,9 @@ rather than styling:
   one checkout, so the cart holds a single line and the All Access bump *swaps*
   it rather than adding to it.
 - **Coupons stay behind a link, and the campaign link applies its own.** An
-  open, empty coupon field sends people off to hunt for codes. "Get the deal"
-  in the promo bar links to `all-access.html?coupon=SUNNY30`; `site.js`
+  open, empty coupon field sends people off to hunt for codes. During a sale
+  "Get the deal" in the promo bar links to All Access with the sale's code
+  (`all-access.html?coupon=SUNNY30`); `site.js`
   remembers a well-formed code for as long as the tab is open and adds it to
   every checkout link the visitor meets, so a detour through another plugin
   does not lose the offer; checkout applies it on arrival, and it is forgotten
@@ -231,13 +229,12 @@ rather than styling:
     the look of a refused field (a message under it, a red edge) is this
     project's, since no such state was drawn. The coupon error stays as
     drawn, a message alone.
-13. **A control that can do nothing looks it.** "Prev" on the first page of
-    reviews and "Next" on the last are dimmed and do not lift; the prototype
-    shows them like live buttons.
+13. **The product page is no longer the prototype's.** Its tabs, paginated
+    reviews, review form and case study held sample content. YayPricing now
+    follows the YayBoost page, with the plugin's real figures and quotes.
 14. **Purchase goes straight to checkout.** The prototype holds the click for
     0.9s to show a spinner; here the same ring shows while checkout loads.
-15. **Small behaviours the prototypes lack.** Turning a page of reviews brings
-    the list back into view; a pressed Docs chip keeps its colour and
+15. **Small behaviours the prototypes lack.** A pressed Docs chip keeps its colour and
     releases on a second press; several "Manage sites" panels can be open at
     once (closing the other would move the one just tapped); the Shop's empty
     state prints the search term trimmed; focus follows a control that
@@ -295,12 +292,10 @@ it on a phone.
   would fit.
 - **A testimonial card** too narrow for its name row moves its "Verified
   customer" badge up opposite the stars, so the name and place never wrap.
-- **A case-study card** too narrow for name and link side by side puts the
-  link under the name.
 
 On phones:
 
-- the promo bar is a single line that keeps the offer and the countdown, and
+- the promo bar is a single line that keeps the offer (and the countdown during a sale), and
   the whole bar is the link;
 - plugin cards and blog posts become list rows (icon or thumbnail on the left),
   and a "View all 10 plugins" button follows the list;
@@ -339,8 +334,7 @@ below the design width, in its own `<page>.responsive.css`:
   own width. The purchase bar has a form for every width (it used to run off
   the screen between 640 and 900px and was missing on phones), holds only
   for keyboard focus, and the page keeps keyboard scrolling clear of it.
-  Reviews put the score beside its bars; the review dialog fits a 320x568
-  screen and scrolls inside itself; related plugins are Home's list rows.
+  The changelog dialog scrolls inside itself; related plugins are Home's list rows.
 - **All Access.** The two plans stay side by side down to 701px with their
   rows aligned (subgrid), then stack. On a phone the comparison is each
   question over its two answers, each under its own column heading, where
@@ -389,10 +383,8 @@ shows a plugin's icon by carrying its class (`plugin-yaymail`), so the address
 lives in one place. YayMail's icon is an animation; anyone whose device asks
 for reduced motion gets its resting frame, on every page.
 
-What still comes from `yaycommerce.com` is the company's own photography: the
-product screenshots on the YayPricing page, the three illustrations on
-Support and the photograph on Contact. One review portrait on the YayPricing
-page comes from `randomuser.me`, as in the prototype. These files are not
+What still comes from `yaycommerce.com` is the three illustrations on Support
+and the photograph on Contact. These files are not
 part of the design bundle; they move into `src/assets/img/` when the
 originals are to hand.
 
@@ -409,7 +401,7 @@ node tests/visual.mjs diff before after
 Both need Playwright and its browser (`npm install`, then
 `npx playwright install chromium`; Node 20 or later, where the build alone
 runs on 18). They drive the built `docs/` and never touch the network.
-`site.test.mjs` (74 checks) covers every page for sideways scroll on either
+`site.test.mjs` covers every page for sideways scroll on either
 side of every breakpoint (and Home every 10px), the icon set, the header menus by mouse,
 keyboard, touch and a click from assistive technology, the drawer (dialog,
 focus, inert page, nothing focused out of sight), the skip link, the
@@ -419,9 +411,7 @@ wrapped labels, covered text and orphaned headings, run once more with
 scrollbars that take up width, and a 1280px window with such a scrollbar
 compared against the plain one.
 
-Each other page has its own file in `tests/pages` (170 checks between them:
-product 31, checkout 23, docs 23, My account 23, All Access 19, Shop 16,
-Contact 14, thank-you 11, Support 10). They cover what the page does (every
+Each other page has its own file in `tests/pages`. They cover what the page does (every
 tab, filter, sort, plan, form state, dialog, copy button, address and Back),
 what it does without script, and its layout rules as sweeps across widths
 rather than at sample sizes. Every check in those files was seen to fail
@@ -437,24 +427,30 @@ should come back identical.
 
 ## Known limits
 
-- **Sample data.** Prices, reviews, order numbers and licence keys are the
-  design's placeholder content, carried over as-is. A few figures disagree
-  between pages in the prototypes themselves and are reproduced as drawn until
-  they are settled: the YayPricing rating, review count and starting price on
-  Home, Shop and its own page, and the "Tested with" versions on Home and the
-  product page.
+- **Sample data.** Prices, order numbers and licence keys are the
+  design's placeholder content, carried over as-is. Ratings and install
+  counts on Home, Shop, YayPricing and All Access are the ones wordpress.org
+  showed on December 29, 2026, typed into the pages: they need a look now and
+  then. The related cards of the YayBoost page still carry the sample ones.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
-- **The sale countdown is sample behaviour.** As in the prototype, its
-  deadline is midnight two days after the page is opened, so it never
-  arrives. A real campaign needs its end date, and the bar taken down after.
-- **Placeholders.** "Blog", "Log out", most plugin and footer links, the
-  header search, the newsletter form, "Download zip", "Email us" and "Start
-  live chat" lead nowhere yet, as in the prototypes; such a link takes focus
-  and does nothing. The checkout and contact forms check what is typed but
-  send it nowhere: there is no server behind this build.
-- **What was not tested.** Everything was rendered in Chromium. Safari on an
+- **A sale is switched on by hand.** `src/sale.json` holds its name, offer,
+  code and end date; `"active": true` and a new build put the sale bar on
+  every page. The bar goes by itself when the date passes, but checkout
+  knows one code (`COUPON` in `checkout.js`), which has to match.
+- **Placeholders.** "Log out", the newsletter form, "Download zip", "Email us"
+  and the account's own sample links lead nowhere yet; such a link takes focus
+  and does nothing. Plugins without a page here, the blog, the terms and the
+  help pages link to the current yaycommerce.com, and the docs to
+  docs.yaycommerce.com. There is no privacy page to link to. The checkout and
+  contact forms check what is typed but send it nowhere: there is no server
+  behind this build.
+- **The December 2026 changes were not rendered.** The rebuilt YayPricing
+  page, the light bands on Home, Shop and All Access and the new header were
+  written without a browser at hand, and the checks changed with them have
+  not been run. Run `node tests/run.mjs` before this goes live.
+- **What was not tested.** The rest was rendered in Chromium. Safari on an
   iPhone (focus zoom, the moving toolbar, the keyboard over a dialog), the
   real Back cache, a screen reader's speech and Windows' own forced-colours
   mode were reasoned about and written for, not observed. The company's

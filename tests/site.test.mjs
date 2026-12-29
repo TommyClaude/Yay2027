@@ -6,13 +6,28 @@
 // Everything here drives docs/ in headless Chromium. Nothing reaches the
 // network. Exit code is the number of failed checks.
 
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { launch, open, overflowOffenders, PAGES, SITE, group, check, expect, report } from './lib.mjs';
 
 const browser = await launch();
 const close = async (h) => h.context.close();
+
+// The site as it is built while a sale is on: a copy of src/ whose sale ends
+// `ms` from now. Returns the address of its Home page.
+const saleBuild = async (ms) => {
+  const root = path.join(SITE, '..');
+  const dir = mkdtempSync(path.join(tmpdir(), 'yay-sale-'));
+  for (const part of ['src', 'build.mjs', 'package.json']) cpSync(path.join(root, part), path.join(dir, part), { recursive: true });
+  const file = path.join(dir, 'src', 'sale.json');
+  const sale = { ...JSON.parse(readFileSync(file, 'utf8')), active: true, ends: new Date(Date.now() + ms).toISOString() };
+  writeFileSync(file, JSON.stringify(sale));
+  execFileSync(process.execPath, [path.join(dir, 'build.mjs')], { cwd: dir });
+  return pathToFileURL(path.join(dir, 'docs', 'index.html')).href;
+};
 
 // ---------------------------------------------------------------------------
 group('Every page');
@@ -169,7 +184,7 @@ await check('the Plugins menu is reachable from the keyboard, and Escape closes 
 });
 
 await check('only one header menu is open at a time, whether it was opened by the pointer or by focus', async () => {
-  const h = await open(browser, 'index');
+  const h = await open(browser, 'account');
   const mega = h.page.locator('.mega');
   const account = h.page.locator('.account-menu');
   await h.page.hover('.has-mega > .nav-link'); await h.page.waitForTimeout(150);
@@ -183,7 +198,7 @@ await check('only one header menu is open at a time, whether it was opened by th
 });
 
 await check('a menu closes when focus moves on, stays open for a click on an empty part of it, and never keeps focus inside once it has closed', async () => {
-  const h = await open(browser, 'index');
+  const h = await open(browser, 'account');
   const mega = h.page.locator('.mega');
   // focus moves on
   await h.page.focus('.has-mega > .nav-link'); await h.page.waitForTimeout(100);
@@ -211,8 +226,27 @@ await check('a menu closes when focus moves on, stays open for a click on an emp
   await close(h);
 });
 
+await check('a new visitor sees "Log in" and an empty cart; only My account shows a signed-in name', async () => {
+  for (const name of ['index', 'shop', 'yaypricing', 'yayboost', 'all-access', 'docs', 'support', 'contact']) {
+    const h = await open(browser, name);
+    const r = await h.page.evaluate(() => ({
+      login: (document.querySelector('.login-link') || { getAttribute: () => '' }).getAttribute('href'),
+      chip: !!document.querySelector('.account-chip'),
+      carts: [...document.querySelectorAll('.cart-link')].map((a) => `${a.getAttribute('href')} ${a.getAttribute('aria-label')}`),
+      badge: document.querySelectorAll('.cart-link__count').length,
+    }));
+    await close(h);
+    expect(r.login === 'account.html' && !r.chip, `${name}: log in goes to "${r.login}", account name shown: ${r.chip}`);
+    expect(r.carts.length > 0 && r.carts.every((c) => /cart=empty/.test(c)) && r.badge === 0, `${name}: cart ${r.carts.join(' | ')}, ${r.badge} count badges`);
+  }
+  const own = await open(browser, 'account');
+  const chip = await own.page.locator('.account-chip').count();
+  await close(own);
+  expect(chip === 1, 'My account does not show who is signed in');
+});
+
 await check('the account menu opens on hover and holds its six rows', async () => {
-  const h = await open(browser, 'index');
+  const h = await open(browser, 'account');
   await h.page.hover('.account-chip');
   await h.page.waitForTimeout(150);
   expect(await h.page.locator('.account-menu').isVisible(), 'account menu did not open');
@@ -222,7 +256,7 @@ await check('the account menu opens on hover and holds its six rows', async () =
 });
 
 await check('the account button works from the keyboard (Enter, Space, Escape) and from a click that no pointer made', async () => {
-  const h = await open(browser, 'index');
+  const h = await open(browser, 'account');
   const expanded = () => h.page.getAttribute('.account-chip', 'aria-expanded');
   const onChip = () => h.page.evaluate(() => document.activeElement.classList.contains('account-chip'));
   await h.page.focus('.account-chip'); await h.page.waitForTimeout(100);
@@ -272,7 +306,7 @@ await check('phone: a closed drawer cannot be reached with the keyboard or a scr
 });
 
 await check('phone: opens from the button as a dialog that takes focus, makes the page behind it inert, and holds nav, account links and the CTA', async () => {
-  const h = await open(browser, 'index', { width: 393, height: 852 });
+  const h = await open(browser, 'account', { width: 393, height: 852 });
   await h.page.tap('.nav-toggle');
   await h.page.waitForTimeout(400);
   const box = await h.page.locator('#site-drawer').boundingBox();
@@ -341,7 +375,7 @@ await check('phone: closes from its ✕, the scrim and Escape, and returns focus
 
 await check('phone: with the plugin list closed, every drawer row is on screen or reachable by scrolling, none behind the button', async () => {
   for (const [width, height] of [[393, 659], [375, 629], [360, 640], [393, 852]]) {
-    const h = await open(browser, 'index', { width, height });
+    const h = await open(browser, 'account', { width, height });
     await h.page.tap('.nav-toggle'); await h.page.waitForTimeout(400);
     const r = await h.page.evaluate(() => {
       const panel = document.getElementById('site-drawer');
@@ -382,7 +416,7 @@ await check('phone: the drawer\'s main button and close button stay on screen wh
 
 await check('phone: scrolled to its end, a long plugin list leaves its last row clear of the pinned button and the strip behind it', async () => {
   for (const [width, height] of [[393, 659], [320, 568], [768, 1024]]) {
-    const h = await open(browser, 'index', { width, height });
+    const h = await open(browser, 'account', { width, height });
     await h.page.tap('.nav-toggle'); await h.page.waitForTimeout(400);
     await h.page.tap('.has-mega > .nav-link'); await h.page.waitForTimeout(250);
     await h.page.evaluate(() => { const panel = document.getElementById('site-drawer'); panel.scrollTop = panel.scrollHeight; });
@@ -415,7 +449,7 @@ await check('phone: scrolled to its end, a long plugin list leaves its last row 
 
 await check('phone: a drawer row reached with Tab is never under the pinned button or the close button', async () => {
   for (const [width, height] of [[393, 659], [320, 568]]) {
-    const h = await open(browser, 'index', { width, height });
+    const h = await open(browser, 'account', { width, height });
     await h.page.tap('.nav-toggle'); await h.page.waitForTimeout(400);
     await h.page.tap('.has-mega > .nav-link'); await h.page.waitForTimeout(250);
     await h.page.focus('.drawer-close');
@@ -447,7 +481,7 @@ await check('phone: a drawer row reached with Tab is never under the pinned butt
 });
 
 await check('phone: Tab and Shift+Tab reach every control of the open drawer and never leave it', async () => {
-  const h = await open(browser, 'index', { width: 393, height: 852 });
+  const h = await open(browser, 'account', { width: 393, height: 852 });
   await h.page.tap('.nav-toggle'); await h.page.waitForTimeout(400);
   for (const key of ['Tab', 'Shift+Tab']) {
     const seen = new Set();
@@ -489,20 +523,36 @@ await check('resizing to desktop with the drawer open puts the nav back in the b
 
 // ---------------------------------------------------------------------------
 group('Shared behaviour');
-await check('the sale countdown ticks, and its changing digits do not move its neighbours', async () => {
+await check('with no sale on, the bar is the year-round offer: no clock, no code, a link to All Access', async () => {
   const h = await open(browser, 'index');
+  const r = await h.page.evaluate(() => {
+    const bar = document.querySelector('.promo');
+    return { clock: !!bar.querySelector('[data-countdown]'), text: bar.textContent.replace(/\s+/g, ' ').trim(), href: bar.querySelector('.promo__link').getAttribute('href') };
+  });
+  await close(h);
+  expect(!r.clock && !/code|ends in/i.test(r.text) && r.href === 'all-access.html', JSON.stringify(r));
+});
+
+await check('with a sale on, the clock runs to the date in sale.json without moving its neighbours, the link carries the code, and the bar goes when the date passes', async () => {
+  const soon = await saleBuild(3 * 86400000);
+  const h = await open(browser, 'index');
+  await h.page.goto(soon, { waitUntil: 'load' });
   const read = () => h.page.evaluate(() => {
     const t = document.querySelector('[data-countdown]');
     const link = document.querySelector('.promo__link');
-    return { text: t.textContent, linkX: link.getBoundingClientRect().left };
+    return { text: t.textContent, linkX: link.getBoundingClientRect().left, href: link.getAttribute('href') };
   });
   const a = await read();
   await h.page.waitForTimeout(2200);
   const b = await read();
-  await close(h);
-  expect(/^\dd \d\d:\d\d:\d\d$/.test(a.text), `unexpected format "${a.text}"`);
+  expect(/^2d 23:5\d:\d\d$/.test(a.text), `three days before the end the clock says "${a.text}"`);
   expect(a.text !== b.text, 'countdown did not change in two seconds');
   expect(Math.abs(a.linkX - b.linkX) < 0.01, `the link beside it moved by ${Math.abs(a.linkX - b.linkX).toFixed(2)}px`);
+  expect(/coupon=SUNNY30/.test(a.href), `promo link is ${a.href}`);
+  await h.page.goto(await saleBuild(-1000), { waitUntil: 'load' });
+  const left = await h.page.locator('.promo').isVisible();
+  await close(h);
+  expect(!left, 'the sale bar still shows after the sale has ended');
 });
 
 await check('FAQ: one answer open at a time, state exposed to assistive tech', async () => {
@@ -518,22 +568,24 @@ await check('FAQ: one answer open at a time, state exposed to assistive tech', a
   await close(h);
 });
 
-await check('with JavaScript off, Home shows its content, every nav link but Blog has a destination, and phones get the nav as plain links', async () => {
+await check('with JavaScript off, Home shows its content, every nav link has a destination, and phones get the nav as plain links', async () => {
   const h = await open(browser, 'index', { js: false });
   const info = await h.page.evaluate(() => ({
     h1: (document.querySelector('h1') || {}).offsetHeight || 0,
     cards: document.querySelectorAll('.plugin-card').length,
     navLinks: [...document.querySelectorAll('.site-nav > .nav-link, .has-mega > .nav-link')].map((a) => a.getAttribute('href')),
   }));
-  await h.page.focus('.account-chip');
-  const accountOpens = await h.page.locator('.account-menu').isVisible();
   await h.page.hover('.has-mega > .nav-link'); await h.page.waitForTimeout(100);
   const megaOpens = await h.page.locator('.mega').isVisible();
   await close(h);
+  const own = await open(browser, 'account', { js: false });
+  await own.page.focus('.account-chip');
+  const accountOpens = await own.page.locator('.account-menu').isVisible();
+  await close(own);
   expect(megaOpens, 'desktop: the Plugins menu cannot be opened without JavaScript');
   expect(info.h1 > 0 && info.cards === 6, 'content missing without JavaScript');
   const dead = info.navLinks.filter((href) => !href || href === '#');
-  expect(info.navLinks.length === 5 && dead.length <= 1, `${dead.length} of ${info.navLinks.length} nav links go nowhere`);   // Blog has no page yet
+  expect(info.navLinks.length === 5 && dead.length === 0, `${dead.length} of ${info.navLinks.length} nav links go nowhere`);
   expect(accountOpens, 'desktop: the account menu cannot be opened without JavaScript');
   // The slim headers of checkout and thank-you have no drawer: without script they are as with it.
   for (const name of ['checkout', 'thank-you']) {
@@ -543,7 +595,7 @@ await check('with JavaScript off, Home shows its content, every nav link but Blo
     expect(r.header === 62 && r.account !== 'none', `${name}, 393px, no script: header ${r.header}px, account link ${r.account}`);
   }
   for (const width of [393, 768]) {
-    const p = await open(browser, 'index', { js: false, width, height: 852 });
+    const p = await open(browser, 'account', { js: false, width, height: 852 });
     const r = await p.page.evaluate(() => {
       const shown = (el) => { const cs = getComputedStyle(el); const b = el.getBoundingClientRect(); return cs.visibility === 'visible' && cs.display !== 'none' && b.width > 0 && b.height > 0 && b.left >= 0 && b.right <= innerWidth + 0.5; };
       const links = [...document.querySelectorAll('.site-nav > .nav-link, .has-mega > .nav-link, .account-menu .menu-item')];
@@ -601,11 +653,7 @@ await check('keyboard: the first Tab stop is a skip link; using it puts the next
   }
 });
 
-await check('the promo link carries its coupon; All Access passes it on, a detour through another plugin keeps it, a malformed code is dropped', async () => {
-  const h = await open(browser, 'index');
-  const href = await h.page.getAttribute('.promo__link', 'href');
-  await close(h);
-  expect(/coupon=SUNNY30/.test(href), `promo link is ${href}`);
+await check('a campaign link carries its coupon: All Access passes it on, a detour through another plugin keeps it, a malformed code is dropped', async () => {
   const mid = await open(browser, 'all-access', { hash: '?coupon=SUNNY30' });
   const links = await mid.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]')].map((a) => a.getAttribute('href')));
   await close(mid);
@@ -638,27 +686,30 @@ await check('the promo link carries its coupon; All Access passes it on, a detou
   expect(afterOrder === 0, `after an order, ${afterOrder} checkout links still carry the code`);
 });
 
-await check('phone: at every width from 320 to 620px the promo bar is one line with the countdown, and all of it is the link', async () => {
+await check('phone: at every width from 320 to 620px the promo bar is one line, during a sale with its countdown, and all of it is the link', async () => {
   const h = await open(browser, 'index', { width: 320, height: 852 });
   const bad = [];
-  for (let width = 320; width <= 620; width += width < 440 ? 1 : 10) {
-    await h.page.setViewportSize({ width, height: 852 });
-    const r = await h.page.evaluate(() => {
-      const bar = document.querySelector('.promo').getBoundingClientRect();
-      const timer = document.querySelector('.promo [data-countdown]').getBoundingClientRect();
-      const hit = document.elementFromPoint(40, bar.top + bar.height / 2);
-      return { h: bar.height, timer: timer.width, hit: hit && hit.closest('a') ? hit.closest('a').className : (hit ? hit.className : '') };
-    });
-    if (r.h > 40) bad.push(`${width}px: the bar is ${Math.round(r.h)}px tall, so it wrapped`);
-    if (!(r.timer > 0)) bad.push(`${width}px: the countdown is hidden`);
-    if (!/promo__link/.test(r.hit)) bad.push(`${width}px: tapping the offer text does not follow the link (hit ${r.hit || 'nothing'})`);
+  for (const sale of [false, true]) {
+    if (sale) await h.page.goto(await saleBuild(3 * 86400000), { waitUntil: 'load' });
+    for (let width = 320; width <= 620; width += width < 440 ? 1 : 10) {
+      await h.page.setViewportSize({ width, height: 852 });
+      const r = await h.page.evaluate(() => {
+        const bar = document.querySelector('.promo').getBoundingClientRect();
+        const timer = document.querySelector('.promo [data-countdown]');
+        const hit = document.elementFromPoint(40, bar.top + bar.height / 2);
+        return { h: bar.height, timer: timer ? timer.getBoundingClientRect().width : 0, hit: hit && hit.closest('a') ? hit.closest('a').className : (hit ? hit.className : '') };
+      });
+      if (r.h > 40) bad.push(`${width}px: the bar is ${Math.round(r.h)}px tall, so it wrapped`);
+      if (sale && !(r.timer > 0)) bad.push(`${width}px: the countdown is hidden`);
+      if (!/promo__link/.test(r.hit)) bad.push(`${width}px: tapping the offer text does not follow the link (hit ${r.hit || 'nothing'})`);
+    }
   }
   await close(h);
   expect(bad.length === 0, bad.slice(0, 5).join(' ; '));
 });
 
 await check('touch tablet: tapping the account chip opens its menu, tapping elsewhere closes it', async () => {
-  const h = await open(browser, 'index', { width: 1180, height: 820, touch: true });
+  const h = await open(browser, 'account', { width: 1180, height: 820, touch: true });
   const menu = h.page.locator('.account-menu');
   expect(!(await menu.isVisible()), 'account menu open before any tap');
   await h.page.tap('.account-chip'); await h.page.waitForTimeout(150);
@@ -692,21 +743,16 @@ await check('forced colours: the menu button is drawn, buttons have an edge, and
   expect(ring === 'solid', `a focused button's outline is "${ring}"; forced colours drop the shadow ring, so the outline is the only one left`);
 });
 
-await check('Home tells screen readers what the ratings, stars, icon row and "Read story" links mean', async () => {
+await check('Home tells screen readers what the ratings, stars and icon row mean', async () => {
   const h = await open(browser, 'index');
   const r = await h.page.evaluate(() => {
     const out = [];
     for (const meta of document.querySelectorAll('.plugin-grid .plugin-card__meta')) {
       const said = (meta.querySelector('.visually-hidden') || {}).textContent || '';
-      if (!/^Rated \d\.\d out of 5 from [\d,]+ reviews\.$/.test(said)) out.push(`a plugin card says "${said}"`);
+      if (!/^Rated \d\.\d out of 5 from [\d,]+ ratings on wordpress\.org\.$/.test(said)) out.push(`a plugin card says "${said}"`);
       for (const el of meta.querySelectorAll('strong, .plugin-card__count')) if (el.getAttribute('aria-hidden') !== 'true') out.push(`"${el.textContent}" is read as well as the sentence`);
     }
     for (const stars of document.querySelectorAll('.tstm-card .stars')) if (stars.getAttribute('role') !== 'img' || !/out of 5 stars/.test(stars.getAttribute('aria-label') || '')) out.push('a row of stars has no label');
-    for (const card of document.querySelectorAll('.case-card')) {
-      const store = card.querySelector('.case-card__store').textContent.trim();
-      const name = card.querySelector('.case-card__foot a').getAttribute('aria-label') || '';
-      if (!name.startsWith('Read story') || !name.includes(store)) out.push(`"Read story" is named "${name}", not after ${store}`);
-    }
     const row = document.querySelector('.aa-card__icons');
     const names = [...row.querySelectorAll('[data-name]')].map((t) => t.dataset.name);
     if (row.getAttribute('role') !== 'img' || !names.every((n) => (row.getAttribute('aria-label') || '').includes(n))) out.push('the price card icon row is not one labelled image');
@@ -732,7 +778,7 @@ await check('the footer signup field shows the same focus colour as every other 
 
 await check('a sample link (href="#") leaves the visitor where they are: no jump to the top, no "#" in the address', async () => {
   const bad = [];
-  for (const [name, selector] of [['index', '.site-footer a[href="#"]'], ['docs', '.docs-card a[href="#"]'], ['account', '.site-footer a[href="#"]']]) {
+  for (const [name, selector] of [['thank-you', 'main a[href="#"]'], ['account', 'main a[href="#"]:visible']]) {
     // A short window, so the link is always well below the top of the page.
     const h = await open(browser, name, { height: 480, hash: name === 'account' ? '#licenses' : '' });
     const link = h.page.locator(selector).last();
@@ -756,7 +802,7 @@ await check('text links with an arrow still underline on hover, as every text li
   // underline, so these have to stay plain text with their arrow.
   const h = await open(browser, 'index');
   const plain = [];
-  for (const sel of ['.band-featured .section-head__link', '.case-card__foot a', '.section-head__link[aria-label="Visit the blog"]']) {
+  for (const sel of ['.band-featured .section-head__link', '.section-head__link[aria-label="Visit the blog"]']) {
     const link = h.page.locator(sel).first();
     await link.scrollIntoViewIfNeeded();
     await link.hover();
@@ -1016,19 +1062,11 @@ const wrapSweep = () => {
     const b = badge.getBoundingClientRect(), s = star.getBoundingClientRect();
     if (Math.min(b.right, s.right) - Math.max(b.left, s.left) > 0 && Math.min(b.bottom, s.bottom) - Math.max(b.top, s.top) > 0) out.push('testimonial badge covers a star');
   }
-  for (const foot of document.querySelectorAll('.case-card__foot')) for (const el of foot.children) if (lines(el) > 1) out.push(`case-study "${el.textContent.trim().slice(0, 16)}" wraps`);
   for (const el of document.querySelectorAll('.site-footer__bottom > span')) if (tall(el, 26)) out.push(`footer "${el.textContent.trim().slice(0, 14)}" wraps`);
   const btns = [...document.querySelectorAll('.hero__actions .btn')].map((el) => el.getBoundingClientRect());
   if (window.innerWidth > 620 && Math.abs(btns[0].top - btns[1].top) > 2) out.push('hero buttons on two rows');
   const items = [...document.querySelectorAll('.trust-row .trust-item')].filter((el) => el.getBoundingClientRect().width);
   if (window.innerWidth > 620 && new Set(items.map((el) => Math.round(el.getBoundingClientRect().top))).size > 1) out.push('hero guarantees on two rows');
-  const trust = [...document.querySelector('.cta-band__trust').children].filter((el) => el.getBoundingClientRect().width);
-  for (const el of trust) {
-    if (!el.classList.contains('cta-band__sep')) continue;
-    const q = el.getBoundingClientRect();
-    const row = trust.filter((o) => Math.abs(o.getBoundingClientRect().top - q.top) < 6);
-    if (row[0] === el || row[row.length - 1] === el) out.push('closing-band separator at a row edge');
-  }
   const h1 = document.querySelector('.h-hero'); const range = document.createRange(); range.selectNodeContents(h1);
   const rects = [...range.getClientRects()]; const lastTop = Math.max(...rects.map((q) => q.top));
   const lastWidth = rects.filter((q) => Math.abs(q.top - lastTop) < 4).reduce((w, q) => w + q.width, 0);
@@ -1099,7 +1137,7 @@ await check('a 1280px window that loses width to a scrollbar still shows the her
 
 await check('tablet: no card is left alone beside an empty slot', async () => {
   const h = await open(browser, 'index', { width: 768, height: 1024 });
-  const r = await h.page.evaluate(() => ['.case-grid', '.tstm-grid', '.blog-grid'].filter((sel) => {
+  const r = await h.page.evaluate(() => ['.tstm-grid', '.blog-grid'].filter((sel) => {
     const grid = document.querySelector(sel);
     const rows = {};
     for (const c of grid.children) { const b = c.getBoundingClientRect(); (rows[Math.round(b.top)] ||= []).push(b); }
@@ -1108,30 +1146,6 @@ await check('tablet: no card is left alone beside an empty slot', async () => {
   }));
   await close(h);
   expect(r.length === 0, `a row is not filled in ${r.join(', ')}`);
-});
-
-await check('the closing band keeps its icons between the gutters and never ends a proof line on a separator', async () => {
-  for (const width of [320, 344, 352, 359, 360, 375, 393, 430, 621, 640, 685, 760]) {
-    const h = await open(browser, 'index', { width, height: 852 });
-    const r = await h.page.evaluate(() => {
-      const vw = document.documentElement.clientWidth;
-      const tiles = [...document.querySelectorAll('.cta-band__icons .ptile')].map((t) => t.getBoundingClientRect());
-      const trust = document.querySelector('.cta-band__trust');
-      const items = [...trust.children].filter((el) => el.getBoundingClientRect().width > 0);
-      const endsRow = (el) => { const q = el.getBoundingClientRect(); return !items.some((o) => o !== el && Math.abs(o.getBoundingClientRect().top - q.top) < 6 && o.getBoundingClientRect().left > q.left); };
-      return {
-        cut: tiles.filter((b) => b.left < 8 || b.right > vw - 8).length,
-        size: getComputedStyle(trust).fontSize,
-        strandedDots: items.filter((el) => el.classList.contains('cta-band__sep') && endsRow(el)).length,
-        wrapped: items.filter((el) => el.getBoundingClientRect().height > 26).length,
-      };
-    });
-    await close(h);
-    expect(r.cut === 0, `${width}px: ${r.cut} icons run into the screen edge`);
-    expect(r.size === '13px', `${width}px: the proof line is set at ${r.size}, not the 13px it was drawn at`);
-    expect(r.strandedDots === 0, `${width}px: a separator dot is left at the end of a row`);
-    expect(r.wrapped === 0, `${width}px: ${r.wrapped} of the proof items wrap inside themselves`);
-  }
 });
 
 await check('reduced motion: the animated plugin icon is replaced by its still frame', async () => {
@@ -1147,7 +1161,7 @@ await check('reduced motion: the animated plugin icon is replaced by its still f
 
 await check('images below the first screen load lazily and have their space reserved', async () => {
   const h = await open(browser, 'index');
-  const r = await h.page.evaluate(() => [...document.querySelectorAll('main img')].map((img) => ({
+  const r = await h.page.evaluate(() => [...document.querySelectorAll('main img')].filter((img) => !img.closest('.hero')).map((img) => ({
     src: img.getAttribute('src'), lazy: img.loading === 'lazy', sized: img.hasAttribute('width') && img.hasAttribute('height'),
   })));
   await close(h);

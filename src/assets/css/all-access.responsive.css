@@ -15,16 +15,14 @@
   .included__head h2,
   .aa-pricing__head h2,
   .compare h2,
-  .aa-faq h2,
-  .cta-band--split h2 { text-wrap: balance; }
+  .aa-faq h2 { text-wrap: balance; }
 
   .included__lede,
   .aa-pricing__head p,
   .included__tag,
   .plan__note,
   .plan__feats li,
-  .aa-quote blockquote,
-  .cta-band--split p { text-wrap: pretty; }
+  .aa-quote blockquote { text-wrap: pretty; }
 
   /* The three guarantees stay whole phrases and take a second row together
      rather than one of them breaking in two. */
@@ -64,18 +62,6 @@
   .compare,
   .aa-quote,
   .aa-faq { padding-block: 80px; }
-
-  /* The closing band's headline no longer fits on a line beside its two
-     buttons, so the band is a headline over them, centred like the closing
-     band of every other page. */
-  .cta-band--split {
-    flex-direction: column;
-    gap: 28px;
-    padding-block: 72px;
-    text-align: center;
-  }
-
-  .cta-band--split p { margin: 0 auto; }
 }
 
 /* =========================================================================
@@ -134,9 +120,6 @@
   }
 
   .aa-quote blockquote { font-size: 20px; }
-
-  .cta-band--split { padding-block: 64px; }
-  .cta-band--split h2 { font-size: 28px; line-height: 1.25; }
 }
 
 /* Too narrow for two plans: one column, no wider than the cards were drawn. */
@@ -295,16 +278,6 @@
     font-size: 18px;
     line-height: 1.5;
   }
-
-  /* Closing band --------------------------------------------------------- */
-  .cta-band--split {
-    align-items: stretch;
-    gap: 22px;
-    padding-block: 48px;
-  }
-
-  .cta-band--split h2 { font-size: 24px; }
-  .cta-band--split p { margin: 0; }
 }
 
 /* =========================================================================

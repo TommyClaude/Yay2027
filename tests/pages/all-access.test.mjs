@@ -66,7 +66,7 @@ const ONE_LINE = [
   '.included__value', '.included__name', '.included__price s', '.included__flag',
   '.plan__flag', '.plan__name', '.plan__price', '.plan .btn', '.aa-pricing__alt a',
   '.compare__row--head > span', '.compare__key',
-  '.aa-quote__name', '.aa-quote__place', '.cta-solid', '.cta-ghost',
+  '.aa-quote__name', '.aa-quote__place', '.closing .btn',
 ];
 
 // A font about 6% wider than the one these checks render in, which is what
@@ -114,7 +114,7 @@ await check('no text is cut off by its box and no two blocks of a section overla
     const found = await page.evaluate(() => {
       const out = [];
       // Text wider than the box that holds it.
-      for (const el of document.querySelectorAll('.included__body, .included__item, .plan, .compare__row > *, .plan__feats li, .cta-band--split > div')) {
+      for (const el of document.querySelectorAll('.included__body, .included__item, .plan, .compare__row > *, .plan__feats li, .closing__copy')) {
         if (el.scrollWidth > el.clientWidth + 1) out.push(`.${el.className.split(' ')[0]} "${el.innerText.trim().slice(0, 20)}" is wider than its box`);
       }
       // A plugin's words never run under its price.
@@ -252,35 +252,7 @@ await check('the comparison has three columns from 621px; on a phone each questi
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-group('The closing band and the hero');
-
-await check('the closing band is a headline beside two buttons from 1025px, a centred headline over them below, and full-width buttons on a phone', async () => {
-  const bad = [];
-  await sweep(async (page, width) => {
-    const m = await page.evaluate(() => {
-      const band = document.querySelector('.cta-band--split');
-      const copy = band.firstElementChild.getBoundingClientRect();
-      const actions = band.querySelector('.cta-band__actions');
-      const ar = actions.getBoundingClientRect();
-      const [a, b] = [...actions.children].map((c) => c.getBoundingClientRect());
-      const inner = band.clientWidth - parseFloat(getComputedStyle(band).paddingLeft) - parseFloat(getComputedStyle(band).paddingRight);
-      return {
-        beside: ar.left >= copy.right && ar.top < copy.bottom,
-        over: ar.top >= copy.bottom,
-        centred: Math.abs((ar.left + ar.right) / 2 - band.clientWidth / 2) < 1 && getComputedStyle(band).textAlign === 'center',
-        row: Math.abs(a.top - b.top) < 1,
-        full: Math.abs(a.width - inner) < 1 && Math.abs(b.width - inner) < 1 && b.top >= a.bottom,
-        gap: Math.round(ar.top - band.querySelector('p').getBoundingClientRect().bottom),
-      };
-    });
-    if (width > 1024 && !(m.beside && m.row)) bad.push(`${width}px: not side by side`);
-    if (width <= 1024 && !(m.over && m.centred)) bad.push(`${width}px: not centred over the buttons`);
-    if (width <= 1024 && width > 620 && !m.row) bad.push(`${width}px: the buttons are not in a row`);
-    if (width <= 620 && !m.full) bad.push(`${width}px: the buttons are not a full-width stack`);
-    if (width <= 1024 && m.gap > 30) bad.push(`${width}px: ${m.gap}px between the words and the buttons`);
-  });
-  expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
-});
+group('The hero');
 
 await check('the hero buttons lead to the plans and the bundle, and their targets are not hidden under the header', async () => {
   for (const width of [393, 1440]) {

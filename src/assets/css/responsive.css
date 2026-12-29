@@ -24,10 +24,9 @@
    Within each step the shared chrome comes first, then Home; a comment
    heads each group.
 
-   Four pieces answer to their own width instead of the screen's, because
+   Three pieces answer to their own width instead of the screen's, because
    the screen does not say how much room they have: the hero copy, the hero
-   illustration, the testimonial card and the case-study card. Their rules
-   come first, then one guard for the header bar that holds at every width.
+   illustration and the testimonial card. Their rules come first, then one guard for the header bar that holds at every width.
 
    Two modes are provided for alongside the steps: a page where script does
    not run (.no-js, in the 1024 step) and forced colours.
@@ -320,27 +319,6 @@
 }
 
 /* =========================================================================
-   Case-study card - by its own width
-
-   Name and "Read story" need about 250px side by side. In a narrower card
-   the link goes under the name, and since cards in a row are the same
-   width, a whole row changes together.
-   ====================================================================== */
-
-@media (max-width: 1279px) {
-  .case-card { container: case-card / inline-size; }
-  .case-card__foot a { white-space: nowrap; }
-
-  @container case-card (max-width: 268px) {
-    .case-card__foot {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-  }
-}
-
-/* =========================================================================
    Header bar - what gives when it is short of room
 
    With its search field the bar needs 1247px. When it has less, the field
@@ -442,9 +420,6 @@
   .account__layout > *,
   .contact > *,
   .statement__grid > *,
-  .reviews > *,
-  .casestudy > *,
-  .feature > *,
   .mock__body > * { min-width: 0; }
 
   /* Home hero: the headline eases down with the column instead of jumping,
@@ -716,6 +691,15 @@
     pointer-events: none;
   }
 
+  /* Signed out, the account block is one more row of the list. */
+  .login-link {
+    flex-shrink: 0;
+    margin: 10px 0;
+    padding: 11px 12px;
+    border-radius: var(--r-inline);
+    font-size: 15px;
+  }
+
   .account-chip > svg { display: none; }
 
   /* No dropdown in a drawer: the account links are simply part of the list.
@@ -900,11 +884,9 @@
    ring, stays the size of its words. */
 @media (pointer: coarse) and (min-width: 621px) {
   .section-head__link,
-  .case-card__foot a,
   .promo__link { position: relative; }
 
-  .section-head__link::after,
-  .case-card__foot a::after {
+  .section-head__link::after {
     content: "";
     position: absolute;
     inset: -13px 0;
@@ -1007,7 +989,6 @@
 
   .aa-card { max-width: 420px; }
 
-  .case-grid,
   .tstm-grid,
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1016,7 +997,6 @@
      side: picture left, words right. (Phones have one column and their own
      rules, so this stops at their step.) */
   @media (min-width: 621px) {
-    .case-grid > :last-child:nth-child(odd),
     .tstm-grid > :last-child:nth-child(odd),
     .blog-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
@@ -1064,24 +1044,6 @@
     flex: 1 0 auto;
     justify-content: space-between;
     gap: 12px 16px;
-  }
-
-  /* Closing band, on every page that has one: its heading steps down with
-     the others, and the proof line breaks between items, never inside one. */
-  .cta-band { padding-block: 72px 64px; }
-  .cta-band h2 { font-size: 30px; }
-  .cta-band__trust svg { flex-shrink: 0; }
-
-  .cta-band p.cta-band__trust {
-    flex-wrap: wrap;
-    gap: 6px 16px;
-  }
-
-  .cta-band__trust > span { white-space: nowrap; }
-
-  /* The short wording of the second fact until the long one fits the row. */
-  @media (max-width: 760px) {
-    .cta-band__more { display: none; }
   }
 }
 
@@ -1157,11 +1119,9 @@
   .buybox,
   .step,
   .shop-card,
-  .review,
   .aa-card,
   .why-card,
   .tstm-card,
-  .case-card,
   .docs-card,
   .plan,
   .channel__body,
@@ -1193,7 +1153,6 @@
   .aa-card,
   .why-card,
   .tstm-card,
-  .case-card,
   .plan,
   .shop-aa__card { padding-block: 20px; }
 
@@ -1351,15 +1310,12 @@
   }
 
   /* Buttons that sat in a row become full-width stacks. */
-  .hero__actions,
-  .cta-band__actions {
+  .hero__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero__actions .btn,
-  .cta-band__actions .cta-solid,
-  .cta-band__actions .cta-ghost { justify-content: center; width: 100%; }
+  .hero__actions .btn { justify-content: center; width: 100%; }
 
   /* Under full-width buttons, three guarantees are noise; the refund promise
      is the one that moves a purchase, so it stands alone and centred. */
@@ -1372,7 +1328,6 @@
   /* Home ----------------------------------------------------------------- */
   .cat-grid,
   .plugin-grid,
-  .case-grid,
   .tstm-grid,
   .blog-grid,
   .why-grid { grid-template-columns: 1fr; }
@@ -1440,8 +1395,6 @@
     line-height: 1.35;
   }
 
-  .blog-grid .blog-card__meta { font-size: 12.5px; }
-
   .hero {
     gap: 36px;
     padding-block: 40px 48px;
@@ -1453,11 +1406,9 @@
   /* Text links that stand alone get a thumb-sized hit area without moving:
      a pseudo-element over the space around the words, so the link's own
      box and its focus ring stay the size of the words. */
-  .section-head__link,
-  .case-card__foot a { position: relative; }
+  .section-head__link { position: relative; }
 
-  .section-head__link::after,
-  .case-card__foot a::after {
+  .section-head__link::after {
     content: "";
     position: absolute;
     inset: -13px 0;
@@ -1473,7 +1424,6 @@
 
   /* Card copy should not end on a single word where the browser can help. */
   .plugin-grid .plugin-card__tag,
-  .case-card__quote,
   .why-card__body,
   .tstm-card__quote,
   .aa-band__copy p,
@@ -1514,45 +1464,6 @@
     }
   }
 
-  /* Closing band (the band's own rules apply on every page that has one;
-     the arc of icons is Home's): the arc fits between the gutters, and the
-     proof line keeps the two facts the paragraph above does not already
-     give (it has just promised the refund). */
-  .cta-band { padding-block: 56px 48px; }
-
-  .cta-band h2 {
-    font-size: 26px;
-    text-wrap: balance;
-  }
-
-  .cta-band p { margin-bottom: 26px; font-size: 15px; }
-
-  .is-home .cta-band__icons {
-    gap: 10px;
-    max-width: 348px;
-    margin: 0 auto 28px;
-  }
-
-  /* Each tile takes its drawn size as a share of the row, so the arc keeps
-     its shape at whatever width the screen leaves it. */
-  .is-home .cta-band__icons .ptile {
-    flex: var(--n) 1 0;
-    width: auto;
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 23%;
-  }
-
-  /* The proof line keeps the size it was drawn at; the rule above is for
-     the paragraph. */
-  .cta-band p.cta-band__trust {
-    gap: 6px 10px;
-    margin-bottom: 0;
-    font-size: 13px;
-  }
-
-  .cta-band__trust > .cta-band__refund { display: none; }
-
   /* Four rows in a list need less air between them than four tiles, and
      pad like every other card on a phone. */
   .cat-grid { gap: 10px; }
@@ -1584,26 +1495,11 @@
   .f-lang > svg { display: none; }
 }
 
-@media (max-width: 359px) {
-  /* Closing band: the two facts get a line each, so nothing needs
-     separating. */
-  .cta-band p.cta-band__trust {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .cta-band__trust > .cta-band__sep { display: none; }
-}
-
 @media (max-width: 351px) {
   /* Footer: here the icons are narrower than 40px (39px at 351px down to
      33px at 320px). The right margin is the mean of what those widths need
      to keep the last glyph on the gutter line. */
   .site-footer__social { margin-right: -9.5px; }
-}
-
-@media (max-width: 340px) {
-  .is-home .cta-band__icons { gap: 8px; }
 }
 
 /* A phone held sideways and a tablet are wider than the phone step and are

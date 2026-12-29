@@ -1,0 +1,34 @@
+/* ===========================================================================
+   Quotes - below the design width. Same steps as every other page.
+   ======================================================================== */
+
+@media (max-width: 1024px) {
+  .quotes { padding-top: 88px; }
+  .quotes__grid { gap: 20px; }
+}
+
+@media (max-width: 860px) {
+  .quotes { padding-top: 64px; }
+  .quotes h2 { font-size: 27px; }
+  .quotes__head { margin-bottom: 32px; }
+  .quotes__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .quotes { padding-top: 48px; }
+  .quotes h2 { font-size: 24px; }
+  .quotes__head { margin-bottom: 22px; }
+  .quotes__head p { margin-top: 8px; font-size: 15px; }
+
+  .quotes__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .quote {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .quote figcaption { margin-top: 14px; }
+}

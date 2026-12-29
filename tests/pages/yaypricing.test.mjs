@@ -8,7 +8,7 @@
 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { launch, open, overflowOffenders, SITE, group, check, expect, report } from '../lib.mjs';
+import { launch, open, settle, overflowOffenders, SITE, group, check, expect, report } from '../lib.mjs';
 
 const PAGE = 'yaypricing';
 const browser = await launch();
@@ -34,7 +34,7 @@ const sweep = async (visit, { height = 900 } = {}) => {
 // and rows whose items are no longer side by side.
 //   oneLine  selectors whose text must stay on a single line
 //   rows     selectors whose shown children must share a line
-// Anything not on show (a closed tab, a hidden badge) is skipped. Words
+// Anything not on show (a hidden badge) is skipped. Words
 // written for screen readers only are not part of what is seen.
 function loose({ oneLine, rows }) {
   const out = [];
@@ -103,7 +103,7 @@ const setChoice = (page, billing, tier) => page.evaluate(({ billing, tier }) => 
 }, { billing, tier });
 
 const showBar = async (page) => {
-  await page.evaluate(() => window.scrollTo(0, document.querySelector('.inbox').getBoundingClientRect().top + window.scrollY));
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.showcase').getBoundingClientRect().top + window.scrollY));
   await page.waitForFunction(() => !document.querySelector('.sticky-buy').hidden, null, { timeout: 3000 });
 };
 
@@ -112,40 +112,34 @@ group('Layout at every width');
 
 // One window per kind of device, resized through every width: a layout that
 // "just fits" at the usual test widths comes apart between them.
-await check('no sideways scroll at every 10px from 320px to 1300px, with each of the three tabs open', async () => {
+await check('no sideways scroll at every 10px from 320px to 1300px', async () => {
   const bad = [];
   await sweep(async (page, width) => {
-    for (const tab of ['reviews', 'changelog', 'faq']) {
-      await page.evaluate((tab) => document.getElementById(`tab-${tab}`).click(), tab);
-      const who = await overflowOffenders(page);
-      if (who.length) bad.push(`${width}px, ${tab}: ${who[0]}`);
-    }
+    const who = await overflowOffenders(page);
+    if (who.length) bad.push(`${width}px: ${who[0]}`);
   });
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
 // The things the design drew on one line: a name with its badge, a price, a
-// button label, a tab, a row of rating and price. With annual prices and
+// button label, a row of rating and price. With annual prices and
 // with the longest ones (lifetime, the tier that carries an old price).
 const ONE_LINE = [
   '.breadcrumb a', '.breadcrumb [aria-current]',
   '.buybox__head h1', '.buybox__head .chip-card', '.buybox__score', '.buybox__installs',
   '.billing button', '.tier__sites', '.tier__note', '.tier__flag', '.tier__price',
   '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__demo a', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
-  '.product-compat li', '.casestudy__kicker', '.casestudy__stat strong', '.casestudy__link',
-  '.tab', '.reviews__count', '.reviews__write', '.badge', '.pager__count', '.pager button',
+  '.product-compat li', '.quote figcaption',
   '.related__all', '.plugin-card__name', '.plugin-card__price',
-  '.cta-solid', '.cta-ghost', '.cta-band__trust > span',
+  '.closing .btn',
 ];
-const ROWS = ['.breadcrumb', '.buybox__head', '.billing', '.pager__nav', '.plugin-card__meta', '.buybox__pay'];
+const ROWS = ['.breadcrumb', '.buybox__head', '.billing', '.plugin-card__meta', '.buybox__pay'];
 
 await check('at every 10px from 320px to 1300px nothing the design drew on one line wraps or leaves the screen, with the shortest prices and with the longest', async () => {
   const bad = [];
   for (const [billing, tier] of [['annual', 0], ['lifetime', 1]]) {
     await sweep(async (page, width) => {
       await setChoice(page, billing, tier);
-      // The second pass also looks at the second page of reviews, which has the longest title.
-      if (billing === 'lifetime') await page.evaluate(() => { if (document.querySelectorAll('.review')[5].hidden) document.querySelector('[data-review-page="2"]').click(); });
       const found = await page.evaluate(loose, { oneLine: ONE_LINE, rows: ROWS });
       if (found.length) bad.push(`${width}px ${billing}: ${found[0]}`);
     });
@@ -237,7 +231,7 @@ await check('the three compatibility notes share one row at the drawn width and 
   expect(bad.length === 0, bad.join(' ; '));
 });
 
-await check('phone: all five thumbnails are on screen, the three figures stay side by side inside their cards, and the score sits beside the rating bars', async () => {
+await check('phone: all five thumbnails are on screen, in one row', async () => {
   const bad = [];
   for (const width of [320, 360, 393, 430, 620]) {
     const h = await open(browser, PAGE, { width, height: 852 });
@@ -247,22 +241,6 @@ await check('phone: all five thumbnails are on screen, the three figures stay si
       const thumbs = [...document.querySelectorAll('.gallery__thumb')].map((t) => t.getBoundingClientRect());
       if (thumbs.length !== 5 || thumbs.some((t) => t.left < 0 || t.right > edge + 0.5 || t.width < 40)) out.push('a thumbnail is off screen or under 40px wide');
       if (new Set(thumbs.map((t) => Math.round(t.top))).size !== 1) out.push('the thumbnails are not one row');
-      const stats = [...document.querySelectorAll('.casestudy__stat')];
-      if (new Set(stats.map((s) => Math.round(s.getBoundingClientRect().top))).size !== 1) out.push('the figures are not side by side');
-      for (const s of stats) {
-        const box = s.getBoundingClientRect(), pad = parseFloat(getComputedStyle(s).paddingLeft);
-        for (const part of s.children) {
-          const range = document.createRange(); range.selectNodeContents(part);
-          const t = range.getBoundingClientRect();
-          if (t.right > box.right - pad + 1 || t.left < box.left + pad - 1) out.push(`"${part.textContent}" runs out of its card`);
-        }
-      }
-      const score = document.querySelector('.reviews__score').getBoundingClientRect();
-      const bars = document.querySelector('.histogram').getBoundingClientRect();
-      if (!(bars.left >= score.right && bars.top < score.bottom && bars.width >= 120)) out.push(`the bars (${Math.round(bars.width)}px) are not beside the score`);
-      const nav = document.querySelector('.pager__nav').getBoundingClientRect(), count = document.querySelector('.pager__count').getBoundingClientRect();
-      if (!(count.top >= nav.bottom)) out.push('the review count is not under the pager');
-      if (Math.abs((nav.left + nav.right) / 2 - edge / 2) > 2) out.push('the pager is not centred');
       return out;
     });
     await close(h);
@@ -293,11 +271,11 @@ await check('phone: every button is at least 44px tall, every link that stands a
   const bad = [];
   for (const width of [320, 393]) {
     const h = await open(browser, PAGE, { width, height: 852 });
-    const short = await h.page.evaluate(() => [...document.querySelectorAll('.billing button, .tier, .buybox__bundle, .buybox__cta .btn, .tab, .reviews__write, .pager button, .cta-solid, .cta-ghost')]
+    const short = await h.page.evaluate(() => [...document.querySelectorAll('.billing button, .tier, .buybox__bundle, .buybox__cta .btn, .closing .btn')]
       .filter((el) => el.getBoundingClientRect().height > 0 && el.getBoundingClientRect().height < 43.5)
       .map((el) => `${el.innerText.replace(/\s+/g, ' ').trim().slice(0, 20)} is ${Math.round(el.getBoundingClientRect().height)}px tall`));
     bad.push(...short.map((s) => `${width}px: ${s}`));
-    const links = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .casestudy__link, .related__all, .related__more a, .gallery__thumb', min: 44 });
+    const links = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .related__all, .related__more a, .gallery__thumb', min: 44 });
     bad.push(...links.map((s) => `${width}px: ${s}`));
     // The two links of the spec list are 27px apart: each has its half of that gap and the free side.
     bad.push(...(await h.page.evaluate(reach, { selector: '.buybox__specs a', min: 32 })).map((s) => `${width}px: ${s}`));
@@ -311,8 +289,9 @@ await check('phone: every button is at least 44px tall, every link that stands a
       return lost;
     });
     if (face.length) bad.push(`${width}px: the purchase button does not answer at ${face.slice(0, 3).join(' ; ')}`);
-    await h.page.evaluate(() => { document.querySelector('#tab-changelog').click(); });
-    bad.push(...(await h.page.evaluate(reach, { selector: '.changelog__more', min: 44 })).map((s) => `${width}px: ${s}`));
+    await h.page.evaluate(() => document.querySelector('[data-changelog-open]').click());
+    bad.push(...(await h.page.evaluate(reach, { selector: '.modal__close, .changelog__more', min: 44 })).map((s) => `${width}px: ${s}`));
+    await h.page.evaluate(() => document.querySelector('[data-changelog-close]').click());
     await showBar(h.page);
     const bar = await h.page.evaluate(() => document.querySelector('.sticky-buy .btn').getBoundingClientRect().height);
     if (bar < 43.5) bad.push(`${width}px: the purchase bar's button is ${bar}px tall`);
@@ -326,16 +305,16 @@ await check('a wide touch screen shows the drawn page with nothing moved, and it
     coarse: matchMedia('(pointer: coarse)').matches,
     // The page's own content: the shared footer below it has touch rules of its own.
     height: document.querySelector('main').getBoundingClientRect().height,
-    boxes: [...document.querySelectorAll('.billing button, .tier, .tab, .pager button, .reviews__write, .buybox__demo a, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
+    boxes: [...document.querySelectorAll('.billing button, .tier, .buybox__demo a, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
   }));
   const mouse = await open(browser, PAGE, { width: 1366, touch: false });
   const drawn = await measure(mouse.page);
   await close(mouse);
   const h = await open(browser, PAGE, { width: 1366, touch: true });
   const touched = await measure(h.page);
-  const tight = await h.page.evaluate(reach, { selector: '.tab, .pager button:not(:disabled), .breadcrumb a, .buybox__score a, .buybox__demo a, .casestudy__link, .related__all, .related__more a', min: 44 });
-  await h.page.evaluate(() => document.querySelector('[data-review-open]').click());
-  const inside = await h.page.evaluate(reach, { selector: '.modal__close, .rating-picker label', min: 44 });
+  const tight = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .related__all, .related__more a', min: 44 });
+  await h.page.evaluate(() => document.querySelector('[data-changelog-open]').click());
+  const inside = await h.page.evaluate(reach, { selector: '.modal__close', min: 44 });
   await close(h);
   expect(touched.coarse && !drawn.coarse, `pointer: coarse is ${touched.coarse} with touch and ${drawn.coarse} without`);
   expect(touched.height === drawn.height && touched.boxes === drawn.boxes, `the content is ${touched.height}px tall with touch and ${drawn.height}px without, or a control moved`);
@@ -356,22 +335,7 @@ await check('the buy box ends 26px under its spec list, and each value of the li
   expect(r.short === 0, `${r.short} values stop short of the edge`);
 });
 
-await check('each rating bar is filled to its share: 92%, 6%, 1% and two slivers', async () => {
-  const h = await open(browser, PAGE, { width: 1440 });
-  const fills = await h.page.evaluate(() => [...document.querySelectorAll('.histogram__track')].map((track) => {
-    const fill = track.querySelector('.histogram__fill').getBoundingClientRect();
-    return { share: fill.width / track.getBoundingClientRect().width, height: fill.height, colour: getComputedStyle(track.querySelector('.histogram__fill')).backgroundColor };
-  }));
-  await close(h);
-  const want = [0.92, 0.06, 0.01, 0.005, 0.005];
-  expect(fills.length === 5, `${fills.length} bars`);
-  fills.forEach((f, i) => {
-    expect(Math.abs(f.share - want[i]) < 0.004, `bar ${i + 1} is filled to ${(f.share * 100).toFixed(1)}%`);
-    expect(f.height === 8 && f.colour === 'rgb(240, 184, 73)', `bar ${i + 1} is ${f.height}px tall in ${f.colour}`);
-  });
-});
-
-await check('hover, as in the design: "113 reviews" turns blue and underlines, a review page lifts, the current page and a button that can do nothing stay as they are', async () => {
+await check('hover: the rating link turns blue and underlines', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const look = (sel) => h.page.evaluate((sel) => { const c = getComputedStyle(document.querySelector(sel)); return { colour: c.color, line: c.textDecorationLine, fill: c.backgroundColor, shadow: c.boxShadow }; }, sel);
   // Arrive from the side: the straight path from the corner crosses "Plugins" and opens its menu over the buy box.
@@ -386,17 +350,6 @@ await check('hover, as in the design: "113 reviews" turns blue and underlines, a
   await hover('.buybox__score a');
   const link = await look('.buybox__score a');
   expect(link.colour === 'rgb(56, 88, 233)' && link.line.includes('underline'), `the reviews link hovers in ${link.colour}, ${link.line}`);
-
-  const rest = { one: await look('[data-review-page="1"]'), two: await look('[data-review-page="2"]'), prev: await look('[data-review-prev]') };
-  await hover('[data-review-page="2"]');
-  const two = await look('[data-review-page="2"]');
-  expect(two.shadow !== rest.two.shadow && two.fill === 'rgb(255, 255, 255)', `page 2 under the pointer: fill ${two.fill}, shadow ${two.shadow === rest.two.shadow ? 'unchanged' : 'changed'}`);
-  await hover('[data-review-page="1"]');
-  const one = await look('[data-review-page="1"]');
-  expect(one.fill === rest.one.fill && one.fill === 'rgb(30, 30, 30)', `the current page went from ${rest.one.fill} to ${one.fill}`);
-  await hover('[data-review-prev]');
-  const prev = await look('[data-review-prev]');
-  expect(prev.shadow === rest.prev.shadow, 'the disabled "Prev" reacts to the pointer');
   await close(h);
 });
 
@@ -496,262 +449,70 @@ await check('a purchase button shows a ring until checkout arrives, leaves a cli
 });
 
 // ---------------------------------------------------------------------------
-group('Gallery, tabs and reviews');
+group('Gallery and changelog');
 
 await check('a thumbnail swaps the screenshot and its caption, and is marked as the one on show', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
+  const before = await h.page.evaluate(() => ({ first: document.querySelector('[data-gallery-main]').alt, firstCaption: document.querySelector('[data-gallery-caption]').textContent }));
   await h.page.click('.gallery__thumb:nth-child(3)');
-  const r = await h.page.evaluate(() => {
+  const r = await h.page.evaluate((before) => {
     const thumbs = [...document.querySelectorAll('.gallery__thumb')];
     const main = document.querySelector('[data-gallery-main]'), cap = document.querySelector('[data-gallery-caption]');
     return {
+      ...before,
       same: main.getAttribute('src') === thumbs[2].querySelector('img').getAttribute('src') || main.src === thumbs[2].querySelector('img').src,
       alt: main.alt, caption: cap.textContent, live: cap.getAttribute('aria-live'),
       current: thumbs.map((t) => t.getAttribute('aria-current') || '-').join(''), active: thumbs.map((t) => (t.classList.contains('is-active') ? 'x' : '-')).join(''),
       named: thumbs.every((t) => (t.getAttribute('aria-label') || t.querySelector('img').alt).length > 10),
     };
-  });
+  }, before);
   await close(h);
-  expect(r.same && r.alt === 'What customers see - sale price and offer description on the product page', `main image: ${r.same ? 'swapped' : 'not swapped'}, alt "${r.alt}"`);
-  expect(r.caption === 'What customers see\u00a0- sale price and offer description on the product page' && r.live === 'polite', `caption "${r.caption}" (aria-live ${r.live})`);
+  expect(r.same && r.alt.length > 20 && r.alt !== r.first, `main image: ${r.same ? 'swapped' : 'not swapped'}, alt "${r.alt}"`);
+  expect(r.caption.length > 10 && r.caption !== r.firstCaption && r.live === 'polite', `caption "${r.caption}" (aria-live ${r.live})`);
   expect(r.current === '--true--' && r.active === '--x--', `current: ${r.current}, active: ${r.active}`);
   expect(r.named, 'a thumbnail has no name');
 });
 
-await check('tabs: a click, the arrow keys, Home and End each open a panel; one tab is in the Tab order; the address names the open tab', async () => {
+await check('"See what\'s new" opens the changelog; Escape and the close button shut it and give focus back; #changelog opens it', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const state = () => h.page.evaluate(() => ({
-    selected: [...document.querySelectorAll('[role="tab"]')].map((t) => t.getAttribute('aria-selected')).join(' '),
-    stops: [...document.querySelectorAll('[role="tab"]')].map((t) => t.tabIndex).join(' '),
-    open: [...document.querySelectorAll('[role="tabpanel"]')].filter((p) => !p.hidden && p.getBoundingClientRect().height > 0).map((p) => p.id).join(' '),
-    focus: document.activeElement.id, hash: location.hash,
-    wired: [...document.querySelectorAll('[role="tab"]')].every((t) => document.getElementById(t.getAttribute('aria-controls')).getAttribute('aria-labelledby') === t.id),
-  }));
-  let s = await state();
-  expect(s.selected === 'true false false' && s.stops === '0 -1 -1' && s.open === 'panel-reviews' && s.wired, `at rest: selected ${s.selected}, tab stops ${s.stops}, open ${s.open}, wired ${s.wired}`);
-  await h.page.click('#tab-changelog');
-  s = await state();
-  expect(s.selected === 'false true false' && s.stops === '-1 0 -1' && s.open === 'panel-changelog' && s.hash === '#changelog', `after a click on Changelog: ${JSON.stringify(s)}`);
-  await h.page.keyboard.press('ArrowRight');
-  s = await state();
-  expect(s.open === 'panel-faq' && s.focus === 'tab-faq' && s.hash === '#faq', `ArrowRight: ${JSON.stringify(s)}`);
-  await h.page.keyboard.press('ArrowRight');
-  s = await state();
-  expect(s.open === 'panel-reviews' && s.focus === 'tab-reviews', `ArrowRight past the last tab: ${JSON.stringify(s)}`);
-  await h.page.keyboard.press('End');
-  s = await state();
-  expect(s.open === 'panel-faq' && s.focus === 'tab-faq', `End: ${JSON.stringify(s)}`);
-  await h.page.keyboard.press('ArrowLeft');
-  s = await state();
-  expect(s.open === 'panel-changelog' && s.focus === 'tab-changelog' && s.stops === '-1 0 -1', `ArrowLeft: ${JSON.stringify(s)}`);
-  await h.page.keyboard.press('Home');
-  s = await state();
-  expect(s.open === 'panel-reviews' && s.focus === 'tab-reviews' && s.selected === 'true false false', `Home: ${JSON.stringify(s)}`);
-  await close(h);
-  expect(h.errors.length === 0, `script errors: ${h.errors.join(' | ')}`);
-});
-
-await check('the address opens a tab: #faq arrives on the FAQ with the tabs at the top of the screen, and "113 reviews" in the buy box leads back to the reviews', async () => {
-  const h = await open(browser, PAGE, { width: 1440, hash: '#faq' });
-  await h.page.waitForTimeout(300);
-  const arrived = await h.page.evaluate(() => ({
-    open: [...document.querySelectorAll('[role="tabpanel"]')].filter((p) => !p.hidden).map((p) => p.id).join(' '),
-    top: Math.round(document.getElementById('tabs').getBoundingClientRect().top),
-    answer: document.querySelector('#panel-faq .faq__a').getBoundingClientRect().height > 0,
-  }));
-  expect(arrived.open === 'panel-faq' && arrived.answer && Math.abs(arrived.top) <= 2, `#faq: open ${arrived.open}, the tabs section is ${arrived.top}px from the top`);
-  await h.page.evaluate(() => window.scrollTo(0, 0));
-  await h.page.click('.buybox__score a');
-  await h.page.waitForTimeout(300);
-  const back = await h.page.evaluate(() => ({
-    open: [...document.querySelectorAll('[role="tabpanel"]')].filter((p) => !p.hidden).map((p) => p.id).join(' '),
-    top: Math.round(document.getElementById('tabs').getBoundingClientRect().top),
-  }));
-  await close(h);
-  expect(back.open === 'panel-reviews' && Math.abs(back.top) <= 2, `after "113 reviews": open ${back.open}, the tabs section is ${back.top}px from the top`);
-});
-
-await check('reviews: five to a page; turning the page shows the next five, announces the range, disables the button with nowhere to go and moves focus to the list', async () => {
-  const h = await open(browser, PAGE, { width: 1440 });
-  const state = () => h.page.evaluate(() => ({
-    shown: [...document.querySelectorAll('.review')].map((r, i) => (r.getBoundingClientRect().height > 0 ? i + 1 : '')).join(''),
-    range: document.querySelector('.pager__count').textContent.replace(/\s+/g, ' ').trim(),
-    live: document.querySelector('.pager__count').getAttribute('role'),
-    current: [...document.querySelectorAll('[data-review-page]')].map((b) => b.getAttribute('aria-current') || '-').join(' '),
-    prev: document.querySelector('[data-review-prev]').disabled, next: document.querySelector('[data-review-next]').disabled,
-    focus: document.activeElement.className,
-    named: [...document.querySelectorAll('.pager button')].every((b) => /page/i.test(b.getAttribute('aria-label') || '')),
-  }));
-  let s = await state();
-  expect(s.shown === '12345' && s.range === 'Showing 1\u20135 of 113 reviews' && s.prev && !s.next && s.current === 'page -' && s.live === 'status' && s.named, `page 1: ${JSON.stringify(s)}`);
-  await h.page.click('[data-review-next]');
-  s = await state();
-  expect(s.shown === '678910' && s.range === 'Showing 6\u201310 of 113 reviews' && !s.prev && s.next && s.current === '- page', `after Next: ${JSON.stringify(s)}`);
-  expect(s.focus === 'reviews__list', `focus is on "${s.focus}" (the button that was pressed is now disabled)`);
-  await h.page.click('[data-review-page="1"]');
-  s = await state();
-  expect(s.shown === '12345' && s.prev && !s.next, `back on page 1: ${JSON.stringify(s)}`);
-  await close(h);
-});
-
-await check('phone: turning a page of reviews brings the start of the list back on screen', async () => {
-  const h = await open(browser, PAGE, { width: 393, height: 852 });
-  await h.page.evaluate(() => document.querySelector('[data-review-next]').scrollIntoView({ block: 'center' }));
-  const before = await h.page.evaluate(() => document.querySelector('.reviews__list').getBoundingClientRect().top);
-  await h.page.tap('[data-review-next]');
-  await h.page.waitForTimeout(1500);
-  const after = await h.page.evaluate(() => ({ top: document.querySelector('.reviews__list').getBoundingClientRect().top, first: document.querySelectorAll('.review')[5].getBoundingClientRect().top }));
-  await close(h);
-  expect(before < -200, `the list started ${Math.round(before)}px above the screen: this check needs it out of view`);
-  expect(after.top >= 0 && after.top < 60 && after.first >= 0, `after the tap the list starts at ${Math.round(after.top)}px`);
-});
-
-// ---------------------------------------------------------------------------
-group('Review dialog');
-
-const dialogState = (page) => page.evaluate(() => {
-  const d = document.querySelector('[data-review-modal]');
-  const a = document.activeElement;
-  return {
-    open: d.open, modal: d.open && d.matches(':modal'), named: !!document.getElementById(d.getAttribute('aria-labelledby')),
-    inside: d.contains(a), focus: a.getAttribute('data-review-open') !== null ? 'opener' : (a.getAttribute('name') || a.id || a.className || a.tagName) + (a.value && a.type === 'radio' ? a.value : ''),
-    locked: document.documentElement.classList.contains('is-modal-open') && getComputedStyle(document.documentElement).overflowY === 'hidden',
-  };
-});
-
-await check('opens as a modal dialog that takes focus, keeps Tab inside and holds the page behind it still; Escape, its ✕ and a click outside close it and hand focus back', async () => {
-  const h = await open(browser, PAGE, { width: 1440 });
-  await h.page.evaluate(() => document.querySelector('[data-review-open]').scrollIntoView({ block: 'center' }));
-  await h.page.focus('[data-review-open]');
-  await h.page.keyboard.press('Enter');
-  let s = await dialogState(h.page);
-  expect(s.open && s.modal && s.named && s.inside && s.focus === 'rating5' && s.locked, `opened from the keyboard: ${JSON.stringify(s)}`);
-  // Title, review, submit, close, rating, and round again; then the same backwards.
-  const seen = [];
-  for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
-    await h.page.keyboard.press(key);
-    const now = await dialogState(h.page);
-    expect(now.inside, `${key} left the dialog for "${now.focus}"`);
-    seen.push(now.focus.split(' ')[0]);
+  const isOpen = (page) => page.evaluate(() => document.querySelector('[data-changelog]').open);
+  expect(!await isOpen(h.page), 'the changelog is open on arrival');
+  for (const shut of [() => h.page.keyboard.press('Escape'), () => h.page.click('[data-changelog-close]')]) {
+    await h.page.click('[data-changelog-open]');
+    expect(await isOpen(h.page), 'the link does not open the changelog');
+    await shut();
+    expect(!await isOpen(h.page), 'the changelog stays open');
+    // The browser reports the closing a moment after it.
+    const back = await h.page.waitForFunction(() => document.activeElement.matches('[data-changelog-open]') && !document.documentElement.classList.contains('is-modal-open'), null, { timeout: 2000 }).then(() => true, () => false);
+    expect(back, 'focus or scrolling does not come back');
   }
-  expect(seen.join(' ') === 'title review btn modal__close rating5 title rating5 modal__close btn', `Tab went ${seen.join(' ')}`);
-  await h.page.keyboard.press('Escape');
-  // The browser reports its own closing a moment after it happens.
-  await h.page.waitForFunction(() => !document.documentElement.classList.contains('is-modal-open'), null, { timeout: 2000 }).catch(() => {});
-  s = await dialogState(h.page);
-  expect(!s.open && s.focus === 'opener' && !s.locked, `after Escape: ${JSON.stringify(s)}`);
-
-  await h.page.click('[data-review-open]');
-  await h.page.click('.modal__close');
-  s = await dialogState(h.page);
-  expect(!s.open && s.focus === 'opener' && !s.locked, `after its close button: ${JSON.stringify(s)}`);
-
-  await h.page.click('[data-review-open]');
-  // A press that starts in a field and ends outside (selecting text) is not a click outside.
-  const field = await h.page.locator('#rv-title').boundingBox();
-  await h.page.mouse.move(field.x + 20, field.y + 20);
-  await h.page.mouse.down();
-  await h.page.mouse.move(20, 20, { steps: 4 });
-  await h.page.mouse.up();
-  s = await dialogState(h.page);
-  expect(s.open, 'letting go of a selection outside the dialog closed it');
-  await h.page.mouse.click(20, 20);
-  s = await dialogState(h.page);
-  expect(!s.open && s.focus === 'opener', `after a click outside: ${JSON.stringify(s)}`);
   await close(h);
-  expect(h.errors.length === 0, `script errors: ${h.errors.join(' | ')}`);
+  const linked = await open(browser, PAGE, { width: 1440, hash: '#changelog' });
+  expect(await isOpen(linked.page), '#changelog does not open the changelog');
+  await close(linked);
 });
 
-await check('the rating is a group of radio buttons under the stars: the arrow keys and a click change it, and the stars follow', async () => {
-  const h = await open(browser, PAGE, { width: 1440 });
-  await h.page.evaluate(() => document.querySelector('[data-review-open]').scrollIntoView({ block: 'center' }));
-  await h.page.click('[data-review-open]');
-  const stars = () => h.page.evaluate(() => ({
-    checked: (document.querySelector('.rating-picker input:checked') || {}).value,
-    on: [...document.querySelectorAll('.rating-picker label')].map((l) => (getComputedStyle(l.querySelector('svg')).color === 'rgb(240, 184, 73)' ? '★' : '☆')).join(''),
-    group: document.querySelector('.rating-picker').getAttribute('role'), label: !!document.getElementById(document.querySelector('.rating-picker').getAttribute('aria-labelledby')),
-    names: [...document.querySelectorAll('.rating-picker input')].map((i) => i.getAttribute('aria-label')).join(', '),
-    size: Math.round(document.querySelector('.rating-picker input').getBoundingClientRect().width),
-  }));
-  let s = await stars();
-  expect(s.checked === '5' && s.on === '★★★★★' && s.group === 'radiogroup' && s.label && s.names === '1 star, 2 stars, 3 stars, 4 stars, 5 stars' && s.size === 34, `at rest: ${JSON.stringify(s)}`);
-  await h.page.keyboard.press('ArrowLeft');
-  await h.page.keyboard.press('ArrowLeft');
-  s = await stars();
-  expect(s.checked === '3' && s.on === '★★★☆☆', `two presses of ArrowLeft: rating ${s.checked}, ${s.on}`);
-  await h.page.click('.rating-picker label:nth-child(2)');
-  s = await stars();
-  expect(s.checked === '2' && s.on === '★★☆☆☆', `a click on the second star: rating ${s.checked}, ${s.on}`);
-  await close(h);
-});
-
-await check('submitting thanks the visitor and moves focus to the message; the next review starts from an empty form, and one left unfinished is kept', async () => {
-  const h = await open(browser, PAGE, { width: 1440 });
-  await h.page.evaluate(() => document.querySelector('[data-review-open]').scrollIntoView({ block: 'center' }));
-  const view = () => h.page.evaluate(() => {
-    const d = document.querySelector('[data-review-modal]');
-    const up = (sel) => { const el = d.querySelector(sel); return !!el && el.getBoundingClientRect().height > 0; };
-    return { open: d.open, form: up('[data-review-form]'), done: up('[data-review-done]'), focus: document.activeElement.textContent.replace(/\s+/g, ' ').trim().slice(0, 30), title: d.querySelector('#rv-title').value, body: d.querySelector('#rv-body').value, rating: d.querySelector('.rating-picker input:checked').value };
-  });
-  await h.page.click('[data-review-open]');
-  await h.page.click('.rating-picker label:nth-child(4)');
-  await h.page.fill('#rv-title', 'Half a thought');
-  await h.page.keyboard.press('Escape');
-  await h.page.click('[data-review-open]');
-  let s = await view();
-  expect(s.form && !s.done && s.title === 'Half a thought' && s.rating === '4', `reopened after Escape: ${JSON.stringify(s)}`);
-
-  await h.page.fill('#rv-body', 'It does what it says.');
-  await h.page.focus('#rv-title');
-  await h.page.keyboard.press('Enter');
-  s = await view();
-  expect(s.open && !s.form && s.done && s.focus === 'Thanks - your review is in.', `after Enter in the title field: ${JSON.stringify(s)}`);
-  await h.page.click('[data-review-done] [data-review-close]');
-  s = await view();
-  expect(!s.open, 'the "Done" button left the dialog open');
-  await h.page.click('[data-review-open]');
-  s = await view();
-  expect(s.form && !s.done && s.title === '' && s.body === '' && s.rating === '5', `a new review: ${JSON.stringify(s)}`);
-  await close(h);
-});
-
-await check('the dialog fits a 320x568 screen with every field at 16px, and on a shorter screen it scrolls inside itself while the page behind stays put', async () => {
-  const h = await open(browser, PAGE, { width: 320, height: 568 });
-  await h.page.evaluate(() => document.querySelector('[data-review-open]').scrollIntoView({ block: 'center' }));
-  const at = await h.page.evaluate(() => window.scrollY);
-  await h.page.tap('[data-review-open]');
-  const fit = await h.page.evaluate(() => {
-    const d = document.querySelector('[data-review-modal]').getBoundingClientRect();
-    const send = document.querySelector('[data-review-submit]').getBoundingClientRect();
-    return {
-      top: d.top, bottom: d.bottom, left: d.left, right: d.right, send: send.bottom, sendHeight: send.height,
-      small: [...document.querySelectorAll('.modal .input, .modal .textarea')].map((f) => parseFloat(getComputedStyle(f).fontSize)).filter((n) => n < 16),
-      targets: [...document.querySelectorAll('.modal__close, .rating-picker label')].map((el) => Math.round(Math.min(el.getBoundingClientRect().width, el.getBoundingClientRect().height))).filter((n) => n < 44),
-    };
-  });
-  expect(fit.top >= 0 && fit.bottom <= 568 && fit.left >= 0 && fit.right <= 320 && fit.send <= fit.bottom, `dialog from ${Math.round(fit.top)} to ${Math.round(fit.bottom)}px of a 568px screen, its button ends at ${Math.round(fit.send)}px`);
-  expect(fit.small.length === 0, `field text at ${fit.small.join(', ')}px`);
-  expect(fit.targets.length === 0 && fit.sendHeight >= 44, `close button or stars ${fit.targets.join(', ')}px, submit ${fit.sendHeight}px tall`);
-
-  await h.page.setViewportSize({ width: 320, height: 380 });
-  const short = await h.page.evaluate(() => {
-    const d = document.querySelector('[data-review-modal]'), body = d.querySelector('.modal__body');
-    const box = d.getBoundingClientRect();
-    document.querySelector('[data-review-submit]').scrollIntoView({ block: 'end' });
-    const send = document.querySelector('[data-review-submit]').getBoundingClientRect();
-    return { top: box.top, bottom: box.bottom, scrolls: body.scrollHeight > body.clientHeight + 1, moved: body.scrollTop > 0, send: send.bottom, head: d.querySelector('.modal__head').getBoundingClientRect().top - box.top };
-  });
-  const now = await h.page.evaluate(() => window.scrollY);
-  await close(h);
-  expect(short.top >= 0 && short.bottom <= 380, `on a 380px tall screen the dialog runs from ${Math.round(short.top)} to ${Math.round(short.bottom)}px`);
-  expect(short.scrolls && short.moved && short.send <= short.bottom + 0.5 && Math.abs(short.head) < 1.5, `its body ${short.scrolls ? 'scrolls' : 'does not scroll'}; the submit button ends at ${Math.round(short.send)}px; its title bar moved ${Math.round(short.head)}px`);
-  expect(Math.abs(now - at) < 2, `the page behind moved from ${at} to ${now}`);
+await check('every picture is served by the site, loads, says what it shows and keeps its proportions', async () => {
+  for (const width of [390, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    await settle(h.page);
+    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img, .closing img')].flatMap((img) => {
+      const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
+      if (!src.startsWith('assets/')) out.push(`${src} is remote`);
+      if (!img.naturalWidth) out.push(`${src} does not load`);
+      if (!img.alt) out.push(`${src} has no alt`);
+      if (img.closest('.showcase') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
+      return out;
+    }));
+    await close(h);
+    expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
+  }
 });
 
 // ---------------------------------------------------------------------------
 group('Without script, in forced colours, with reduced motion');
 
-await check('with JavaScript off the three panels follow one another under headings, all ten reviews and the one-off prices can be read, and controls that could do nothing are left out', async () => {
+await check('with JavaScript off every answer and the one-off prices can be read, and controls that could do nothing are left out', async () => {
   const bad = [];
   for (const width of [393, 1440]) {
     const h = await open(browser, PAGE, { width, js: false });
@@ -759,35 +520,26 @@ await check('with JavaScript off the three panels follow one another under headi
       const up = (el) => !!el && el.getBoundingClientRect().height > 0;
       return {
         cls: document.documentElement.className,
-        panels: [...document.querySelectorAll('.tabpanel')].map((p) => (up(p) ? p.querySelector('.tabpanel__title').textContent : '')).join(' / '),
-        headings: [...document.querySelectorAll('.tabpanel__title')].map((t) => Math.round(t.getBoundingClientRect().height)),
-        reviews: [...document.querySelectorAll('.review')].filter(up).length,
+        questions: document.querySelectorAll('.faq__q').length,
         answers: [...document.querySelectorAll('.faq__a')].filter(up).length,
         once: [...document.querySelectorAll('.tier__note')].map((n) => n.innerText.trim()).join(' | '),
-        dead: ['.tablist', '.pager', '.reviews__write', '.billing'].filter((sel) => up(document.querySelector(sel))),
-        bar: up(document.querySelector('.sticky-buy')), dialog: up(document.querySelector('[data-review-modal]')),
+        shown: ['.billing', '.sticky-buy', '[data-changelog]'].filter((sel) => up(document.querySelector(sel))),
       };
     });
     await close(h);
     if (r.cls !== 'no-js') bad.push(`${width}px: the page is "${r.cls}"`);
-    if (r.panels !== 'Reviews / Changelog / FAQ' || r.headings.some((n) => n < 20)) bad.push(`${width}px: panels "${r.panels}", headings ${r.headings.join('/')}px tall`);
-    if (r.reviews !== 10 || r.answers !== 6) bad.push(`${width}px: ${r.reviews} reviews and ${r.answers} answers on show`);
+    if (!r.questions || r.answers !== r.questions) bad.push(`${width}px: ${r.answers} of ${r.questions} answers on show`);
     if (r.once !== 'For one store, or $299 once | Up to 5 stores, or $499 once | For agencies, or $999 once') bad.push(`${width}px: tier notes "${r.once}"`);
-    if (r.dead.length || r.bar || r.dialog) bad.push(`${width}px: still showing ${[...r.dead, r.bar ? 'the purchase bar' : '', r.dialog ? 'the dialog' : ''].filter(Boolean).join(', ')}`);
+    if (r.shown.length) bad.push(`${width}px: still showing ${r.shown.join(', ')}`);
   }
-  // With script on, none of that layer shows.
   const h = await open(browser, PAGE, { width: 1440 });
-  const on = await h.page.evaluate(() => ({
-    once: [...document.querySelectorAll('.tier__once')].filter((el) => el.getBoundingClientRect().width > 0).length,
-    headings: [...document.querySelectorAll('.tabpanel__title')].filter((el) => el.getBoundingClientRect().width > 2).length,
-    reviews: [...document.querySelectorAll('.review')].filter((el) => el.getBoundingClientRect().height > 0).length,
-  }));
+  const once = await h.page.evaluate(() => [...document.querySelectorAll('.tier__once')].filter((el) => el.getBoundingClientRect().width > 0).length);
   await close(h);
-  if (on.once || on.headings || on.reviews !== 5) bad.push(`with script: ${on.once} one-off prices, ${on.headings} panel headings and ${on.reviews} reviews on show`);
+  if (once) bad.push(`with script: ${once} one-off prices on show`);
   expect(bad.length === 0, bad.join(' ; '));
 });
 
-await check('forced colours: the chosen billing period, tier, tab, review page and thumbnail are each still marked, and the rating bars are still drawn', async () => {
+await check('forced colours: the chosen billing period, tier and thumbnail are each still marked', async () => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, forcedColors: 'active' });
   await context.route(/^https?:\/\//, (route) => route.abort());
   const page = await context.newPage();
@@ -795,33 +547,26 @@ await check('forced colours: the chosen billing period, tier, tab, review page a
   await page.waitForTimeout(150);
   const r = await page.evaluate(() => {
     const cs = (sel, pseudo) => getComputedStyle(document.querySelector(sel), pseudo);
-    const page = cs('body').backgroundColor;
     return {
       forced: matchMedia('(forced-colors: active)').matches,
       billing: cs('.billing button.is-active').backgroundColor !== cs('.billing button:not(.is-active)').backgroundColor,
       tier: cs('.tier.is-active').outlineStyle === 'solid' && cs('.tier:not(.is-active)').outlineStyle === 'none',
       dot: cs('.tier.is-active .tier__dot span').backgroundColor !== cs('.tier:not(.is-active) .tier__dot span').backgroundColor,
-      tab: cs('.tab.is-active', '::after').backgroundColor !== page,
-      pager: cs('.pager__page.is-active').backgroundColor !== cs('.pager__page:not(.is-active)').backgroundColor,
       thumb: cs('.gallery__thumb.is-active').outlineStyle === 'solid' && cs('.gallery__thumb:not(.is-active)').outlineStyle === 'none',
-      bars: cs('.histogram__fill').backgroundColor !== page && parseFloat(cs('.histogram__track').borderTopWidth) > 0,
       barTier: cs('.sticky-buy__tier.is-active').outlineStyle === 'solid',
     };
   });
-  await page.evaluate(() => document.querySelector('[data-review-open]').scrollIntoView({ block: 'center' }));
-  await page.click('[data-review-open]');
-  await page.keyboard.press('ArrowLeft');
-  const stars = await page.evaluate(() => [...document.querySelectorAll('.rating-picker label svg')].map((svg) => (getComputedStyle(svg).fill === 'none' ? 'o' : 'x')).join(''));
-  const edge = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-review-modal]')).borderTopWidth));
+  await page.evaluate(() => document.querySelector('[data-changelog-open]').scrollIntoView({ block: 'center' }));
+  await page.click('[data-changelog-open]');
+  const edge = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-changelog]')).borderTopWidth));
   await context.close();
   expect(r.forced, 'the browser is not in a forced-colours mode');
   const lost = Object.entries(r).filter(([, ok]) => !ok).map(([what]) => what);
   expect(lost.length === 0, `no longer marked: ${lost.join(', ')}`);
-  expect(stars === 'xxxxo', `four stars chosen, drawn as ${stars} (x filled, o outlined)`);
   expect(edge >= 1, 'the dialog has no edge against the page');
 });
 
-await check('reduced motion: the purchase ring does not turn, and turning a page of reviews jumps to the list instead of gliding', async () => {
+await check('reduced motion: the purchase ring does not turn', async () => {
   const h = await open(browser, PAGE, { width: 393, height: 852, reducedMotion: 'reduce' });
   const ring = await h.page.evaluate(() => {
     const a = document.querySelector('.buybox [data-buy]');
@@ -830,45 +575,11 @@ await check('reduced motion: the purchase ring does not turn, and turning a page
     a.classList.remove('is-busy');
     return name;
   });
-  await h.page.evaluate(() => document.querySelector('[data-review-next]').scrollIntoView({ block: 'center' }));
-  // One frame is enough for a jump and far too little for a glide.
-  const top = await h.page.evaluate(() => new Promise((done) => {
-    document.querySelector('[data-review-next]').click();
-    requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelector('.reviews__list').getBoundingClientRect().top)));
-  }));
   await close(h);
   expect(ring === 'none', `the ring's animation is "${ring}"`);
-  expect(top >= 0 && top < 60, `two frames after the tap the list starts at ${Math.round(top)}px`);
 });
 
 group('After review');
-
-await check('the "(113 reviews)" link in the buy box opens the Reviews tab and leaves it selected', async () => {
-  for (const width of [393, 1440]) {
-    const h = await open(browser, PAGE, { width });
-    await h.page.click('[data-tab-link="reviews"]');
-    await h.page.waitForTimeout(250);
-    const got = await h.page.evaluate(() => [...document.querySelectorAll('[role="tab"][data-tab]')].map((t) => `${t.dataset.tab}:${t.getAttribute('aria-selected')}:${t.getAttribute('tabindex') ?? '0'}`).join(' '));
-    await h.context.close();
-    expect(/reviews:true:0/.test(got) && (got.match(/:true:/g) || []).length === 1, `${width}px: ${got}`);
-  }
-});
-
-await check('from 621 to 860px each feature keeps its text beside its screenshot, so the page is not longer than on a phone', async () => {
-  const bad = [];
-  for (const width of [621, 768, 860]) {
-    const h = await open(browser, PAGE, { width });
-    const got = await h.page.evaluate(() => [...document.querySelectorAll('.feature')].map((f) => {
-      const t = f.querySelector('.feature__text').getBoundingClientRect(); const m = f.querySelector('.feature__media').getBoundingClientRect();
-      return t.top < m.bottom && m.top < t.bottom && Math.min(t.width, m.width) > 250;
-    }));
-    const sw = await h.page.evaluate(() => document.documentElement.scrollWidth);
-    await h.context.close();
-    if (!got.length || got.some((x) => !x)) bad.push(`${width}px: a feature is stacked or squeezed`);
-    if (sw > width) bad.push(`${width}px: page is ${sw}px wide`);
-  }
-  expect(bad.length === 0, bad.join(' ; '));
-});
 
 await check('with script off the tiers read as a price list and the thumbnails, which could do nothing, are gone', async () => {
   const h = await open(browser, PAGE, { js: false });

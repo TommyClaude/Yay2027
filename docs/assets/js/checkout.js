@@ -423,6 +423,9 @@
      -------------------------------------------------------------------- */
 
   try {
+    /* The header's cart of a visitor who has put nothing in it yet. */
+    state.removed = new URLSearchParams(location.search).get("cart") === "empty";
+
     var fromUrl = new URLSearchParams(location.search).get("coupon");
     if (fromUrl && fromUrl.trim().toUpperCase() === COUPON.code) {
       state.coupon = COUPON.code;

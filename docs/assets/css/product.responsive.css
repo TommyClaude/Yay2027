@@ -5,13 +5,13 @@
    adapts it down to 320px. It loads after responsive.css (the shared chrome
    and components), so a rule here outranks a shared one of the same weight.
 
-   The steps are the site's own (1279, 1180, 1024, 860, 620, 380). Three
-   pieces answer to their own width rather than the screen's, because the
-   screen does not say how much room they have: the buy box is 420px wide
-   beside the gallery on a laptop, 360px beside it on a small tablet and
-   327px under it on a phone. They come first; a browser without container
-   queries (Safari before 16, which is every iPhone that stopped at iOS 15)
-   gets the same forms by screen width at the end of the sheet.
+   The steps are the site's own (1279, 1180, 1024, 860, 620, 380). The buy
+   box answers to its own width rather than the screen's, because the screen
+   does not say how much room it has: 420px beside the gallery on a laptop,
+   360px beside it on a small tablet and 327px under it on a phone. It comes
+   first; a browser without container queries (Safari before 16, which is
+   every iPhone that stopped at iOS 15) gets the same forms by screen width
+   at the end of the sheet.
    ======================================================================== */
 
 /* =========================================================================
@@ -88,64 +88,6 @@
 }
 
 /* =========================================================================
-   Review card - by its own width
-
-   Stars, title and "Verified buyer" share a line while the title has room.
-   In a narrow card the title goes under the stars, and the badge stays
-   opposite them.
-   ====================================================================== */
-
-@media (max-width: 1279px) {
-  .review { container: review / inline-size; }
-
-  @container review (max-width: 520px) {
-    .review__head {
-      flex-wrap: wrap;
-      gap: 6px 10px;
-    }
-
-    .review__title {
-      flex: 1 0 100%;
-      order: 3;
-    }
-  }
-}
-
-/* =========================================================================
-   Case study figures - by the width of their row
-
-   Three across at every width: stacked, three figures would take a whole
-   phone screen. The cards shed padding and the numbers a size or two as
-   the row narrows.
-   ====================================================================== */
-
-@media (max-width: 1279px) {
-  .casestudy__stats { container: case-stats / inline-size; }
-
-  @container case-stats (max-width: 470px) {
-    .casestudy__stat { padding: 18px 14px; }
-    .casestudy__stat strong { font-size: 26px; }
-    .casestudy__stat span { display: block; line-height: 1.35; }
-  }
-
-  @container case-stats (max-width: 330px) {
-    .casestudy__stat { padding: 14px 11px; }
-    .casestudy__stat strong { font-size: 22px; }
-    .casestudy__stat span { font-size: 12px; }
-  }
-}
-
-/* The gap between the figures is the row's own, and a container cannot be
-   restyled by its own query: it follows the screen. */
-@media (max-width: 1024px) {
-  .casestudy__stats { gap: 10px; }
-}
-
-@media (max-width: 380px) {
-  .casestudy__stats { gap: 8px; }
-}
-
-/* =========================================================================
    1279 - just under the drawn width
    ====================================================================== */
 
@@ -187,26 +129,16 @@
 
 @media (max-width: 1180px) {
   .product-hero { gap: 40px; }
-  .feature { gap: 48px; }
-  .casestudy { gap: 48px; }
-  .reviews { gap: 40px; }
 
   /* Where the page was never drawn, a heading that wraps does it in even
      lines, and copy does not end on a word of its own. */
   .product-why h2,
-  .feature h3,
-  .inbox h2,
-  .casestudy h2,
   .related__head h2,
   .gallery__caption,
   .buybox__tagline,
   .related__more { text-wrap: balance; }
 
-  .product-intro p,
-  .feature li,
-  .inbox__list li,
-  .casestudy__lede,
-  .review__body { text-wrap: pretty; }
+  .product-intro p { text-wrap: pretty; }
 
   /* A row of the spec list keeps its label and its value apart, and a value
      that has to wrap stays against the right edge. */
@@ -245,14 +177,6 @@
     min-width: 0;
   }
 
-  .inbox__grid { gap: 32px 40px; }
-
-  /* Reviews: a narrower summary leaves the cards their width. */
-  .reviews {
-    grid-template-columns: 250px minmax(0, 1fr);
-    gap: 36px;
-  }
-
   /* Four related plugins across would squeeze "From $59/yr" against the
      rating; two rows of two. */
   .related__grid { grid-template-columns: repeat(2, 1fr); }
@@ -264,30 +188,11 @@
 @media (max-width: 1024px) {
   .billing button { height: 44px; }
   .buybox__bundle { min-height: 44px; }
-  .tab { padding-block: 14.5px; }
-
-  .pager button {
-    height: 44px;
-    min-width: 44px;
-    padding-inline: 14px;
-  }
-
-  .pager__nav { gap: 6px; }
 
   .modal__close {
     width: 44px;
     height: 44px;
     margin: -6px -10px -6px 0;
-  }
-
-  .rating-picker {
-    gap: 0;
-    margin-left: -7px;
-  }
-
-  .rating-picker label {
-    width: 44px;
-    height: 44px;
   }
 }
 
@@ -295,23 +200,13 @@
    drawn one and nothing moves: the same controls get their extra reach from
    a pseudo-element laid over the space around them. */
 @media (pointer: coarse) and (min-width: 1025px) {
-  .pager button,
-  .modal__close,
-  .rating-picker label { position: relative; }
+  .modal__close { position: relative; }
 
-  .pager button::before,
-  .tab::before,
-  .modal__close::before,
-  .rating-picker label::before {
+  .modal__close::before {
     content: "";
     position: absolute;
   }
-
-  /* (Measured from inside the button's 1px edge.) */
-  .pager button::before { inset: -7px -3px; }
-  .tab::before { inset: -3px 0; }
   .modal__close::before { inset: -6px; }
-  .rating-picker label::before { inset: -5px -3px; }
 }
 
 /* Text links that stand alone get a thumb-sized hit area the same way, on
@@ -322,7 +217,6 @@
   .buybox__score a,
   .buybox__demo a,
   .buybox__specs a,
-  .casestudy__link,
   .changelog__more,
   .related__all,
   .related__more a { position: relative; }
@@ -331,7 +225,6 @@
   .breadcrumb a::after,
   .buybox__score a::after,
   .buybox__demo a::after,
-  .casestudy__link::after,
   .changelog__more::after,
   .related__all::after,
   .related__more a::after {
@@ -398,82 +291,6 @@
 
   .product-why { padding-block: 64px 32px; }
   .product-why h2 { font-size: 28px; }
-
-  .features {
-    gap: 56px;
-    padding-block: 24px 64px;
-  }
-
-  .feature,
-  .feature:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  /* Alternating sides stop meaning anything in one column; every feature
-     reads heading, list, then screenshot. */
-  .feature__text,
-  .feature:nth-child(even) .feature__text { order: 1; }
-
-  .feature__media,
-  .feature:nth-child(even) .feature__media { order: 2; }
-
-  .feature h3 { font-size: 22px; }
-
-  .inbox { padding-block: 56px 64px; }
-  .inbox__grid { gap: 28px 32px; }
-
-  .casestudy {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-    padding-block: 64px;
-  }
-
-  .casestudy h2 { font-size: 28px; }
-
-  .product-tabs { padding-block: 64px; }
-
-  /* Reviews: the summary lies across the top as one row (score, bars,
-     button) and the cards take the full width under it. */
-  .reviews {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .reviews__summary {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "score bars write"
-      "stars bars write"
-      "count bars write";
-    column-gap: 32px;
-    align-items: center;
-  }
-
-  .reviews__score { grid-area: score; }
-
-  .reviews__summary .stars {
-    grid-area: stars;
-    margin: 8px 0 4px;
-  }
-
-  .reviews__count {
-    grid-area: count;
-    margin-bottom: 0;
-  }
-
-  .histogram {
-    grid-area: bars;
-    max-width: 400px;
-  }
-
-  .reviews__write {
-    grid-area: write;
-    width: auto;
-    margin-top: 0;
-    padding-inline: 22px;
-  }
 
   .related { padding-block: 56px; }
 
@@ -559,107 +376,6 @@
 
   .product-why p { font-size: 15px; }
 
-  .features {
-    gap: 40px;
-    padding-block: 20px 48px;
-  }
-
-  .feature,
-  .feature:nth-child(even) { gap: 20px; }
-
-  .feature h3 {
-    margin-bottom: 12px;
-    font-size: 20px;
-    line-height: 1.25;
-  }
-
-  .feature ul { gap: 9px; }
-  .feature__media img { border-radius: var(--r-card); }
-
-  .inbox { padding-block: 40px 48px; }
-  .inbox h2 { font-size: 23px; }
-  .inbox__lede { margin-bottom: 24px; }
-
-  .inbox__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .inbox__list { gap: 10px; }
-
-  /* The glow sits behind the figures on a wide screen. Over a single column
-     it would lie across the quotation instead. */
-  .casestudy {
-    gap: 28px;
-    padding-block: 48px;
-  }
-
-  .casestudy__glow { display: none; }
-
-  .casestudy h2 {
-    margin-bottom: 14px;
-    font-size: 24px;
-    line-height: 1.25;
-  }
-
-  .casestudy__lede {
-    margin-bottom: 18px;
-    font-size: 14.5px;
-    line-height: 1.6;
-  }
-
-  .casestudy__who { margin-bottom: 16px; }
-
-  .product-tabs { padding-block: 44px 48px; }
-
-  /* Three tabs fit a 320px screen; should a wider font disagree, the strip
-     scrolls rather than the page. */
-  .tablist {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .tablist::-webkit-scrollbar { display: none; }
-  .tab { white-space: nowrap; }
-
-  /* A strip that can scroll clips what is drawn outside it. */
-  .tab:focus-visible { outline-offset: -2px; }
-
-  /* Reviews summary: score beside the bars, the button across the foot. */
-  .reviews { gap: 24px; }
-
-  .reviews__summary {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "score bars"
-      "stars bars"
-      "count bars"
-      "write write";
-    column-gap: 24px;
-  }
-
-  .reviews__score { font-size: 44px; }
-  .histogram { gap: 6px; }
-
-  .reviews__write {
-    width: 100%;
-    height: 44px;
-    margin-top: 18px;
-    font-size: 14px;
-  }
-
-  .reviews__list { gap: 12px; }
-  .review { padding-block: 18px; }
-
-  /* Pager: the buttons across the middle, what they show underneath. */
-  .pager {
-    flex-direction: column-reverse;
-    gap: 12px;
-    margin-top: 12px;
-  }
-
-  .pager button { white-space: nowrap; }
-
   .changelog { gap: 24px; }
 
   /* One column, in the list form Home's plugin cards take on a phone. */
@@ -684,9 +400,7 @@
     padding: 0 20px;
   }
 
-  /* Review dialog: near the top of the screen rather than in its middle, so
-     the fields stay clear of a phone's keyboard, and never taller than the
-     screen. */
+  /* Dialog: near the top of the screen, and never taller than it. */
   .modal {
     width: calc(100% - 24px);
     max-height: calc(100% - 24px);
@@ -696,24 +410,6 @@
 
   .modal__head { padding: 14px 16px; }
   .modal__body { padding-block: 18px; }
-
-  .modal .textarea {
-    height: 132px;
-    min-height: 96px;
-  }
-
-  /* The button under the line that says who is posting, full width. */
-  .modal__foot {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    margin-top: 0;
-  }
-
-  .modal__byline { text-align: center; }
-
-  .modal__foot .btn,
-  .modal__done .btn { height: 44px; }
 }
 
 /* =========================================================================
@@ -733,17 +429,15 @@
   .sticky-buy__inner { gap: 10px; }
   .sticky-buy__price { font-size: 16px; }
   .sticky-buy .btn { padding: 0 14px; }
-
-  .reviews__summary { column-gap: 18px; }
 }
 
 /* =========================================================================
    Browsers without container queries
 
-   Safari before 16 cannot ask a box how wide it is. The buy box, the review
-   card and the figures take their narrow forms by screen width there: on
-   phones, and for the buy box also on the small tablets where it sits
-   beside the gallery (its width is 41% of the screen, less its padding).
+   Safari before 16 cannot ask a box how wide it is. The buy box takes its
+   narrow forms by screen width there: on phones, and on the small tablets
+   where it sits beside the gallery (its width is 41% of the screen, less its
+   padding).
    ====================================================================== */
 
 @supports not (container-type: inline-size) {
@@ -803,78 +497,5 @@
       font-size: 12px;
     }
   }
-
-  @media (max-width: 620px) {
-    .review__head {
-      flex-wrap: wrap;
-      gap: 6px 10px;
-    }
-
-    .review__title {
-      flex: 1 0 100%;
-      order: 3;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .casestudy__stat { padding: 18px 14px; }
-    .casestudy__stat strong { font-size: 26px; }
-    .casestudy__stat span { display: block; line-height: 1.35; }
-  }
-
-  @media (max-width: 380px) {
-    .casestudy__stat { padding: 14px 11px; }
-    .casestudy__stat strong { font-size: 22px; }
-    .casestudy__stat span { font-size: 12px; }
-  }
 }
 
-/* =========================================================================
-   The closing band
-
-   The band adapts in responsive.css, for every page. What is this page's
-   own: its heading carries a size of its own, a plugin logo sits above it,
-   and its button label is the longest on the site.
-   ====================================================================== */
-
-@media (max-width: 860px) {
-  .cta-band h2.is-product { font-size: 30px; }
-}
-
-@media (max-width: 620px) {
-  .cta-band { padding-block: 52px 48px; }
-
-  .cta-band__logo {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 20px;
-    border-radius: 14px;
-  }
-
-  .cta-band h2.is-product {
-    font-size: 26px;
-    text-wrap: balance;
-  }
-}
-
-@media (max-width: 380px) {
-  /* "Purchase YayPricing - from $99/yr" is 4px from wrapping in a 320px
-     button; the buttons give up some of their side padding. */
-  .cta-band__actions .cta-solid,
-  .cta-band__actions .cta-ghost { padding-inline: 14px; }
-}
-
-/* 621 to 860px: text beside its screenshot, as designed. In one column each
-   screenshot ran the full width (812x508 at 860px) and the page was longer
-   here than on a phone. */
-@media (min-width: 621px) and (max-width: 860px) {
-  .feature,
-  .feature:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-  }
-
-  .feature:nth-child(even) .feature__text { order: 2; }
-  .feature:nth-child(even) .feature__media { order: 1; }
-}

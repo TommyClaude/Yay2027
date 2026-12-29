@@ -328,8 +328,7 @@
 
 .aa-quote {
   padding-block: 96px;
-  background: var(--dark);
-  color: #fff;
+  background: #fffaea;
   text-align: center;
 }
 
@@ -343,7 +342,7 @@
   margin: 0 auto 24px;
   font-size: 22px;
   line-height: 1.55;
-  color: var(--surface-3);
+  color: var(--ink);
 }
 
 .aa-quote__who {
@@ -359,12 +358,12 @@
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--dark-2);
+  background: var(--surface-3);
 }
 
 .aa-quote__who div { text-align: left; }
 .aa-quote__name { font-size: 14px; font-weight: 600; }
-.aa-quote__place { font-size: 13px; color: #a7aaad; }
+.aa-quote__place { font-size: 13px; color: #646970; }
 
 /* =========================================================================
    FAQ section wrapper
@@ -380,40 +379,3 @@
   text-align: center;
 }
 
-/* =========================================================================
-   Split closing band
-   ====================================================================== */
-
-.cta-band--split {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  padding-block: 80px;
-  text-align: left;
-}
-
-.cta-band--split h2 {
-  max-width: none;
-  margin: 0 0 8px;
-  font-size: 32px;
-  line-height: 1.4;
-  letter-spacing: -.012em;
-}
-
-.cta-band--split p {
-  max-width: none;
-  margin: 0;
-  font-size: 15px;
-}
-
-.cta-band--split .cta-band__actions {
-  flex-shrink: 0;
-  margin-bottom: 0;
-}
-
-.cta-band--split .cta-solid,
-.cta-band--split .cta-ghost {
-  height: 48px;
-  padding: 0 24px;
-}

@@ -1,0 +1,11 @@
+<!-- ====================================================================
+     Sale bar - only while src/sale.json says a sale is on. The clock runs to
+     the date given there, and site.js takes the bar away once it has passed.
+     ================================================================= -->
+<aside class="promo wrap--edge" aria-label="Sale" data-sale-ends="{{saleEnds}}">
+  <div class="promo__inner">
+    <span class="chip-brand chip-brand--square">Sale</span>
+    <span><span class="promo__lead">{{saleName}}: </span>{{saleOffer}} with code <span class="promo__code">{{saleCode}}</span></span>
+    <span class="promo__timer"><span class="promo__timer-label">Ends in </span><span data-countdown></span></span>{{saleLink}}
+  </div>
+</aside>

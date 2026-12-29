@@ -115,8 +115,15 @@
   justify-content: center;
   width: 100%;
   aspect-ratio: 3 / 3.6;
-  background: var(--surface-2);
+  overflow: hidden;
+  background: #e8ecfd;
   border-radius: var(--r-tile);
+}
+
+.mock__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .mock__sale {
@@ -172,7 +179,7 @@
   box-shadow: 0 0 0 1px var(--line-2);
 }
 
-.mock__swatch--natural { background: #e8e0d2; }
+.mock__swatch--blue { background: #a5cfdb; }
 .mock__swatch--charcoal { background: #39414b; }
 .mock__swatch--slate { background: #7a92a8; }
 
@@ -218,8 +225,11 @@
 .mock__table strong { color: var(--success-deep); }
 .mock__table-row span { color: var(--ink-2); }
 
-/* Part of a drawing, not a button: it must not answer the pointer. */
+/* Part of a drawing, not a button: it must not answer the pointer. Its blue is
+   the shop's, as in every feature picture; yellow buttons are this site's own. */
 .mock__cart {
+  background: var(--accent);
+  color: #fff;
   width: 100%;
   height: 38px;
   font-size: 13px;
@@ -246,11 +256,11 @@
   position: absolute;
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  background: var(--ink);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-ink);
   font-size: 11px;
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
 }
 
 .mock__tag--currency { top: 44px; right: 0; }
@@ -318,8 +328,8 @@
   gap: 64px;
   align-items: center;
   padding-block: 96px;
-  background: var(--dark);
-  color: #fff;
+  background: #fffaea;
+  color: var(--ink);
 }
 
 .aa-band__glow {
@@ -329,7 +339,7 @@
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 196, 33, .22), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 196, 33, .28), transparent 65%);
   pointer-events: none;
 }
 
@@ -340,7 +350,7 @@
   left: -60px;
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle, rgba(255, 255, 255, .05), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 196, 33, .14), transparent 65%);
 }
 
 .aa-band__wallpaper {
@@ -356,7 +366,7 @@
   justify-content: end;
   padding-right: 40px;
   transform: rotate(8deg);
-  opacity: .08;
+  opacity: .3;
   pointer-events: none;
 }
 
@@ -369,16 +379,23 @@
 
 .aa-band__copy { position: relative; }
 
-.aa-band__copy .pill-outline { margin-bottom: 16px; }
+.aa-band__copy .pill-outline {
+  margin-bottom: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+}
 
-.aa-band__copy h2 { margin: 0 0 14px; color: #fff; }
+.aa-band__copy .pill-outline svg { color: #f0b849; }
+
+.aa-band__copy h2 { margin: 0 0 14px; }
 
 .aa-band__copy p {
   max-width: 520px;
   margin: 0 0 28px;
   font-size: 16px;
   line-height: 1.6;
-  color: var(--ink-4);
+  color: #50575e;
 }
 
 .aa-band__checks {
@@ -393,7 +410,7 @@
   gap: 9px;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--surface-3);
+  color: #3c434a;
 }
 
 .aa-band__checks .tick { margin-top: 1px; }
@@ -404,7 +421,7 @@
   padding: 28px;
   background: var(--surface);
   border-radius: var(--r-card);
-  box-shadow: var(--sh-soft);
+  box-shadow: var(--sh-card);
   color: var(--ink);
 }
 
@@ -484,68 +501,32 @@
 }
 
 /* =========================================================================
-   Case studies
+   Three plugins at work: the picture cards of the product pages (showcase.css)
    ====================================================================== */
 
-.case-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+a.tile-card {
+  color: inherit;
+  transition: box-shadow .15s ease;
 }
 
-.case-card {
-  display: flex;
-  flex-direction: column;
-  padding: 26px;
-  box-shadow: var(--sh-soft);
+a.tile-card:hover {
+  box-shadow: var(--sh-blog-hover);
+  color: inherit;
 }
 
-.case-card__head {
+.work .tile-card img {
+  width: 100%;
+  height: auto;
+}
+
+.tile-card__plugin {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
-}
-
-.case-card__head .ptile { border-radius: 7px; }
-
-.case-card__plugin { font-size: 13px; font-weight: 600; }
-.case-card__store { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
-
-.case-card__metric {
-  margin-bottom: 8px;
-  font-size: 44px;
-  font-weight: 600;
-  letter-spacing: -.02em;
-  line-height: 1;
-  color: var(--success-deep);
-}
-
-.case-card__label {
-  margin-bottom: 14px;
-  font-size: 14.5px;
-  color: var(--ink);
-}
-
-.case-card__quote {
-  flex: 1;
-  margin: 0 0 16px;
+  margin-bottom: 12px;
   font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--ink-2);
+  font-weight: 600;
 }
-
-.case-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 13px;
-  border-top: 1px solid var(--surface-2);
-  font-size: 12.5px;
-  color: var(--ink-2);
-}
-
-.case-card__foot a { font-size: 13px; font-weight: 500; }
 
 /* =========================================================================
    Why stores stay - bento

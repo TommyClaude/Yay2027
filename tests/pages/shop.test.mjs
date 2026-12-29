@@ -40,8 +40,8 @@ const CATS = {
 };
 // The order the design's own sort gives (its ties fall back to its data order).
 const ORDER = {
-  popular: ['YaySMTP', 'YayCurrency', 'YayMail', 'YaySwatches', 'YayMail Addons', 'YayPricing', 'YayExtra', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B'],
-  rating: ['YaySMTP', 'YayCurrency', 'YayMail', 'YayMail Addons', 'YayPricing', 'YaySwatches', 'YayExtra', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B'],
+  popular: ['YayMail', 'YaySMTP', 'YayCurrency', 'YayPricing', 'YayExtra', 'YaySwatches', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B', 'YayMail Addons'],
+  rating: ['YayPricing', 'YaySwatches', 'YayReviews', 'YaySMTP', 'YayMail', 'YayCurrency', 'YayExtra', 'YayBoost', 'Yay Wholesale B2B', 'YayMail Addons'],
   priceAsc: ['YaySMTP', 'YaySwatches', 'YayMail Addons', 'YayCurrency', 'YayExtra', 'YayMail', 'YayReviews', 'Yay Wholesale B2B', 'YayPricing', 'YayBoost'],
 };
 

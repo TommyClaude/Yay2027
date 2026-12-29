@@ -12,20 +12,22 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/showcase.css">
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/showcase.responsive.css">
 </head>
 <body class="is-home">
 <a href="#main" class="skip-link">Skip to content</a>
 <!-- ====================================================================
-     Promo bar
+     Offer bar - what holds all year. A sale takes its place while one runs
+     (src/sale.json).
      ================================================================= -->
-<aside class="promo wrap--edge" aria-label="Sale">
+<aside class="promo wrap--edge" aria-label="All Access">
   <div class="promo__inner">
-    <span class="chip-brand chip-brand--square">Sale</span>
-    <span><span class="promo__lead">Summer sale: </span>30% off All Access with code <span class="promo__code">SUNNY30</span></span>
-    <span class="promo__timer"><span class="promo__timer-label">Ends in </span><span data-countdown>2d 00:00:00</span></span>
-    <a href="all-access.html?coupon=SUNNY30" class="promo__link"><span class="promo__link-text">Get the deal </span><span class="promo__arrow" aria-hidden="true">→</span></a>
+    <span class="chip-brand chip-brand--square">All Access</span>
+    <span>All 10 plugins, one license, from <strong class="promo__price">$299/yr</strong></span>
+    <a href="all-access.html" class="promo__link"><span class="promo__link-text">See what's included </span><span class="promo__arrow" aria-hidden="true">→</span></a>
   </div>
 </aside>
 
@@ -60,9 +62,9 @@
           <div class="mega__groups">
             <div>
               <div class="mega__group-title">Emails &amp; Notifications</div>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail Addons</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
+              <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
+              <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail Addons</span></a>
+              <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
             </div>
             <div>
               <div class="mega__group-title">Marketing &amp; Sales</div>
@@ -71,14 +73,14 @@
             </div>
             <div>
               <div class="mega__group-title">Product Page</div>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yayswatches"></span><span class="mega-row__name">YaySwatches</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yayextra"></span><span class="mega-row__name">YayExtra</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yayreviews"></span><span class="mega-row__name">YayReviews</span></a>
+              <a href="https://yaycommerce.com/yayswatches-variation-swatches-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yayswatches"></span><span class="mega-row__name">YaySwatches</span></a>
+              <a href="https://yaycommerce.com/yayextra-woocommerce-extra-product-options/" class="mega-row"><span class="ptile ptile--28 plugin-yayextra"></span><span class="mega-row__name">YayExtra</span></a>
+              <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yayreviews"></span><span class="mega-row__name">YayReviews</span></a>
             </div>
             <div>
               <div class="mega__group-title">Payments &amp; B2B</div>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
+              <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
+              <a href="https://yaycommerce.com/yay-wholesale-b2b-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
             </div>
           </div>
 
@@ -111,42 +113,21 @@
 
     <a href="all-access.html" class="nav-link">All Access</a>
     <a href="docs.html" class="nav-link">Docs</a>
-    <a href="#" class="nav-link">Blog</a>
+    <a href="https://yaycommerce.com/blog/" class="nav-link">Blog</a>
     <a href="support.html" class="nav-link">Support</a>
   </nav>
 
   <div class="site-header__actions">
-    <div class="search site-header__search">
+    <form class="search site-header__search" action="shop.html" role="search">
       <svg width="16" height="16" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="#757575" stroke-width="1.84" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="11" r="4.75"/><path d="M9.3 14.7l-4.1 4.1"/></svg>
-      <input class="input" type="search" placeholder="Search plugins" aria-label="Search plugins">
-    </div>
-
-    <a href="checkout.html" class="cart-link cart-link--inline" aria-label="Cart, 1 item">
+      <input class="input" type="search" name="q" placeholder="Search plugins" aria-label="Search plugins">
+    </form>
+    <a href="checkout.html?cart=empty" class="cart-link cart-link--inline" aria-label="Cart, empty">
       <svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
-      <span class="cart-link__count">1</span>
     </a>
 
-    <div class="has-account">
-      <div class="account-chip" role="button" tabindex="0" aria-expanded="false">
-        <span class="avatar" aria-hidden="true">TN</span>
-        <span class="account-chip__name">Trung</span>
-        <svg width="16" height="16" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-      </div>
-
-      <div class="account-menu">
-        <div class="account-menu__head">
-          <strong>Trung Nguyen</strong>
-          <span>trung@yaystore.com</span>
-        </div>
-        <a href="account.html" class="menu-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></a>
-        <a href="account.html#purchases" class="menu-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg><span>Purchases</span></a>
-        <a href="account.html#downloads" class="menu-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Downloads</span></a>
-        <a href="account.html#licenses" class="menu-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></svg><span>Licenses</span></a>
-        <a href="account.html#profile" class="menu-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Profile</span></a>
-        <div class="menu-sep"></div>
-        <a href="#" class="menu-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Log out</span></a>
-      </div>
-    </div>
+    <!-- Signed out, as every new visitor is. -->
+<a href="account.html" class="login-link">Log in</a>
 
     <a href="all-access.html" class="btn btn--primary btn--md">Get All Access</a>
   </div>
@@ -155,9 +136,8 @@
   <!-- Shown in the bar wherever the nav is a drawer (1024px and below): the
        cart the drawer would bury, and the control that opens the drawer. -->
   <div class="site-header__tools">
-    <a href="checkout.html" class="cart-link cart-link--bar" aria-label="Cart, 1 item">
+    <a href="checkout.html?cart=empty" class="cart-link cart-link--bar" aria-label="Cart, empty">
       <svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
-      <span class="cart-link__count">1</span>
     </a>
 
     <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">
@@ -175,7 +155,7 @@
     <div class="hero__badge">
       <span class="chip-brand">
         <svg width="12" height="12" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        4.9/5
+        4.8/5
       </span>
       <span class="hero__badge-text">on wordpress.org · <span class="hero__badge-more">Trusted by </span><strong>100,000+</strong> websites</span>
     </div>
@@ -200,34 +180,34 @@
        not an interface, so assistive tech gets one sentence in its place and
        none of the words drawn inside it. -->
   <div class="hero__visual">
-  <div class="mock" role="img" aria-label="A product page with four plugins at work: YayCurrency on the price, YaySwatches on the color options, YayPricing on the quantity discounts and YayBoost on the free shipping reminder. Average order value is up 23% across case studies.">
+  <div class="mock" role="img" aria-label="A product page with four plugins at work: YayCurrency on the price, YaySwatches on the color options, YayPricing on the quantity discounts and YayBoost on the free shipping reminder.">
     <div class="mock__window" aria-hidden="true">
       <div class="mock__chrome">
         <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
-        <span class="mock__url">yaystore.com<span class="mock__url-path">/product</span><span class="mock__url-page">/linen-shirt</span></span>
+        <span class="mock__url">yaystore.com<span class="mock__url-path">/product</span><span class="mock__url-page">/polo-shirt</span></span>
       </div>
 
       <div class="mock__body">
         <div class="mock__media">
           <div class="mock__photo">
-            <svg width="36" height="36" viewBox="-0.5 -0.5 25 25" fill="none" stroke="#c3c4c7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.25" y="5.75" width="15.5" height="12.5" rx="2"/><circle cx="8.4" cy="9.9" r="1.35"/><path d="M4.7 16.3l3.8-3.8 2.5 2.5 4-4 4.3 4.3"/></svg>
+            <img src="assets/img/features/site/hero-product.webp" alt="" width="600" height="720" decoding="async">
           </div>
           <span class="mock__sale">−20% today</span>
         </div>
 
         <div class="mock__details">
-          <div class="mock__title">Linen shirt - natural</div>
+          <div class="mock__title">Polo shirt - blue</div>
           <div class="mock__price">
-            <span class="strike mock__price-was">$68.00</span>
-            <span class="mock__price-now">$54.40</span>
+            <span class="strike mock__price-was">$20.00</span>
+            <span class="mock__price-now">$16.00</span>
             <span class="mock__currency">USD ▾</span>
           </div>
 
           <div class="mock__swatches">
-            <span class="mock__swatch mock__swatch--natural is-selected"></span>
+            <span class="mock__swatch mock__swatch--blue is-selected"></span>
             <span class="mock__swatch mock__swatch--charcoal"></span>
             <span class="mock__swatch mock__swatch--slate"></span>
-            <span class="mock__swatch-label">Natural</span>
+            <span class="mock__swatch-label">Blue</span>
           </div>
 
           <div class="mock__table">
@@ -251,8 +231,8 @@
     <span aria-hidden="true" class="mock__tag mock__tag--boost">YayBoost</span>
 
     <div class="mock__stat" aria-hidden="true">
-      <div class="mock__stat-value">+23% AOV</div>
-      <div class="mock__stat-label">avg. lift across case studies</div>
+      <div class="mock__stat-value">4 plugins</div>
+      <div class="mock__stat-label">at work on one product page</div>
     </div>
   </div>
   </div>
@@ -301,7 +281,7 @@
   </div>
 
   <div class="plugin-grid">
-    <a href="#" class="plugin-card">
+    <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="plugin-card">
       <div class="plugin-card__top">
         <span class="ptile ptile--44 plugin-yaymail"></span>
         <span class="chip-card chip-card--best">Bestseller</span>
@@ -310,7 +290,7 @@
       <p class="plugin-card__tag">Design pro WooCommerce emails&nbsp;- premade patterns &amp; 80+ integrations.</p>
       <div class="plugin-card__meta">
         <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(1,842)</span><span class="visually-hidden">Rated 4.8 out of 5 from 1,842 reviews.</span>
+        <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(292)</span><span class="visually-hidden">Rated 4.8 out of 5 from 292 ratings on wordpress.org.</span>
         <span class="plugin-card__price">From $59<span>/yr</span></span>
       </div>
     </a>
@@ -324,12 +304,12 @@
       <p class="plugin-card__tag">Dynamic pricing, BOGO deals, bulk discounts &amp; scheduled flash sales.</p>
       <div class="plugin-card__meta">
         <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(2,113)</span><span class="visually-hidden">Rated 5.0 out of 5 from 2,113 reviews.</span>
+        <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(72)</span><span class="visually-hidden">Rated 5.0 out of 5 from 72 ratings on wordpress.org.</span>
         <span class="plugin-card__price">From $99<span>/yr</span></span>
       </div>
     </a>
 
-    <a href="#" class="plugin-card">
+    <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="plugin-card">
       <div class="plugin-card__top">
         <span class="ptile ptile--44 plugin-yaysmtp"></span>
       </div>
@@ -337,12 +317,12 @@
       <p class="plugin-card__tag">WP Mail SMTP with email logs, tracking &amp; reports.</p>
       <div class="plugin-card__meta">
         <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        <strong aria-hidden="true">4.9</strong><span class="plugin-card__count" aria-hidden="true">(1,204)</span><span class="visually-hidden">Rated 4.9 out of 5 from 1,204 reviews.</span>
+        <strong aria-hidden="true">4.9</strong><span class="plugin-card__count" aria-hidden="true">(45)</span><span class="visually-hidden">Rated 4.9 out of 5 from 45 ratings on wordpress.org.</span>
         <span class="plugin-card__price">From $29<span>/yr</span></span>
       </div>
     </a>
 
-    <a href="#" class="plugin-card">
+    <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="plugin-card">
       <div class="plugin-card__top">
         <span class="ptile ptile--44 plugin-yaycurrency"></span>
       </div>
@@ -350,12 +330,12 @@
       <p class="plugin-card__tag">Multi-currency switcher&nbsp;- show local prices, win global buyers.</p>
       <div class="plugin-card__meta">
         <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(976)</span><span class="visually-hidden">Rated 4.8 out of 5 from 976 reviews.</span>
+        <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(116)</span><span class="visually-hidden">Rated 4.8 out of 5 from 116 ratings on wordpress.org.</span>
         <span class="plugin-card__price">From $49<span>/yr</span></span>
       </div>
     </a>
 
-    <a href="#" class="plugin-card">
+    <a href="https://yaycommerce.com/yayswatches-variation-swatches-for-woocommerce/" class="plugin-card">
       <div class="plugin-card__top">
         <span class="ptile ptile--44 plugin-yayswatches"></span>
       </div>
@@ -363,12 +343,12 @@
       <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
       <div class="plugin-card__meta">
         <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(734)</span><span class="visually-hidden">Rated 5.0 out of 5 from 734 reviews.</span>
+        <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(9)</span><span class="visually-hidden">Rated 5.0 out of 5 from 9 ratings on wordpress.org.</span>
         <span class="plugin-card__price">From $39<span>/yr</span></span>
       </div>
     </a>
 
-    <a href="#" class="plugin-card">
+    <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="plugin-card">
       <div class="plugin-card__top">
         <span class="ptile ptile--44 plugin-yayreviews"></span>
         <span class="chip-card chip-card--new">New</span>
@@ -377,7 +357,7 @@
       <p class="plugin-card__tag">Collect more reviews, showcase them, reward loyal customers.</p>
       <div class="plugin-card__meta">
         <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(168)</span><span class="visually-hidden">Rated 5.0 out of 5 from 168 reviews.</span>
+        <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(4)</span><span class="visually-hidden">Rated 5.0 out of 5 from 4 ratings on wordpress.org.</span>
         <span class="plugin-card__price">From $59<span>/yr</span></span>
       </div>
     </a>
@@ -463,59 +443,42 @@
 </section>
 
 <!-- ====================================================================
-     Case studies
+     Three plugins at work
+
+     Pictures of what each one does in a store. Customer stories go here when
+     there are real ones, with the store's name and its own numbers.
      ================================================================= -->
-<section class="section section--surface wrap">
+<section class="section section--surface work wrap">
   <div class="section-intro">
-    <div class="eyebrow">Case studies</div>
-    <h2 class="h-section">Real stores, real numbers</h2>
+    <div class="eyebrow">See them at work</div>
+    <h2 class="h-section">What your shoppers will notice</h2>
   </div>
 
-  <div class="case-grid">
-    <div class="card case-card">
-      <div class="case-card__head">
-        <span class="ptile ptile--26 plugin-yaypricing"></span>
-        <span class="case-card__plugin">YayPricing</span>
-        <span class="case-card__store">Maison Linen</span>
+  <div class="tiles tiles--3">
+    <a href="yaypricing.html" class="tile-card is-plain">
+      <div class="tile-card__media"><img src="assets/img/features/yaypricing/bulk-pricing.webp" alt="A polo with a quantity table: 10% off for 2 to 3, 20% off for 4 to 5 and 30% off for 6 or more" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <div class="tile-card__plugin"><span class="ptile ptile--26 plugin-yaypricing"></span>YayPricing</div>
+        <h3>Buy more, pay less</h3>
+        <p>A clear table shows what each extra item saves.</p>
       </div>
-      <div class="case-card__metric">+23%</div>
-      <div class="case-card__label">average order value in 60 days</div>
-      <p class="case-card__quote">“We stopped guessing at discounts. Tiered quantity breaks did the work for us.”</p>
-      <div class="case-card__foot">
-        <span>Claire Fontaine, Founder</span>
-        <a href="#" aria-label="Read story: Maison Linen">Read story →</a>
+    </a>
+    <a href="yayboost.html" class="tile-card is-plain">
+      <div class="tile-card__media"><img src="assets/img/features/yayboost/frequently-bought-together.webp" alt="A hoodie, a beanie and a T-shirt offered together for $81.00, with one button that adds all three to the cart" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <div class="tile-card__plugin"><span class="ptile ptile--26 plugin-yayboost"></span>YayBoost</div>
+        <h3>The whole set in one click</h3>
+        <p>Products that go together are added together.</p>
       </div>
-    </div>
-
-    <div class="card case-card">
-      <div class="case-card__head">
-        <span class="ptile ptile--26 plugin-yayboost"></span>
-        <span class="case-card__plugin">YayBoost</span>
-        <span class="case-card__store">TrailGear</span>
+    </a>
+    <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="tile-card is-plain">
+      <div class="tile-card__media"><img src="assets/img/features/site/yaymail-order-email.webp" alt="An order email with a blue header, the hoodie that was ordered and a Track my order button, beside the Image and Button blocks it is built from" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <div class="tile-card__plugin"><span class="ptile ptile--26 plugin-yaymail"></span>YayMail</div>
+        <h3>Order emails with your look</h3>
+        <p>Drag blocks into place until the email looks like your store.</p>
       </div>
-      <div class="case-card__metric">−38%</div>
-      <div class="case-card__label">abandoned carts in one quarter</div>
-      <p class="case-card__quote">“The free-shipping goal in the mini-cart moved the needle overnight.”</p>
-      <div class="case-card__foot">
-        <span>Daniel Reyes, Ecommerce lead</span>
-        <a href="#" aria-label="Read story: TrailGear">Read story →</a>
-      </div>
-    </div>
-
-    <div class="card case-card">
-      <div class="case-card__head">
-        <span class="ptile ptile--26 plugin-yaymail"></span>
-        <span class="case-card__plugin">YayMail</span>
-        <span class="case-card__store">Bloom Tea Co.</span>
-      </div>
-      <div class="case-card__metric">3.1×</div>
-      <div class="case-card__label">email click-through rate</div>
-      <p class="case-card__quote">“Branded order emails turned our receipts into a quiet sales channel.”</p>
-      <div class="case-card__foot">
-        <span>Amara Osei, Owner</span>
-        <a href="#" aria-label="Read story: Bloom Tea Co.">Read story →</a>
-      </div>
-    </div>
+    </a>
   </div>
 </section>
 
@@ -534,8 +497,8 @@
       <div class="why-photo__stat">
         <svg width="18" height="18" viewBox="-0.5 -0.5 24.75 24.75" fill="none" stroke="#00a32a" stroke-width="1.86" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.65 11.6l3.4 2.9 5.9-7.85"/></svg>
         <div>
-          <strong>97% satisfaction</strong>
-          <span>12-month support survey</span>
+          <strong>Since 2020</strong>
+          <span>Making WooCommerce plugins</span>
         </div>
       </div>
     </div>
@@ -652,70 +615,51 @@
 <section class="section wrap">
   <div class="section-head">
     <h2 class="h-section">Grow-your-store reading</h2>
-    <a href="#" class="section-head__link" aria-label="Visit the blog">Visit the blog →</a>
+    <a href="https://yaycommerce.com/blog/" class="section-head__link" aria-label="Visit the blog">Visit the blog →</a>
   </div>
 
   <div class="blog-grid">
-    <a href="#" class="blog-card">
+    <a href="https://yaycommerce.com/best-woocommerce-dynamic-pricing-plugins/" class="blog-card">
       <img class="blog-card__img" src="assets/img/blog/dynamic-pricing-plugins.webp" alt="" width="800" height="419" loading="lazy" decoding="async">
       <div class="blog-card__body">
         <div class="blog-card__cat">Reviews</div>
         <div class="blog-card__title">11 Best WooCommerce Dynamic Pricing Plugins</div>
-        <div class="blog-card__meta">Jul 8, 2026 · 6 min read</div>
       </div>
     </a>
 
-    <a href="#" class="blog-card">
+    <a href="https://yaycommerce.com/woocommerce-stock-manager-plugins/" class="blog-card">
       <img class="blog-card__img" src="assets/img/blog/stock-manager-plugins.webp" alt="" width="800" height="419" loading="lazy" decoding="async">
       <div class="blog-card__body">
         <div class="blog-card__cat">Reviews</div>
         <div class="blog-card__title">7 Best WooCommerce Stock Manager Plugins</div>
-        <div class="blog-card__meta">Jun 24, 2026 · 6 min read</div>
       </div>
     </a>
 
-    <a href="#" class="blog-card">
+    <a href="https://yaycommerce.com/top-woocommerce-order-bump-plugins-to-upsell/" class="blog-card">
       <img class="blog-card__img" src="assets/img/blog/order-bump-plugins.webp" alt="" width="800" height="419" loading="lazy" decoding="async">
       <div class="blog-card__body">
         <div class="blog-card__cat">Boost Sales</div>
-        <div class="blog-card__title">8 Top WooCommerce Order Bump Plugins to Upsell Better</div>
-        <div class="blog-card__meta">Jun 10, 2026 · 6 min read</div>
+        <div class="blog-card__title">11 Top WooCommerce Order Bump Plugins to Upsell Better</div>
       </div>
     </a>
   </div>
 </section>
 
 <!-- ====================================================================
-     Closing CTA
+     Closing: the same panel as at the end of a product page
      ================================================================= -->
-<section class="cta-band wrap">
-  <div class="dotgrid dotgrid--ink" aria-hidden="true"></div>
-
-  <div class="cta-band__icons">
-    <span class="ptile plugin-yaysmtp" data-name="YaySMTP"></span>
-    <span class="ptile plugin-yayswatches" data-name="YaySwatches"></span>
-    <span class="ptile plugin-yaymail" data-name="YayMail"></span>
-    <span class="ptile plugin-yaypricing" data-name="YayPricing"></span>
-    <span class="ptile plugin-yaycurrency" data-name="YayCurrency"></span>
-    <span class="ptile plugin-yayboost" data-name="YayBoost"></span>
-    <span class="ptile plugin-yayreviews" data-name="YayReviews"></span>
+<section class="closing wrap">
+  <div class="panel panel--sky">
+    <div class="panel__text">
+      <h2>Give your store an unfair advantage</h2>
+      <p>Start with one plugin or get them all, with your money back within 30 days if it is not a fit.</p>
+      <div class="closing__actions">
+        <a href="shop.html" class="btn btn--lg btn--primary">Browse plugins</a>
+        <a href="all-access.html" class="btn btn--lg closing__free">Get All Access</a>
+      </div>
+    </div>
+    <div class="panel__media"><img src="assets/img/features/site/store-plugins.webp" alt="A store with four plugins switched on: YayMail, YayPricing, YayCurrency and YayBoost" width="1400" height="940" loading="lazy" decoding="async"></div>
   </div>
-
-  <h2>Give your store an unfair advantage</h2>
-  <p>Start with one plugin or grab the whole toolbox. Refund within 30 days if it's not for you.</p>
-
-  <div class="cta-band__actions">
-    <a href="#catalog" class="cta-solid">Browse plugins</a>
-    <a href="all-access.html" class="cta-ghost">Get All Access</a>
-  </div>
-
-  <p class="cta-band__trust">
-    <span><svg width="13" height="13" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>4.9/5 on wordpress.org</span>
-    <span class="cta-band__sep" aria-hidden="true">·</span>
-    <span class="cta-band__reach"><span class="cta-band__more">Trusted by </span>100,000+ <span class="cta-band__more">WordPress </span>websites</span>
-    <span class="cta-band__sep cta-band__refund" aria-hidden="true">·</span>
-    <span class="cta-band__refund">30-day money-back guarantee</span>
-  </p>
 </section>
 </main>
 <!-- ====================================================================
@@ -727,19 +671,18 @@
       <div class="site-footer__head">Plugins</div>
       <div class="site-footer__links">
         <a href="yaypricing.html" class="f-link">YayPricing</a>
-        <a href="#" class="f-link">YayMail</a>
-        <a href="#" class="f-link">YayCurrency</a>
-        <a href="#" class="f-link">YaySMTP</a>
+        <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="f-link">YayMail</a>
+        <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="f-link">YayCurrency</a>
+        <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="f-link">YaySMTP</a>
         <a href="shop.html" class="f-link" aria-label="View all plugins">View all plugins →</a>
       </div>
     </div>
     <div>
       <div class="site-footer__head">Company</div>
       <div class="site-footer__links">
-        <a href="#" class="f-link">About us</a>
-        <a href="#" class="f-link">Blog</a>
-        <a href="#" class="f-link">Testimonials</a>
-        <a href="#" class="f-link">Affiliate program</a>
+        <a href="https://yaycommerce.com/about-us" class="f-link">About us</a>
+        <a href="https://yaycommerce.com/blog/" class="f-link">Blog</a>
+        <a href="https://yaycommerce.com/affiliate-program/" class="f-link">Affiliate program</a>
         <a href="contact.html" class="f-link">Contact</a>
       </div>
     </div>
@@ -748,18 +691,15 @@
       <div class="site-footer__links">
         <a href="docs.html" class="f-link">Documentation</a>
         <a href="support.html" class="f-link">Help center</a>
-        <a href="#" class="f-link">Roadmap</a>
-        <a href="#" class="f-link">Feature requests</a>
-        <a href="#" class="f-link">System status</a>
+        <a href="contact.html" class="f-link">Feature requests</a>
       </div>
     </div>
     <div>
       <div class="site-footer__head">Policies</div>
       <div class="site-footer__links">
-        <a href="#" class="f-link">Refund policy</a>
-        <a href="#" class="f-link">License terms</a>
-        <a href="#" class="f-link">Privacy</a>
-        <a href="#" class="f-link">Terms of service</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Refund policy</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">License terms</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Terms of service</a>
       </div>
     </div>
     <div>

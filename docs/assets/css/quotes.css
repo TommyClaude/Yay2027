@@ -1,0 +1,69 @@
+/* ===========================================================================
+   YayCommerce - Quotes: what customers say, on a product page
+
+   Six cards, three across, between Free against Pro and the FAQ. Loaded after
+   showcase.css, whose spacing and radii it follows.
+   ======================================================================== */
+
+.quotes { padding-block: 112px 0; }
+
+.quotes__head {
+  max-width: 640px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.quotes h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+
+.quotes__head p {
+  margin-top: 12px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.quotes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--sh-card);
+}
+
+.quote blockquote {
+  flex: 1;
+  font-size: 15.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.quote figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.quote figcaption strong { font-weight: 600; }
+.quote figcaption span { color: #646970; }
+
+/* A feature that Free does not have: said in words, with a quiet cross. */
+.versus__what--no { color: #757575; }
+
+@media (forced-colors: active) {
+  .quote { border: 1px solid CanvasText; }
+}

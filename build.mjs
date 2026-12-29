@@ -26,7 +26,14 @@
      footer   true (default), false, or the name of a footer partial
               (e.g. "checkout" loads partials/footer-checkout.html)
      search   show the header search field (home + product only)
+     session  "in" shows the signed-in header (account menu, one item in the
+              cart); without it the header is a new visitor's: Log in and an
+              empty cart
      bodyClass extra class on <body>
+
+   The bar at the top is the year-round offer (partials/promo.html). While
+   src/sale.json says "active": true it is the sale instead, with a clock to
+   the "ends" date given there (ISO, with its time zone).
 
    Icons are single files in src/icons, placed with <icon name="..." size="18">
    and written out as inline <svg> (see "Icons" below).
@@ -68,6 +75,22 @@ function parseFrontMatter(source) {
     throw new Error(`Invalid front matter JSON: ${error.message}`);
   }
   return [meta, source.slice(match[0].length)];
+}
+
+/* The bar above the header: the sale while one is on, the year-round offer
+   otherwise. Checkout never links away from the order, so its sale bar has no
+   link and it shows nothing when there is no sale. */
+async function promoBars() {
+  const sale = JSON.parse(await readFile(path.join(SRC, "sale.json"), "utf8"));
+  if (!sale.active) return { site: (await partial("promo")).trim(), checkout: "" };
+
+  if (Number.isNaN(Date.parse(sale.ends))) {
+    throw new Error('src/sale.json: a sale that is on needs the date it ends, such as "2027-01-05T23:59:59+07:00"');
+  }
+  const vars = { saleName: sale.name, saleOffer: sale.offer, saleCode: sale.code, saleEnds: sale.ends };
+  const bar = (await partial("promo-sale")).trim();
+  const link = `\n    <a href="all-access.html?coupon=${sale.code}" class="promo__link"><span class="promo__link-text">Get the deal </span><span class="promo__arrow" aria-hidden="true">→</span></a>`;
+  return { site: fill(bar, { ...vars, saleLink: link }), checkout: fill(bar, { ...vars, saleLink: "" }) };
 }
 
 /* ------------------------------------------------------------------------
@@ -196,6 +219,8 @@ async function build() {
     checkout: await partial("footer-checkout"),
   };
   const search = await partial("header-search");
+  const account = { in: await partial("header-account"), out: await partial("header-login") };
+  const promo = await promoBars();
   const icons = await loadIcons();
 
   await rm(OUT, { recursive: true, force: true });
@@ -216,8 +241,19 @@ async function build() {
     );
 
     let header = "";
-    if (headers[meta.header]) header = headers[meta.header];
-    else if (meta.header !== "none") header = fill(headerFull, { ...navVars, search: meta.search ? search : "" });
+    const signedIn = meta.session === "in";
+    if (headers[meta.header]) header = fill(headers[meta.header], { promo: promo.checkout });
+    else if (meta.header !== "none") {
+      header = fill(headerFull, {
+        ...navVars,
+        search: meta.search ? search.trim() : "",
+        promo: promo.site,
+        account: (signedIn ? account.in : account.out).trim(),
+        cartHref: signedIn ? "checkout.html" : "checkout.html?cart=empty",
+        cartLabel: signedIn ? "Cart, 1 item" : "Cart, empty",
+        cartCount: signedIn ? '\n      <span class="cart-link__count">1</span>' : "",
+      });
+    }
 
     // The page as designed, then how it adapts: responsive.css (the shared
     // chrome and components) follows the page sheets so its media queries

@@ -1,14 +1,4 @@
-<!-- ====================================================================
-     Promo bar
-     ================================================================= -->
-<aside class="promo wrap--edge" aria-label="Sale">
-  <div class="promo__inner">
-    <span class="chip-brand chip-brand--square">Sale</span>
-    <span><span class="promo__lead">Summer sale: </span>30% off All Access with code <span class="promo__code">SUNNY30</span></span>
-    <span class="promo__timer"><span class="promo__timer-label">Ends in </span><span data-countdown>2d 00:00:00</span></span>
-    <a href="all-access.html?coupon=SUNNY30" class="promo__link"><span class="promo__link-text">Get the deal </span><span class="promo__arrow" aria-hidden="true">→</span></a>
-  </div>
-</aside>
+{{promo}}
 
 <!-- ====================================================================
      Header
@@ -41,9 +31,9 @@
           <div class="mega__groups">
             <div>
               <div class="mega__group-title">Emails &amp; Notifications</div>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail Addons</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
+              <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
+              <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail Addons</span></a>
+              <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
             </div>
             <div>
               <div class="mega__group-title">Marketing &amp; Sales</div>
@@ -52,14 +42,14 @@
             </div>
             <div>
               <div class="mega__group-title">Product Page</div>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yayswatches"></span><span class="mega-row__name">YaySwatches</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yayextra"></span><span class="mega-row__name">YayExtra</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yayreviews"></span><span class="mega-row__name">YayReviews</span></a>
+              <a href="https://yaycommerce.com/yayswatches-variation-swatches-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yayswatches"></span><span class="mega-row__name">YaySwatches</span></a>
+              <a href="https://yaycommerce.com/yayextra-woocommerce-extra-product-options/" class="mega-row"><span class="ptile ptile--28 plugin-yayextra"></span><span class="mega-row__name">YayExtra</span></a>
+              <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yayreviews"></span><span class="mega-row__name">YayReviews</span></a>
             </div>
             <div>
               <div class="mega__group-title">Payments &amp; B2B</div>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
-              <a href="#" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
+              <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
+              <a href="https://yaycommerce.com/yay-wholesale-b2b-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
             </div>
           </div>
 
@@ -92,38 +82,17 @@
 
     <a href="all-access.html" class="nav-link{{navAllAccess}}">All Access</a>
     <a href="docs.html" class="nav-link{{navDocs}}">Docs</a>
-    <a href="#" class="nav-link{{navBlog}}">Blog</a>
+    <a href="https://yaycommerce.com/blog/" class="nav-link{{navBlog}}">Blog</a>
     <a href="support.html" class="nav-link{{navSupport}}">Support</a>
   </nav>
 
   <div class="site-header__actions">
     {{search}}
-    <a href="checkout.html" class="cart-link cart-link--inline" aria-label="Cart, 1 item">
-      <icon name="cart" size="22">
-      <span class="cart-link__count">1</span>
+    <a href="{{cartHref}}" class="cart-link cart-link--inline" aria-label="{{cartLabel}}">
+      <icon name="cart" size="22">{{cartCount}}
     </a>
 
-    <div class="has-account">
-      <div class="account-chip" role="button" tabindex="0" aria-expanded="false">
-        <span class="avatar" aria-hidden="true">TN</span>
-        <span class="account-chip__name">Trung</span>
-        <icon name="chevron-down" size="16" color="#757575">
-      </div>
-
-      <div class="account-menu">
-        <div class="account-menu__head">
-          <strong>Trung Nguyen</strong>
-          <span>trung@yaystore.com</span>
-        </div>
-        <a href="account.html" class="menu-item"><icon name="dashboard" size="18"><span>Dashboard</span></a>
-        <a href="account.html#purchases" class="menu-item"><icon name="receipt" size="18"><span>Purchases</span></a>
-        <a href="account.html#downloads" class="menu-item"><icon name="download" size="18"><span>Downloads</span></a>
-        <a href="account.html#licenses" class="menu-item"><icon name="key" size="18"><span>Licenses</span></a>
-        <a href="account.html#profile" class="menu-item"><icon name="user" size="18"><span>Profile</span></a>
-        <div class="menu-sep"></div>
-        <a href="#" class="menu-item"><icon name="log-out" size="18"><span>Log out</span></a>
-      </div>
-    </div>
+    {{account}}
 
     <a href="all-access.html" class="btn btn--primary btn--md">Get All Access</a>
   </div>
@@ -132,9 +101,8 @@
   <!-- Shown in the bar wherever the nav is a drawer (1024px and below): the
        cart the drawer would bury, and the control that opens the drawer. -->
   <div class="site-header__tools">
-    <a href="checkout.html" class="cart-link cart-link--bar" aria-label="Cart, 1 item">
-      <icon name="cart" size="22">
-      <span class="cart-link__count">1</span>
+    <a href="{{cartHref}}" class="cart-link cart-link--bar" aria-label="{{cartLabel}}">
+      <icon name="cart" size="22">{{cartCount}}
     </a>
 
     <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">

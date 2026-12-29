@@ -331,37 +331,38 @@
   /* -----------------------------------------------------------------------
      Sale countdown
 
-     Sample behaviour carried over from the design: the deadline is midnight
-     two days after whenever the page is opened, so it never arrives. A real
-     campaign needs its real end date here, and the bar taken down after it.
+     The bar carries the moment the sale ends (src/sale.json). The clock runs
+     to it, the same for every visitor, and the bar goes when it is reached.
+     Without a readable date there is no clock.
      -------------------------------------------------------------------- */
 
-  var timers = document.querySelectorAll("[data-countdown]");
+  var saleBar = document.querySelector("[data-sale-ends]");
 
-  if (timers.length) {
+  if (saleBar) {
+    var ends = new Date(saleBar.dataset.saleEnds).getTime();
+    var clock = saleBar.querySelector("[data-countdown]");
+    var ticking = 0;
     var pad = function (n) { return String(n).padStart(2, "0"); };
 
-    var deadline = function () {
-      var end = new Date();
-      end.setHours(24, 0, 0, 0);
-      end.setDate(end.getDate() + 2);
-      return end;
-    };
-
-    var end = deadline();
-
     var tick = function () {
-      var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      var left = Math.floor((ends - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(ticking);
+        saleBar.hidden = true;
+        return;
+      }
       var days = Math.floor(left / 86400);
       left -= days * 86400;
-      var text = days + "d " + pad(Math.floor(left / 3600)) + ":" +
+      clock.textContent = days + "d " + pad(Math.floor(left / 3600)) + ":" +
         pad(Math.floor((left % 3600) / 60)) + ":" + pad(left % 60);
-
-      timers.forEach(function (el) { el.textContent = text; });
     };
 
-    tick();
-    setInterval(tick, 1000);
+    if (isNaN(ends)) {
+      clock.parentNode.hidden = true;
+    } else {
+      ticking = setInterval(tick, 1000);
+      tick();
+    }
   }
 
   /* -----------------------------------------------------------------------
