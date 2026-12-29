@@ -32,7 +32,7 @@
      Ties fall back to the order the design lists the plugins in
      (data-featured), which is what its own sort did: "most popular" and
      "top rated" never reach it for the ten plugins there are, a price sort
-     does ($49 three times). */
+     does ($49 twice). */
 
   function num(card, key) { return parseFloat(card.dataset[key]) || 0; }
   function featured(a, b) { return num(a, "featured") - num(b, "featured"); }
