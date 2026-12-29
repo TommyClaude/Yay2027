@@ -2,12 +2,6 @@
    Showcase - below the design width. Same steps as every other page.
    ======================================================================== */
 
-/* Four goals across a narrower screen: a name may take two lines, and the
-   lists still start level. */
-@media (min-width: 1025px) and (max-width: 1279px) {
-  .goal h3 { min-height: 2.6em; }
-}
-
 @media (max-width: 1180px) {
   .panel__text { padding-left: 40px; }
   .panel--flip .panel__text { padding-right: 40px; }
@@ -20,8 +14,6 @@
   .goals,
   .basics,
   .versus { padding-block: 88px; }
-
-  .goals__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .tiles,
   .goals__grid { gap: 20px; }
@@ -79,6 +71,7 @@
   }
 
   .goals { padding-block: 64px; }
+  .goals__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .goals__head { margin-bottom: 32px; }
   .basics,
   .versus { padding-block: 64px; }
@@ -156,81 +149,89 @@
 
   .goals { margin-top: 24px; padding-block: 48px; }
 
-  .goals__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .goals__grid { gap: 12px; }
 
-  /* On a phone the icon stands beside the goal and its boosters. */
   .goal {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 16px;
-    align-items: center;
-    padding: 22px 20px 24px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 20px 18px;
   }
 
-  .goal__icon { width: 48px; height: 48px; margin-bottom: 0; }
-  .goal ul { grid-column: 2; gap: 7px; margin-top: 8px; }
+  .goal__icon { width: 44px; height: 44px; border-radius: 12px; }
+  .goal ul { gap: 6px; margin-top: 9px; }
+  .goal li { padding: 4px 10px; font-size: 13px; }
+
+  /* Smaller features stand in a row that is swiped: the next card shows at
+     the edge, so nobody takes the first for the only one. */
+  .tiles--swipe {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 330px);
+    gap: 12px;
+    margin-inline: calc(var(--gutter-edge) * -1);
+    margin-bottom: -26px;
+    padding: 4px var(--gutter-edge) 30px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter-edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .tiles--swipe::-webkit-scrollbar { display: none; }
+  .tiles--swipe .tile-card { scroll-snap-align: start; }
 
   .basics,
   .versus { padding-block: 48px; }
   .basics__head { margin-bottom: 24px; }
 
-  /* Three columns would break every answer mid-phrase: each booster becomes
-     a card of its own, Free and Pro one under the other, each labelled. */
   .versus__head { margin-bottom: 24px; }
 
+  /* The booster's name takes a line of its own, so that Free and Pro share
+     the whole width under it, in one card. */
   .versus table {
-    background: none;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .versus table,
-  .versus tbody,
-  .versus tr,
-  .versus tbody th,
-  .versus tbody td { display: block; width: auto; }
-
-  .versus thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+    display: block;
     overflow: hidden;
-    clip: rect(0 0 0 0);
-    visibility: hidden;
-  }
-
-  .versus tbody tr {
-    overflow: hidden;
-    background: var(--surface);
     border-radius: 16px;
-    box-shadow: var(--sh-card);
   }
 
-  .versus tbody tr + tr { margin-top: 12px; }
+  .versus thead,
+  .versus tbody { display: block; }
 
-  .versus tbody th {
-    padding: 18px 18px 6px;
-    border: none;
-    font-size: 16px;
-  }
-
-  .versus tbody td,
-  .versus tbody td:last-child {
+  .versus tr {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: 14px;
+    padding: 16px 16px 17px;
+  }
+
+  .versus tbody tr { border-top: 1px solid var(--line-3); }
+
+  .versus th,
+  .versus td,
+  .versus th:last-child,
+  .versus td:last-child {
     width: auto;
-    padding: 9px 18px;
+    padding: 0;
     border: none;
-    line-height: 1.5;
+    background: none;
   }
 
-  .versus tbody td:last-child {
-    margin-top: 5px;
-    padding-block: 13px 15px;
-  }
+  .versus thead tr { background: #f4f6ff; }
+  .versus thead th { padding-block: 0; }
+  .versus thead th:first-child,
+  .versus thead .btn { display: none; }
+  .versus__plan { font-size: 14px; }
+  .versus__price { margin: 0; font-size: 20px; }
+  .versus__price small { font-size: 13px; }
 
-  .versus tbody td::before { content: attr(data-label); font-weight: 600; color: #646970; }
-  .versus tbody td:last-child::before { color: var(--accent); }
+  .versus tbody th { grid-column: 1 / -1; width: auto; margin-bottom: 10px; font-size: 15px; }
+  .versus__icon { width: 30px; height: 30px; border-radius: 8px; }
+  .versus td { font-size: 13.5px; }
+  .versus__what { gap: 8px; }
+  .versus__what svg { margin-top: 0; }
+
+  .versus thead th:last-child::before,
   .versus tbody tr:last-child td:last-child::after { content: none; }
 }

@@ -278,12 +278,16 @@
 
 .goals__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
 .goal {
-  padding: 32px 28px 34px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: center;
+  padding: 30px 28px;
   background: var(--surface);
   border-radius: 20px;
   box-shadow: var(--sh-card);
@@ -294,7 +298,6 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  margin-bottom: 22px;
   border-radius: 14px;
   color: var(--ink);
 }
@@ -314,15 +317,19 @@
 }
 
 .goal ul {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .goal li {
-  font-size: 15px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  font-size: 13.5px;
   line-height: 1.45;
-  color: #50575e;
+  color: #3c434a;
 }
 
 /* =========================================================================
