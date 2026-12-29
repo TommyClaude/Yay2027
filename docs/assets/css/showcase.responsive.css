@@ -1,0 +1,197 @@
+/* ===========================================================================
+   Showcase - below the design width. Same steps as every other page.
+   ======================================================================== */
+
+/* Four goals across a narrower screen: a name may take two lines, and the
+   lists still start level. */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .goal h3 { min-height: 2.6em; }
+}
+
+@media (max-width: 1180px) {
+  .panel__text { padding-left: 40px; }
+  .panel--flip .panel__text { padding-right: 40px; }
+  .strip__text { padding-inline: 40px; }
+  .spot { gap: 44px; }
+}
+
+@media (max-width: 1024px) {
+  .stage--surface,
+  .goals { padding-block: 88px; }
+
+  .goals__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tiles,
+  .goals__grid { gap: 20px; }
+
+  .panel + .tiles,
+  .tiles + .strip { margin-top: 20px; }
+
+  .tiles--wide .tile-card__media { height: 300px; }
+  .versus { padding-block: 88px 24px; }
+}
+
+@media (max-width: 860px) {
+  .stage { padding-block: 44px; }
+
+  .stage--surface {
+    margin-block: 28px;
+    padding-block: 64px;
+  }
+
+  .stage__head { margin-bottom: 28px; }
+
+  .stage__head h3,
+  .goals h2,
+  .versus h2 { font-size: 27px; }
+
+  /* One column: words first, then the picture, as in every feature. */
+  .panel,
+  .panel--flip,
+  .strip,
+  .spot { grid-template-columns: minmax(0, 1fr); }
+
+  .panel__text,
+  .panel--flip .panel__text { order: 0; padding: 36px 32px 12px; }
+
+  .strip__text { order: -1; padding: 32px 32px 4px; }
+  .strip__media { height: auto; }
+  .strip__media img { height: auto; }
+
+  .spot { gap: 32px; }
+
+  .spot__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage--surface .spot + .tiles { margin-top: 44px; }
+
+  /* Three cards become rows, picture beside words, so none is left alone. */
+  .tiles--3 { grid-template-columns: minmax(0, 1fr); }
+
+  .tiles--3 .tile-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .goals { padding-block: 64px; }
+  .goals__head { margin-bottom: 32px; }
+  .goals__more { gap: 24px; margin-top: 36px; }
+  .versus { padding-block: 64px 0; }
+  .versus__head { margin-bottom: 28px; }
+  .versus th,
+  .versus td { padding: 14px 16px; font-size: 14px; }
+}
+
+@media (max-width: 620px) {
+  .jump { gap: 8px; margin-top: 22px; }
+  .jump a { padding: 12px 15px; }
+
+  .stage { padding-block: 32px; }
+
+  .stage--surface {
+    margin-block: 20px;
+    padding-block: 48px;
+  }
+
+  .stage__head { margin-bottom: 22px; }
+
+  .stage__head h3,
+  .goals h2,
+  .versus h2 { font-size: 24px; }
+
+  .stage__head p,
+  .goals__head p,
+  .versus__head p { margin-top: 8px; font-size: 15px; }
+
+  .panel,
+  .tile-card,
+  .strip { border-radius: 16px; }
+
+  .spot__media img { border-radius: 16px; }
+
+  .panel__text,
+  .panel--flip .panel__text { padding: 28px 22px 8px; }
+
+  .strip__text { padding: 26px 22px 0; }
+
+  .panel h4,
+  .strip h4 { font-size: 21px; }
+
+  .panel p,
+  .strip p { margin-top: 8px; font-size: 15px; }
+
+  .points { gap: 9px; margin-top: 16px; }
+
+  .tiles--2,
+  .tiles--wide { grid-template-columns: minmax(0, 1fr); }
+
+  .tiles--3 .tile-card { display: flex; }
+
+  .tile-card__text,
+  .tiles--3 .tile-card__text { padding: 20px 22px 24px; }
+
+  .tile-card h4,
+  .tiles--3 .tile-card h4 { font-size: 18.5px; }
+
+  .tiles--wide .tile-card__media { height: auto; }
+  .tiles--wide .tile-card__media img { height: auto; }
+
+  .spot__facts { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+  .goals { margin-top: 24px; padding-block: 48px; }
+
+  .goals__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .goal { padding: 22px 20px 24px; }
+  .goal ul { margin-top: 14px; padding-top: 16px; }
+
+  .goals__more { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
+  /* Three columns would break every answer mid-phrase: each booster becomes
+     a block of its own, Free and Pro one under the other, each labelled. */
+  .versus { padding-block: 48px 0; }
+
+  .versus table,
+  .versus tbody,
+  .versus tr,
+  .versus tbody th,
+  .versus tbody td { display: block; width: auto; }
+
+  .versus thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .versus tbody tr { padding-block: 18px; border-bottom: 1px solid var(--line-3); }
+  .versus tbody tr:last-child { border-bottom: none; }
+
+  .versus tbody th,
+  .versus tbody td,
+  .versus tbody td:last-child {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .versus tbody th { margin-bottom: 10px; font-size: 16px; }
+
+  .versus tbody td {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 4px;
+  }
+
+  .versus tbody td::before { content: attr(data-label); font-weight: 600; color: var(--ink-2); }
+  .versus tbody td:last-child::before { color: var(--accent); }
+
+  .versus tbody td:last-child {
+    width: auto;
+    margin-top: 6px;
+    padding: 10px 12px;
+    margin-inline: -12px;
+    border-radius: 10px;
+    background: #f4f6ff;
+  }
+}

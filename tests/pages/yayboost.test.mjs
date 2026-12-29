@@ -34,17 +34,17 @@ await check('every picture is served by the site, loads, says what it shows and 
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
     await settle(h.page);
-    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .feature__media img')].flatMap((img) => {
+    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img')].flatMap((img) => {
       const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
       if (!src.startsWith('assets/')) out.push(`${src} is remote`);
       if (!img.naturalWidth) out.push(`${src} does not load`);
       if (!img.alt) out.push(`${src} has no alt`);
-      if (img.closest('.feature') && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
+      if (img.closest('.showcase') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
       return out;
     }));
-    const count = await h.page.locator('.feature').count();
+    const count = await h.page.locator('.showcase img').count();
     await close(h);
-    expect(count === 6, `${count} features`);
+    expect(count === 15, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
 });
