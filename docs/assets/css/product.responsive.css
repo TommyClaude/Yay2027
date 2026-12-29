@@ -205,7 +205,7 @@
   .product-intro p,
   .feature li,
   .inbox__list li,
-  .casestudy__lede,
+  .casestudy:not(.casestudy--quote) .casestudy__lede,
   .review__body { text-wrap: pretty; }
 
   /* A row of the spec list keeps its label and its value apart, and a value
@@ -451,7 +451,15 @@
     align-items: center;
   }
 
+  .reviews__summary--quotes {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "lead write"
+      "count write";
+  }
+
   .reviews__score { grid-area: score; }
+  .reviews__lead { grid-area: lead; }
 
   .reviews__summary .stars {
     grid-area: stars;
@@ -573,6 +581,7 @@
     line-height: 1.25;
   }
 
+  .feature p { margin-bottom: 14px; font-size: 15px; }
   .feature ul { gap: 9px; }
   .feature__media img { border-radius: var(--r-card); }
 
@@ -636,6 +645,11 @@
       "count bars"
       "write write";
     column-gap: 24px;
+  }
+
+  .reviews__summary--quotes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "lead" "count" "write";
   }
 
   .reviews__score { font-size: 44px; }

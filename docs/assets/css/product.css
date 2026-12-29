@@ -1,5 +1,5 @@
 /* ===========================================================================
-   YayCommerce - Product (YayPricing)
+   YayCommerce - Product pages (YayPricing, YayBoost)
    ======================================================================== */
 
 /* =========================================================================
@@ -45,6 +45,9 @@
   object-fit: contain;
   background: var(--surface);
 }
+
+/* Screenshots of one set, all 16:10 with room around the subject. */
+.gallery--fill .gallery__frame img { object-fit: cover; }
 
 .gallery__caption {
   margin-top: 12px;
@@ -593,6 +596,14 @@
   letter-spacing: -.012em;
 }
 
+.feature p {
+  margin-bottom: 18px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
 .feature ul {
   display: flex;
   flex-direction: column;
@@ -612,6 +623,7 @@
 
 .feature__media img {
   width: 100%;
+  height: auto;
   border-radius: 12px;
 }
 
@@ -688,6 +700,17 @@
   background: var(--dark);
   color: #fff;
 }
+
+/* A quotation alone, without figures beside it. */
+.casestudy--quote {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  text-align: center;
+}
+
+.casestudy--quote h2,
+.casestudy--quote .casestudy__lede { text-wrap: balance; }
+.casestudy--quote .casestudy__who { justify-content: center; margin-bottom: 0; }
 
 .casestudy .dotgrid { background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px); }
 
@@ -833,6 +856,9 @@
 }
 
 .reviews__summary .stars { margin: 10px 0 6px; }
+
+/* Quotations without ratings have no score to show. */
+.reviews__lead { margin-bottom: 6px; font-size: 22px; font-weight: 600; letter-spacing: -.012em; }
 
 .reviews__count {
   margin-bottom: 20px;
