@@ -11,7 +11,7 @@
      .strip    one feature as a low, wide card
      .spot     a large picture beside a grid of short facts
 
-   After the stages: .goals (a tinted band), .basics and .versus (Free against Pro).
+   After the stages: .goals (a tinted band), .basics (three cards) and .versus (Free against Pro, a tinted band).
    Loaded after product.css; showcase.responsive.css adapts it.
    ======================================================================== */
 
@@ -66,6 +66,7 @@
 
 .stage__head h3,
 .goals h2,
+.basics h2,
 .versus h2 {
   font-size: 32px;
   font-weight: 600;
@@ -87,6 +88,7 @@
 /* What every feature has: a name and a sentence. */
 .panel h4,
 .tile-card h4,
+.tile-card h3,
 .strip h4,
 .spot h4 {
   font-weight: 600;
@@ -174,7 +176,8 @@
 .tile-card h4 { font-size: 21px; line-height: 1.3; }
 .tile-card p { margin-top: 8px; font-size: 15px; }
 .tiles--3 .tile-card__text { padding: 24px 26px 30px; }
-.tiles--3 .tile-card h4 { font-size: 18.5px; }
+.tiles--3 .tile-card h4,
+.tiles--3 .tile-card h3 { font-size: 18.5px; line-height: 1.3; }
 
 /* Two cards of different width end on one line: the narrow picture is
    cropped to the height of the wide one. */
@@ -322,83 +325,183 @@
   color: #50575e;
 }
 
-/* What holds for every booster ------------------------------------------- */
-.basics { padding-block: 88px 0; }
+/* =========================================================================
+   What holds for every booster: three cards, as in the stages
+   ====================================================================== */
 
-.basics ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px;
+.basics { padding-block: 112px; }
+
+.basics__head {
+  max-width: 640px;
+  margin: 0 auto 52px;
+  text-align: center;
 }
 
-.basics li {
-  padding-top: 22px;
-  border-top: 2px solid var(--brand);
-  font-size: 15px;
+.basics__head p {
+  margin-top: 12px;
+  font-size: 16.5px;
   line-height: 1.6;
-  color: #646970;
+  color: var(--ink-2);
+  text-wrap: balance;
 }
 
-.basics strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -.012em;
-  color: var(--ink);
+.basics img {
+  width: 100%;
+  height: auto;
 }
 
 /* =========================================================================
    Free against Pro
    ====================================================================== */
 
-.versus { padding-block: 120px 40px; }
+.versus {
+  padding-block: 112px;
+  background: var(--surface-2);
+}
 
 .versus__head {
-  margin-bottom: 40px;
+  margin-bottom: 64px;
   text-align: center;
 }
 
 .versus__head p {
   margin-top: 12px;
   font-size: 16.5px;
-  color: var(--ink-2);
+  line-height: 1.6;
+  color: #646970;
 }
 
+/* One white card. The Pro column stands out of it, framed from its plan to
+   its last row. */
 .versus table {
   width: 100%;
-  max-width: 1000px;
+  max-width: 1080px;
   margin: 0 auto;
   border-collapse: separate;
   border-spacing: 0;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--sh-card);
   font-size: 15px;
   line-height: 1.5;
 }
 
 .versus th,
 .versus td {
-  padding: 18px 24px;
+  padding: 17px 28px;
   border-bottom: 1px solid var(--line-3);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
 }
 
-.versus thead th { font-size: 15px; font-weight: 600; }
-.versus tbody th { width: 27%; padding-left: 0; font-weight: 600; }
-.versus td { width: 30%; color: #646970; }
+.versus thead th { padding-block: 32px 28px; vertical-align: bottom; }
+.versus tbody th { width: 31%; font-weight: 600; }
+.versus td { width: 28%; color: #646970; }
 
-/* The Pro column is one tinted surface from its heading to its last row. */
+.versus__label { font-size: 14px; font-weight: 500; color: #646970; }
+
+.versus__plan {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.versus__price {
+  display: block;
+  margin: 2px 0 18px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.versus__price small {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #646970;
+}
+
+.versus thead .btn { width: 100%; }
+
+.versus__name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.versus__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.versus__icon--butter { background: #fff3c6; }
+.versus__icon--sky { background: #e8ecfd; }
+.versus__icon--blush { background: #ffece6; }
+.versus__icon--mint { background: #e5f5ec; }
+
+.versus__what {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.versus__what span { text-wrap: balance; }
+
+.versus__what svg {
+  box-sizing: content-box;
+  flex: none;
+  margin-top: 1px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: #646970;
+}
+
+.versus__keep { white-space: nowrap; }
+
 .versus th:last-child,
 .versus td:last-child {
-  width: 43%;
+  position: relative;
+  width: 41%;
   background: #f4f6ff;
-  border-bottom-color: #e3e8fc;
+  border-inline: 2px solid var(--accent);
+  border-bottom-color: #e0e6fc;
   color: var(--ink);
 }
 
-.versus thead th:last-child { border-radius: 16px 16px 0 0; color: var(--accent); }
+.versus td:last-child { font-weight: 500; }
+.versus td:last-child .versus__what svg { background: var(--accent); color: #fff; }
+.versus thead th:last-child .versus__plan { color: var(--accent); }
+
+/* The frame's two ends reach past the card, above and below. */
+.versus thead th:last-child::before,
+.versus tbody tr:last-child td:last-child::after {
+  content: "";
+  position: absolute;
+  inset-inline: -2px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  background: #f4f6ff;
+}
+
+.versus thead th:last-child::before {
+  bottom: 100%;
+  border-bottom: none;
+  border-radius: 18px 18px 0 0;
+}
+
+.versus tbody tr:last-child td:last-child::after {
+  top: 100%;
+  border-top: none;
+  border-radius: 0 0 18px 18px;
+}
+
 .versus tbody tr:last-child > * { border-bottom: none; }
-.versus tbody tr:last-child td:last-child { border-radius: 0 0 16px 16px; }
 
 @media (forced-colors: active) {
   .tile-card,

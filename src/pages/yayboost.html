@@ -363,11 +363,33 @@
 </section>
 
 <section class="basics wrap--edge">
-  <ul>
-    <li><strong>See what they bring in</strong>The dashboard shows impressions, add to carts, conversion rate and revenue.</li>
-    <li><strong>Look before you save</strong>A live preview shows how a booster will look in your store.</li>
-    <li><strong>Keep your store fast</strong>Only the boosters you switch on load their scripts.</li>
-  </ul>
+  <div class="basics__head">
+    <h2>Easy to run, easy to measure</h2>
+    <p>Each booster has its own switch and settings, and one dashboard shows the results.</p>
+  </div>
+  <div class="tiles tiles--3">
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yayboost/dashboard.webp" alt="The YayBoost dashboard for the last 7 days: impressions, add to carts, conversion rate and revenue" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>See what they bring in</h3>
+        <p>The dashboard shows impressions, add to carts, conversion rate and revenue.</p>
+      </div>
+    </div>
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yayboost/live-preview.webp" alt="The discount setting of the exit popup next to a live preview of the popup" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>Look before you save</h3>
+        <p>Change a setting and a live preview shows how the booster will look in your store.</p>
+      </div>
+    </div>
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yayboost/booster-switches.webp" alt="A list of boosters, each with its own switch: two are on and two are off" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>Keep your store fast</h3>
+        <p>Turn each booster on or off. Only the ones you switch on load their scripts.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="versus wrap--edge">
@@ -376,16 +398,67 @@
     <p>The free version covers the basics. Pro gives each booster more room.</p>
   </div>
   <table>
-    <thead><tr><th scope="col"><span class="visually-hidden">Booster</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+    <thead>
+      <tr>
+        <th scope="col"><span class="versus__label">Booster</span></th>
+        <th scope="col">
+          <span class="versus__plan">Free</span>
+          <span class="versus__price">$0</span>
+          <a href="https://wordpress.org/plugins/yayboost-sales-booster-for-woocommerce/" class="btn btn--md btn--neutral" target="_blank" rel="noopener">Try the free version ↗</a>
+        </th>
+        <th scope="col">
+          <span class="versus__plan">Pro</span>
+          <span class="versus__price">From $99<small>/yr</small></span>
+          <a href="checkout.html" class="btn btn--md btn--primary">Get YayBoost Pro</a>
+        </th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><th scope="row">Free shipping bar</th><td data-label="Free">Simple text styles</td><td data-label="Pro">Progress bar or full detail, plus the mini cart</td></tr>
-      <tr><th scope="row">Frequently bought together</th><td data-label="Free">Up to 3 products</td><td data-label="Pro">You set how many</td></tr>
-      <tr><th scope="row">Order bump</th><td data-label="Free">One offer, percentage off</td><td data-label="Pro">Several offers: percentage, fixed amount, fixed price or free</td></tr>
-      <tr><th scope="row">Low stock</th><td data-label="Free">On product pages</td><td data-label="Pro">Shop and category pages too, with a progress bar</td></tr>
-      <tr><th scope="row">Live visitor count</th><td data-label="Free">Simulated numbers</td><td data-label="Pro">Real visitors</td></tr>
-      <tr><th scope="row">Recent purchases</th><td data-label="Free">Simulated purchases</td><td data-label="Pro">Real orders from your store</td></tr>
-      <tr><th scope="row">Exit popup</th><td data-label="Free">A popup with a discount</td><td data-label="Pro">Plus coupon expiry, your own code prefix and location rules</td></tr>
-      <tr><th scope="row">Next order coupon</th><td data-label="Free">Percentage off</td><td data-label="Pro">Percentage, fixed amount or free shipping, for first-time or returning customers</td></tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="truck" size="20"></span>Free shipping bar</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simple text styles</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Progress bar or full detail, plus the mini cart</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="layers" size="20"></span>Frequently bought together</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Up to 3 products</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>You set how many</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="plus" size="20"></span>Order bump</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One offer, percentage off</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Several offers: percentage, fixed amount, fixed price or free</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="flame" size="20"></span>Low stock</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>On product pages</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Shop and category pages too, with a progress bar</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="eye" size="20"></span>Live visitor count</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simulated numbers</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Real visitors</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="bag" size="20"></span>Purchase count</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>On product pages</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Shop and category pages too</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="bell" size="20"></span>Recent purchases</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simulated purchases</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Real orders from your store</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="log-out" size="20"></span>Exit popup</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>A popup with a discount</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus coupon expiry, your own code prefix and location rules</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="tag" size="20"></span>Next order coupon</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Percentage off</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Percentage, fixed amount or free shipping, for <span class="versus__keep">first-time</span> or returning customers</span></span></td>
+      </tr>
     </tbody>
   </table>
 </section>

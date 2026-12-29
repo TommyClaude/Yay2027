@@ -17,7 +17,9 @@
 
 @media (max-width: 1024px) {
   .stage--surface,
-  .goals { padding-block: 88px; }
+  .goals,
+  .basics,
+  .versus { padding-block: 88px; }
 
   .goals__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -28,7 +30,8 @@
   .tiles + .strip { margin-top: 20px; }
 
   .tiles--wide .tile-card__media { height: 300px; }
-  .versus { padding-block: 88px 24px; }
+  .versus th,
+  .versus td { padding-inline: 20px; }
 }
 
 @media (max-width: 860px) {
@@ -45,6 +48,7 @@
 
   .stage__head h3,
   .goals h2,
+  .basics h2,
   .versus h2 { font-size: 27px; }
 
   /* One column: words first, then the picture, as in every feature. */
@@ -76,12 +80,19 @@
 
   .goals { padding-block: 64px; }
   .goals__head { margin-bottom: 32px; }
-  .basics { padding-block: 56px 0; }
-  .basics ul { gap: 28px; }
-  .versus { padding-block: 64px 0; }
-  .versus__head { margin-bottom: 28px; }
+  .basics,
+  .versus { padding-block: 64px; }
+  .basics__head { margin-bottom: 32px; }
+  .versus__head { margin-bottom: 46px; }
+
   .versus th,
-  .versus td { padding: 14px 16px; font-size: 14px; }
+  .versus td { padding: 14px 14px; font-size: 14px; }
+  .versus thead th { padding-block: 24px 20px; }
+  .versus__name { gap: 10px; }
+  .versus__icon { width: 34px; height: 34px; border-radius: 9px; }
+  .versus__what { gap: 9px; }
+  .versus__price { font-size: 23px; }
+  .versus thead .btn { padding-inline: 8px; font-size: 12.5px; }
 }
 
 @media (max-width: 620px) {
@@ -99,10 +110,12 @@
 
   .stage__head h3,
   .goals h2,
+  .basics h2,
   .versus h2 { font-size: 24px; }
 
   .stage__head p,
   .goals__head p,
+  .basics__head p,
   .versus__head p { margin-top: 8px; font-size: 15px; }
 
   .panel,
@@ -133,7 +146,8 @@
   .tiles--3 .tile-card__text { padding: 20px 22px 24px; }
 
   .tile-card h4,
-  .tiles--3 .tile-card h4 { font-size: 18.5px; }
+  .tiles--3 .tile-card h4,
+  .tiles--3 .tile-card h3 { font-size: 18.5px; }
 
   .tiles--wide .tile-card__media { height: auto; }
   .tiles--wide .tile-card__media img { height: auto; }
@@ -156,13 +170,19 @@
   .goal__icon { width: 48px; height: 48px; margin-bottom: 0; }
   .goal ul { grid-column: 2; gap: 7px; margin-top: 8px; }
 
-  .basics { padding-block: 44px 0; }
-  .basics ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .basics li { padding-top: 16px; }
+  .basics,
+  .versus { padding-block: 48px; }
+  .basics__head { margin-bottom: 24px; }
 
   /* Three columns would break every answer mid-phrase: each booster becomes
-     a block of its own, Free and Pro one under the other, each labelled. */
-  .versus { padding-block: 48px 0; }
+     a card of its own, Free and Pro one under the other, each labelled. */
+  .versus__head { margin-bottom: 24px; }
+
+  .versus table {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
 
   .versus table,
   .versus tbody,
@@ -176,37 +196,41 @@
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+    visibility: hidden;
   }
 
-  .versus tbody tr { padding-block: 18px; border-bottom: 1px solid var(--line-3); }
-  .versus tbody tr:last-child { border-bottom: none; }
+  .versus tbody tr {
+    overflow: hidden;
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--sh-card);
+  }
 
-  .versus tbody th,
+  .versus tbody tr + tr { margin-top: 12px; }
+
+  .versus tbody th {
+    padding: 18px 18px 6px;
+    border: none;
+    font-size: 16px;
+  }
+
   .versus tbody td,
   .versus tbody td:last-child {
-    padding: 0;
-    border: none;
-    background: none;
-  }
-
-  .versus tbody th { margin-bottom: 10px; font-size: 16px; }
-
-  .versus tbody td {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 4px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px;
+    width: auto;
+    padding: 9px 18px;
+    border: none;
+    line-height: 1.5;
   }
-
-  .versus tbody td::before { content: attr(data-label); font-weight: 600; color: var(--ink-2); }
-  .versus tbody td:last-child::before { color: var(--accent); }
 
   .versus tbody td:last-child {
-    width: auto;
-    margin-top: 6px;
-    padding: 10px 12px;
-    margin-inline: -12px;
-    border-radius: 10px;
-    background: #f4f6ff;
+    margin-top: 5px;
+    padding-block: 13px 15px;
   }
+
+  .versus tbody td::before { content: attr(data-label); font-weight: 600; color: #646970; }
+  .versus tbody td:last-child::before { color: var(--accent); }
+  .versus tbody tr:last-child td:last-child::after { content: none; }
 }
