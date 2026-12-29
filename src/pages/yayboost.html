@@ -1,0 +1,472 @@
+<!--@
+{
+  "title": "YayBoost - sales booster for WooCommerce",
+  "desc": "Free shipping bar, frequently bought together, order bumps, exit popups, social proof and next-order coupons for WooCommerce, in one plugin.",
+  "css": ["product"],
+  "js": ["product"],
+  "nav": "plugins",
+  "search": true
+}
+@-->
+
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <icon name="chevron-right" size="14" color="#949494" class="breadcrumb__first">
+  <a href="shop.html">Plugins</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <a href="shop.html?cat=Marketing%20%26%20Sales">Marketing &amp; Sales</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <span aria-current="page">YayBoost</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yayboost/frequently-bought-together.webp" alt="Frequently bought together on a product page, with the bundle total" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>Frequently bought together on a product page, with the bundle total</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayboost/frequently-bought-together.webp" alt="Frequently bought together on a product page, with the bundle total" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayboost/free-shipping-bar.webp" alt="The free shipping bar above the cart, with the amount still missing" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayboost/order-bump.webp" alt="An order bump above the Place Order button, with the cap at 20% off" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayboost/exit-intent-popup.webp" alt="The exit-intent popup with a 20% discount, over a product page" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayboost/features.webp" alt="The Features page, with nine boosters switched on" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Works with WooCommerce themes</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Tested up to WordPress 7.2</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Blocks for the editor</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>YayBoost adds offers and social proof to your WooCommerce store: a free shipping bar, frequently bought together, order bumps, an exit popup, live counts and a coupon for the next order.</p>
+      <p>Switch on only the boosters you need. Each one has its own settings, and the dashboard shows what they bring in.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox">
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yayboost.png" alt="" width="40" height="40">
+      <h1>YayBoost</h1>
+      <span class="chip-card chip-card--new">New</span>
+    </div>
+    <p class="buybox__tagline">Sales booster for WooCommerce</p>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one store<span class="tier__once">, or $299 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$99</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 stores<span class="tier__once">, or $499 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><strong data-tier-price>$199</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $999 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$499</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 10 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <p class="buybox__demo"><a href="https://wordpress.org/plugins/yayboost-sales-booster-for-woocommerce/" target="_blank" rel="noopener">Try the free version ↗</a></p>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Version</dt><dd class="mono">1.4.1</dd></div>
+      <div><dt>Last updated</dt><dd>December 14, 2026</dd></div>
+      <div><dt>Requires</dt><dd><span class="keep-together">WordPress 5.8+</span> · <span class="keep-together">PHP 7.4+</span></dd></div>
+      <div><dt>Documentation</dt><dd><a href="docs.html">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     Features
+     ================================================================= -->
+<section class="product-why wrap--edge">
+  <div class="eyebrow">Why YayBoost</div>
+  <h2>Get more from every visit</h2>
+  <p>Offers and social proof for each step of the sale, from the product page to the next order.</p>
+</section>
+
+<section class="features wrap--edge">
+    <div class="feature">
+      <div class="feature__text">
+        <div class="feature__group">Bigger carts</div>
+        <h3>Show how close free shipping is</h3>
+        <p>A progress bar tells shoppers how much is missing, so adding one more item feels like a win.</p>
+        <ul>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>In the cart, mini cart and checkout</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Text, progress bar or full detail</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Your own messages</span></li>
+        </ul>
+      </div>
+      <div class="feature__media"><img src="assets/img/features/yayboost/free-shipping-bar.webp" alt="A cart with a hoodie and a beanie; a bar above it says to add $12.00 more for free shipping" width="1400" height="940" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="feature">
+      <div class="feature__text">
+        <div class="feature__group">Bigger carts</div>
+        <h3>Sell the set, not just the hoodie</h3>
+        <p>YayBoost reads your past orders, finds what people buy together and offers it on the product page.</p>
+        <ul>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Suggestions from your real orders</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>All items added in one click</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Skips what is already in the cart</span></li>
+        </ul>
+      </div>
+      <div class="feature__media"><img src="assets/img/features/yayboost/frequently-bought-together.webp" alt="A hoodie, a beanie and a T-shirt offered together for $81.00, with one button that adds all three to the cart" width="1400" height="940" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="feature">
+      <div class="feature__text">
+        <div class="feature__group">Bigger carts</div>
+        <h3>One more item, right before checkout ends</h3>
+        <p>A small extra with a discount, right above the Place order button. One tick adds it to the order.</p>
+        <ul>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Percentage or fixed discounts</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Choose the product and when it shows</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Several offers at once</span></li>
+        </ul>
+      </div>
+      <div class="feature__media"><img src="assets/img/features/yayboost/order-bump.webp" alt="A checkout with a cap at 20% off, ticked, right above the Place order button" width="1400" height="940" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="feature">
+      <div class="feature__text">
+        <div class="feature__group">Fewer lost sales</div>
+        <h3>Catch shoppers before they leave</h3>
+        <p>When someone with items in the cart heads for the exit, a popup gives them a reason to stay.</p>
+        <ul>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Reacts to the pointer or the back button</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Percentage, fixed amount or free shipping</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>A live preview while you edit</span></li>
+        </ul>
+      </div>
+      <div class="feature__media"><img src="assets/img/features/yayboost/exit-intent-popup.webp" alt="A popup over a dimmed store page offers 20% off as the pointer leaves the window" width="1400" height="940" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="feature">
+      <div class="feature__text">
+        <div class="feature__group">Fewer lost sales</div>
+        <h3>Let other shoppers do the convincing</h3>
+        <p>Show how many are left, how many people are looking and who bought it last, right on the product page.</p>
+        <ul>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Low stock and sales counts</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Live visitor count</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Recent purchase notifications</span></li>
+        </ul>
+      </div>
+      <div class="feature__media"><img src="assets/img/features/yayboost/social-proof.webp" alt="A hoodie with notes around it: only 6 left in stock, 30 people viewing, 11 sold this week, and who bought it 12 minutes ago" width="1400" height="940" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="feature">
+      <div class="feature__text">
+        <div class="feature__group">Repeat orders</div>
+        <h3>Turn a first order into a second</h3>
+        <p>Every completed order can come with a coupon for the next one, made for that customer automatically.</p>
+        <ul>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>In the order email and My Account</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>You set the discount</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>With an expiry date</span></li>
+        </ul>
+      </div>
+      <div class="feature__media"><img src="assets/img/features/yayboost/next-order-coupon.webp" alt="A completed order with a coupon for 10% off the next one" width="1400" height="940" loading="lazy" decoding="async"></div>
+    </div>
+</section>
+
+<section class="inbox wrap--edge">
+  <h2>More boosters in the same plugin</h2>
+  <p class="inbox__lede">Every license includes all of them.</p>
+  <div class="inbox__grid">
+      <div>
+        <h3 class="inbox__head">Checkout &amp; cart</h3>
+        <ul class="inbox__list">
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>One-time offers</strong><span class="inbox__gap">&nbsp;</span>- an optional paid extra at checkout, such as a protection plan</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Recently added to cart</strong><span class="inbox__gap">&nbsp;</span>- a popup with products just added to the cart</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Social share box</strong><span class="inbox__gap">&nbsp;</span>- on the thank-you page</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="inbox__head">Campaigns</h3>
+        <ul class="inbox__list">
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Promotion popup</strong><span class="inbox__gap">&nbsp;</span>- designed in a visual block builder</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Promotion wheel</strong><span class="inbox__gap">&nbsp;</span>- shoppers spin to win</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Sale countdown timer</strong><span class="inbox__gap">&nbsp;</span>- shows when the sale ends</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="inbox__head">Product discovery</h3>
+        <ul class="inbox__list">
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Recently viewed products</strong><span class="inbox__gap">&nbsp;</span>- an easy way back to what shoppers liked</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Product labels</strong><span class="inbox__gap">&nbsp;</span>- badges for the products you want noticed</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Advanced product ordering</strong><span class="inbox__gap">&nbsp;</span>- decide how your products are sorted</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="inbox__head">Control &amp; insights</h3>
+        <ul class="inbox__list">
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Dashboard</strong><span class="inbox__gap">&nbsp;</span>- impressions, add to carts and revenue from your offers</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>Live preview</strong><span class="inbox__gap">&nbsp;</span>- see changes before you save them</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span><strong>A switch for every booster</strong><span class="inbox__gap">&nbsp;</span>- what is off loads no scripts</span></li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     FAQ · Changelog
+     ================================================================= -->
+<section id="tabs" class="product-tabs wrap--edge">
+  <!-- Each panel carries a heading that only shows where script does not
+       run: there the tabs are left out and the panels follow one another. -->
+  <div class="tablist" role="tablist" aria-label="About YayBoost">
+    <button type="button" class="tab is-active" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="true" data-tab="faq">FAQ</button>
+    <button type="button" class="tab" role="tab" id="tab-changelog" aria-controls="panel-changelog" aria-selected="false" tabindex="-1" data-tab="changelog">Changelog</button>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" data-tabpanel="faq">
+    <h2 class="tabpanel__title visually-hidden">FAQ</h2>
+    <div class="faq">
+        <div class="faq__item is-open">
+          <button type="button" class="faq__q" aria-expanded="true">
+            <span>Does YayBoost work with my theme?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Yes, with any well-coded WooCommerce theme. If something looks off, support will help you with it.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>Will it slow down my store?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">YayBoost loads scripts only for the boosters you switch on. The ones that are off add nothing to your pages.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>Can I run several boosters at once?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Yes. Each booster has its own switch and its own settings, so you can combine them, pause one or change it at any time.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>Do the visitor counts and purchase notifications use real data?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">They can. Pro counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>How is Pro different from the free version?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">The free version has the basics of each booster. Pro adds, among other things, the free shipping progress bar and its place in the mini cart, more than one order bump with fixed discounts, larger bundles, real visitor counts and orders, coupon expiry for the exit popup, and fixed-amount or free-shipping coupons for the next order.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>What happens when my license expires?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">The plugin keeps working and your settings stay as they are. You stop receiving updates and support until you renew.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>How does the 30-day refund work?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Run YayBoost on your live store for up to 30 days. Not a fit? Chat with us and we refund 100%&nbsp;- no forms, no questions asked.</p>
+        </div>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="panel-changelog" aria-labelledby="tab-changelog" data-tabpanel="changelog" hidden>
+    <h2 class="tabpanel__title visually-hidden">Changelog</h2>
+    <div class="changelog">
+        <div>
+          <div class="changelog__ver"><strong>1.4.1</strong><span>December 14, 2026</span></div>
+          <ul>
+            <li><span class="tag tag--improved">Improved</span><span>New look for several popups, widgets and settings.</span></li>
+            <li><span class="tag tag--improved">Improved</span><span>Storefront widgets display correctly across more themes.</span></li>
+            <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="changelog__ver"><strong>1.4.0</strong><span>November 9, 2026</span></div>
+          <ul>
+            <li><span class="tag tag--new">New</span><span>One-time offers, product labels, a promotion wheel and a social share box.</span></li>
+            <li><span class="tag tag--new">New</span><span>Recently added to cart popup and advanced product ordering.</span></li>
+            <li><span class="tag tag--improved">Improved</span><span>Redesigned order bumps and better YayCurrency integration.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="changelog__ver"><strong>1.3.0</strong><span>August 1, 2026</span></div>
+          <ul>
+            <li><span class="tag tag--new">New</span><span>Promotion popup with a visual block builder.</span></li>
+            <li><span class="tag tag--new">New</span><span>Sale countdown timer and recently viewed products.</span></li>
+            <li><span class="tag tag--new">New</span><span>Stock scarcity block.</span></li>
+          </ul>
+        </div>
+      <a href="https://docs.yaycommerce.com/yayboost/other-links/changelog" class="changelog__more" target="_blank" rel="noopener">Full changelog →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with YayBoost</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="yaypricing.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaypricing"></span></div>
+        <div class="plugin-card__name">YayPricing</div>
+        <p class="plugin-card__tag">Dynamic pricing, BOGO deals, bulk discounts &amp; scheduled flash sales.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(2,113)</span><span class="visually-hidden">Rated 5.0 out of 5 from 2,113 reviews.</span>
+          <span class="plugin-card__price">From $49<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="#" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaycurrency"></span></div>
+        <div class="plugin-card__name">YayCurrency</div>
+        <p class="plugin-card__tag">Multi-currency switcher&nbsp;- show local prices, win global buyers.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(976)</span><span class="visually-hidden">Rated 4.8 out of 5 from 976 reviews.</span>
+          <span class="plugin-card__price">From $49<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="#" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
+        <div class="plugin-card__name">YayMail</div>
+        <p class="plugin-card__tag">Design pro WooCommerce emails&nbsp;- premade patterns &amp; 80+ integrations.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(1,842)</span><span class="visually-hidden">Rated 4.8 out of 5 from 1,842 reviews.</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="#" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayswatches"></span></div>
+        <div class="plugin-card__name">YaySwatches</div>
+        <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(734)</span><span class="visually-hidden">Rated 5.0 out of 5 from 734 reviews.</span>
+          <span class="plugin-card__price">From $39<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 10 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing CTA
+     ================================================================= -->
+<section class="cta-band wrap--edge">
+  <div class="dotgrid dotgrid--ink" aria-hidden="true"></div>
+  <div class="cta-band__logo plugin-yayboost"></div>
+  <h2 class="is-product">Ready to get more from every order?</h2>
+  <p>Install YayBoost today and switch on your first booster. Not a fit within 30 days? We refund every cent.</p>
+  <div class="cta-band__actions">
+    <a href="checkout.html" class="cta-solid">Purchase YayBoost&nbsp;- from $99/yr</a>
+    <a href="https://wordpress.org/plugins/yayboost-sales-booster-for-woocommerce/" target="_blank" rel="noopener" class="cta-ghost">Try the free version ↗</a>
+  </div>
+  <p class="cta-band__trust">
+    <span>Instant download</span>
+    <span class="cta-band__sep cta-band__refund" aria-hidden="true">·</span>
+    <span class="cta-band__refund">30-day money-back guarantee</span>
+  </p>
+</section>
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase YayBoost" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yayboost.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">YayBoost</div>
+      <div class="sticky-buy__note"><icon name="check-bold" size="12" color="#00a32a">30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$99</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><em data-tier-price>$199</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$499</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$99/yr</span>
+    </div>
+
+    <a href="checkout.html" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>

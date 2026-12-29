@@ -48,6 +48,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Home | `index.html` | Hero storefront illustration, catalogue, All Access band, case studies, bento, testimonials, blog |
 | Shop | `shop.html` | Search, category tabs and sort over the 10 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
 | Product | `yaypricing.html` | Gallery, buy box, purchase bar, tabs (`#reviews`, `#changelog`, `#faq`), paginated reviews, review dialog |
+| Product | `yayboost.html` | The YayPricing pattern with the plugin's own facts: feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | All Access | `all-access.html` | Bundle contents, annual vs lifetime, comparison, FAQ. No script of its own |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
 | Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |

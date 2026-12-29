@@ -46,6 +46,9 @@
   background: var(--surface);
 }
 
+/* The plugins' own screenshot sets are 16:10 and fill the frame edge to edge. */
+.gallery--shots .gallery__frame img { aspect-ratio: 16 / 10; }
+
 .gallery__caption {
   margin-top: 12px;
   font-size: 13px;
@@ -155,6 +158,9 @@
   font-size: 14.5px;
   color: var(--ink-2);
 }
+
+/* A plugin without reviews yet has no rating row between the two. */
+.buybox__tagline + .billing { margin-top: 20px; }
 
 .buybox__rating {
   display: flex;
@@ -593,6 +599,23 @@
   letter-spacing: -.012em;
 }
 
+/* What the feature brings, over its heading, on a page that groups them. */
+.feature__group {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* One or two sentences between the heading and the list. */
+.feature__text p {
+  margin: -4px 0 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #50575e;
+  text-wrap: pretty;
+}
+
 .feature ul {
   display: flex;
   flex-direction: column;
@@ -612,6 +635,7 @@
 
 .feature__media img {
   width: 100%;
+  height: auto;
   border-radius: 12px;
 }
 
