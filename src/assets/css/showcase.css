@@ -12,6 +12,7 @@
      .spot     a large picture beside a grid of short facts
 
    After the stages: .goals (a tinted band), .basics (three cards) and .versus (Free against Pro, a tinted band).
+   Then .questions (FAQ), .closing (the last panel) and the changelog dialog.
    Loaded after product.css; showcase.responsive.css adapts it.
    ======================================================================== */
 
@@ -509,6 +510,80 @@
 }
 
 .versus tbody tr:last-child > * { border-bottom: none; }
+
+/* =========================================================================
+   Questions: the heading beside the answers
+   ====================================================================== */
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 72px;
+  align-items: start;
+  padding-block: 112px;
+}
+
+.questions h2,
+.closing h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+
+.questions__head p {
+  margin: 12px 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.questions .faq { width: 100%; max-width: none; }
+.questions .faq__a { text-wrap: pretty; }
+
+/* =========================================================================
+   Closing: the last panel, with the order all of it leads to
+   ====================================================================== */
+
+.closing { padding-block: 112px; }
+.closing .panel__text { padding-block: 48px; }
+.closing h2 { font-size: 36px; }
+
+.closing img {
+  width: 100%;
+  height: auto;
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.closing__actions .btn { padding-inline: 17px; font-size: 14.5px; }
+.closing__free { background: var(--surface); color: var(--ink); }
+.closing__free:hover { color: var(--accent); text-decoration: none; }
+
+.closing__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #3c434a;
+}
+
+.closing__trust li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal--log { width: min(600px, calc(100% - 48px)); }
+.modal--log .modal__body { padding: 26px 28px 30px; }
 
 @media (forced-colors: active) {
   .tile-card,

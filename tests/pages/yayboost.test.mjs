@@ -13,16 +13,16 @@ const close = (h) => h.context.close();
 
 group('YayBoost');
 
-await check('no sideways scroll every 20px from 320px to 1300px, with both tabs', async () => {
+await check('no sideways scroll every 20px from 320px to 1300px, with the changelog closed and open', async () => {
   const bad = [];
   for (const [from, to] of [[320, 1020], [1030, 1300]]) {
     const h = await open(browser, PAGE, { width: from });
     for (let width = from; width <= to; width += 20) {
       await h.page.setViewportSize({ width, height: 900 });
-      for (const tab of ['faq', 'changelog']) {
-        await h.page.evaluate((id) => document.getElementById(id).click(), `tab-${tab}`);
+      for (const log of [false, true]) {
+        await h.page.evaluate((show) => document.querySelector(show ? '[data-changelog-open]' : '[data-changelog-close]').click(), log);
         const who = await overflowOffenders(h.page);
-        if (who.length) bad.push(`${width}px, ${tab}: ${who[0]}`);
+        if (who.length) bad.push(`${width}px, changelog ${log ? 'open' : 'closed'}: ${who[0]}`);
       }
     }
     await close(h);
@@ -49,20 +49,24 @@ await check('every picture is served by the site, loads, says what it shows and 
   }
 });
 
-await check('FAQ is open first, the arrow keys reach the changelog, #changelog opens it, and choosing a plan sets the price', async () => {
+await check('"See what\'s new" opens the changelog, Escape and the close button shut it and give focus back, #changelog opens it, and choosing a plan sets the price', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const shown = (page) => page.evaluate(() => [...document.querySelectorAll('[data-tabpanel]')].filter((p) => !p.hidden).map((p) => p.dataset.tabpanel).join());
-  expect(await shown(h.page) === 'faq', `opens on ${await shown(h.page)}`);
-  await h.page.focus('#tab-faq');
-  await h.page.keyboard.press('ArrowRight');
-  expect(await shown(h.page) === 'changelog', `arrow key shows ${await shown(h.page)}`);
+  const isOpen = (page) => page.evaluate(() => document.querySelector('[data-changelog]').open);
+  expect(!await isOpen(h.page), 'the changelog is open on arrival');
+  for (const shut of [() => h.page.keyboard.press('Escape'), () => h.page.click('[data-changelog-close]')]) {
+    await h.page.click('[data-changelog-open]');
+    expect(await isOpen(h.page), 'the link does not open the changelog');
+    await shut();
+    expect(!await isOpen(h.page), 'the changelog stays open');
+    expect(await h.page.evaluate(() => document.activeElement.matches('[data-changelog-open]') && !document.documentElement.classList.contains('is-modal-open')), 'focus or scrolling does not come back');
+  }
   await h.page.click('[data-billing="lifetime"]');
   const label = await h.page.textContent('[data-cta-label]');
   expect(/\$299/.test(label), `lifetime button: ${label}`);
   expect(h.errors.length === 0, h.errors.join(' | '));
   await close(h);
   const linked = await open(browser, PAGE, { width: 1440, hash: '#changelog' });
-  expect(await shown(linked.page) === 'changelog', `#changelog shows ${await shown(linked.page)}`);
+  expect(await isOpen(linked.page), '#changelog does not open the changelog');
   await close(linked);
 });
 

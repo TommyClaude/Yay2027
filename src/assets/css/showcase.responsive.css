@@ -13,7 +13,12 @@
   .stage--surface,
   .goals,
   .basics,
-  .versus { padding-block: 88px; }
+  .versus,
+  .questions,
+  .closing { padding-block: 88px; }
+
+  .questions { gap: 44px; }
+  .closing h2 { font-size: 30px; }
 
   .tiles,
   .goals__grid { gap: 20px; }
@@ -74,7 +79,14 @@
   .goals__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .goals__head { margin-bottom: 32px; }
   .basics,
-  .versus { padding-block: 64px; }
+  .versus,
+  .questions,
+  .closing { padding-block: 64px; }
+
+  .questions { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .questions h2,
+  .closing h2 { font-size: 27px; }
+  .closing .panel__text { padding-block: 36px 12px; }
   .basics__head { margin-bottom: 32px; }
   .versus__head { margin-bottom: 46px; }
 
@@ -183,7 +195,20 @@
   .tiles--swipe .tile-card { scroll-snap-align: start; }
 
   .basics,
-  .versus { padding-block: 48px; }
+  .versus,
+  .questions,
+  .closing { padding-block: 48px; }
+
+  .questions { gap: 18px; }
+  .questions h2,
+  .closing h2 { font-size: 24px; }
+  .questions__head p { margin: 8px 0 18px; font-size: 15px; }
+  .closing .panel__text { padding: 28px 22px 8px; }
+  .closing__actions { margin-top: 20px; }
+  .closing__actions .btn { width: 100%; }
+  .closing__trust { margin-top: 18px; }
+  .modal--log { width: calc(100% - 24px); }
+  .modal--log .modal__body { padding: 20px 18px 24px; }
   .basics__head { margin-bottom: 24px; }
 
   .versus__head { margin-bottom: 24px; }

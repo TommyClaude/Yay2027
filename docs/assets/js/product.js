@@ -467,6 +467,46 @@
   }
 
   /* -----------------------------------------------------------------------
+     Changelog dialog
+
+     On a page whose changelog is no tab: "See what's new" beside the version
+     opens it, and so does the address #changelog. The link itself goes to
+     the full changelog, for a browser without <dialog> and for a click that
+     asks for a new tab.
+     -------------------------------------------------------------------- */
+
+  var changelog = document.querySelector("[data-changelog]");
+
+  if (changelog && typeof changelog.showModal === "function") {
+    var openChangelog = function () {
+      if (changelog.open) return;
+      changelog.showModal();
+      root.classList.add("is-modal-open");
+    };
+    var changelogFromAddress = function () { if (window.location.hash === "#changelog") openChangelog(); };
+
+    document.querySelectorAll("[data-changelog-open]").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openChangelog();
+      });
+    });
+
+    changelog.querySelector("[data-changelog-close]").addEventListener("click", function () { changelog.close(); });
+    changelog.addEventListener("click", function (e) { if (e.target === changelog) changelog.close(); });
+    changelog.addEventListener("close", function () {
+      root.classList.remove("is-modal-open");
+      if (window.location.hash === "#changelog") {
+        try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (error) { /* the address may stay */ }
+      }
+    });
+    window.addEventListener("hashchange", changelogFromAddress);
+    changelogFromAddress();
+  }
+
+  /* -----------------------------------------------------------------------
      Sticky purchase bar
 
      Appears once the buy box has scrolled past, hides again near the footer
