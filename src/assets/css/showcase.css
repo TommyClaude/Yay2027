@@ -549,7 +549,8 @@
 
 .closing { padding-block: 112px; }
 .closing .panel__text { padding-block: 48px; }
-.closing h2 { font-size: 36px; }
+.closing h2 { font-size: 38px; }
+.closing .panel__text p { margin-top: 16px; }
 
 .closing img {
   width: 100%;
@@ -560,27 +561,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 34px;
 }
 
 .closing__actions .btn { padding-inline: 17px; font-size: 14.5px; }
 .closing__free { background: var(--surface); color: var(--ink); }
 .closing__free:hover { color: var(--accent); text-decoration: none; }
-
-.closing__trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-top: 24px;
-  font-size: 14px;
-  color: #3c434a;
-}
-
-.closing__trust li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
 .modal--log { width: min(600px, calc(100% - 48px)); }
 .modal--log .modal__body { padding: 26px 28px 30px; }

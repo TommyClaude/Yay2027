@@ -58,7 +58,9 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
     expect(await isOpen(h.page), 'the link does not open the changelog');
     await shut();
     expect(!await isOpen(h.page), 'the changelog stays open');
-    expect(await h.page.evaluate(() => document.activeElement.matches('[data-changelog-open]') && !document.documentElement.classList.contains('is-modal-open')), 'focus or scrolling does not come back');
+    // The browser reports the closing a moment after it.
+    const back = await h.page.waitForFunction(() => document.activeElement.matches('[data-changelog-open]') && !document.documentElement.classList.contains('is-modal-open'), null, { timeout: 2000 }).then(() => true, () => false);
+    expect(back, 'focus or scrolling does not come back');
   }
   await h.page.click('[data-billing="lifetime"]');
   const label = await h.page.textContent('[data-cta-label]');
