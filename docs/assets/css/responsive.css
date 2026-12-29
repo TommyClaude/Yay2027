@@ -99,7 +99,6 @@
    designed. At 527px the card is still 14px clear of the toast. */
 @container hero-visual (max-width: 527px) {
   .mock__toast-lead { display: none; }
-  .mock__tag--boost { bottom: 20px; }
 
   /* "Discount" is wider than a third of a narrow table, and each row is its
      own grid: both rows take the same uneven tracks so the columns line up. */
@@ -107,15 +106,8 @@
   .mock__table-row { grid-template-columns: 1.5fr 1fr 1fr; }
 }
 
-/* Below the widths the design was drawn at there is no drawing to match, so
-   the last label always sits clear of the toast's text (from 1279px down; a
-   1280px window with a scrollbar still counts as 1280 and keeps the design),
-   and the toast keeps its first half only where the result card leaves it
+/* The toast keeps its first half only where the result card leaves it
    comfortable room. */
-@media (max-width: 1279px) {
-  .mock__tag--boost { bottom: 20px; }
-}
-
 @media (max-width: 1180px) {
 
   @container hero-visual (max-width: 560px) {
@@ -148,6 +140,9 @@
     height: 100%;
     aspect-ratio: auto;
   }
+
+  /* The box is far taller than the shirt here: show it whole. */
+  .mock__photo img { object-fit: contain; }
 
   .mock__sale { top: 8px; left: 8px; }
 
@@ -984,7 +979,6 @@
     padding-block: 64px;
   }
 
-  .aa-band__wallpaper,
   .aa-band__glow--soft { display: none; }
 
   .aa-card { max-width: 420px; }

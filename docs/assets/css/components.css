@@ -292,7 +292,7 @@ a.panel:hover {
 
 .plugin-card__meta strong { font-weight: 600; }
 .plugin-card__count { color: var(--ink-3); }
-.plugin-card__price { margin-left: auto; font-weight: 600; }
+.plugin-card__price { margin-left: auto; font-weight: 600; white-space: nowrap; }
 .plugin-card__price span { font-weight: 400; color: var(--ink-2); }
 
 /* Category card ---------------------------------------------------------- */
@@ -322,8 +322,7 @@ a.panel:hover {
   width: 40px;
   height: 40px;
   border-radius: var(--r-card);
-  background: var(--surface);
-  box-shadow: var(--sh-soft);
+  background: var(--accent-soft);
 }
 
 .cat-card__body { flex: 1; }

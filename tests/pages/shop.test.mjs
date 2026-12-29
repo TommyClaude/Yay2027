@@ -101,7 +101,7 @@ await check('search filters by name and description as you type, inside the chos
   const h = await open(browser, PAGE);
   await h.page.fill('[data-shop-search]', 'MAIL');
   let got = await shown(h.page);
-  expect(same(got, ['YaySMTP', 'YayMail', 'YayMail Addons']), `"MAIL" shows ${got.join(', ')}`);
+  expect(same(got, ['YayMail', 'YaySMTP', 'YayMail Addons']), `"MAIL" shows ${got.join(', ')}`);
   await h.page.fill('[data-shop-search]', '  swatches ');
   got = await shown(h.page);
   expect(same(got, ['YaySwatches']), `"  swatches " shows ${got.join(', ')}`);

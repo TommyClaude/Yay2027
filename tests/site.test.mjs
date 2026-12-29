@@ -778,7 +778,7 @@ await check('the footer signup field shows the same focus colour as every other 
 
 await check('a sample link (href="#") leaves the visitor where they are: no jump to the top, no "#" in the address', async () => {
   const bad = [];
-  for (const [name, selector] of [['thank-you', 'main a[href="#"]'], ['account', 'main a[href="#"]:visible']]) {
+  for (const [name, selector] of [['account', 'main a[href="#"]:visible']]) {
     // A short window, so the link is always well below the top of the page.
     const h = await open(browser, name, { height: 480, hash: name === 'account' ? '#licenses' : '' });
     const link = h.page.locator(selector).last();

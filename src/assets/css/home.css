@@ -266,7 +266,8 @@
 .mock__tag--currency { top: 44px; right: 0; }
 .mock__tag--swatches { top: 148px; right: 8px; }
 .mock__tag--pricing { bottom: 96px; right: -6px; }
-.mock__tag--boost { bottom: 26px; right: 24px; }
+/* Low enough to stay clear of the toast's text. */
+.mock__tag--boost { bottom: 20px; right: 24px; }
 
 .mock__stat {
   position: absolute;
@@ -351,30 +352,6 @@
   width: 380px;
   height: 380px;
   background: radial-gradient(circle, rgba(255, 196, 33, .14), transparent 65%);
-}
-
-.aa-band__wallpaper {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 44%;
-  display: grid;
-  grid-template-columns: repeat(4, 72px);
-  gap: 18px;
-  align-content: center;
-  justify-content: end;
-  padding-right: 40px;
-  transform: rotate(8deg);
-  opacity: .3;
-  pointer-events: none;
-}
-
-.aa-band__wallpaper .ptile {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
-  background-color: #fff;
 }
 
 .aa-band__copy { position: relative; }
@@ -604,8 +581,7 @@ a.tile-card:hover {
   width: 40px;
   height: 40px;
   border-radius: var(--r-inline);
-  background: var(--surface);
-  box-shadow: 0 0.7px 1px rgba(0, 0, 0, .08);
+  background: var(--accent-soft);
 }
 
 .why-card__stat {

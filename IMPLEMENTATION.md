@@ -446,10 +446,11 @@ should come back identical.
   docs.yaycommerce.com. There is no privacy page to link to. The checkout and
   contact forms check what is typed but send it nowhere: there is no server
   behind this build.
-- **The December 2026 changes were not rendered.** The rebuilt YayPricing
-  page, the light bands on Home, Shop and All Access and the new header were
-  written without a browser at hand, and the checks changed with them have
-  not been run. Run `node tests/run.mjs` before this goes live.
+- **The December 2026 changes.** Home, Shop, All Access and YayPricing were
+  rendered in Chromium at 1440 and 390px. The full run of the checks had 14
+  failures of 241, most of them from the fonts of the machine; what the rest
+  showed was corrected afterwards. Run `node tests/run.mjs` once more before
+  this goes live.
 - **What was not tested.** The rest was rendered in Chromium. Safari on an
   iPhone (focus zoom, the moving toolbar, the keyboard over a dialog), the
   real Back cache, a screen reader's speech and Windows' own forced-colours

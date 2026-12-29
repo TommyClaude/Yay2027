@@ -32,7 +32,7 @@
   font-size: 18px;
   line-height: 1.6;
   color: var(--ink-2);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .aa-hero__actions {
@@ -136,7 +136,9 @@
 }
 
 .included__future {
-  /* The one lifted row of the list: a white box with a dashed edge. */
+  /* The one lifted row of the list: a white box with a dashed edge, across
+     both columns so that it is not left beside an empty slot. */
+  grid-column: 1 / -1;
   border-style: dashed;
   border-color: var(--ink-3);
   box-shadow: var(--sh-soft);
