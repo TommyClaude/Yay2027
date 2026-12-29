@@ -32,6 +32,8 @@
 }
 
 @media (max-width: 860px) {
+  .tiles--wide .tile-card__media { height: 260px; }
+
   .stage { padding-block: 44px; }
 
   .stage--surface {

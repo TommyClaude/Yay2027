@@ -42,7 +42,7 @@ const CATS = {
 const ORDER = {
   popular: ['YaySMTP', 'YayCurrency', 'YayMail', 'YaySwatches', 'YayMail Addons', 'YayPricing', 'YayExtra', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B'],
   rating: ['YaySMTP', 'YayCurrency', 'YayMail', 'YayMail Addons', 'YayPricing', 'YaySwatches', 'YayExtra', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B'],
-  priceAsc: ['YaySMTP', 'YaySwatches', 'YayMail Addons', 'YayPricing', 'YayCurrency', 'YayExtra', 'YayBoost', 'YayMail', 'YayReviews', 'Yay Wholesale B2B'],
+  priceAsc: ['YaySMTP', 'YaySwatches', 'YayMail Addons', 'YayPricing', 'YayCurrency', 'YayExtra', 'YayMail', 'YayReviews', 'Yay Wholesale B2B', 'YayBoost'],
 };
 
 // Names of the cards on screen, in reading order (by position, not by markup).
