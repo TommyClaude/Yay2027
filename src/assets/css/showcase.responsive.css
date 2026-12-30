@@ -87,6 +87,9 @@
   .questions h2,
   .closing h2 { font-size: 27px; }
   .closing .panel__text { padding-block: 36px 12px; }
+
+  /* The picture runs the width of the panel: the circle starts outside it. */
+  .panel--sun .panel__media::before { left: -10%; width: 60%; }
   .basics__head { margin-bottom: 32px; }
   .versus__head { margin-bottom: 46px; }
 
@@ -208,7 +211,7 @@
   .closing__actions .btn { width: 100%; }
 
   /* The card fills the width: the circle shows in the space under it. */
-  .panel--sun .panel__media::before { left: -10%; width: 75%; }
+  .panel--sun .panel__media::before { width: 75%; }
   .modal--log { width: calc(100% - 24px); }
   .modal--log .modal__body { padding: 20px 18px 24px; }
   .basics__head { margin-bottom: 24px; }

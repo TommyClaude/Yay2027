@@ -603,9 +603,10 @@
    Slim header and footer (checkout and thank-you)
    ====================================================================== */
 
-/* Copyright, three links and "Built for" need about 720px in a row. With
-   less, "Built for" takes a line of its own rather than break in two. */
-@media (max-width: 800px) {
+/* Copyright, the links and "Built for" need about 830px in a row, a little more
+   with a wider font. With less, "Built for" takes a line of its own rather than
+   break in two. */
+@media (max-width: 860px) {
   .checkout-footer {
     flex-wrap: wrap;
     row-gap: 10px;

@@ -36,6 +36,10 @@
 /* Three across at their narrowest: smaller titles in more room, so each keeps
    to one line and the three sentences start together. */
 @media (min-width: 861px) and (max-width: 1024px) {
+  /* The phone's drawing here too: half the row is too narrow for the names on
+     the wide one. */
+  .hero__visual { max-width: 370px; margin-left: auto; }
+
   .home-work .tile-card__text { padding-inline: 16px; }
   .home-work .tile-card h3 { font-size: 16px; }
 }
@@ -60,7 +64,8 @@
   .hero .h-hero { font-size: 34px; }
   .hero__lede { margin-top: 14px; font-size: 16.5px; }
   .hero__actions { flex-direction: column; margin-top: 24px; }
-  .hero__proof { margin-top: 20px; font-size: 14.5px; }
+  /* Stars and words stay on one line down to 320px. */
+  .hero__proof { margin-top: 20px; font-size: clamp(13px, 4vw, 14.5px); }
 
   .home-why img { border-radius: 20px; }
 

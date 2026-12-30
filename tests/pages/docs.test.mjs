@@ -295,7 +295,7 @@ await check('a chip works from the keyboard and keeps focus, so a phone keyboard
   await h.page.keyboard.press('Enter');
   const state = await h.page.evaluate(() => ({ focus: document.activeElement.textContent, pressed: document.activeElement.getAttribute('aria-pressed') }));
   expect(state.focus === 'Email template' && state.pressed === 'true', `focus on "${state.focus}", pressed ${state.pressed}`);
-  expect((await shownCards(h.page)).join() === 'YayMail', `shows ${await shownCards(h.page)}`);
+  expect((await shownCards(h.page)).join() === 'YayMail,YayMagic', `shows ${await shownCards(h.page)}`);
   await close(h);
 });
 

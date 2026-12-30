@@ -34,15 +34,15 @@ await check('no sideways scroll at every 10px from 320px to 1300px', async () =>
 // ---- what the page should show, written out independently of its script ----
 const CATS = {
   'Marketing & Sales': ['YayPricing', 'YayBoost', 'YayMatik'],
-  'Emails & Notifications': ['YaySMTP', 'YayMail', 'YayMail Addons'],
+  'Emails & Notifications': ['YaySMTP', 'YayMail', 'YayMail Addons', 'YayMagic'],
   'Product Page': ['YaySwatches', 'YayExtra', 'YayReviews'],
-  'Payments & B2B': ['YayCurrency', 'Yay Wholesale B2B', 'YayCheckout'],
+  'Payments & B2B': ['YayCurrency', 'Yay Wholesale B2B', 'YayCheckout', 'Yay Bulk Order'],
 };
 // The order the design's own sort gives (its ties fall back to its data order).
 const ORDER = {
-  popular: ['YayMail', 'YaySMTP', 'YayCurrency', 'YayPricing', 'YayExtra', 'YaySwatches', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B', 'YayMail Addons', 'YayMatik', 'YayCheckout'],
-  rating: ['YayPricing', 'YaySwatches', 'YayReviews', 'YaySMTP', 'YayMail', 'YayCurrency', 'YayExtra', 'YayBoost', 'Yay Wholesale B2B', 'YayMail Addons', 'YayMatik', 'YayCheckout'],
-  priceAsc: ['YaySMTP', 'YaySwatches', 'YayMail Addons', 'YayCurrency', 'YayExtra', 'YayMail', 'YayReviews', 'YayMatik', 'Yay Wholesale B2B', 'YayPricing', 'YayBoost', 'YayCheckout'],
+  popular: ['YayMail', 'YaySMTP', 'YayCurrency', 'YayPricing', 'YayExtra', 'YaySwatches', 'YayReviews', 'YayBoost', 'Yay Wholesale B2B', 'YayMail Addons', 'YayMatik', 'YayCheckout', 'Yay Bulk Order', 'YayMagic'],
+  rating: ['YayPricing', 'YaySwatches', 'YayReviews', 'YaySMTP', 'YayMail', 'YayCurrency', 'YayExtra', 'YayBoost', 'Yay Wholesale B2B', 'YayMail Addons', 'YayMatik', 'YayCheckout', 'Yay Bulk Order', 'YayMagic'],
+  priceAsc: ['YaySMTP', 'YaySwatches', 'YayMail Addons', 'YayCurrency', 'YayExtra', 'YayMail', 'YayReviews', 'YayMatik', 'Yay Bulk Order', 'YayMagic', 'Yay Wholesale B2B', 'YayPricing', 'YayBoost', 'YayCheckout'],
 };
 
 // Names of the cards on screen, in reading order (by position, not by markup).
@@ -101,7 +101,7 @@ await check('search filters by name and description as you type, inside the chos
   const h = await open(browser, PAGE);
   await h.page.fill('[data-shop-search]', 'MAIL');
   let got = await shown(h.page);
-  expect(same(got, ['YayMail', 'YaySMTP', 'YayMail Addons']), `"MAIL" shows ${got.join(', ')}`);
+  expect(same(got, ['YayMail', 'YaySMTP', 'YayMail Addons', 'YayMagic']), `"MAIL" shows ${got.join(', ')}`);
   await h.page.fill('[data-shop-search]', '  swatches ');
   got = await shown(h.page);
   expect(same(got, ['YaySwatches']), `"  swatches " shows ${got.join(', ')}`);

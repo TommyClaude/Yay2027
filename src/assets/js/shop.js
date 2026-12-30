@@ -87,7 +87,7 @@
 
     // The cards are moved in the document rather than reordered with CSS
     // `order`, so the Tab key and a screen reader meet them in the order
-    // they are seen. (All twelve are sorted; the hidden ones take no part.)
+    // they are seen. (All are sorted; the hidden ones take no part.)
     var sorted = cards.slice().sort(COMPARATORS[state.sort]);
     var arranged = sorted.every(function (card, index) { return grid.children[index] === card; });
     if (!arranged) {

@@ -31,20 +31,20 @@
   .docs-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Two across leaves the ninth card alone on its row. With every plugin
+/* Three across leaves the tenth card alone on its row. With every plugin
    showing it takes the whole row and lies on its side, plugin on the left
-   and articles on the right, so the row reads as finished. A search shows
-   any number of cards, and they stay as they are. */
-@media (min-width: 681px) and (max-width: 1024px) {
-  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(odd) {
+   and articles beside it, so the row reads as finished. A search shows any
+   number of cards, and they stay as they are. */
+@media (min-width: 1025px) {
+  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(3n + 1) {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 2fr;
     column-gap: 20px;
     align-items: center;
   }
 
-  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(odd) .docs-card__head { margin-bottom: 0; }
+  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(3n + 1) .docs-card__head { margin-bottom: 0; }
 }
 
 @media (max-width: 860px) {

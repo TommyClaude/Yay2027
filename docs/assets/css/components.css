@@ -396,7 +396,7 @@ a.card:hover {
 
 /* The last star of a 4.8: a grey one under four fifths of a yellow one. */
 .stars__part { position: relative; }
-.stars__part svg:first-child { color: var(--line); }
+.stars__part svg:first-child { color: var(--ink-4); }
 .stars__part svg:last-child { position: absolute; inset: 0; clip-path: inset(0 20% 0 0); }
 
 /* =========================================================================
