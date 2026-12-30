@@ -584,6 +584,22 @@
 }
 
 .closing__actions .btn { padding-inline: 17px; font-size: 14.5px; }
+/* On Home these are the last words of the page: as large as those of the All
+   Access section, and in step with the price on the card beside them. */
+.closing .panel--sun h2 {
+  font-size: clamp(34px, 4vw, 52px);   /* two lines at every width */
+  line-height: 1.13;
+  letter-spacing: -.024em;
+}
+
+.closing .panel--sun p { margin-top: 18px; font-size: clamp(16.5px, 1.4vw, 18px); }
+.panel--sun .closing__actions { gap: 12px; }
+.panel--sun .closing__actions .btn { height: 52px; padding-inline: 28px; font-size: 16px; }
+
+@media (min-width: 861px) {
+  .panel--sun .panel__text { padding-right: 0; }
+}
+
 .closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
 .closing__free:hover { background: #fff; color: var(--accent); text-decoration: none; }
 

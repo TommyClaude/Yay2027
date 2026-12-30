@@ -19,6 +19,7 @@
 
   .questions { gap: 44px; }
   .closing h2 { font-size: 30px; }
+  .panel--sun .closing__actions .btn { padding-inline: 14px; }
 
   .tiles,
   .goals__grid { gap: 20px; }
@@ -86,6 +87,7 @@
   .questions { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .questions h2,
   .closing h2 { font-size: 27px; }
+  .closing .panel--sun h2 { font-size: 40px; }
   .closing .panel__text { padding-block: 36px 12px; }
 
   /* The picture runs the width of the panel: the circle starts outside it. */
@@ -207,6 +209,8 @@
   .questions__head p { margin: 8px 0 18px; font-size: 15px; }
   .closing .panel__text { padding: 28px 22px 8px; }
   .closing .panel__text p { margin-top: 10px; }
+  .closing .panel--sun h2 { font-size: clamp(27px, 8.6vw, 36px); }
+  .closing .panel--sun p { margin-top: 12px; font-size: 16px; }
   .closing__actions { margin-top: 22px; }
   .closing__actions .btn { width: 100%; }
 
