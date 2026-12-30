@@ -72,6 +72,31 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
   await close(linked);
 });
 
+await check('the changelog keeps visitors on the page: every release is listed, nothing in it or its link leads away, and its last line can be reached', async () => {
+  for (const width of [390, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.getAttribute('href'), a.target].join(); });
+    expect(link === '#changelog,', `the link goes to "${link}"`);
+    const tabs = [];
+    h.context.on('page', () => tabs.push(1));
+    const before = h.page.url();
+    await h.page.click('[data-changelog-open]');
+    await h.page.waitForTimeout(300);
+    expect(!tabs.length && h.page.url() === before, 'the click leaves the page');
+    const log = await h.page.evaluate(() => {
+      const box = document.querySelector('[data-changelog]');
+      const last = box.querySelector('.changelog > :last-child li:last-child');
+      last.scrollIntoView({ block: 'end' });
+      const r = last.getBoundingClientRect(), d = box.getBoundingClientRect(), c = box.querySelector('.modal__close').getBoundingClientRect();
+      return { links: box.querySelectorAll('a').length, versions: [...box.querySelectorAll('.changelog__ver strong')].map((v) => v.textContent).join(), seen: r.bottom <= Math.min(d.bottom, innerHeight) + 1, close: c.top >= 0 && c.bottom <= innerHeight };
+    });
+    await close(h);
+    expect(log.links === 0, `${log.links} links in the changelog`);
+    expect(log.versions === '1.4.1,1.4.0,1.3.0,1.2.0,1.1.0,1.0.0', log.versions);
+    expect(log.seen && log.close, `${width}px: the last line or the close button is out of reach`);
+  }
+});
+
 await check('nothing of YayPricing is left but its related card, and the site links here', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const left = await h.page.evaluate(() => { const main = document.querySelector('main').cloneNode(true); main.querySelector('.related').remove(); return /yaypricing/i.test(main.innerHTML); });
