@@ -49,9 +49,10 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 |---|---|---|
 | Home | `index.html` | Hero, all fourteen plugins by goal, three plugins at work, All Access, why stores stay, customers |
 | Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
-| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
+| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards) and `included.css` (what every plan includes), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | Product | `yaymail.html` | The same pattern: 20 feature pictures from `Plugin-Screenshots`, the emails it covers in place of goals. Conditional logic and other plugins' emails are paid addons and only named in the FAQ |
+| Product | `yaycheckout.html` | The same pattern: features in four stages, the ten templates by kind; no ratings or install counts until there are real ones |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through. The cart holds the plan named in the address (`?item=yayboost&plan=1&period=lifetime`) |
 | Thank you | `thank-you.html` | The order checkout has just taken (or a sample), licence key with Copy, three setup steps |
@@ -451,8 +452,8 @@ should come back identical.
   `background-position` rules in
   `components.css` and `all-access.css`. Names show under the pointer, and
   on a tap through `access.js`. The band of light rests four of its six seconds
-  and is gone for anyone who asks for less motion. The prices ($866
-  separately, 65% less) are added up from Shop: change both together.
+  and is gone for anyone who asks for less motion. The prices ($906
+  separately, 67% less) are added up from Shop: change both together.
 - **The hero of All Access.** The fourteen icons run behind the license card:
   pale on the way in, in full color on the way out. The page lists them once
   and `all-access.js` repeats them and adds the pale half (`icons-pale.webp`,

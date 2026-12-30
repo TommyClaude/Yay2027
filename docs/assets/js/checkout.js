@@ -21,7 +21,7 @@
   var SITES = ["1 site", "5 sites", "Unlimited sites"];
   var PLANS = { annual: [99, 199, 499], lifetime: [299, 499, 999] };
   var ACCESS = { annual: 299, lifetime: 999 };
-  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro" };
+  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro", yaymail: "YayMail Pro", yaycheckout: "YayCheckout Pro" };
 
   /* The buy buttons say what was chosen (?item=yayboost&plan=1&period=lifetime,
      written by build.mjs and product.js). Anything unknown is the sample
