@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Checks for the YayMatik product page (docs/yaymatik.html). Buying, the
-// purchase bar and the sweeps of shared parts are covered by the YayPricing
-// file: both pages use product.css and product.js. Here is what differs.
+// Checks for the YayMatik product page (docs/yaymatik.html). The sweeps of
+// shared parts are covered by the YayPricing file: both pages use product.css
+// and product.js. Here is what differs, its own prices among it.
 //
 //   node build.mjs && node tests/pages/yaymatik.test.mjs
 
@@ -22,6 +22,7 @@ await check('no sideways scroll every 20px from 320px to 1300px, with the change
       for (const log of [false, true]) {
         await h.page.evaluate((show) => document.querySelector(show ? '[data-changelog-open]' : '[data-changelog-close]').click(), log);
         const who = await overflowOffenders(h.page);
+        who.push(...await h.page.evaluate(() => [...document.querySelectorAll('dialog[open], dialog[open] .modal__body')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => `${e.className} scrolls sideways`)));
         if (who.length) bad.push(`${width}px, changelog ${log ? 'open' : 'closed'}: ${who[0]}`);
       }
     }
@@ -34,17 +35,17 @@ await check('every picture is served by the site, loads, says what it shows and 
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
     await settle(h.page);
-    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img, .closing img')].flatMap((img) => {
+    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img, .basics img, .closing img')].flatMap((img) => {
       const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
       if (!src.startsWith('assets/')) out.push(`${src} is remote`);
       if (!img.naturalWidth) out.push(`${src} does not load`);
       if (!img.alt) out.push(`${src} has no alt`);
-      if (img.closest('.showcase') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
+      if (img.closest('.showcase, .basics') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
       return out;
     }));
-    const count = await h.page.locator('.showcase img').count();
+    const count = await h.page.locator('.showcase img, .basics img').count();
     await close(h);
-    expect(count === 16, `${count} feature pictures`);
+    expect(count === 19, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
 });
@@ -75,8 +76,8 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
 await check('the changelog keeps visitors on the page: every release is listed, nothing in it or its link leads away, and its last line can be reached', async () => {
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
-    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.getAttribute('href'), a.target].join(); });
-    expect(link === '#changelog,', `the link goes to "${link}"`);
+    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.tagName, a.closest('a') ? 'in a link' : ''].join(); });
+    expect(link === 'BUTTON,', `"See what's new" is ${link}`);
     const tabs = [];
     h.context.on('page', () => tabs.push(1));
     const before = h.page.url();
@@ -100,7 +101,7 @@ await check('the changelog keeps visitors on the page: every release is listed, 
 await check('nothing on the page speaks of a free version or an edition, and the plan chosen at first is a paid one', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const out = await h.page.evaluate(() => {
-    const own = [...document.querySelectorAll('main, dialog, .sticky-buy')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.related').forEach((r) => r.remove()); return c.textContent; });
+    const own = [...document.querySelectorAll('main, dialog, .sticky-buy')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.related').forEach((r) => r.remove()); return [c.textContent, ...[...c.querySelectorAll('[alt], [aria-label]')].map((x) => `${x.getAttribute('alt') || ''} ${x.getAttribute('aria-label') || ''}`)].join(' '); });
     const words = [document.title, document.querySelector('meta[name=description]').content, ...own].join(' ').replace(/free shipping/gi, '');
     return { words: words.match(/.{0,30}\b(free|lite|pro|upgrade to|\$0)\b.{0,30}/gi) || [], links: document.querySelectorAll('main a[href*="wordpress.org"], dialog a[href*="wordpress.org"]').length, plan: document.querySelector('.buybox .btn--primary').textContent.match(/\$\d+/)?.[0] };
   });
@@ -128,29 +129,50 @@ await check('nothing of the page it was made from is left, and the site links he
   }
 });
 
-await check('its own prices show everywhere, in both periods, and are the ones on the shop card', async () => {
+const PLANS = [
+  { billing: 'annual', prices: ['$59', '$139', '$399'], bar: '/yr', said: ' a year', anchor: '$295', save: 'Save $156' },
+  { billing: 'lifetime', prices: ['$199', '$399', '$799'], bar: ' once', said: ' once', anchor: '$995', save: 'Save $596' },
+];
+
+await check('its own prices show everywhere: every plan in both periods, on the buttons, in the bar, and in what a screen reader hears', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const read = () => h.page.evaluate(() => ['.tier', '.sticky-buy__tier'].map((s) => [...document.querySelectorAll(`${s} [data-tier-price]`)].map((e) => e.textContent).join()));
-  const year = await read();
-  expect(year.every((p) => p === '$59,$139,$399'), year.join(' ; '));
-  await h.page.click('[data-billing="lifetime"]');
-  const once = await read();
-  expect(once.every((p) => p === '$199,$399,$799'), once.join(' ; '));
-  await h.page.locator('.tier').nth(1).click();
-  const save = await h.page.locator('.buybox [data-save-badge]').textContent();
-  expect(save === 'Save $596', save);
+  const bad = [];
+  for (const plan of PLANS) {
+    await h.page.click(`[data-billing="${plan.billing}"]`);
+    for (const tier of [0, 1, 2]) {
+      await h.page.locator('.tier').nth(tier).click();
+      const now = await h.page.evaluate(() => {
+        const all = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.replace(/\s+/g, ' ').trim()).join();
+        const saves = [...document.querySelectorAll('[data-save-badge]')].filter((e) => !e.hidden).map((e) => e.textContent);
+        return { tiers: all('.tier [data-tier-price]'), bar: all('.sticky-buy__tier [data-tier-price]'), cta: all('[data-cta-label]'), price: all('[data-bar-price]'), said: all('[data-price-status]'), page: document.body.textContent, saves: [...new Set(saves)].join() };
+      });
+      const where = `${plan.billing} ${tier}: `, price = plan.prices[tier];
+      if (now.tiers !== plan.prices.join() || now.bar !== plan.prices.join()) bad.push(where + now.tiers + ' | ' + now.bar);
+      if (now.cta !== `Purchase - ${price}`) bad.push(where + now.cta);
+      if (now.price !== price + plan.bar) bad.push(where + now.price);
+      if (!now.said.includes(`: ${price}${plan.said}.`)) bad.push(where + now.said);
+      if (now.saves !== (tier === 1 ? plan.save : '')) bad.push(where + now.saves);
+      if (!now.page.includes(plan.anchor) || now.page.includes('undefined')) bad.push(where + 'anchor or "undefined"');
+    }
+  }
   await close(h);
   const shop = await open(browser, 'shop', { width: 1440 });
-  const price = await shop.page.locator('.shop-card[data-plugin="YayMatik"]').getAttribute('data-price');
+  const card = shop.page.locator('.shop-card[data-plugin="YayMatik"]');
+  const shown = [await card.getAttribute('data-price'), (await card.locator('.shop-card__price').textContent()).trim()].join(' ');
   await close(shop);
-  expect(price === '59', `shop: $${price}`);
+  if (shown !== '59 From $59/yr') bad.push(`shop: ${shown}`);
+  expect(!bad.length, bad.slice(0, 6).join(' ; '));
 });
 
 await check('without script the page shows the same prices as with it', async () => {
   const h = await open(browser, PAGE, { width: 1440, js: false });
-  const text = (await h.page.locator('.tiers').textContent()).replace(/\s+/g, ' ');
+  const now = await h.page.evaluate(() => {
+    const all = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.replace(/\s+/g, ' ').trim()).join();
+    return { tiers: all('.tier [data-tier-price]'), once: all('.tier__once').match(/\$\d+/g).join(), seen: [...document.querySelectorAll('.tier__once')].every((e) => e.offsetWidth), bar: all('[data-bar-price]'), news: document.querySelector('.buybox__new').offsetWidth };
+  });
   await close(h);
-  for (const price of ['$59', '$139', '$399', '$199 once', '$399 once', '$799 once']) expect(text.includes(price), `${price} is missing: ${text}`);
+  expect(now.tiers === '$59,$139,$399' && now.once === '$199,$399,$799' && now.seen && now.bar === '$59/yr', JSON.stringify(now));
+  expect(now.news === 0, 'the button that opens the changelog shows, but does nothing');
 });
 
 await browser.close();

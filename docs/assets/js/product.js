@@ -30,7 +30,10 @@
 
   /* A plugin with prices of its own names them on the buy box. */
   var ownPrices = document.querySelector("[data-pricing]");
-  if (ownPrices) PRICING = JSON.parse(ownPrices.dataset.pricing);
+  if (ownPrices) {
+    var own = JSON.parse(ownPrices.dataset.pricing);
+    Object.keys(own).forEach(function (period) { Object.assign(PRICING[period], own[period]); });
+  }
 
   var TIERS = ["Single site", "5 sites", "Unlimited sites"];
 
@@ -188,9 +191,9 @@
      Changelog dialog
 
      "See what's new" beside the version
-     opens it, and so does the address #changelog. The link itself goes to
-     the full changelog, for a browser without <dialog> and for a click that
-     asks for a new tab.
+     opens it, and so does the address #changelog. It is a button
+     where the dialog holds the whole changelog, and a link to the full one
+     where it does not.
      -------------------------------------------------------------------- */
 
   var changelog = document.querySelector("[data-changelog]");
@@ -206,7 +209,8 @@
     document.querySelectorAll("[data-changelog-open]").forEach(function (link) {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // A link still opens in a new tab when asked to; a button has nowhere else to go.
+        if (link.href && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         openChangelog();
       });

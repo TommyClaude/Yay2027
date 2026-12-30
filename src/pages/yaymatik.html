@@ -2,7 +2,7 @@
 {
   "title": "YayMatik - automation for WooCommerce",
   "desc": "Automate WooCommerce emails and coupons: abandoned cart reminders, thank-you offers, review requests and win-back emails, from 19 ready-made workflows.",
-  "css": ["product", "showcase"],
+  "css": ["product", "showcase", "included"],
   "js": ["product"],
   "nav": "plugins",
   "search": true
@@ -124,7 +124,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">1.0.0</span> · <a href="#changelog" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">1.0.0</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Requires</dt><dd><span class="keep-together">WordPress 6.9+</span> · <span class="keep-together">PHP 7.4+</span></dd></div>
       <div><dt>WooCommerce</dt><dd>11.0 or later</dd></div>
       <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
@@ -185,7 +185,7 @@
     <div class="strip__media"><img src="assets/img/features/yaymatik/guest-checkout.webp" alt="A checkout form with emma@example.com typed in, and an arrow to an email that says &quot;Finish your order&quot;" width="1400" height="940" loading="lazy" decoding="async"></div>
     <div class="strip__text">
       <h4>Reach guests, too</h4>
-      <p>Follow up with shoppers who typed their email at checkout but didn't order.</p>
+      <p>Email shoppers who typed their address at checkout but didn't order.</p>
     </div>
   </article>
 </section>
@@ -204,7 +204,7 @@
       </li>
       <li>
         <span class="spot__icon spot__icon--mint"><icon name="redo" size="22" glyph="31"></span>
-        <div><h4>Repeat buyers</h4><p>Send returning customers ideas of their own.</p></div>
+        <div><h4>Repeat buyers</h4><p>Suggest what goes with their latest order.</p></div>
       </li>
       <li>
         <span class="spot__icon spot__icon--blush"><icon name="tag" size="22"></span>
@@ -235,7 +235,7 @@
       <div class="tile-card__media"><img src="assets/img/features/yaymatik/order-alert.webp" alt="A note to the store&#x27;s team: high-value order #1048, $540.00" width="1400" height="940" loading="lazy" decoding="async"></div>
       <div class="tile-card__text">
         <h4>Hear about big orders</h4>
-        <p>Your team gets an email when an order passes the amount you set.</p>
+        <p>Your team gets an email when a paid order reaches your amount.</p>
       </div>
     </article>
   </div>
@@ -251,7 +251,7 @@
         <h4>Win back customers who went quiet</h4>
         <p>When someone hasn't ordered for a while, give them a reason to return.</p>
         <ul class="points">
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>After 90 days, or any time you set</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>After 90 days, or the number you set</span></li>
           <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>15% off or free shipping</span></li>
           <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Skips those who unsubscribed</span></li>
         </ul>
@@ -263,14 +263,14 @@
       <div class="tile-card__media"><img src="assets/img/features/yaymatik/welcome-series.webp" alt="Three emails: &quot;Welcome to Oak &amp; Ivy&quot; right away, &quot;New in the shop&quot; on day 3, &quot;Anything we can help with?&quot; on day 7" width="1400" height="940" loading="lazy" decoding="async"></div>
       <div class="tile-card__text">
         <h4>Make a good first impression</h4>
-        <p>Three emails over the first week greet every new account.</p>
+        <p>Three emails over the first week greet customers who sign up.</p>
       </div>
     </article>
     <article class="tile-card">
       <div class="tile-card__media"><img src="assets/img/features/yaymatik/milestones.webp" alt="A ring of five green parts around &quot;5 paid orders&quot;, and a message that says &quot;Thank you, Emma!&quot;" width="1400" height="940" loading="lazy" decoding="async"></div>
       <div class="tile-card__text">
         <h4>Celebrate their fifth order</h4>
-        <p>Start a workflow when a customer reaches a number of orders or an amount spent.</p>
+        <p>Start a workflow at a number of orders or an amount spent.</p>
       </div>
     </article>
     <article class="tile-card">
@@ -284,7 +284,7 @@
       <div class="tile-card__media"><img src="assets/img/features/yaymatik/customer-role.webp" alt="Emma has spent $1,000.00 in total, and her role changes from Customer to VIP" width="1400" height="940" loading="lazy" decoding="async"></div>
       <div class="tile-card__text">
         <h4>Turn regulars into VIPs</h4>
-        <p>Change a customer's role once they reach your goal.</p>
+        <p>Give customers a role you set up, such as VIP, once they reach your goal.</p>
       </div>
     </article>
   </div>
@@ -326,7 +326,7 @@
 </section>
 </div>
 
-<!-- The names of the plugin's own templates; the two thank-yous, three cross-sells and two review requests share a name here. -->
+<!-- The plugin's own 19 templates, some with a shorter name. -->
 <section class="goals wrap--edge">
   <div class="goals__head">
     <h2>19 workflows, ready to use</h2>
@@ -340,7 +340,7 @@
         <ul>
           <li>Cart reminder</li>
           <li>Cart 3-email series</li>
-          <li>With a coupon</li>
+          <li>Cart 3-email series + coupon</li>
           <li>Checkout reminder</li>
           <li>Checkout reminder + coupon</li>
         </ul>
@@ -351,10 +351,14 @@
       <div>
         <h3>After the order</h3>
         <ul>
-          <li>First-order thank-you</li>
-          <li>Cross-sell</li>
+          <li>Thank-you + discount</li>
+          <li>Thank-you + free shipping</li>
+          <li>Cross-sell to new buyers</li>
+          <li>Cross-sell to repeat buyers</li>
+          <li>Cross-sell + coupon</li>
           <li>Upsell after 30 days</li>
           <li>Review request</li>
+          <li>Review request + reminder</li>
         </ul>
       </div>
     </div>
@@ -407,8 +411,71 @@
       <div class="tile-card__media"><img src="assets/img/features/yaymatik/unsubscribe.webp" alt="An &quot;Unsubscribe&quot; link at the end of an email, and the question &quot;Unsubscribe from these emails?&quot; with its button" width="1400" height="940" loading="lazy" decoding="async"></div>
       <div class="tile-card__text">
         <h3>Let people opt out</h3>
-        <p>The emails you send to customers carry an unsubscribe link.</p>
+        <p>Reminders, offers and other follow-ups carry an unsubscribe link.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayMatik</h2>
+    <p>Every plan includes every workflow. Pick yours by the number of sites you run.</p>
+  </div>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="layers" size="22"></span>
+        <h3>19 ready-made workflows</h3>
+        <p>For carts, orders, customers and your team.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="cart" size="22"></span>
+        <h3>Cart reminders</h3>
+        <p>One email or a series of three, with or without a coupon.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="bag" size="22"></span>
+        <h3>Product suggestions</h3>
+        <p>The cross-sells and upsells you set in WooCommerce.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="star-outline" size="22"></span>
+        <h3>Review requests</h3>
+        <p>One request, with a reminder if they forget.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="user" size="22"></span>
+        <h3>Welcome emails</h3>
+        <p>One email, or three over the first week.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="redo" size="22" glyph="31"></span>
+        <h3>Win-back emails</h3>
+        <p>After the number of days you choose.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="flame" size="22"></span>
+        <h3>Customer milestones</h3>
+        <p>By number of orders or amount spent.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="settings" size="22"></span>
+        <h3>Conditions</h3>
+        <p>Order, cart and customer details, in groups of rules.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="clock" size="22"></span>
+        <h3>Timing</h3>
+        <p>Wait a set time, or until the hour and weekday you choose.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $59<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yaymatik" class="btn btn--lg btn--primary">Get YayMatik</a>
     </div>
   </div>
 </section>
@@ -432,10 +499,10 @@
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false">
-            <span>Which abandoned carts can it follow up on?</span>
+            <span>Which abandoned carts does it track?</span>
             <icon name="chevron-down" size="20" color="#757575">
           </button>
-          <p class="faq__a">Carts of customers who are signed in, and of guests once they type their email at checkout. Cart tracking is off until you turn it on in the settings.</p>
+          <p class="faq__a">Carts of customers who are signed in, and of guests once they type their email at checkout. A cart counts as abandoned after 60 minutes without activity, or the time you set. Cart tracking is off until you turn it on in the settings.</p>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false">
@@ -443,6 +510,20 @@
             <icon name="chevron-down" size="20" color="#757575">
           </button>
           <p class="faq__a">Yes. It works with both the block checkout and the classic checkout.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>How does it choose products to suggest?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">It uses the cross-sells and upsells you set on your products in WooCommerce. If an order has none, no email is sent.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>Will it email customers who left long ago?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">No. The win-back workflow writes to customers as they reach the number of days you set, 90 by default. It doesn't email people who passed that point long before you turned it on.</p>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false">
@@ -542,7 +623,7 @@
   <div class="panel panel--blue panel--sun">
     <div class="panel__text">
       <h2>Put your <span style="white-space: nowrap">follow-ups</span> on autopilot</h2>
-      <p>Reminders, coupons and review requests go out on their own.</p>
+      <p>Reminders, coupons and <span class="keep-together">thank-yous</span>, sent for you.</p>
       <div class="closing__actions">
         <a href="checkout.html" data-product="yaymatik" class="btn btn--lg btn--primary">Get YayMatik</a>
         <span class="closing__promise"><icon name="check-bold" size="12">30-day money-back guarantee</span>
@@ -613,7 +694,7 @@
               <li><span class="tag tag--new">New</span><span>Rules in groups, and paths for Yes and No.</span></li>
               <li><span class="tag tag--new">New</span><span>Email preview and test emails.</span></li>
               <li><span class="tag tag--new">New</span><span>Run history and a Health check.</span></li>
-              <li><span class="tag tag--new">New</span><span>Unsubscribe links in customer emails.</span></li>
+              <li><span class="tag tag--new">New</span><span>Unsubscribe links in follow-up emails.</span></li>
             </ul>
           </div>
     </div>

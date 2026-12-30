@@ -495,10 +495,7 @@
   color: #646970;
 }
 
-.versus__what .versus__keep { white-space: nowrap; }
-
-/* What a plan leaves out: words only, in line with the words beside a tick. */
-.versus__none { padding-left: 32px; }
+.versus__keep { white-space: nowrap; }
 
 .versus th:last-child,
 .versus td:last-child {

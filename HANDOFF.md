@@ -35,7 +35,7 @@ prints what is missing. It writes the pages even then, so you can look at them.
 
 | Key | What to put there |
 |---|---|
-| `url`, `paths` | The domain and the address of each page. The two product pages have the addresses they have today, so existing links and search results keep working. Check that `/shop/`, `/all-access/` and `/docs/` are free on the WordPress site, or change them here |
+| `url`, `paths` | The domain and the address of each page. The product pages have the addresses they have today, so existing links and search results keep working. Check that `/shop/`, `/all-access/` and `/docs/` are free on the WordPress site, or change them here |
 | `store.buy` | The EDD link of each plan. `annual` and `lifetime` each hold three links in the order of the page: single site, 5 sites, unlimited sites. All Access has one of each |
 | `store.login`, `store.cart` | Filled in with the current login and checkout pages. Check them |
 | `store.supportEmail` | The address behind "Email us" on Support |
