@@ -205,8 +205,6 @@
    ====================================================================== */
 
 .statement {
-  position: relative;
-  overflow: hidden;
   margin-top: 64px;
   padding-block: 96px 104px;
   padding-inline: max(40px, calc((100% - 1120px) / 2));
@@ -216,11 +214,7 @@
   border-top: 1px solid var(--surface-2);
 }
 
-/* The band's dots are a shade lighter than the shared grid's. */
-.statement .dotgrid--ink { background-image: radial-gradient(rgba(0, 0, 0, .07) 1px, transparent 1px); }
-
 .statement__grid {
-  position: relative;
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: 72px;

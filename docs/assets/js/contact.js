@@ -64,6 +64,35 @@
     });
   }
 
+  /* The confirmation takes the form's place, and with it the focus: the button
+     that had it is gone. That also brings the card into view on a phone,
+     where the form was taller than the screen and the card is short. */
+  function showSent() {
+    form.hidden = true;
+    sent.hidden = false;
+
+    var title = sent.querySelector("[tabindex='-1']");
+    if (title) title.focus();
+  }
+
+  /* On the live site the build gives the form its address. The preview has no
+     server behind it and goes straight to the confirmation. */
+  var button = form.querySelector("[type='submit']");
+  var failed = form.querySelector("[data-contact-failed]");
+
+  function send(address) {
+    failed.hidden = true;
+    button.disabled = true;
+
+    fetch(address, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        showSent();
+      })
+      .catch(function () { failed.hidden = false; })
+      .then(function () { button.disabled = false; });
+  }
+
   function showForm() {
     sent.hidden = true;
     form.hidden = false;
@@ -84,14 +113,9 @@
       clearError();
     }
 
-    form.hidden = true;
-    sent.hidden = false;
-
-    /* The button that had focus is gone. The confirmation takes it, which
-       also brings it into view on a phone, where the form was taller than
-       the screen and the card has just become short. */
-    var title = sent.querySelector("[tabindex='-1']");
-    if (title) title.focus();
+    var address = form.getAttribute("action");
+    if (address) send(address);
+    else showSent();
   });
 
   var again = document.querySelector("[data-contact-again]");

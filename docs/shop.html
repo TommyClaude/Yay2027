@@ -9,6 +9,7 @@
 <meta name="description" content="12 WooCommerce plugins on one shared framework. Every license includes a year of updates, support, and a 30-day money-back guarantee.">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/layout.css">
@@ -351,9 +352,6 @@
 
   <!-- Bundle upsell sits after the grid: the shopper has seen the prices. -->
   <aside class="shop-aa">
-    <div class="dotgrid dotgrid--ink" aria-hidden="true"></div>
-    <div class="shop-aa__glow" aria-hidden="true"></div>
-
     <div class="shop-aa__copy">
       <span class="shop-aa__badge">
         <svg width="12" height="12" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
@@ -439,13 +437,15 @@
         <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Refund policy</a>
         <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">License terms</a>
         <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Terms of service</a>
+        <a href="https://yaycommerce.com/privacy-policy/" class="f-link">Privacy policy</a>
       </div>
     </div>
     <div>
       <div class="site-footer__head">Get plugin updates</div>
       <p class="site-footer__blurb">One email a month: new plugins, feature releases, and honest WooCommerce advice.</p>
-      <form class="site-footer__signup" onsubmit="return false">
-        <input class="input" type="email" autocomplete="email" placeholder="you@store.com" aria-label="Email address">
+      <!-- The build gives this form its address (forms.newsletter in src/site.json). -->
+      <form class="site-footer__signup" onsubmit="return false" data-newsletter>
+        <input class="input" type="email" name="email" required autocomplete="email" placeholder="you@store.com" aria-label="Email address">
         <button type="submit" class="btn btn--primary btn--md">Subscribe</button>
       </form>
     </div>
@@ -455,24 +455,12 @@
     <span>© 2026 YayCommerce, Inc.</span>
     <span class="site-footer__built"><img class="f-wplogo" src="assets/img/wordpress-logomark-mono.svg" alt="" width="16" height="16">Built for WordPress &amp; WooCommerce</span>
 
-    <div class="site-footer__end">
-    <div class="f-lang">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-      <span class="select-wrap">
-        <select class="f-lang-sel" aria-label="Language">
-          <option lang="en">English</option><option lang="vi">Tiếng Việt</option><option lang="de">Deutsch</option><option lang="fr">Français</option><option lang="es">Español</option><option lang="ja">日本語</option>
-        </select>
-        <svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="currentColor" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-      </span>
-    </div>
-
     <div class="site-footer__social">
       <a href="https://facebook.com/YayCommercePlugins" class="f-social" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
       <a href="https://x.com/YayCommerceHQ" class="f-social" aria-label="X"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.7H5.3L17.8 20z"/></svg></a>
       <a href="https://youtube.com/@yaycommerce" class="f-social" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.2C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg></a>
       <a href="https://www.instagram.com/YayCommerce/" class="f-social" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>
       <a href="https://profiles.wordpress.org/yaycommerce/" class="f-social" aria-label="WordPress.org"><img class="f-wplogo" src="assets/img/wordpress-logomark-mono.svg" alt="" width="16" height="16"></a>
-    </div>
     </div>
   </div>
 

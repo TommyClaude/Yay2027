@@ -194,8 +194,6 @@
    ====================================================================== */
 
 .shop-aa {
-  position: relative;
-  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 300px;
   gap: 56px;
@@ -206,19 +204,6 @@
   background: #fff3c6;
   color: var(--brand-ink);
 }
-
-.shop-aa__glow {
-  position: absolute;
-  top: -260px;
-  right: -140px;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 228, 138, .7), transparent 62%);
-  pointer-events: none;
-}
-
-.shop-aa__copy { position: relative; }
 
 .shop-aa__badge {
   display: inline-flex;
@@ -299,7 +284,6 @@
 
 /* Price card ------------------------------------------------------------- */
 .shop-aa__card {
-  position: relative;
   padding: 28px 28px 24px;
   background: var(--surface);
   border-radius: 12px;

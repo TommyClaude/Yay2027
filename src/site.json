@@ -1,0 +1,29 @@
+{
+  "url": "https://yaycommerce.com",
+  "paths": {
+    "index": "/",
+    "shop": "/shop/",
+    "all-access": "/all-access/",
+    "docs": "/docs/",
+    "support": "/support/",
+    "contact": "/contact/",
+    "yaypricing": "/yaypricing-woocommerce-dynamic-pricing-and-discounts/",
+    "yayboost": "/yayboost-sales-booster-for-woocommerce/"
+  },
+  "store": {
+    "login": "https://yaycommerce.com/login/",
+    "cart": "https://yaycommerce.com/checkout/",
+    "supportEmail": "",
+    "liveChat": "",
+    "buy": {
+      "yaypricing": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yayboost": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "all-access": { "annual": [""], "lifetime": [""] }
+    }
+  },
+  "forms": {
+    "contact": "",
+    "newsletter": ""
+  },
+  "tagManager": ""
+}

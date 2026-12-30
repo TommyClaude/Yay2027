@@ -393,10 +393,13 @@
 
     if (!isCode(coupon)) return;
 
-    document.querySelectorAll('a[href^="checkout.html"]').forEach(function (link) {
+    /* The store (Easy Digital Downloads) calls the code "discount", the
+       sample checkout "coupon". */
+    document.querySelectorAll('a[href^="checkout.html"], a[data-store-link]:not([href="#"])').forEach(function (link) {
       var url = new URL(link.href);
-      if (!url.searchParams.has("coupon")) {
-        url.searchParams.set("coupon", coupon);
+      var key = link.hasAttribute("data-store-link") ? "discount" : "coupon";
+      if (!url.searchParams.has(key)) {
+        url.searchParams.set(key, coupon);
         link.href = url.href;
       }
     });

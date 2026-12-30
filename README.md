@@ -23,6 +23,10 @@ eleven pages, built as plain static HTML, CSS and JavaScript.
 node build.mjs      # rebuild docs/ from src/ (Node 18+, no dependencies; the checks need Node 20+)
 ```
 
+`docs/` is a preview with a sample checkout and account. To put the site on
+yaycommerce.com, follow **[HANDOFF.md](HANDOFF.md)**: it covers the live build
+(`node build.mjs --live`), the store links and what is still open.
+
 Edit `src/`, never `docs/`: the latter is generated, and GitHub Pages serves it
 straight from `main`, so pushing a rebuild publishes the site.
 
@@ -31,6 +35,7 @@ src/pages/        one file per page: front matter + the <main> content
 src/partials/     shared chrome: head, promo bar, header, footer
 src/icons/        one file per icon, placed with <icon name="..." size="18">
 src/assets/       css, js, images
+src/site.json     the live site: page addresses, store links, forms
 build.mjs         stamps the chrome around each page and writes the icons inline
 docs/             generated output (published)
 tests/            browser checks and a visual regression script

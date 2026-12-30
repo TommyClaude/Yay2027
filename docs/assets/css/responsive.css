@@ -589,20 +589,14 @@
 
   .plugin-grid { grid-template-columns: repeat(2, 1fr); }
 
-  /* Footer bottom: copyright and "Built for" on one line, the language
-     picker and the social icons together on the next, until all four fit. */
+  /* Footer bottom: the social icons go to a line of their own when the three
+     parts do not fit on one. */
   .site-footer__bottom {
     flex-wrap: wrap;
     gap: 12px 16px;
   }
 
   .site-footer__bottom > span { white-space: nowrap; }
-
-  .site-footer__end {
-    flex: 1 0 auto;
-    justify-content: space-between;
-    gap: 12px 16px;
-  }
 }
 
 /* =========================================================================
@@ -793,12 +787,6 @@
 
   .site-footer { padding-top: 48px; }
 
-  /* Footer bottom: the language picker and the social icons take a row of
-     their own, picker on the left gutter, icons on the right. The row never
-     wraps: when it is short of room the icons give up width instead. */
-  .site-footer__end { flex: 1 0 100%; }
-  .f-lang { flex-shrink: 0; }
-
   .site-footer__legal { text-wrap: pretty; }
   /* Four link groups two-up halve the footer's height; the signup block
      below them spans both. */
@@ -821,35 +809,23 @@
      takes focus, and leaves it zoomed. So on a phone every field on every
      page takes 16px text, whatever size its own page gives it: this is a
      floor the device sets, and the one rule here that insists. No field
-     gets taller for it; the language picker grows to hold the larger text
-     without making its row any taller. */
+     gets taller for it. */
   .input,
   .textarea,
-  .select,
-  .f-lang-sel { font-size: 16px !important; }
+  .select { font-size: 16px !important; }
 
-  .f-lang-sel {
-    height: 36px;
-    margin-block: -3px;
-  }
-
-  /* Social icons: 40px targets inside the row's existing height. They may
-     narrow to 30px (still 40px tall) rather than push the row onto two
-     lines, which only the smallest phones need. */
+  /* Social icons: a row of their own with 40px targets, the first drawing on
+     the left gutter line. */
   .f-social {
-    flex: 0 1 40px;
-    width: auto;
-    min-width: 30px;
+    width: 40px;
     height: 40px;
   }
 
   .site-footer__social {
-    flex: 1 1 auto;
-    justify-content: flex-end;
+    flex: 1 0 100%;
     gap: 0;
-    min-width: 0;
     margin-block: -5px;
-    margin-right: -11px;
+    margin-left: -11.5px;
   }
 
   /* Buttons that sat in a row become full-width stacks. */
@@ -917,17 +893,6 @@
     padding: 0;
     margin-left: -8px;
   }
-
-  /* Footer: without its globe the language picker leaves the social icons
-     their full 40px each down to 352px. */
-  .f-lang > svg { display: none; }
-}
-
-@media (max-width: 351px) {
-  /* Footer: here the icons are narrower than 40px (39px at 351px down to
-     33px at 320px). The right margin is the mean of what those widths need
-     to keep the last glyph on the gutter line. */
-  .site-footer__social { margin-right: -9.5px; }
 }
 
 /* A phone held sideways and a tablet are wider than the phone step and are
@@ -936,6 +901,5 @@
 @media (pointer: coarse) and (max-width: 1024px) {
   .input,
   .textarea,
-  .select,
-  .f-lang-sel { font-size: 16px !important; }
+  .select { font-size: 16px !important; }
 }

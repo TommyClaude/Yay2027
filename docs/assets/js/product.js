@@ -35,6 +35,20 @@
   var billingButtons = document.querySelectorAll("[data-billing]");
   var tierGroups = [document.querySelectorAll(".tier"), document.querySelectorAll(".sticky-buy__tier")];
   var priceStatus = document.querySelector("[data-price-status]");
+  var buyLinks = document.querySelectorAll("[data-buy]");
+
+  /* On the live site a buy button carries the store's address of every plan
+     (data-links, written by the build). A campaign code that site.js has put
+     on the address moves along to the plan chosen next. */
+  function linkToPlan(link) {
+    if (!link.dataset.links) return;
+    var next = JSON.parse(link.dataset.links)[state.billing][state.tier];
+    if (!next) return;
+    var url = new URL(next, window.location.href);
+    var code = new URL(link.href).searchParams.get("discount");
+    if (code) url.searchParams.set("discount", code);
+    link.href = url.href;
+  }
 
   /* `spoken` is set when a visitor made the change: a screen reader then
      hears what the choice costs, which otherwise changes without a word in
@@ -80,6 +94,8 @@
       el.textContent = TIERS[state.tier];
     });
 
+    buyLinks.forEach(linkToPlan);
+
     if (spoken && priceStatus) {
       priceStatus.textContent = TIERS[state.tier] + ", " + state.billing + ": " +
         plan.prices[state.tier] + plan.said + "." + (saving ? " " + saving + "." : "");
@@ -112,7 +128,6 @@
      opens another tab leaves this page as it is.
      -------------------------------------------------------------------- */
 
-  var buyLinks = document.querySelectorAll("[data-buy]");
   var busyTimer = 0;
 
   function settleBuyLinks() {

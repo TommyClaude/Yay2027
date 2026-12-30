@@ -9,7 +9,9 @@ src/            source
   icons/        one file per icon, written inline by the build
   assets/       css, js, images, copied to the output as-is
 build.mjs       stamps the chrome around each page
-docs/           the built site: plain HTML/CSS/JS, served by GitHub Pages
+docs/           the preview: plain HTML/CSS/JS, served by GitHub Pages
+live/           the live site, made by `node build.mjs --live` (not in git);
+                src/site.json connects it to the store, see HANDOFF.md
 tests/          browser checks (a shared suite and one file per page) and a
                 visual regression script
 ```
@@ -405,7 +407,8 @@ should come back identical.
   design's placeholder content, carried over as-is. Ratings and install
   counts on Home, Shop, YayPricing and All Access are the ones wordpress.org
   showed on December 29, 2026, typed into the pages: they need a look now and
-  then. The related cards of the YayBoost page still carry the sample ones.
+  then. My account, checkout and the thank-you page hold a made-up customer;
+  the live build leaves them out.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
@@ -413,13 +416,12 @@ should come back identical.
   code and end date; `"active": true` and a new build put the sale bar on
   every page. The bar goes by itself when the date passes, but checkout
   knows one code (`COUPON` in `checkout.js`), which has to match.
-- **Placeholders.** "Log out", the newsletter form, "Download zip", "Email us"
-  and the account's own sample links lead nowhere yet; such a link takes focus
-  and does nothing. Plugins without a page here, the blog, the terms and the
+- **Placeholders.** In the preview "Log out", the newsletter form, "Download
+  zip" and the account's own sample links lead nowhere; such a link takes focus
+  and does nothing. The live build connects or leaves out all of them. Plugins without a page here, the blog, the terms and the
   help pages link to the current yaycommerce.com, and the docs to
-  docs.yaycommerce.com. There is no privacy page to link to. The checkout and
-  contact forms check what is typed but send it nowhere: there is no server
-  behind this build.
+  docs.yaycommerce.com. The preview's checkout and contact forms check what is
+  typed but send it nowhere.
 - **The Home of December 30, 2026.** A white page with colour only inside
   large panels, in the manner of the YayBoost page. The categories and the
   plugin cards became one list, without prices and ratings, and the blog

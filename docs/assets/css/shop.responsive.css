@@ -216,10 +216,6 @@
     padding: 24px 16px 16px;
   }
 
-  /* The glow belongs behind the price card when it sits to the right; here
-     only its edge would show, as a stain in the corner. */
-  .shop-aa__glow { display: none; }
-
   .shop-aa__badge { margin-bottom: 14px; }
 
   .shop-aa h2 {

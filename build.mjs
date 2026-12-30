@@ -7,7 +7,11 @@
    runtime - the output is ordinary files you can drop on any host.
 
    docs/ is the folder GitHub Pages is configured to serve, so a push to main
-   publishes the site.
+   publishes the preview: every page, with a sample checkout and account.
+
+   With --live it writes live/ instead: the pages to put on yaycommerce.com,
+   connected to the real store as src/site.json says (see "The live site"
+   below and HANDOFF.md).
 
    A page declares its metadata in a leading comment:
 
@@ -38,7 +42,8 @@
    Icons are single files in src/icons, placed with <icon name="..." size="18">
    and written out as inline <svg> (see "Icons" below).
 
-   Usage: node build.mjs
+   Usage: node build.mjs           the preview, in docs/
+          node build.mjs --live    the live site, in live/
    ======================================================================== */
 
 import { readFile, writeFile, readdir, mkdir, cp, rm } from "node:fs/promises";
@@ -48,7 +53,8 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(root, "src");
-const OUT = path.join(root, "docs");
+const LIVE = process.argv.includes("--live");
+const OUT = path.join(root, LIVE ? "live" : "docs");
 
 const NAV_KEYS = ["plugins", "all-access", "docs", "blog", "support"];
 
@@ -205,9 +211,89 @@ function placeIcons(html, icons, where) {
   });
 }
 
+/* ------------------------------------------------------------------------
+   The live site
+
+   The sample checkout, thank-you page and account stay out of it: the store
+   on yaycommerce.com has the real ones. src/site.json says where each page
+   lives and which address each button, form and login goes to. What is still
+   empty there is listed at the end of the build, which then fails, so a
+   half-connected site cannot go out unnoticed.
+   --------------------------------------------------------------------- */
+
+const SAMPLE_PAGES = ["checkout", "thank-you", "account"];
+
+const attr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function connect(html, name, site, missing) {
+  const need = (value, what) => {
+    if (!value) missing.add(what);
+    return attr(value || "#");
+  };
+
+  // Buy buttons. The two of the buy box (data-buy) carry every plan, and
+  // product.js follows the choice; any other goes to the smallest plan.
+  html = html.replace(/<a href="checkout\.html" data-product="([\w-]+)"(?: data-plan="(\w+)")?([^>]*)>/g, (_, product, plan, rest) => {
+    const plans = site.store.buy[product];
+    if (!plans) throw new Error(`src/site.json: store.buy has no "${product}"`);
+    for (const [period, links] of Object.entries(plans)) {
+      links.forEach((link, i) => need(link, `store.buy.${product}.${period}[${i}]`));
+    }
+    const all = / data-buy\b/.test(rest) ? ` data-links="${attr(JSON.stringify(plans))}"` : "";
+    return `<a href="${attr(plans[plan || "annual"][0] || "#")}" data-store-link${all}${rest}>`;
+  });
+
+  // Single addresses: support email and live chat.
+  html = html.replace(/href="[^"]*" data-store="(\w+)"/g, (_, key) => {
+    const value = need(site.store[key], `store.${key}`);
+    return `href="${value.includes("@") && !value.includes(":") ? "mailto:" : ""}${value}"`;
+  });
+
+  // Forms.
+  html = html.replace(/ onsubmit="return false" data-newsletter/g, ` action="${need(site.forms.newsletter, "forms.newsletter")}" method="post"`);
+  html = html.replace(/<form data-contact-form/g, () => `<form action="${need(site.forms.contact, "forms.contact")}" method="post" data-contact-form`);
+
+  // Cart, login and the pages themselves, from the root of the site.
+  html = html
+    .replace(/href="checkout\.html[^"]*"/g, `href="${need(site.store.cart, "store.cart")}"`)
+    .replace(/href="account\.html[^"]*"/g, `href="${need(site.store.login, "store.login")}"`)
+    .replace(/(href|action)="([\w-]+)\.html/g, (_, key, page) => {
+      if (!site.paths[page]) throw new Error(`src/site.json: paths has no "${page}", which ${name} links to`);
+      return `${key}="${site.paths[page]}`;
+    })
+    .replace(/(href|src|srcset)="assets\//g, '$1="/assets/');
+
+  const left = html.match(/<a [^>]*href="#"[^>]*>/g) || [];
+  if (left.some((link) => !/data-store-link|data-contact-email/.test(link)) && !missing.size) missing.add(`a link to "#" on ${name}`);
+  return html;
+}
+
+/* What only the live pages carry in their head: their one true address, the
+   card a shared link shows, and Google Tag Manager. */
+function liveHead(name, meta, site) {
+  const url = site.url + site.paths[name];
+  const tag = site.tagManager;
+  return [
+    `<link rel="canonical" href="${attr(url)}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="YayCommerce">`,
+    `<meta property="og:title" content="${meta.title}">`,
+    `<meta property="og:description" content="${meta.desc}">`,
+    `<meta property="og:url" content="${attr(url)}">`,
+    ...(tag
+      ? [`<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","${attr(tag)}");</script>`]
+      : []),
+  ].join("\n");
+}
+
+/* The preview holds sample orders and prices, so search engines stay out. */
+const PREVIEW_HEAD = '<meta name="robots" content="noindex">';
+
 /* ------------------------------------------------------------------------ */
 
 async function build() {
+  const site = JSON.parse(await readFile(path.join(SRC, "site.json"), "utf8"));
+  const missing = new Set();
   const shell = await partial("page");
   const headerFull = await partial("header");
   const headers = {
@@ -227,9 +313,13 @@ async function build() {
   await mkdir(OUT, { recursive: true });
   await cp(path.join(SRC, "assets"), path.join(OUT, "assets"), { recursive: true });
 
-  const files = (await readdir(path.join(SRC, "pages"))).filter((f) => f.endsWith(".html"));
+  const files = (await readdir(path.join(SRC, "pages")))
+    .filter((f) => f.endsWith(".html"))
+    .filter((f) => !LIVE || !SAMPLE_PAGES.includes(f.slice(0, -5)));
 
   for (const file of files) {
+    const name = file.slice(0, -5);
+    if (LIVE && !site.paths[name]) throw new Error(`src/site.json: paths has no "${name}"`);
     const source = await readFile(path.join(SRC, "pages", file), "utf8");
     const [meta, content] = parseFrontMatter(source);
 
@@ -272,7 +362,8 @@ async function build() {
       .map((name) => `<script src="assets/js/${name}.js" onerror="document.documentElement.className='no-js'"></script>`)
       .join("\n");
 
-    const html = fill(shell, {
+    let html = fill(shell, {
+      head: LIVE ? liveHead(name, meta, site) : PREVIEW_HEAD,
       title: meta.title || "YayCommerce",
       desc: meta.desc || "",
       bodyClass: meta.bodyClass || "",
@@ -283,9 +374,20 @@ async function build() {
       footer: meta.footer === false ? "" : footers[meta.footer || "default"],
     });
 
-    await writeFile(path.join(OUT, file), placeIcons(html, icons, `src/pages/${file}`));
-    console.log(`built  docs/${file}`);
+    html = placeIcons(html, icons, `src/pages/${file}`).replace(/\{\{year\}\}/g, new Date().getFullYear());
+    if (LIVE) html = connect(html, name, site, missing);
+
+    // Live, a page is the index of the folder its address names.
+    const target = LIVE ? path.join(site.paths[name], "index.html") : file;
+    await mkdir(path.dirname(path.join(OUT, target)), { recursive: true });
+    await writeFile(path.join(OUT, target), html);
+    console.log(`built  ${path.basename(OUT)}/${target.replace(/^\//, "")}`);
   }
+
+  if (missing.size) {
+    throw new Error(`\nNot ready to go live. Still empty in src/site.json:\n${[...missing].map((what) => `  - ${what}`).join("\n")}`);
+  }
+  if (LIVE) return;
 
   // Tells GitHub Pages to serve the files as-is instead of running Jekyll.
   await writeFile(path.join(OUT, ".nojekyll"), "");
