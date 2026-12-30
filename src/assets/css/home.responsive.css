@@ -18,6 +18,15 @@
   .home-why { gap: 48px; }
 }
 
+/* Small laptops: four groups abreast, with less room around each. */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .goal-cols { padding-inline: 4px; }
+  .goal-col { padding-inline: 18px 8px; }
+  .goal-col .plugin-row { gap: 10px; }
+  .goal-col .plugin-row strong { font-size: 15px; }
+  .goal-col .plugin-row strong + span { font-size: 13.5px; }
+}
+
 @media (max-width: 1024px) {
   /* The two buttons need 348px to stay on one row beside the picture. */
   .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
