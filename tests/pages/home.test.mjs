@@ -92,17 +92,17 @@ await check('reduced motion: no band of light', async () => {
 
 group('Home: the three picture cards');
 
-await check('under the pointer the heading turns blue and the shadow deepens, while the card stays where it is', async () => {
+await check('under the pointer the whole card changes softly and stays where it is', async () => {
   const h = await open(browser, 'index', { width: 1440 });
   const card = h.page.locator('.home-work .tile-card').first();
   await card.scrollIntoViewIfNeeded();
   await h.page.mouse.move(1, 1); await h.page.waitForTimeout(700);
-  const look = () => card.evaluate((c) => ({ shadow: getComputedStyle(c).boxShadow, colour: getComputedStyle(c.querySelector('h3')).color, box: JSON.stringify(c.getBoundingClientRect()), media: JSON.stringify(c.querySelector('.tile-card__media').getBoundingClientRect()) }));
+  const look = () => card.evaluate((c) => ({ shadow: getComputedStyle(c).boxShadow, fill: getComputedStyle(c).backgroundColor, box: JSON.stringify(c.getBoundingClientRect()), media: JSON.stringify(c.querySelector('.tile-card__media').getBoundingClientRect()) }));
   const before = await look();
   await card.hover(); await h.page.waitForTimeout(700);
   const after = await look();
   await close(h);
-  expect(before.shadow !== after.shadow && before.colour !== after.colour, 'the card does not react');
+  expect(before.shadow !== after.shadow && before.fill !== after.fill, 'the card does not react');
   expect(before.box === after.box && before.media === after.media, 'the card or its picture frame moved');
 });
 

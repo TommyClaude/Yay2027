@@ -130,18 +130,16 @@
 .home-work .tile-card {
   border: 1px solid var(--line);
   box-shadow: var(--sh-soft);
-  transition: box-shadow .35s ease;
+  transition: background .35s ease, box-shadow .35s ease;
 }
 
-/* Under a mouse the shadow deepens, the heading turns blue and the picture
+/* Under a mouse the card warms a little, its shadow softens outward and the picture
    comes a touch closer inside its frame. The card itself stays put. */
 .home-work .tile-card__media { overflow: hidden; }
 .home-work .tile-card__media img { transition: transform .6s ease; }
-.home-work .tile-card h3 { transition: color .35s ease; }
 
 @media (hover: hover) {
-  .home-work .tile-card:hover { box-shadow: var(--sh-lift); }
-  .home-work .tile-card:hover h3 { color: var(--accent); }
+  .home-work .tile-card:hover { background: var(--hover-tint); box-shadow: var(--sh-lift); }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

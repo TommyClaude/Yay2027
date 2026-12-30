@@ -148,16 +148,14 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   color: inherit;
-  transition: box-shadow var(--fade);
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .answer:hover {
+  background: var(--hover-tint);
   box-shadow: var(--sh-lift);
   color: inherit;
 }
-
-.answer__title { transition: color var(--fade); }
-.answer:hover .answer__title { color: var(--accent); }
 
 .answer__icon {
   display: flex;

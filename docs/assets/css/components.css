@@ -212,16 +212,14 @@ a.card:hover {
   border-radius: var(--r-card);
   box-shadow: var(--sh-soft);
   color: inherit;
-  transition: box-shadow var(--fade);
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .plugin-card:hover {
+  background: var(--hover-tint);
   box-shadow: var(--sh-lift);
   color: inherit;
 }
-
-.plugin-card__name { transition: color var(--fade); }
-.plugin-card:hover .plugin-card__name { color: var(--accent); }
 
 .plugin-card__top {
   display: flex;
