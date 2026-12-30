@@ -49,7 +49,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 |---|---|---|
 | Home | `index.html` | Hero, all fourteen plugins by goal, three plugins at work, All Access, why stores stay, customers |
 | Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
-| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards) and `included.css` (what every plan includes), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
+| Product | `yaypricing.html` | Gallery, buy box, purchase bar; from the opening to the closing panel the blocks of the landing page tool (`<blocks name="yaypricing">`, as on YayBoost: change them there); the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | From the opening to the closing panel it is made of the blocks of the landing page tool (`<blocks name="yayboost">`, files in `src/blocks/` written by `features/site.js` of Plugin-Screenshots: change them there), the same ones that are pasted into the WordPress editor. The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | Product | `yaymail.html` | The same pattern: 20 feature pictures from `Plugin-Screenshots`, the emails it covers in place of goals. Conditional logic and other plugins' emails are paid addons and only named in the FAQ |
 | Product | `yaycheckout.html` | The same pattern: features in four stages, the ten templates by kind; no ratings or install counts until there are real ones |
