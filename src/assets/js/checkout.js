@@ -17,11 +17,12 @@
 
   /* What can be bought from this site, in the order of the plans on the
      product pages: single site, 5 sites, unlimited sites. The prices are
-     those of PRICING in product.js. */
+     those of PRICING in product.js, or the page's own (its data-pricing). */
   var SITES = ["1 site", "5 sites", "Unlimited sites"];
   var PLANS = { annual: [99, 199, 499], lifetime: [299, 499, 999] };
+  var OWN_PLANS = { yaymatik: { annual: [59, 139, 399], lifetime: [199, 399, 799] } };
   var ACCESS = { annual: 299, lifetime: 999 };
-  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro", yaymail: "YayMail Pro", yaycheckout: "YayCheckout Pro" };
+  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro", yaymail: "YayMail Pro", yaycheckout: "YayCheckout Pro", yaymatik: "YayMatik Pro" };
 
   /* The buy buttons say what was chosen (?item=yayboost&plan=1&period=lifetime,
      written by build.mjs and product.js). Anything unknown is the sample
@@ -38,7 +39,7 @@
     var plan = known ? Number(query.get("plan")) : 1;
     if (!SITES[plan]) plan = 0;
     if (!known) { id = "yaypricing"; period = "annual"; }
-    return { id: id, name: PLUGINS[id], period: period, sites: SITES[plan], price: PLANS[period][plan] };
+    return { id: id, name: PLUGINS[id], period: period, sites: SITES[plan], price: (OWN_PLANS[id] || PLANS)[period][plan] };
   }
 
   var ITEM = chosen();

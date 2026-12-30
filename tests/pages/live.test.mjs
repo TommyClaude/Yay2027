@@ -78,7 +78,7 @@ await check('every link to the site itself leads to a page or a file that is the
 
 await check('buy buttons lead to the store, each with its own product and plan', async () => {
   const esc = (url) => url.replace(/&/g, '&amp;');
-  for (const name of ['yaypricing', 'yayboost', 'yaycheckout']) {
+  for (const name of ['yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik']) {
     const links = [...(await page(name)).matchAll(/<a href="([^"]*)" data-store-link/g)].map((m) => m[1]);
     expect(links.length === 4 && links.every((link) => link === esc(site.store.buy[name].annual[0])), `${name}: ${links.join(' ')}`);
   }

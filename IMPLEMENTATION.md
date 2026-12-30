@@ -53,6 +53,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | Product | `yaymail.html` | The same pattern: 20 feature pictures from `Plugin-Screenshots`, the emails it covers in place of goals. Conditional logic and other plugins' emails are paid addons and only named in the FAQ |
 | Product | `yaycheckout.html` | The same pattern: features in four stages, the ten templates by kind; no ratings or install counts until there are real ones |
+| Product | `yaymatik.html` | The same pattern: 19 features, the plugin's own templates by goal, screenshots of the real plugin (1.0.0, on a demo store). Its prices stand on the buy box (`data-pricing`), because they differ from the ones in `product.js` |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through. The cart holds the plan named in the address (`?item=yayboost&plan=1&period=lifetime`) |
 | Thank you | `thank-you.html` | The order checkout has just taken (or a sample), licence key with Copy, three setup steps |

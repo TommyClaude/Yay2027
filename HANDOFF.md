@@ -115,6 +115,9 @@ and the pages stay editable from the admin.
 YayPricing, YayBoost, YayMail and YayCheckout, every plan: $99, $199 and $499 a year, or $299, $499
 and $999 once (single site, 5 sites, unlimited sites).
 
+YayMatik, every plan: $59, $139 and $399 a year, or $199, $399 and $799 once.
+These stand on its buy box (`data-pricing`), not in `product.js`.
+
 On December 30, 2026 the current site sold some of these for more: YayCurrency,
 YayReviews and Yay Wholesale B2B started at $99.
 

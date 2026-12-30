@@ -28,6 +28,13 @@
     lifetime: { prices: ["$299", "$499", "$999"], anchor: "$1,495", save: "Save $996", suffix: " once", said: " once" }
   };
 
+  /* A plugin with prices of its own names them on the buy box. */
+  var ownPrices = document.querySelector("[data-pricing]");
+  if (ownPrices) {
+    var own = JSON.parse(ownPrices.dataset.pricing);
+    Object.keys(own).forEach(function (period) { Object.assign(PRICING[period], own[period]); });
+  }
+
   var TIERS = ["Single site", "5 sites", "Unlimited sites"];
 
   var state = { billing: "annual", tier: 0 };
