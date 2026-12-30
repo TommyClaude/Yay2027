@@ -43,9 +43,6 @@
   .hero__actions .btn { padding-inline: 24px; }
   .home-section { padding-block: 48px; }
   .home-head { margin-bottom: 32px; }
-  .home-work .panel__text { padding-block: 36px 12px; }
-  .home-work .tile-card__text { padding: 4px 32px 36px; }
-  .home-work .tile-card h3 { font-size: 21px; }
 
   /* Words first, then the picture, in every panel. */
   .home-access .panel__media { order: 1; }
@@ -74,9 +71,6 @@
   .goal-col h3 { margin-bottom: 18px; }
   .goal-col ul { gap: 18px; }
 
-  .home-work .panel__text { padding-block: 28px 8px; }
-  .home-work .tile-card__text { padding: 4px 22px 28px; }
-  .home-work .tile-card p { margin-top: 8px; font-size: 15px; }
   .more { margin-top: 14px; }
   .tile-card .more { padding-top: 14px; }
   .home-access .btn { width: 100%; }

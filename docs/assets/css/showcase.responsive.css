@@ -145,7 +145,7 @@
   .tiles--2,
   .tiles--wide { grid-template-columns: minmax(0, 1fr); }
 
-  .tiles--3 .tile-card { display: flex; }
+  .tiles--3 .tile-card { display: flex; align-items: stretch; }
 
   .tile-card__text,
   .tiles--3 .tile-card__text { padding: 20px 22px 24px; }

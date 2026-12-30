@@ -1,8 +1,8 @@
 /* ===========================================================================
    YayCommerce - Home
 
-   A white page. Colour lives only inside large rounded panels, one picture
-   to a panel, and everything between them stands on the page without a box.
+   A white page. Colour lives only in the ground of a picture or inside a
+   large rounded panel; what stands between them has no box, or a white one.
    The panels, cards and closing come from showcase.css.
    ======================================================================== */
 
@@ -135,24 +135,20 @@
    What the plugins do in a store
    ====================================================================== */
 
-.home-work .panel__text { padding-block: 32px; }
+/* The panels of this page are flat. */
+.is-home .panel { box-shadow: none; }
 
-/* Every coloured block of this page is flat: no shadow under panel or card,
-   and a card is one colour from edge to edge. */
-.is-home .panel,
-.home-work .tile-card { box-shadow: none; }
+/* White cards with the hairline of the customers' cards. */
+.home-work .tile-card {
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-soft);
+}
 
-.home-work .panel { color: inherit; }
 .home-work .tile-card__text {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 4px 48px 44px;
 }
-.home-work .tile-card h3 { font-size: 24px; }
-.home-work .tile-card p { margin-top: 10px; font-size: 16.5px; }
-.tile-card--butter { background: #fff3c6; }
-.tile-card--mint { background: #e5f5ec; }
 
 .more {
   display: block;
@@ -162,7 +158,7 @@
   color: var(--accent);
 }
 
-/* The links of two cards side by side end on one line. */
+/* The links of the three cards stand on one line. */
 .tile-card .more { margin-top: auto; padding-top: 20px; }
 
 a:hover > * > .more { text-decoration: underline; }
