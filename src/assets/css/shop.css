@@ -107,16 +107,14 @@
   border-radius: var(--r-card);
   box-shadow: var(--sh-soft);
   color: inherit;
-  transition: box-shadow var(--fade);
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .shop-card:hover {
+  background: var(--hover-tint);
   box-shadow: var(--sh-lift);
   color: inherit;
 }
-
-.shop-card__name { transition: color var(--fade); }
-.shop-card:hover .shop-card__name { color: var(--accent); }
 
 .shop-card__top {
   display: flex;

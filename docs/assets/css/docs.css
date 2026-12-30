@@ -133,12 +133,13 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r-control);
   color: inherit;
-  transition: box-shadow var(--fade), color var(--fade);
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .gs-card:hover {
-  box-shadow: var(--sh-card-hover);
-  color: var(--accent);
+  background: var(--hover-tint);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .10);
+  color: inherit;
 }
 
 .gs-card__icon {
