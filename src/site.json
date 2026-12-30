@@ -9,7 +9,8 @@
     "contact": "/contact/",
     "privacy": "/privacy-policy/",
     "yaypricing": "/yaypricing-woocommerce-dynamic-pricing-and-discounts/",
-    "yayboost": "/yayboost-sales-booster-for-woocommerce/"
+    "yayboost": "/yayboost-sales-booster-for-woocommerce/",
+    "yaymail": "/yaymail-woocommerce-email-customizer/"
   },
   "store": {
     "login": "https://yaycommerce.com/login/",
@@ -19,6 +20,7 @@
     "buy": {
       "yaypricing": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yayboost": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yaymail": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "all-access": { "annual": [""], "lifetime": [""] }
     }
   },
