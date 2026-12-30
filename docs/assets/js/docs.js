@@ -23,6 +23,7 @@
   var emptyTerm = document.querySelector("[data-docs-empty-term]");
   var clearButton = document.querySelector("[data-docs-clear]");
   var status = document.querySelector("[data-docs-status]");
+  var tally = document.querySelector("[data-docs-tally]");
   var chips = Array.prototype.slice.call(document.querySelectorAll("[data-docs-chip]"));
   var start = document.querySelector(".docs-start");
   var statusTimer = 0;
@@ -58,7 +59,11 @@
     /* With nothing found the design shows the message in place of the grid. */
     if (grid) {
       grid.hidden = count === 0;
-      grid.classList.toggle("is-filtered", q !== "");
+      grid.setAttribute("data-rest", count % 3);
+    }
+    if (tally) {
+      tally.hidden = !q || count === 0;
+      tally.textContent = count + (count === 1 ? " plugin matches \"" : " plugins match \"") + shown + "\"";
     }
     /* While a search is showing, a phone sets the Getting started tiles
        aside (in the stylesheet): they sat between the field and its results. */
@@ -146,7 +151,7 @@
   var long = field.getAttribute("placeholder");
   var short = field.getAttribute("data-short-placeholder");
   if (short && window.matchMedia) {
-    var narrow = window.matchMedia("(max-width: 620px)");
+    var narrow = window.matchMedia("(max-width: 660px)");
     var fit = function () { field.setAttribute("placeholder", narrow.matches ? short : long); };
     if (narrow.addEventListener) narrow.addEventListener("change", fit);
     else if (narrow.addListener) narrow.addListener(fit);

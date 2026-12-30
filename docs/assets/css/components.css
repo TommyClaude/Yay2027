@@ -317,9 +317,9 @@ a.card:hover {
   color: var(--danger);
 }
 
-.input[aria-invalid="true"]:not(:focus),
-.textarea[aria-invalid="true"]:not(:focus),
-.select[aria-invalid="true"]:not(:focus) {
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"],
+.select[aria-invalid="true"] {
   border-color: var(--danger);
   box-shadow: 0 0 0 .5px var(--danger);
 }
@@ -592,7 +592,7 @@ a.card:hover {
    License card
 
    The All Access license: on Home, in the Shop, at the top of the All Access
-   page and in the Plugins menu. Its icons are one picture, six by two
+   page and in the Plugins menu. Its icons are one picture, seven by two
    (features/site/access-icons.webp), in the order the pages list them.
    ====================================================================== */
 
@@ -670,24 +670,25 @@ a.card:hover {
 .license__icons {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: calc(9.2 * var(--u));
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: calc(7.6 * var(--u));
 }
 
 .license__icons li {
   position: relative;
   aspect-ratio: 1;
   border-radius: 24%;
-  background: #1a2680 url("../img/features/site/access-icons.webp") 0 0 / 600% 200%;
+  background: #1a2680 url("../img/features/site/access-icons.webp") 0 0 / 700% 200%;
 }
 
-/* Six by two in the picture. */
-.license__icons li:nth-child(6n + 2) { background-position-x: 20%; }
-.license__icons li:nth-child(6n + 3) { background-position-x: 40%; }
-.license__icons li:nth-child(6n + 4) { background-position-x: 60%; }
-.license__icons li:nth-child(6n + 5) { background-position-x: 80%; }
-.license__icons li:nth-child(6n + 6) { background-position-x: 100%; }
-.license__icons li:nth-child(n + 7) { background-position-y: 100%; }
+/* Seven by two in the picture. */
+.license__icons li:nth-child(7n + 2) { background-position-x: 16.667%; }
+.license__icons li:nth-child(7n + 3) { background-position-x: 33.333%; }
+.license__icons li:nth-child(7n + 4) { background-position-x: 50%; }
+.license__icons li:nth-child(7n + 5) { background-position-x: 66.667%; }
+.license__icons li:nth-child(7n + 6) { background-position-x: 83.333%; }
+.license__icons li:nth-child(7n + 7) { background-position-x: 100%; }
+.license__icons li:nth-child(n + 8) { background-position-y: 100%; }
 
 /* The name of the icon, always there for a screen reader. */
 .license__tip {
@@ -760,7 +761,7 @@ a.card:hover {
 @container (max-width: 480px) {
   .license { --u: calc(100cqi / 480); --tall: 332; }
   .license__name { margin-bottom: calc(10 * var(--u)); }
-  .license__icons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(14 * var(--u)); }
+  .license__icons { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(12 * var(--u)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

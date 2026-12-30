@@ -112,7 +112,7 @@ await check('no text is cut off by its box and no two blocks of a section overla
     const found = await page.evaluate(() => {
       const out = [];
       // Text wider than the box that holds it.
-      for (const el of document.querySelectorAll('.bundle__item, .bundle__sum > div, .plan, .plan__feats li, .closing .panel__text')) {
+      for (const el of document.querySelectorAll('.bundle__item, .bundle__sum dl > div, .plan, .plan__feats li, .closing .panel__text')) {
         if (el.scrollWidth > el.clientWidth + 1) out.push(`.${el.className.split(' ')[0]} "${el.innerText.trim().slice(0, 20)}" is wider than its box`);
       }
       // The Best value flag stays inside its card's width, and clear of the card above.
@@ -131,19 +131,21 @@ await check('no text is cut off by its box and no two blocks of a section overla
 
 group('The bundle');
 
-await check('twelve plugins, four, three or two across with no hole, and their prices add up to the $748 shown', async () => {
+await check('fourteen plugins, four, three or two across, the sum in the places left, and their prices add up to the $866 shown', async () => {
   const bad = [];
   await sweep(async (page, width) => {
     const m = await page.evaluate(() => {
       const items = [...document.querySelectorAll('.bundle__item')];
       return {
         count: items.length,
+        hole: (() => { const g = document.querySelector('.bundle__grid').getBoundingClientRect(), s = document.querySelector('.bundle__sum').getBoundingClientRect(), l = items[items.length - 1].getBoundingClientRect(); return Math.abs(s.right - g.right) > 1 || (innerWidth > 700 ? Math.abs(s.top - l.top) > 1 : Math.abs(s.left - g.left) > 1); })(),
         cols: new Set(items.map((i) => Math.round(i.getBoundingClientRect().left))).size,
         sum: items.reduce((n, i) => n + Number(i.querySelector('.bundle__price').textContent.match(/\d+/)[0]), 0),
         shown: [document.querySelector('.bundle__sum .strike').textContent, document.querySelector('.aa-hero__save .strike').textContent].map((t) => Number(t.match(/\d+/)[0])),
       };
     });
-    if (m.count !== 12 || m.shown.some((n) => n !== m.sum)) bad.push(`${width}px: ${m.count} plugins, $${m.sum} against ${m.shown}`);
+    if (m.count !== 14 || m.shown.some((n) => n !== m.sum)) bad.push(`${width}px: ${m.count} plugins, $${m.sum} against ${m.shown}`);
+    if (m.hole) bad.push(`${width}px: the sum does not end the grid`);
     const want = width > 1024 ? 4 : width > 700 ? 3 : 2;
     if (m.cols !== want) bad.push(`${width}px: ${m.cols} across, expected ${want}`);
   });

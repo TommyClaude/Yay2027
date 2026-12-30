@@ -15,11 +15,11 @@ const shown = () => [...document.querySelectorAll('.license__tip')].filter((t) =
 
 group('Home: All Access');
 
-await check('twelve plugins, each named once', async () => {
+await check('fourteen plugins, each named once', async () => {
   const h = await open(browser, 'index');
   const names = await h.page.locator('.license__tip').allTextContents();
   await close(h);
-  expect(names.length === 12 && new Set(names).size === 12, names.join());
+  expect(names.length === 14 && new Set(names).size === 14, names.join());
 });
 
 for (const width of [1920, 1440, 1328, 1327, 1181, 1180, 1101, 1100, 1024, 861, 860, 768, 621, 620, 390, 375, 320]) {
@@ -47,11 +47,11 @@ for (const width of [1920, 1440, 1328, 1327, 1181, 1180, 1101, 1100, 1024, 861, 
 }
 
 await check('mouse: every icon shows its name under itself, inside the section', async () => {
-  for (const width of [1440, 1024]) {
+  for (const width of [1440, 1040]) {
     const h = await open(browser, 'index', { width });
     await show(h);
     const icons = h.page.locator('.access .license__icons li');
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 14; i++) {
       await icons.nth(i).hover();
       await h.page.waitForTimeout(200);
       const names = await h.page.evaluate(shown), own = (await icons.nth(i).textContent()).trim();
@@ -68,7 +68,7 @@ await check('touch: a tap names the icon, a tap elsewhere puts the name away', a
     const h = await open(browser, 'index', { width });
     await show(h);
     const icons = h.page.locator('.access .license__icons li');
-    for (const i of [0, 5, 11]) {
+    for (const i of [0, 6, 13]) {
       await icons.nth(i).tap();
       await h.page.waitForTimeout(200);
       const names = await h.page.evaluate(shown), tip = await icons.nth(i).locator('.license__tip').boundingBox();

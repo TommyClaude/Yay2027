@@ -395,21 +395,24 @@
   font-weight: 600;
 }
 
-.mega__bundle-copy {
-  flex: 1;
-  margin: 4px 0 14px;
+.mega__bundle-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 18px;
   font-size: 13.5px;
-  color: #50575e;
+  color: var(--ink-band);
 }
 
-.mega__bundle-cta { height: 40px; font-size: 14px; font-weight: 600; }
+.mega__bundle-list li { display: flex; align-items: center; gap: 9px; }
+
+.mega__bundle-cta { height: 40px; margin-top: auto; font-size: 14px; font-weight: 600; }
 
 .mega__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 14px;
-  padding: 12px 0 8px;
+  padding: 12px 0 8px 10px;
   border-top: 1px solid var(--surface-2);
 }
 

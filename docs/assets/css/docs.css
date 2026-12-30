@@ -161,6 +161,24 @@
 
 .docs-plugins { padding-block: 48px 88px; }
 
+/* What a search found, beside the heading. */
+.docs-plugins__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.docs-plugins__tally {
+  margin-bottom: 18px;
+  /* The search may be one long unbroken string. */
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
 .docs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -214,8 +232,13 @@
 
 .docs-card__links svg { flex-shrink: 0; }
 
-/* A search shows any number of cards: "ask us" then takes a row of its own. */
-.docs-grid.is-filtered > .ask { grid-column: 1 / -1; }
+/* A filtered view can end on any number of cards: the tile takes the places
+   they leave in the last row, or a row of its own. The script writes how many
+   cards that row holds. */
+@media (min-width: 1025px) {
+  .docs-grid[data-rest="0"] > .ask { grid-column: 1 / -1; }
+  .docs-grid[data-rest="1"] > .ask { grid-column: span 2; }
+}
 
 /* Empty state ------------------------------------------------------------ */
 .docs-empty {

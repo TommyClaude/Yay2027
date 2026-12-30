@@ -221,23 +221,23 @@ await check('at the design width the head is as drawn: tabs 42px tall on the rul
   await close(h);
 });
 
-await check('"Not sure which one?" ends the grid without a hole: the last tile of three across, a row of its own two across, on a phone and in a filtered view', async () => {
+await check('"Not sure which one?" ends the grid without a hole in every category, sorted or not', async () => {
   const place = (page) => page.evaluate(() => {
     const grid = document.querySelector('.shop-grid').getBoundingClientRect(), ask = document.querySelector('.ask').getBoundingClientRect();
     const last = [...document.querySelectorAll('.shop-card')].filter((c) => c.getBoundingClientRect().width > 0).pop().getBoundingClientRect();
-    return { full: Math.abs(ask.width - grid.width) < 1, ends: Math.abs(ask.right - grid.right) < 1, level: Math.abs(ask.top - last.top) < 1 && Math.abs(ask.height - last.height) < 1, under: ask.top >= last.bottom, link: document.querySelector('.ask a').getAttribute('href') };
+    const level = Math.abs(ask.top - last.top) < 1;
+    return { ends: Math.abs(ask.right - grid.right) < 1, joined: level ? ask.left - last.right < 24 && Math.abs(ask.height - last.height) < 1 : ask.top >= last.bottom && Math.abs(ask.left - grid.left) < 1 && Math.abs(last.right - grid.right) < 1, link: document.querySelector('.ask a').getAttribute('href') };
   });
   for (const width of [390, 768, 1024, 1440]) {
     const h = await open(browser, PAGE, { width });
-    const tile = width > 860;
-    let got = await place(h.page);
-    expect(got.ends && got.link === 'support.html' && (tile ? got.level && !got.full : got.full && got.under), `${width}px: ${JSON.stringify(got)}`);
     await h.page.selectOption('[data-shop-sort]', 'priceAsc');
-    got = await place(h.page);
-    expect(tile ? got.level && got.ends : got.under, `${width}px, sorted: ${JSON.stringify(got)}`);
-    await tab(h.page, 'Emails & Notifications').click();
-    got = await place(h.page);
-    expect(got.full && got.under, `${width}px, filtered: ${JSON.stringify(got)}`);
+    for (const cat of ['All', 'Marketing & Sales', 'Emails & Notifications', 'Product Page', 'Payments & B2B']) {
+      await tab(h.page, cat).click();
+      const got = await place(h.page);
+      // Two across, three cards leave one place beside the third.
+      const odd = width === 768 && ['Marketing & Sales', 'Product Page'].includes(cat);
+      expect(got.ends && got.link === 'support.html' && (got.joined || odd), `${width}px ${cat}: ${JSON.stringify(got)}`);
+    }
     await close(h);
   }
 });

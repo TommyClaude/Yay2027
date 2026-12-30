@@ -157,6 +157,7 @@
   margin-bottom: 12px;
   font-size: 14.5px;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 /* A plugin without reviews yet has no rating row between the two. */

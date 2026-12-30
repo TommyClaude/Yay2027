@@ -315,8 +315,8 @@ below the design width, in its own `<page>.responsive.css`:
   the screen between 640 and 900px and was missing on phones), holds only
   for keyboard focus, and the page keeps keyboard scrolling clear of it.
   The changelog dialog scrolls inside itself; related plugins are list rows.
-- **All Access.** The twelve plugins stand four, three (1024px) and two
-  (700px) across, so no row has a hole. The two plans stay side by side down
+- **All Access.** The fourteen plugins stand four, three (1024px) and two
+  (700px) across, and the sum takes what the last row leaves. The two plans stay side by side down
   to 701px with their rows aligned (subgrid), then stack. On a phone the icons
   of the hero fall through the card instead of crossing it.
 - **Checkout.** One 640px column at 860px and below, the summary after the
@@ -433,15 +433,15 @@ should come back identical.
   panel is `access.css`, the card `.license` in `components.css`: it is also in
   the Plugins menu and in the hero of the All Access page. It is HTML: everything on it is
   measured in `--u`, a 580th of its width (`cqi`), and under 480px of card the
-  icons go from one row of twelve to two of six. The icons are one picture,
-  `features/site/access-icons.webp`, six by two, in the order of the list on
+  icons go from one row of fourteen to two of seven. The icons are one picture,
+  `features/site/access-icons.webp`, seven by two, in the order of the list on
   the page: a new plugin is one `<li>`, one icon in the picture and the
   `background-position` rules in
   `components.css` and `all-access.css`. Names show under the pointer, and
   on a tap through `access.js`. The band of light rests four of its six seconds
-  and is gone for anyone who asks for less motion. The prices ($748
-  separately, 60% less) are added up from Shop: change both together.
-- **The hero of All Access.** The twelve icons run behind the license card:
+  and is gone for anyone who asks for less motion. The prices ($866
+  separately, 65% less) are added up from Shop: change both together.
+- **The hero of All Access.** The fourteen icons run behind the license card:
   pale on the way in, in full color on the way out. The page lists them once
   and `all-access.js` repeats them and adds the pale half (`icons-pale.webp`,
   in the same order as `access-icons.webp`). Hovering stops the rows and names

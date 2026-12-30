@@ -52,6 +52,11 @@
   .answers { padding-block: 32px 72px; }
 }
 
+/* Two answers side by side would wrap their labels. */
+@media (max-width: 740px) {
+  .answers__grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
 /* =========================================================================
    620 - phone
    ====================================================================== */
@@ -87,10 +92,12 @@
     font-size: 23px;
   }
 
-  .answers__grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .answer { gap: 14px; padding: 16px; }
+}
+
+@media (max-width: 350px) {
+  .answer { gap: 11px; padding: 14px 11px; }
+  .answer__icon { width: 42px; height: 42px; }
+  .answer__title { font-size: 15.5px; }
+  .answer__note { font-size: 13px; }
 }

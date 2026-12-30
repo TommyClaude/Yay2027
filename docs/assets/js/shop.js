@@ -102,7 +102,7 @@
     });
 
     grid.hidden = visible.length === 0;
-    grid.classList.toggle("is-filtered", visible.length !== cards.length);
+    grid.setAttribute("data-rest", visible.length % 3);
 
     if (empty) {
       empty.hidden = visible.length !== 0;

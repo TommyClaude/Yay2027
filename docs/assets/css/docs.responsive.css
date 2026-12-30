@@ -22,6 +22,11 @@
   .docs-card { padding: 18px; }
 }
 
+/* The last widths with three across. */
+@media (min-width: 1025px) and (max-width: 1060px) {
+  .docs-card { padding-inline: 13px; }
+}
+
 /* 1024px: four tiles no longer hold their labels on one line, and three
    cards no longer hold an article title. Both go two across. */
 @media (max-width: 1024px) {
@@ -124,6 +129,7 @@
   /* Browse by plugin --------------------------------------------------------- */
   .docs-plugins { padding-block: 28px 44px; }
   .docs-grid { gap: 12px; }
+  .docs-plugins__tally { margin-bottom: 12px; }
   .docs-card__head { margin-bottom: 8px; }
 
   /* An article title that has to wrap (a 320px screen with a wide font)
@@ -144,4 +150,6 @@
   }
 
   .gs-card { padding: 10px 12px; }
+
+  .docs-card__links a { gap: 7px; font-size: clamp(12.5px, 3.95vw, 13.5px); }
 }

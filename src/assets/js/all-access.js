@@ -1,7 +1,7 @@
 /* ===========================================================================
    YayCommerce - All Access
 
-   The moving icons of the hero. The page lists the twelve once;
+   The moving icons of the hero. The page lists the fourteen once;
    this repeats them until they fill the row, adds the pale half that enters
    the card, and names the icon under the pointer or the finger.
    ======================================================================== */
@@ -17,10 +17,11 @@
   var words = stage.previousElementSibling;   /* the buttons */
   var half = belt.querySelector(".pass__half");
 
-  /* Four of each: the widest row, plus the length it travels. */
+  /* Six of each: the widest row, or on a phone the tallest pair of columns,
+     plus the length it travels. */
   half.querySelectorAll(".pass__row").forEach(function (row) {
     var icons = row.innerHTML;
-    row.innerHTML = icons + icons + icons + icons;
+    row.innerHTML = new Array(7).join(icons);
   });
 
   /* Both halves are the same rows, started together, each cut off at the

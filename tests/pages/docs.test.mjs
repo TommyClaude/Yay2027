@@ -178,7 +178,7 @@ await check('on a touch screen every chip has a 44px target and no two targets o
 });
 
 await check('on a phone the search field has 16px text and a placeholder that fits it', async () => {
-  for (const width of [320, 393, 620]) {
+  for (const width of [320, 393, 620, 660]) {
     const h = await open(browser, PAGE, { width });
     const f = await h.page.evaluate((sel) => {
       const el = document.querySelector(sel);
@@ -197,8 +197,8 @@ await check('on a phone the search field has 16px text and a placeholder that fi
   }
 });
 
-await check('from 621px up the search field shows the whole of the design\'s placeholder, also at a touched field\'s 16px', async () => {
-  for (const width of [621, 700, 1024, 1280]) {
+await check('from 661px up the search field shows the whole of the design\'s placeholder, also at a touched field\'s 16px', async () => {
+  for (const width of [661, 700, 1024, 1280]) {
     const h = await open(browser, PAGE, { width });
     const f = await h.page.evaluate((sel) => {
       const el = document.querySelector(sel);
@@ -321,7 +321,7 @@ await check('what a search found is announced: how many plugins, none, or all of
   expect(await said() === 'status: ', `before any search it says "${await said()}"`);
   await h.page.fill(FIELD, 'email');
   await h.page.waitForTimeout(450);
-  expect(await said() === 'status: 4 plugins match "email".', await said());
+  expect(await said() === 'status: 5 plugins match "email".', await said());
   await h.page.fill(FIELD, 'smtp');
   await h.page.waitForTimeout(450);
   expect(await said() === 'status: 1 plugin matches "smtp".', await said());
@@ -372,7 +372,7 @@ await check('a link with ?q= opens on its results with the field filled and its 
 
 await check('with a search showing, two columns keep every card the same shape', async () => {
   const h = await open(browser, PAGE, { width: 768, hash: '?q=license' });
-  const widths = await h.page.evaluate(() => [...document.querySelectorAll('[data-doc]')].map((c) => Math.round(c.getBoundingClientRect().width)));
+  const widths = await h.page.evaluate(() => [...document.querySelectorAll('[data-doc]:not([hidden])')].map((c) => Math.round(c.getBoundingClientRect().width)));
   await close(h);
   expect(widths.length === 11 && new Set(widths).size === 1, `card widths: ${widths.join(', ')}`);
 });

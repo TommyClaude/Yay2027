@@ -13,7 +13,7 @@
 .aa-hero {
   --tile: 92px;
   --pitch: 128px;            /* from one icon to the next */
-  --from: translateX(calc(var(--pitch) * -6));  /* six icons, then it repeats */
+  --from: translateX(calc(var(--pitch) * -7));  /* seven icons, then it repeats */
   padding-block: 88px 72px;
   background: var(--band);
   text-align: center;
@@ -73,7 +73,7 @@
    way out: one license switches every plugin on.
    ====================================================================== */
 
-/* As wide as the icons reach: four times the six of a row, less one round. */
+/* Wide enough for a large screen, and well within what the icons reach. */
 .pass {
   position: relative;
   max-width: 1720px;
@@ -104,7 +104,7 @@
   left: 0;
   display: flex;
   gap: calc(var(--pitch) - var(--tile));
-  animation: pass-run 24s linear infinite;
+  animation: pass-run 28s linear infinite;
 }
 
 .pass__row + .pass__row {
@@ -125,13 +125,13 @@
   .pass__belt:hover .pass__row { animation-play-state: paused; }
 }
 
-/* The two pictures of the icons are six by two, in the order of the page. */
+/* The two pictures of the icons are seven by two, in the order of the page. */
 .pass__tile {
   flex: none;
   width: var(--tile);
   height: var(--tile);
   border-radius: 24%;
-  background: #1a2680 url("../img/features/site/access-icons.webp") 0 0 / 600% 200%;
+  background: #1a2680 url("../img/features/site/access-icons.webp") 0 0 / 700% 200%;
   box-shadow: 0 0 0 4px #fff, 0 9px 20px rgba(28, 42, 122, .16);
 }
 
@@ -141,11 +141,12 @@
   box-shadow: 0 0 0 3px #fff;
 }
 
-.pass__tile:nth-child(6n + 2) { background-position-x: 20%; }
-.pass__tile:nth-child(6n + 3) { background-position-x: 40%; }
-.pass__tile:nth-child(6n + 4) { background-position-x: 60%; }
-.pass__tile:nth-child(6n + 5) { background-position-x: 80%; }
-.pass__tile:nth-child(6n + 6) { background-position-x: 100%; }
+.pass__tile:nth-child(7n + 2) { background-position-x: 16.667%; }
+.pass__tile:nth-child(7n + 3) { background-position-x: 33.333%; }
+.pass__tile:nth-child(7n + 4) { background-position-x: 50%; }
+.pass__tile:nth-child(7n + 5) { background-position-x: 66.667%; }
+.pass__tile:nth-child(7n + 6) { background-position-x: 83.333%; }
+.pass__tile:nth-child(7n + 7) { background-position-x: 100%; }
 .pass__row + .pass__row .pass__tile { background-position-y: 100%; }
 
 /* The name of the icon under the pointer or the finger. all-access.js moves it: it
@@ -221,21 +222,21 @@
 .bundle__item p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: #50575e; }
 .bundle__price { margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 500; color: #646970; }
 
-/* What the twelve prices come to, beside the one. */
+/* What the fourteen prices come to, beside the one: the last two places of
+   the grid. */
 .bundle__sum {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  margin: 28px 0 0;
-  padding: 26px 40px;
-  border-radius: 20px;
+  align-content: center;
+  grid-column: span 2;
+  padding: 20px 32px;
+  border-radius: 18px;
   background: #fff3c6;
 }
 
-.bundle__sum dt { font-size: 15px; color: #50575e; }
-.bundle__sum dd { margin: 2px 0 0; font-size: 28px; font-weight: 600; line-height: 1.25; letter-spacing: -.018em; white-space: nowrap; }
+.bundle__sum dl { display: grid; gap: 12px; margin: 0; }
+.bundle__sum dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; }
+.bundle__sum dt { font-size: 16px; color: #50575e; }
+.bundle__sum dd { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.018em; white-space: nowrap; }
 .bundle__sum dd.strike { color: #646970; }
 .bundle__save dd { color: #0b7a3e; }
 

@@ -35,6 +35,14 @@
   .access .btn { grid-area: 3 / 2; align-self: end; }
 }
 
+/* The price keeps its badge beside it in the narrowest two columns. */
+@media (max-width: 720px) {
+  .access { padding-inline: 32px; }
+  .access__words { column-gap: 20px; }
+  .access__price strong { font-size: 48px; }
+  .access__list li { font-size: 15px; }
+}
+
 @media (max-width: 620px) {
   .access { gap: 36px; padding: 26px 26px 34px; border-radius: 20px; }
   .access .license { --tall: 332; }

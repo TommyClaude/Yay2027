@@ -12,6 +12,14 @@
   .aa-hero h1 { font-size: 48px; }
   .bundle { padding-block: 88px 12px; }
   .bundle__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  /* One place is left in the last row: each figure under its label. */
+  .bundle__sum { grid-column: auto; padding: 20px; }
+  .bundle__sum dl { gap: 8px; }
+  .bundle__sum dl > div { display: block; }
+  .bundle__sum dt { font-size: 14px; }
+  .bundle__sum dd { font-size: 19px; }
+
   .aa-quote { padding-block: 88px 0; }
 }
 
@@ -23,8 +31,6 @@
   .pass__card { width: 380px; }
 
   .bundle { padding-block: 64px 0; }
-  .bundle__sum { padding: 24px 28px; }
-  .bundle__sum dd { font-size: 23px; }
 
   .aa-pricing__panel { padding: 48px 24px 36px; }
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -52,6 +58,12 @@
 /* Too narrow for two plans side by side. */
 @media (max-width: 700px) {
   .bundle__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* A row of its own: label and figure on one line again. */
+  .bundle__sum { grid-column: 1 / -1; }
+  .bundle__sum dl > div { display: flex; }
+  .bundle__sum dt { font-size: 15px; }
+
   .plans { grid-template-columns: minmax(0, 480px); }
 
   @supports (grid-template-rows: subgrid) {
@@ -76,7 +88,7 @@
   .aa-hero {
     --tile: clamp(47px, 14.4vw, 56px);
     --pitch: 74px;
-    --from: translateY(calc(var(--pitch) * -3));
+    --from: translateY(calc(var(--pitch) * -7));
     --step: calc((100% - var(--tile)) / 3);
     padding-block: 40px 40px;
   }
@@ -84,7 +96,7 @@
   .aa-hero h1 { font-size: clamp(26px, 8.4vw, 38px); }
   .aa-hero__lede { margin-top: 12px; font-size: 16.5px; }
   .aa-hero__actions { flex-direction: column; margin-top: 24px; }
-  .aa-hero__save { margin-top: 0; font-size: clamp(13.8px, 3.85vw, 16px); }
+  .aa-hero__save { margin-top: 12px; font-size: clamp(13.8px, 3.85vw, 16px); }
   .aa-hero__save strong { margin-left: 3px; }
 
   .pass { margin: 4px clamp(22px, 8.5vw, 36px) 0; padding-block: 118px; }
@@ -111,7 +123,7 @@
     justify-content: space-between;
     row-gap: calc(var(--pitch) - var(--tile));
     width: calc(var(--step) * 2 + var(--tile));
-    animation-duration: 10s;
+    animation-duration: 23s;
   }
 
   .pass__row + .pass__row { top: calc(var(--pitch) / -2); left: var(--step); }
@@ -124,10 +136,7 @@
   .bundle__item p { font-size: 13.5px; }
   .bundle__price { font-size: 13.5px; }
 
-  /* Three lines, each with its figure at the end. */
-  .bundle__sum { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 22px; border-radius: 16px; }
-  .bundle__sum > div { display: flex; align-items: baseline; justify-content: space-between; }
-  .bundle__sum dd { margin: 0; font-size: 19px; }
+  .bundle__sum { border-radius: 14px; }
 
   .aa-pricing { padding-block: 8px; }
   .aa-pricing__panel { padding: 36px 14px 28px; border-radius: 20px; }
@@ -139,4 +148,11 @@
   .aa-quote__panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .aa-quote__avatar { width: 64px; height: 64px; }
   .aa-quote blockquote { margin: 10px 0 12px; font-size: 19px; }
+}
+
+/* Small phones: "Yay Wholesale B2B" stays on one line. */
+@media (max-width: 380px) {
+  .bundle__grid { gap: 10px; }
+  .bundle__item { padding-inline: 11px; }
+  .bundle__item h3 { font-size: clamp(13px, 3.95vw, 15px); letter-spacing: -.02em; }
 }
