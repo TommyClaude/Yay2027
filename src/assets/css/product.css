@@ -321,7 +321,7 @@
 /* Purchase CTA ----------------------------------------------------------- */
 .buybox__cta {
   position: relative;
-  margin: 4px 0 10px;
+  margin: 4px 0 16px;
 }
 
 .buybox__cta .btn {
@@ -369,7 +369,7 @@
 }
 
 .buybox__demo {
-  margin: 0 0 18px;
+  margin: -6px 0 18px;
   text-align: center;
 }
 

@@ -49,6 +49,25 @@ await check('every picture is served by the site, loads, says what it shows and 
   }
 });
 
+await check('no button or link leads to the free version, and the Free against Pro table keeps both columns side by side in line', async () => {
+  for (const width of [390, 768, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    const seen = await h.page.evaluate(() => {
+      const top = (el) => Math.round(el.getBoundingClientRect().top);
+      const plans = [...document.querySelectorAll('.versus__plan')], prices = [...document.querySelectorAll('.versus__price')];
+      return {
+        free: [...document.querySelectorAll('main a')].filter((a) => /wordpress\.org\/plugins\/[\w-]+\/$/.test(a.href) && /\bfree\b/i.test(a.textContent)).length,
+        plans: plans.map((el) => el.textContent), level: [plans, prices].every(([a, b]) => Math.abs(top(a) - top(b)) <= (innerWidth <= 620 ? 4 : 1)),
+        closing: document.querySelectorAll('.closing__actions a').length,
+      };
+    });
+    await close(h);
+    expect(seen.free === 0, `${width}px: ${seen.free} links to the free version`);
+    expect(seen.plans.join() === 'Free,Pro' && seen.level, `${width}px: the plans are ${seen.plans.join()}, level: ${seen.level}`);
+    expect(seen.closing === 1, `${width}px: ${seen.closing} buttons at the end`);
+  }
+});
+
 await check('"See what\'s new" opens the changelog, Escape and the close button shut it and give focus back, #changelog opens it, and choosing a plan sets the price', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const isOpen = (page) => page.evaluate(() => document.querySelector('[data-changelog]').open);

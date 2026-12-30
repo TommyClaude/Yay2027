@@ -128,7 +128,7 @@ const ONE_LINE = [
   '.breadcrumb a', '.breadcrumb [aria-current]',
   '.buybox__head h1', '.buybox__head .chip-card', '.buybox__score', '.buybox__installs',
   '.billing button', '.tier__sites', '.tier__note', '.tier__flag', '.tier__price',
-  '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__demo a', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
+  '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
   '.product-compat li', '.quote figcaption',
   '.related__all', '.plugin-card__name', '.plugin-card__price',
   '.closing .btn',
@@ -275,7 +275,7 @@ await check('phone: every button is at least 44px tall, every link that stands a
       .filter((el) => el.getBoundingClientRect().height > 0 && el.getBoundingClientRect().height < 43.5)
       .map((el) => `${el.innerText.replace(/\s+/g, ' ').trim().slice(0, 20)} is ${Math.round(el.getBoundingClientRect().height)}px tall`));
     bad.push(...short.map((s) => `${width}px: ${s}`));
-    const links = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .related__all, .related__more a, .gallery__thumb', min: 44 });
+    const links = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .related__all, .related__more a, .gallery__thumb', min: 44 });
     bad.push(...links.map((s) => `${width}px: ${s}`));
     // The two links of the spec list are 27px apart: each has its half of that gap and the free side.
     bad.push(...(await h.page.evaluate(reach, { selector: '.buybox__specs a', min: 32 })).map((s) => `${width}px: ${s}`));
@@ -305,14 +305,14 @@ await check('a wide touch screen shows the drawn page with nothing moved, and it
     coarse: matchMedia('(pointer: coarse)').matches,
     // The page's own content: the shared footer below it has touch rules of its own.
     height: document.querySelector('main').getBoundingClientRect().height,
-    boxes: [...document.querySelectorAll('.billing button, .tier, .buybox__demo a, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
+    boxes: [...document.querySelectorAll('.billing button, .tier, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
   }));
   const mouse = await open(browser, PAGE, { width: 1366, touch: false });
   const drawn = await measure(mouse.page);
   await close(mouse);
   const h = await open(browser, PAGE, { width: 1366, touch: true });
   const touched = await measure(h.page);
-  const tight = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .related__all, .related__more a', min: 44 });
+  const tight = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .related__all, .related__more a', min: 44 });
   await h.page.evaluate(() => document.querySelector('[data-changelog-open]').click());
   const inside = await h.page.evaluate(reach, { selector: '.modal__close', min: 44 });
   await close(h);

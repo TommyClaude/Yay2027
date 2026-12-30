@@ -128,6 +128,12 @@ All Access comparison and the related cards can all hold it.
   upload `live/`, purge the CDN.
 - **A sale:** fill in `src/sale.json`, create the same code in EDD, build and
   upload. The bar goes away by itself on the end date.
+- **The free version on a product page:** `"free": false` at the top of
+  `yaypricing.html` and `yayboost.html` leaves out the three links to
+  wordpress.org (under the buy button, in the Free against Pro table, in the last
+  panel), so that every button leads to Pro. `true` brings them back, page by
+  page. On a WordPress page where an EDD shortcode draws the buy box, the link
+  under the buy button is the shortcode's: switch it off there as well.
 - **Ratings and install counts** are typed in as wordpress.org showed them on
   December 29, 2026. Look them over now and then.
 - **To go back:** with way A, delete the uploaded files.

@@ -415,6 +415,10 @@ should come back identical.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
+- **Free or not is a choice of each product page.** With `"free": false` in its
+  front matter the build leaves out whatever stands between `<!--free-->` and
+  `<!--/free-->`: the links to the free version. The Free against Pro table stays
+  either way, for those who use the free version and look for what Pro adds.
 - **A sale is switched on by hand.** `src/sale.json` holds its name, offer,
   code and end date; `"active": true` and a new build put the sale bar on
   every page. The bar goes by itself when the date passes, but checkout

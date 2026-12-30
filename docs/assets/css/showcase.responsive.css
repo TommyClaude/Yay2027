@@ -19,7 +19,7 @@
 
   .questions { gap: 44px; }
   .closing h2 { font-size: 30px; }
-  .panel--sun .closing__actions .btn { padding-inline: 14px; }
+  .panel--sun .closing__actions .btn:not(:only-child) { padding-inline: 14px; }
 
   .tiles,
   .goals__grid { gap: 20px; }
