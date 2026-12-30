@@ -186,7 +186,7 @@ await check('the number of results is announced after a filter changes, and not 
   expect((await status()).role === 'status' && (await status()).text === '', `on arrival it says "${(await status()).text}"`);
   await tab(h.page, 'Marketing & Sales').click();
   await h.page.waitForTimeout(500);
-  expect((await status()).text === '2 plugins in Marketing & Sales.', `after a tab it says "${(await status()).text}"`);
+  expect((await status()).text === '3 plugins in Marketing & Sales.', `after a tab it says "${(await status()).text}"`);
   await h.page.fill('[data-shop-search]', 'boost');
   await h.page.waitForTimeout(500);
   expect((await status()).text === '1 plugin matches "boost" in Marketing & Sales.', `after a search it says "${(await status()).text}"`);

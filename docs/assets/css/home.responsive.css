@@ -2,9 +2,10 @@
    Home - below the design width. Same steps as every other page.
    ======================================================================== */
 
-/* Photo, name and badge need the full card of the design width to stand in a
-   row. In a narrower card the badge moves up, opposite the stars. */
-@media (min-width: 1025px) and (max-width: 1279px), (max-width: 480px) {
+/* Photo, name and badge need a 386px card to stand in a row, which three
+   across have from 1303px, plus a scrollbar. In a narrower card the badge
+   moves up, opposite the stars. */
+@media (min-width: 1025px) and (max-width: 1319px), (max-width: 480px) {
   .quotes-row .badge {
     position: absolute;
     top: 26px;

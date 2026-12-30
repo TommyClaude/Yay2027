@@ -94,8 +94,11 @@
   }
 
   .statement__lede { max-width: 560px; }
+}
 
-  /* The cards are wide again: the eleven icons take one row, not six and five. */
+/* Where a card is wide enough for icons of 20px and more, the eleven take one
+   row, not six and five. */
+@media (min-width: 720px) and (max-width: 860px), (min-width: 381px) and (max-width: 620px) {
   .stat-card__icons { grid-template-columns: repeat(11, minmax(0, 26px)); }
 }
 
@@ -196,7 +199,7 @@
   .statement .btn { width: 100%; }
 
   /* Two numbers side by side, then the rating and the plugins each on a
-     full row, where the stars and the eleven icons have a line to themselves. */
+     full row, where the stars and the plugin icons have a line to themselves. */
   .statement__stats { gap: 10px; }
 
   .stat-card { padding-block: 16px; }
