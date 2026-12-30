@@ -65,7 +65,7 @@
 
 .stage__head--center { margin-inline: auto; text-align: center; }
 
-.stage__head h3,
+.stage__head :is(h2, h3),
 .goals h2,
 .basics h2,
 .versus h2 {

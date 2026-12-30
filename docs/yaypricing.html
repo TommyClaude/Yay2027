@@ -93,24 +93,15 @@
           </div>
 
           <div class="mega__bundle">
-            <div class="mega__bundle-kicker">Product bundle</div>
-            <div class="mega__bundle-name">All Access</div>
-            <div class="mega__bundle-icons">
-              <span class="ptile ptile--32 plugin-yaymail" data-name="YayMail"></span>
-              <span class="ptile ptile--32 plugin-yaypricing" data-name="YayPricing"></span>
-              <span class="ptile ptile--32 plugin-yaysmtp" data-name="YaySMTP"></span>
-              <span class="ptile ptile--32 plugin-yaycurrency" data-name="YayCurrency"></span>
-              <span class="ptile ptile--32 plugin-yayswatches" data-name="YaySwatches"></span>
-              <span class="ptile ptile--32 plugin-yayextra" data-name="YayExtra"></span>
-              <span class="ptile ptile--32 plugin-yayreviews" data-name="YayReviews"></span>
-              <span class="ptile ptile--32 plugin-yayboost" data-name="YayBoost"></span>
-              <span class="ptile ptile--32 plugin-yay-wholesale-b2b" data-name="Yay Wholesale B2B"></span>
-              <span class="ptile ptile--32 plugin-yaymatik" data-name="YayMatik"></span>
-              <span class="ptile ptile--32 plugin-yaycheckout" data-name="YayCheckout"></span>
-              <span class="ptile ptile--32 plugin-yaymail-addons" data-name="YayMail Addons"></span>
+            <div class="license-box" aria-hidden="true">
+              <div class="license">
+                <div class="license__top"><img src="assets/img/yaycommerce-logo-navy.webp" alt="" width="566" height="110" loading="lazy" decoding="async"></div>
+                <p class="license__name">All Access</p>
+                <ul class="license__icons"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+              </div>
             </div>
-            <p class="mega__bundle-copy">All 12 plugins + every future release, on up to 25 sites.</p>
-            <div class="mega__bundle-price"><strong>From $299/yr</strong> <span class="muted">· save 60%</span></div>
+            <div class="mega__bundle-price"><strong>$299</strong><span>/year</span> <em>Save 60%</em></div>
+            <p class="mega__bundle-copy">All 12 plugins, up to 25 sites.</p>
             <a href="all-access.html" class="btn btn--primary mega__bundle-cta">View All Access</a>
           </div>
         </div>
@@ -391,7 +382,7 @@
       </div>
     </article>
     <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yaypricing/gift-coupon.webp" alt="The coupon FREECAP adds a cap to the cart for $0.00" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__media"><img src="assets/img/features/yaypricing/gift-coupon.webp" alt="The coupon FREECAP adds a free cap to the cart" width="1400" height="940" loading="lazy" decoding="async"></div>
       <div class="tile-card__text">
         <h4>Give a gift by coupon</h4>
         <p>A code can unlock a free gift or a buy&nbsp;X&nbsp;get&nbsp;Y deal.</p>
@@ -666,19 +657,24 @@
 </section>
 
 <!-- ====================================================================
-     Closing CTA
+     Closing: the panel at the end of Home
      ================================================================= -->
 <section class="closing wrap--edge">
-  <div class="panel panel--blue">
+  <div class="panel panel--blue panel--sun">
     <div class="panel__text">
-      <h2>Ready to give shoppers a better price?</h2>
-      <p>Try it in your store for 30 days, or get your money back.</p>
+      <h2>Give shoppers a better price</h2>
+      <p>Try it for 30 days, or get your money back.</p>
       <div class="closing__actions">
-        <a href="checkout.html" data-product="yaypricing" class="btn btn--lg btn--primary">Get YayPricing&nbsp;- from $99/yr</a>
-        <a href="https://wordpress.org/plugins/yaypricing/" class="btn btn--lg closing__free" target="_blank" rel="noopener">Try the free version ↗</a>
+        <a href="checkout.html" data-product="yaypricing" class="btn btn--lg btn--primary">Get YayPricing</a>
+        <a href="https://wordpress.org/plugins/yaypricing/" class="btn btn--lg closing__free" target="_blank" rel="noopener">Try it free ↗</a>
       </div>
     </div>
-    <div class="panel__media"><img src="assets/img/features/yaypricing/order-savings.webp" alt="An order with 10% off two hoodies, buy 2 get 1 free on T-shirts and a free beanie: $45.00 saved, $117.00 to pay" width="1400" height="940" loading="lazy" decoding="async"></div>
+    <div class="panel__media">
+      <picture>
+        <source media="(max-width: 620px)" srcset="assets/img/features/yaypricing/closing-phone.webp" width="1050" height="1302">
+        <img src="assets/img/features/yaypricing/closing.webp" alt="Your customer's cart: 2 hoodies with 10% off, 3 T-shirts with buy 2, get 1 free, and a beanie as a free gift. The customer pays $117.00 instead of $162.00 and saves 28%" width="2001" height="1440" loading="lazy" decoding="async">
+      </picture>
+    </div>
   </div>
 </section>
 

@@ -1,15 +1,15 @@
 /* ===========================================================================
-   YayCommerce - Home
+   YayCommerce - the All Access panel
 
-   The icons on the All Access card show their name under the pointer
-   (home.css). A finger has no pointer: here a tap shows the name, and a tap
+   The icons on the license card show their name under the pointer
+   (components.css). A finger has no pointer: here a tap shows the name, and a tap
    on the icon again, or anywhere else, puts it away.
    ======================================================================== */
 
 (function () {
   "use strict";
 
-  var icons = document.querySelector(".access__icons");
+  var icons = document.querySelector(".access .license__icons");
   if (!icons) return;
 
   var named = null;

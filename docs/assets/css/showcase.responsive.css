@@ -44,7 +44,7 @@
 
   .stage__head { margin-bottom: 28px; }
 
-  .stage__head h3,
+  .stage__head :is(h2, h3),
   .goals h2,
   .basics h2,
   .versus h2 { font-size: 27px; }
@@ -118,7 +118,7 @@
 
   .stage__head { margin-bottom: 22px; }
 
-  .stage__head h3,
+  .stage__head :is(h2, h3),
   .goals h2,
   .basics h2,
   .versus h2 { font-size: 24px; }

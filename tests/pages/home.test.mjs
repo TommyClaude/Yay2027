@@ -11,13 +11,13 @@ import { launch, open, group, check, expect, report } from '../lib.mjs';
 const browser = await launch();
 const close = (h) => h.context.close();
 const show = (h) => h.page.locator('.access').scrollIntoViewIfNeeded();
-const shown = () => [...document.querySelectorAll('.access__tip')].filter((t) => getComputedStyle(t).opacity === '1').map((t) => t.textContent);
+const shown = () => [...document.querySelectorAll('.license__tip')].filter((t) => getComputedStyle(t).opacity === '1').map((t) => t.textContent);
 
 group('Home: All Access');
 
 await check('twelve plugins, each named once', async () => {
   const h = await open(browser, 'index');
-  const names = await h.page.locator('.access__tip').allTextContents();
+  const names = await h.page.locator('.license__tip').allTextContents();
   await close(h);
   expect(names.length === 12 && new Set(names).size === 12, names.join());
 });
@@ -29,7 +29,7 @@ for (const width of [1920, 1440, 1328, 1327, 1181, 1180, 1101, 1100, 1024, 861, 
     const r = await h.page.evaluate(() => {
       const out = [];
       const box = (sel) => document.querySelector(sel).getBoundingClientRect();
-      const card = box('.access__card'), name = box('.access__name'), top = box('.access__top'), icons = box('.access__icons');
+      const card = box('.access .license'), name = box('.access .license__name'), top = box('.access .license__top'), icons = box('.access .license__icons');
       if (top.bottom > name.top + 1) out.push('the logo runs into the name');
       if (name.bottom > icons.top) out.push('the name runs into the icons');
       if (icons.bottom > card.bottom - 10 || icons.right > card.right - 10) out.push('the icons leave the card');
@@ -50,12 +50,12 @@ await check('mouse: every icon shows its name under itself, inside the section',
   for (const width of [1440, 1024]) {
     const h = await open(browser, 'index', { width });
     await show(h);
-    const icons = h.page.locator('.access__icons li');
+    const icons = h.page.locator('.access .license__icons li');
     for (let i = 0; i < 12; i++) {
       await icons.nth(i).hover();
       await h.page.waitForTimeout(200);
       const names = await h.page.evaluate(shown), own = (await icons.nth(i).textContent()).trim();
-      const tip = await icons.nth(i).locator('.access__tip').boundingBox(), icon = await icons.nth(i).boundingBox(), section = await h.page.locator('.access').boundingBox();
+      const tip = await icons.nth(i).locator('.license__tip').boundingBox(), icon = await icons.nth(i).boundingBox(), section = await h.page.locator('.access').boundingBox();
       expect(names.join() === own, `${width}px: "${names}" over ${own}`);
       expect(tip.y >= icon.y + icon.height && tip.x >= section.x && tip.x + tip.width <= section.x + section.width, `${width}px: ${own} covers its icon or leaves the section`);
     }
@@ -67,11 +67,11 @@ await check('touch: a tap names the icon, a tap elsewhere puts the name away', a
   for (const width of [390, 320]) {
     const h = await open(browser, 'index', { width });
     await show(h);
-    const icons = h.page.locator('.access__icons li');
+    const icons = h.page.locator('.access .license__icons li');
     for (const i of [0, 5, 11]) {
       await icons.nth(i).tap();
       await h.page.waitForTimeout(200);
-      const names = await h.page.evaluate(shown), tip = await icons.nth(i).locator('.access__tip').boundingBox();
+      const names = await h.page.evaluate(shown), tip = await icons.nth(i).locator('.license__tip').boundingBox();
       expect(names.length === 1 && names[0] === (await icons.nth(i).textContent()).trim(), `"${names}" after icon ${i + 1}`);
       expect(tip.x >= 0 && tip.x + tip.width <= width, `${names[0]} leaves the page at ${width}px`);
     }
@@ -85,7 +85,7 @@ await check('touch: a tap names the icon, a tap elsewhere puts the name away', a
 
 await check('reduced motion: no band of light', async () => {
   const h = await open(browser, 'index', { width: 1440, reducedMotion: 'reduce' });
-  const n = await h.page.evaluate(() => document.getAnimations().filter((a) => a.animationName === 'access-shine').length);
+  const n = await h.page.evaluate(() => document.getAnimations().filter((a) => a.animationName === 'license-shine').length);
   await close(h);
   expect(n === 0, `${n} still move`);
 });

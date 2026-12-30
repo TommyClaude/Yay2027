@@ -119,7 +119,7 @@ await check('a search with no match says so with the term as typed, and Clear se
     cards: [...document.querySelectorAll('.shop-card')].filter((c) => c.getBoundingClientRect().width > 0).length,
     title: document.querySelector('.shop-empty__title').innerText,
     emptyShown: document.querySelector('[data-shop-empty]').getBoundingClientRect().height > 0,
-    band: document.querySelector('.shop-aa').getBoundingClientRect().height > 0,
+    band: document.querySelector('.access').getBoundingClientRect().height > 0,
   }));
   expect(state.cards === 0, `${state.cards} cards still shown`);
   expect(state.emptyShown, 'the empty state is not shown');
@@ -165,7 +165,7 @@ await check('the address keeps category, search and sort, and a reload or the Ba
   };
   await h.page.reload({ waitUntil: 'load' });
   await view('after a reload');
-  await h.page.click('.shop-aa__card a.btn');
+  await h.page.click('.access a.btn');
   await h.page.waitForLoadState('load');
   expect(/all-access\.html/.test(h.page.url()), 'the band\'s button did not lead to All Access');
   await h.page.goBack({ waitUntil: 'load' });
@@ -200,7 +200,7 @@ await check('without script all fourteen plugins are listed and the controls tha
   const h = await open(browser, PAGE, { js: false });
   const state = await h.page.evaluate(() => {
     const seen = (sel) => [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().height > 0).length;
-    return { cards: seen('.shop-card'), controls: seen('.shop-controls, .shop-tabs, [data-shop-empty]'), band: seen('.shop-aa') };
+    return { cards: seen('.shop-card'), controls: seen('.shop-controls, .shop-tabs, [data-shop-empty]'), band: seen('.access') };
   });
   expect(state.cards === 14, `${state.cards} cards`);
   expect(state.controls === 0, 'search, sort, tabs or the empty state are shown though they cannot work');
@@ -244,11 +244,9 @@ const layoutFaults = () => {
   oneLine('.shop-controls__sort-label', 'label');
   oneLine('.shop-card__name', 'name');
   oneLine('.shop-card .chip-card', 'badge');
-  oneLine('.shop-aa__badge', 'badge');
-  oneLine('.shop-aa__card .btn', 'button');
-  oneLine('.shop-aa__save', 'chip');
-  oneLine('.shop-aa__guarantee', 'guarantee');
-  oneLine('.shop-aa__checks li', 'tick');
+  oneLine('.access .btn', 'button');
+  oneLine('.access__was', 'price');
+  oneLine('.access__list li', 'tick');
   if (innerWidth >= 340 && lines(document.querySelector('.shop-head h1')) > 1) out.push('the heading is on two lines');
   const strip = document.querySelector('.shop-tabs');
   if (getComputedStyle(strip).overflowX !== 'visible' && strip.scrollHeight > strip.clientHeight) out.push('the tab strip scrolls up and down');
@@ -271,14 +269,14 @@ const layoutFaults = () => {
       if (c.right > box(card).right - 8) out.push(`${name}: the badge leaves the card`);
     }
   }
-  const band = box(document.querySelector('.shop-aa'));
-  document.querySelectorAll('.shop-aa__icons .ptile').forEach((tile, i) => {
+  const band = box(document.querySelector('.access'));
+  document.querySelectorAll('.access .license__icons li').forEach((tile, i) => {
     const b = box(tile);
     if (b.right > band.right - 12) out.push(`band icon ${i + 1} leaves the band`);
     if (Math.abs(b.width - b.height) > 0.6 || b.width < 22) out.push(`band icon ${i + 1} is ${Math.round(b.width)}x${Math.round(b.height)}`);
   });
-  const card = box(document.querySelector('.shop-aa__card'));
-  if (card.left < band.left || card.right > band.right + 0.5) out.push('the price card leaves the band');
+  const card = box(document.querySelector('.access .license'));
+  if (card.left < band.left || card.right > band.right + 0.5) out.push('the license card leaves the band');
   if (box(document.querySelector('[data-shop-search]')).width < 180) out.push('the search field is under 180px');
   return [...new Set(out)];
 };
@@ -384,7 +382,7 @@ await check('in forced colours only the chosen tab is underlined, and the band k
       active: line(document.querySelector('.shop-tab.is-active')),
       others: [...document.querySelectorAll('.shop-tab:not(.is-active)')].map(line),
       paper, canvas,
-      band: getComputedStyle(document.querySelector('.shop-aa')).outlineStyle,
+      band: getComputedStyle(document.querySelector('.access')).outlineStyle,
     };
   });
   expect(m.others.every((c) => c === m.paper), `an unchosen tab is underlined in ${m.others.find((c) => c !== m.paper)}`);

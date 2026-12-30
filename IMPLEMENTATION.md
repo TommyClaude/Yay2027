@@ -51,7 +51,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
 | Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
-| All Access | `all-access.html` | Bundle contents, annual vs lifetime, comparison, FAQ. No script of its own |
+| All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
 | Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |
 | My account | `account.html` | Dashboard · Purchases (+ order detail) · Downloads · Licenses · Profile, each with an address (`#licenses`, `#order-YC-10482`) |
@@ -314,11 +314,10 @@ below the design width, in its own `<page>.responsive.css`:
   the screen between 640 and 900px and was missing on phones), holds only
   for keyboard focus, and the page keeps keyboard scrolling clear of it.
   The changelog dialog scrolls inside itself; related plugins are list rows.
-- **All Access.** The two plans stay side by side down to 701px with their
-  rows aligned (subgrid), then stack. On a phone the comparison is each
-  question over its two answers, each under its own column heading, where
-  three columns broke answers mid-phrase. The closing band is a centred
-  headline over its buttons from 1024px down.
+- **All Access.** The twelve plugins stand four, three (1024px) and two
+  (700px) across, so no row has a hole. The two plans stay side by side down
+  to 701px with their rows aligned (subgrid), then stack. On a phone the icons
+  of the hero fall through the card instead of crossing it.
 - **Checkout.** One 640px column at 860px and below, the summary after the
   three steps. The payment tabs stay side by side in a compact form, by the
   card's own width. "Secure checkout" stays in the header on a phone
@@ -429,17 +428,23 @@ should come back identical.
   large panels, in the manner of the YayBoost page. The categories and the
   plugin cards became one list, without prices and ratings, and the blog
   section left the page; the header still links to the blog.
-- **The All Access section of Home.** The card is HTML: everything on it is
+- **The All Access panel of Home and the Shop, and the license card.** The
+  panel is `access.css`, the card `.license` in `components.css`: it is also in
+  the Plugins menu and in the hero of the All Access page. It is HTML: everything on it is
   measured in `--u`, a 580th of its width (`cqi`), and under 480px of card the
   icons go from one row of twelve to two of six. The icons are one picture,
-  `features/home/access-icons.webp`, six by two, in the order of the list on
+  `features/site/access-icons.webp`, six by two, in the order of the list on
   the page: a new plugin is one `<li>`, one icon in the picture and the
-  `background-position` rules in `home.css`. Names show under the pointer, and
-  on a tap through `home.js`. The band of light rests four of its six seconds
+  `background-position` rules in
+  `components.css` and `all-access.css`. Names show under the pointer, and
+  on a tap through `access.js`. The band of light rests four of its six seconds
   and is gone for anyone who asks for less motion. The prices ($748
-  separately, 60% less) are added up from Shop: change both together. An
-  earlier version, icons running behind a blue card, is in commit 65f9345; it
-  is meant for the All Access page.
+  separately, 60% less) are added up from Shop: change both together.
+- **The hero of All Access.** The twelve icons run behind the license card:
+  pale on the way in, in full color on the way out. The page lists them once
+  and `all-access.js` repeats them and adds the pale half (`icons-pale.webp`,
+  in the same order as `access-icons.webp`). Hovering stops the rows and names
+  the icon; on a phone a tap does.
 - **The December 2026 changes.** The earlier Home, Shop, All Access and YayPricing were
   rendered in Chromium at 1440 and 390px. The full run of the checks had 14
   failures of 241, most of them from the fonts of the machine; what the rest

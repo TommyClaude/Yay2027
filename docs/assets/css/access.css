@@ -1,0 +1,66 @@
+/* ===========================================================================
+   YayCommerce - the All Access panel of Home and the Shop: the license card
+   (components.css) beside what it costs. access.responsive.css adapts it.
+   ======================================================================== */
+
+.access {
+  display: grid;
+  grid-template-columns: minmax(0, 580fr) minmax(0, 412fr);
+  gap: 64px;
+  align-items: center;
+  padding: 80px 72px;
+  border-radius: 24px;
+  background: linear-gradient(#eef1fe, #e6ebfd);
+}
+
+.access h2 {
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+}
+
+.access h2 .keep-together { white-space: nowrap; }
+
+.access__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 32px;
+  font-size: 19px;
+  line-height: 1;
+  color: #50575e;
+}
+
+/* A line box in which the digits stand in the middle, level with the badge. */
+.access__price strong {
+  margin-left: -3px;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.034em;
+  color: var(--ink);
+}
+
+.access__price em {
+  align-self: center;
+  margin-left: 14px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16.5px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.access__was { margin-top: 16px; font-size: 16.5px; line-height: 1.5; color: #50575e; }
+.access__was .strike { margin-right: 4px; font-size: 19px; font-weight: 600; color: inherit; }
+
+.access__list { display: grid; gap: 10px; margin: 28px 0 30px; }
+.access__list li { display: flex; align-items: center; gap: 14px; font-size: 16.5px; line-height: 24px; }
+.access__list .tick { width: 20px; height: 20px; background: #fff; }
+
+.access .btn { height: 52px; padding-inline: 30px; font-size: 16px; }

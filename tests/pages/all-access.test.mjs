@@ -62,11 +62,9 @@ function loose(oneLine) {
 // What the design drew on one line and this build keeps on one line at
 // every width: button labels, prices, flags, names, the guarantees.
 const ONE_LINE = [
-  '.aa-hero .eyebrow', '.aa-hero__actions .btn', '.aa-hero__trust > span',
-  '.included__value', '.included__name', '.included__price s', '.included__flag',
-  '.plan__flag', '.plan__name', '.plan__price', '.plan .btn', '.aa-pricing__alt a',
-  '.compare__row--head > span', '.compare__key',
-  '.aa-quote__name', '.aa-quote__place', '.closing .btn',
+  '.aa-hero__actions .btn', '.aa-hero__save', '.license__name', '.license__price',
+  '.bundle__item h3', '.bundle__price', '.bundle__sum dd',
+  '.plan__flag', '.plan__name', '.plan__price', '.plan .btn', '.aa-pricing__alt a', '.closing .btn',
 ];
 
 // A font about 6% wider than the one these checks render in, which is what
@@ -114,22 +112,16 @@ await check('no text is cut off by its box and no two blocks of a section overla
     const found = await page.evaluate(() => {
       const out = [];
       // Text wider than the box that holds it.
-      for (const el of document.querySelectorAll('.included__body, .included__item, .plan, .compare__row > *, .plan__feats li, .closing__copy')) {
+      for (const el of document.querySelectorAll('.bundle__item, .bundle__sum > div, .plan, .plan__feats li, .closing .panel__text')) {
         if (el.scrollWidth > el.clientWidth + 1) out.push(`.${el.className.split(' ')[0]} "${el.innerText.trim().slice(0, 20)}" is wider than its box`);
-      }
-      // A plugin's words never run under its price.
-      for (const item of document.querySelectorAll('.included__item')) {
-        const body = item.querySelector('.included__body').getBoundingClientRect();
-        const end = item.lastElementChild.getBoundingClientRect();
-        if (body.right > end.left + 0.5) out.push(`"${item.innerText.trim().slice(0, 16)}" runs under its price`);
-        if (body.width < 110) out.push(`"${item.innerText.trim().slice(0, 16)}" has ${Math.round(body.width)}px for its words`);
       }
       // The Best value flag stays inside its card's width, and clear of the card above.
       const flag = document.querySelector('.plan__flag').getBoundingClientRect();
       const best = document.querySelector('.plan--best').getBoundingClientRect();
-      const first = document.querySelector('.plan').getBoundingClientRect();
-      if (flag.right > best.right - 8) out.push('the Best value flag leaves its card');
-      if (first.bottom > flag.top && first.right > flag.left && first.left < flag.right && first.top < flag.top - 20) out.push('the Best value flag sits on the Annual card');
+      const name = document.querySelector('.plan--best .plan__name').getBoundingClientRect();
+      const range = document.createRange(); range.selectNodeContents(document.querySelector('.plan--best .plan__name'));
+      if (flag.right > best.right - 8 || flag.left < best.left) out.push('the Best value flag leaves its card');
+      if (range.getBoundingClientRect().right > flag.left - 4 && name.top < flag.bottom && name.bottom > flag.top) out.push('the Best value flag sits on the name');
       return out;
     });
     for (const line of found) bad.push(`${width}px: ${line}`);
@@ -139,35 +131,23 @@ await check('no text is cut off by its box and no two blocks of a section overla
 
 group('The bundle');
 
-await check('the bundle is a list of thirteen: two columns from 701px, one below, and the future-plugin row never sits alone beside a hole under 861px', async () => {
+await check('twelve plugins, four, three or two across with no hole, and their prices add up to the $748 shown', async () => {
   const bad = [];
   await sweep(async (page, width) => {
     const m = await page.evaluate(() => {
-      const grid = document.querySelector('.included__grid');
-      const items = [...grid.children];
-      const lefts = new Set(items.map((i) => Math.round(i.getBoundingClientRect().left)));
-      const last = items[items.length - 1].getBoundingClientRect();
-      const g = grid.getBoundingClientRect();
-      return { tag: grid.tagName, count: items.length, cols: lefts.size, lastFull: Math.abs(last.width - g.width) < 1 };
+      const items = [...document.querySelectorAll('.bundle__item')];
+      return {
+        count: items.length,
+        cols: new Set(items.map((i) => Math.round(i.getBoundingClientRect().left))).size,
+        sum: items.reduce((n, i) => n + Number(i.querySelector('.bundle__price').textContent.match(/\d+/)[0]), 0),
+        shown: [document.querySelector('.bundle__sum .strike').textContent, document.querySelector('.aa-hero__save .strike').textContent].map((t) => Number(t.match(/\d+/)[0])),
+      };
     });
-    if (m.tag !== 'UL' || m.count !== 13) bad.push(`${width}px: ${m.count} items in a ${m.tag}`);
-    const want = width > 700 ? 2 : 1;
-    if (m.cols !== want) bad.push(`${width}px: ${m.cols} columns, expected ${want}`);
-    if (width <= 860 && !m.lastFull) bad.push(`${width}px: the future-plugin row does not span the list`);
+    if (m.count !== 12 || m.shown.some((n) => n !== m.sum)) bad.push(`${width}px: ${m.count} plugins, $${m.sum} against ${m.shown}`);
+    const want = width > 1024 ? 4 : width > 700 ? 3 : 2;
+    if (m.cols !== want) bad.push(`${width}px: ${m.cols} across, expected ${want}`);
   });
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
-});
-
-await check('on a phone the value of the bundle sits under the heading, not beside it', async () => {
-  const h = await open(browser, PAGE, { width: 393 });
-  const m = await h.page.evaluate(() => {
-    const t = document.querySelector('.included__head h2').getBoundingClientRect();
-    const v = document.querySelector('.included__value').getBoundingClientRect();
-    return { under: v.top >= t.bottom - 1, sameLeft: Math.abs(v.left - t.left) < 1, titleLines: Math.round(t.height / parseFloat(getComputedStyle(document.querySelector('.included__head h2')).lineHeight)) };
-  });
-  await close(h);
-  expect(m.under && m.sameLeft, `value under heading: ${m.under}, aligned: ${m.sameLeft}`);
-  expect(m.titleLines === 1, `the heading takes ${m.titleLines} lines at 393px`);
 });
 
 group('The two plans');
@@ -208,51 +188,58 @@ await check('each plan button leads to the checkout and fills its card', async (
   await close(h);
   expect(m.length === 2 && m.every((x) => /^checkout\.html/.test(x.href)), `links: ${m.map((x) => x.href).join(', ')}`);
   expect(m.every((x) => x.fills && x.h >= 44), 'a plan button does not fill its card or is under 44px tall');
-  expect(m.every((x) => x.pad === '16px'), `a plan pads ${m[0].pad} a side on a phone`);
-});
-
-group('The comparison');
-
-await check('the comparison is announced as a table: six rows, each a row header and two cells, under two named columns', async () => {
-  const h = await open(browser, PAGE, { width: 393 });
-  const m = await h.page.evaluate(() => {
-    const table = document.querySelector('.compare__table');
-    const rows = [...table.querySelectorAll('[role="row"]')];
-    return {
-      role: table.getAttribute('role'),
-      name: (document.getElementById(table.getAttribute('aria-labelledby')) || {}).textContent,
-      heads: [...rows[0].querySelectorAll('[role="columnheader"]')].map((c) => c.textContent.trim()),
-      body: rows.slice(1).map((r) => [...r.children].map((c) => c.getAttribute('role')).join(' ')),
-    };
-  });
-  await close(h);
-  expect(m.role === 'table' && /All Access vs/.test(m.name || ''), `role ${m.role}, named "${m.name}"`);
-  expect(m.heads.length === 3 && m.heads.every(Boolean), `column headers: ${JSON.stringify(m.heads)}`);
-  expect(m.body.length === 6 && m.body.every((r) => r === 'rowheader cell cell'), `rows: ${JSON.stringify(m.body)}`);
-});
-
-await check('the comparison has three columns from 621px; on a phone each question sits above its two answers, each answer under its own column heading', async () => {
-  const bad = [];
-  await sweep(async (page, width) => {
-    const m = await page.evaluate(() => {
-      const heads = [...document.querySelectorAll('.compare__row--head > span')].map((s) => s.getBoundingClientRect());
-      const rows = [...document.querySelectorAll('.compare__row:not(.compare__row--head)')].map((row) => [...row.children].map((c) => c.getBoundingClientRect()));
-      const table = document.querySelector('.compare__table');
-      return {
-        threeAcross: rows.every(([k, s, a]) => k.right <= s.left + 1 && s.right <= a.left + 1 && Math.abs((s.top + s.bottom) - (a.top + a.bottom)) < 40),
-        stacked: rows.every(([k, s, a]) => k.bottom <= s.top + 1 && k.bottom <= a.top + 1 && Math.abs(s.left - heads[1].left) < 1 && Math.abs(a.left - heads[2].left) < 1 && s.right <= a.left + 1),
-        cornerShown: heads[0].width > 0,
-        fits: table.scrollWidth <= table.clientWidth,
-      };
-    });
-    if (!m.fits) bad.push(`${width}px: the table is wider than its card`);
-    if (width > 620 && !m.threeAcross) bad.push(`${width}px: not three across`);
-    if (width <= 620 && (!m.stacked || m.cornerShown)) bad.push(`${width}px: not question over two answers`);
-  });
-  expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
+  expect(m.every((x) => x.pad === '20px'), `a plan pads ${m[0].pad} a side on a phone`);
 });
 
 group('The hero');
+
+for (const width of [2560, 1920, 1440, 1024, 768, 621, 620, 390, 320]) {
+  await check(`${width}px: the icons fill the belt from start to end, the two halves in step`, async () => {
+    const h = await open(browser, PAGE, { width });
+    const r = await h.page.evaluate(() => {
+      const out = [];
+      const belt = document.querySelector('.pass__belt').getBoundingClientRect();
+      const down = innerWidth <= 620;
+      for (const when of [0, .5, .999]) {
+        const at = [];
+        for (const a of document.getAnimations()) if (a.animationName === 'pass-run') { a.pause(); a.currentTime = when * a.effect.getTiming().duration; }
+        for (const row of document.querySelectorAll('.pass__row')) {
+          const b = row.getBoundingClientRect(), last = row.lastElementChild.getBoundingClientRect(), first = row.firstElementChild.getBoundingClientRect();
+          at.push(Math.round(down ? b.top : b.left));
+          if (down ? first.top > belt.top + 1 || last.bottom < belt.bottom - 40 : first.left > belt.left + 1 || last.right < belt.right - 1) out.push(`a gap at ${when}`);
+        }
+        if (at[0] !== at[2] || at[1] !== at[3]) out.push(`the halves are apart at ${when}: ${at}`);
+      }
+      return out;
+    });
+    await close(h);
+    expect(r.length === 0, r.join(' ; '));
+  });
+}
+
+await check('the icon under the pointer is named and the rows stop; with reduced motion they stand still', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const icon = await h.page.evaluate(() => {
+    const card = document.querySelector('.pass__card').getBoundingClientRect();
+    for (const el of document.querySelectorAll('.pass__half:not(.pass__half--pale) .pass__tile')) {
+      const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (r.left > card.right + 60 && r.right < innerWidth - 200 && document.elementFromPoint(x, y) === el) return { x, y };
+    }
+    return null;
+  });
+  await h.page.mouse.move(icon.x, icon.y);
+  await h.page.waitForTimeout(150);
+  const place = () => document.querySelector('.pass__row').getBoundingClientRect().left;
+  const a = await h.page.evaluate(place); await h.page.waitForTimeout(250); const b = await h.page.evaluate(place);
+  const tip = await h.page.evaluate(({ x, y }) => ({ text: document.querySelector('.pass__tip').textContent, shown: !document.querySelector('.pass__tip').hidden, own: document.elementFromPoint(x, y).dataset.name }), icon);
+  await close(h);
+  expect(tip.shown && tip.text === tip.own, `named "${tip.text}", expected "${tip.own}"`);
+  expect(a === b, 'the rows keep moving under the pointer');
+  const still = await open(browser, PAGE, { width: 1440, reducedMotion: 'reduce' });
+  const n = await still.page.evaluate(() => document.getAnimations().filter((x) => x.animationName === 'pass-run').length);
+  await close(still);
+  expect(n === 0, `${n} rows move with reduced motion`);
+});
 
 await check('the hero buttons lead to the plans and the bundle, and their targets are not hidden under the header', async () => {
   for (const width of [393, 1440]) {
@@ -275,9 +262,9 @@ await check('the hero buttons lead to the plans and the bundle, and their target
 await check('on a phone the page is compact: 16px gutters, hero buttons a full-width stack, sections padded 48px or less', async () => {
   const h = await open(browser, PAGE, { width: 393 });
   const m = await h.page.evaluate(() => {
-    const pads = [...document.querySelectorAll('main > section')].map((s) => { const cs = getComputedStyle(s); return { cls: s.className.split(' ')[0], side: cs.paddingLeft, block: Math.max(parseFloat(cs.paddingTop), parseFloat(cs.paddingBottom)) }; });
+    const pads = [...document.querySelectorAll('main > section:not(.aa-hero)')].map((s) => { const cs = getComputedStyle(s); return { cls: s.className.split(' ')[0], side: cs.paddingLeft, block: Math.max(parseFloat(cs.paddingTop), parseFloat(cs.paddingBottom)) }; });
     const btns = [...document.querySelectorAll('.aa-hero__actions .btn')].map((b) => b.getBoundingClientRect());
-    return { pads, stack: btns[1].top >= btns[0].bottom && btns.every((b) => Math.abs(b.width - 361) < 1 && b.height >= 44), guarantees: [...document.querySelectorAll('.aa-hero__trust > span')].filter((s) => s.getBoundingClientRect().width > 0).length };
+    return { pads, stack: btns[1].top >= btns[0].bottom && btns.every((b) => Math.abs(b.width - 361) < 1 && b.height >= 44)};
   });
   await close(h);
   const wide = m.pads.filter((p) => p.side !== '16px');
@@ -285,7 +272,6 @@ await check('on a phone the page is compact: 16px gutters, hero buttons a full-w
   expect(wide.length === 0, `gutters: ${wide.map((p) => `${p.cls} ${p.side}`).join(', ')}`);
   expect(tall.length === 0, `paddings: ${tall.map((p) => `${p.cls} ${p.block}px`).join(', ')}`);
   expect(m.stack, 'the hero buttons are not a full-width stack');
-  expect(m.guarantees === 1, `${m.guarantees} guarantees shown under the buttons`);
 });
 
 group('Behaviour');
@@ -329,7 +315,7 @@ await check('on touch the "Browse plugins" link answers in a 44px band, on a pho
   }
 });
 
-await check('the portrait keeps its 44px circle when the picture does not load, and the stars say what they are', async () => {
+await check('the portrait keeps its 64px circle when the picture does not load, and the stars say what they are', async () => {
   const context = await browser.newContext({ viewport: { width: 393, height: 800 } });
   await context.route(/people\//, (route) => route.abort());
   await context.route(/^https?:\/\//, (route) => route.abort());
@@ -343,36 +329,22 @@ await check('the portrait keeps its 44px circle when the picture does not load, 
     return { w: r.width, h: r.height, tag: img.tagName, lazy: img.loading, alt: img.getAttribute('alt'), stars: `${stars.getAttribute('role')}: ${stars.getAttribute('aria-label')}` };
   });
   await context.close();
-  expect(m.tag === 'IMG' && m.w === 44 && m.h === 44, `${m.tag} ${m.w}x${m.h}`);
+  expect(m.tag === 'IMG' && m.w === 64 && m.h === 64, `${m.tag} ${m.w}x${m.h}`);
   expect(m.lazy === 'lazy' && m.alt === '', `loading ${m.lazy}, alt "${m.alt}"`);
   expect(m.stars === 'img: 5 out of 5 stars', m.stars);
 });
 
-await check('in forced colours the plans, the bundle rows and the comparison keep their edges', async () => {
+await check('in forced colours the plans and the bundle keep their edges', async () => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, forcedColors: 'active' });
   await context.route(/^https?:\/\//, (route) => route.abort());
   const page = await context.newPage();
   await page.goto(pathToFileURL(path.join(SITE, `${PAGE}.html`)).href, { waitUntil: 'load' });
-  const bare = await page.evaluate(() => ['.plan', '.plan--best', '.included__item', '.compare__table', '.plan__flag', '.plan .btn--primary', '.plan .btn--secondary'].filter((sel) => {
+  const bare = await page.evaluate(() => ['.plan', '.plan--best', '.bundle__item', '.plan__flag', '.plan .btn--primary', '.plan .btn--secondary'].filter((sel) => {
     const cs = getComputedStyle(document.querySelector(sel));
     return !(parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none') && !(cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0);
   }));
   await context.close();
   expect(bare.length === 0, `no edge on: ${bare.join(', ')}`);
-});
-
-group('After review');
-
-await check('from 621 to 1023px every comparison answer stays on one line', async () => {
-  const bad = [];
-  const h = await open(browser, PAGE, { width: 621 });
-  for (const width of [621, 660, 700, 768, 860, 1023]) {
-    await h.page.setViewportSize({ width, height: 900 });
-    const two = await h.page.evaluate(() => [...document.querySelectorAll('.compare__row:not(.compare__row--head) > *')].filter((e) => e.getBoundingClientRect().height > 60).map((e) => e.textContent.trim()));
-    if (two.length) bad.push(`${width}px: ${two[0]}`);
-  }
-  await h.context.close();
-  expect(bad.length === 0, bad.join(' ; '));
 });
 
 await browser.close();

@@ -359,57 +359,50 @@
   color: var(--ink);
 }
 
-/* Bundle panel ----------------------------------------------------------- */
+/* The license card, and what it costs ------------------------------------ */
 .mega__bundle {
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  padding-top: 6px;
 }
 
-.mega__bundle-kicker {
-  margin-bottom: 10px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--ink-3);
+.mega__bundle .license {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .6),
+    0 8px 18px -6px rgba(138, 90, 0, .35);
 }
 
-.mega__bundle-name {
-  margin-bottom: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.mega__bundle-icons {
-  display: grid;
-  grid-template-columns: repeat(6, 32px);
+.mega__bundle-price {
+  display: flex;
+  align-items: baseline;
   gap: 4px;
-  margin-bottom: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 24px;
+  color: #50575e;
+}
+
+.mega__bundle-price strong { font-size: 24px; letter-spacing: -.02em; color: var(--ink); }
+
+.mega__bundle-price em {
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .mega__bundle-copy {
   flex: 1;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--ink-2);
+  margin: 4px 0 14px;
+  font-size: 13.5px;
+  color: #50575e;
 }
 
-.mega__bundle-price {
-  margin: 12px 0;
-  font-size: 13px;
-  color: var(--ink);
-}
-
-.mega__bundle-cta {
-  height: 34px;
-  font-size: 12.5px;
-  font-weight: 600;
-}
+.mega__bundle-cta { height: 40px; font-size: 14px; font-weight: 600; }
 
 .mega__foot {
   display: flex;

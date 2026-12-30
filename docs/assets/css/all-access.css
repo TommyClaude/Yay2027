@@ -1,5 +1,9 @@
 /* ===========================================================================
-   YayCommerce - All Access bundle
+   YayCommerce - All Access
+
+   The hero with the license the plugins run through, the bundle, what comes
+   with it, the two plans and a customer. The three cards, the questions and
+   the last panel are those of a product page (showcase.css).
    ======================================================================== */
 
 /* =========================================================================
@@ -7,31 +11,30 @@
    ====================================================================== */
 
 .aa-hero {
-  padding-block: 112px 96px;
-  background: var(--surface-2);
-  /* The elevated style fades a band's rule to the band's own grey. */
-  border-bottom: 1px solid var(--surface-2);
+  --tile: 92px;
+  --pitch: 128px;            /* from one icon to the next */
+  --from: translateX(calc(var(--pitch) * -6));  /* six icons, then it repeats */
+  padding-block: 88px 72px;
+  background: linear-gradient(#eef1fe, #e6ebfd);
   text-align: center;
 }
 
-.aa-hero .eyebrow { margin-bottom: 16px; }
+.aa-hero > :not(.pass) { padding-inline: var(--gutter-edge); }
 
 .aa-hero h1 {
-  margin: 0 auto 18px;
-  font-size: 54px;
+  font-size: 58px;
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -.02em;
+  line-height: 1.1;
+  letter-spacing: -.027em;
 }
 
 .aa-hero h1 span { white-space: nowrap; }
 
 .aa-hero__lede {
-  max-width: 620px;
-  margin: 0 auto 32px;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--ink-2);
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #50575e;
   text-wrap: balance;
 }
 
@@ -39,147 +42,219 @@
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-top: 30px;
 }
 
-.aa-hero__actions .btn { padding-inline: 26px; }
+.aa-hero__actions .btn { height: 52px; padding-inline: 28px; font-size: 16px; }
+.aa-hero__actions .btn--secondary { background: #fff; }
 
-.aa-hero__trust {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  font-size: 13px;
-  color: var(--ink-2);
+.aa-hero__save {
+  margin-top: 46px;
+  font-size: 17.5px;
+  line-height: 32px;
+  color: #50575e;
 }
 
-.aa-hero__trust span { display: flex; align-items: center; gap: 6px; }
+.aa-hero__save .strike { margin-right: 4px; font-weight: 500; color: inherit; }
+
+.aa-hero__save strong {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 .7em;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .92em;
+  font-weight: 600;
+}
 
 /* =========================================================================
-   What's included
+   The icons run behind the card, pale on the way in and in full color on the
+   way out: one license switches every plugin on.
    ====================================================================== */
 
-.included { padding-block: 96px; }
+/* As wide as the icons reach: four times the six of a row, less one round. */
+.pass {
+  position: relative;
+  max-width: 1720px;
+  margin: 64px auto 0;
+}
 
-.included__head {
+.pass__card { width: 450px; margin-inline: auto; }
+
+.pass__belt {
+  position: absolute;
+  inset: -24px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+
+.pass__half {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.pass__half--pale { clip-path: inset(0 50% 0 0); }
+
+.pass__row {
+  position: absolute;
+  top: calc(50% - var(--tile) - 18px);
+  left: 0;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 8px;
+  gap: calc(var(--pitch) - var(--tile));
+  animation: pass-run 24s linear infinite;
 }
 
-.included__head h2 {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -.012em;
+.pass__row + .pass__row {
+  top: calc(50% + 18px);
+  left: calc(var(--pitch) / -2);
 }
 
-.included__value { font-size: 14px; color: var(--ink-2); }
-.included__value strong { color: var(--ink); }
-
-.included__lede {
-  margin: 0 0 32px;
-  font-size: 15px;
-  color: var(--ink-2);
+@keyframes pass-run {
+  from { transform: var(--from); }
+  to { transform: translate(0); }
 }
 
-.included__grid {
+/* An icon can be read, and its name with it, once nothing moves. */
+.pass.is-paused .pass__row,
+.aa-hero:focus-within .pass__row { animation-play-state: paused; }
+
+@media (hover: hover) {
+  .pass__belt:hover .pass__row { animation-play-state: paused; }
+}
+
+/* The two pictures of the icons are six by two, in the order of the page. */
+.pass__tile {
+  flex: none;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 24%;
+  background: #1a2680 url("../img/features/site/access-icons.webp") 0 0 / 600% 200%;
+  box-shadow: 0 0 0 4px #fff, 0 9px 20px rgba(28, 42, 122, .16);
+}
+
+.pass__half--pale .pass__tile {
+  background-color: #fafbff;
+  background-image: url("../img/features/all-access/icons-pale.webp");
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.pass__tile:nth-child(6n + 2) { background-position-x: 20%; }
+.pass__tile:nth-child(6n + 3) { background-position-x: 40%; }
+.pass__tile:nth-child(6n + 4) { background-position-x: 60%; }
+.pass__tile:nth-child(6n + 5) { background-position-x: 80%; }
+.pass__tile:nth-child(6n + 6) { background-position-x: 100%; }
+.pass__row + .pass__row .pass__tile { background-position-y: 100%; }
+
+/* The name of the icon under the pointer or the finger. all-access.js moves it: it
+   stands outside the belt, which would cut it off. */
+.pass__tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pass__tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--arrow, 0px));
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+.pass__tip.is-under::after {
+  top: auto;
+  bottom: 100%;
+  border-bottom: 6px solid var(--ink);
+  border-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass__row { animation: none; }
+}
+
+/* =========================================================================
+   The bundle
+   ====================================================================== */
+
+.bundle { padding-block: 112px 24px; }
+
+.bundle__grid {
   display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* These are a checklist, not a set of cards - flat, no shadow. */
-.included__item {
+.bundle__item {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 18px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  box-shadow: var(--sh-card);
 }
 
-.included__icon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--surface-3) center / cover no-repeat;
+.bundle__icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 24%;
+  background: #fff6d9 center / cover no-repeat;
 }
 
-.included__body { flex: 1; min-width: 0; }
-.included__name { font-size: 14.5px; font-weight: 600; }
-.included__tag { font-size: 13px; color: var(--ink-2); }
+.bundle__item h3 { font-size: 17.5px; font-weight: 600; line-height: 1.3; letter-spacing: -.012em; }
+.bundle__item p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: #50575e; }
+.bundle__price { margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 500; color: #646970; }
 
-.included__price {
-  flex-shrink: 0;
-  text-align: right;
-}
-
-.included__price s {
-  display: block;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-
-/* A block, so its line is set by its own 12px and not by the 13px around it. */
-.included__flag {
-  display: block;
-  flex-shrink: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--success-badge-ink);
-}
-
-.included__future {
-  /* The one lifted row of the list: a white box with a dashed edge, across
-     both columns so that it is not left beside an empty slot. */
-  grid-column: 1 / -1;
-  border-style: dashed;
-  border-color: var(--ink-3);
-  box-shadow: var(--sh-soft);
-}
-
-.included__future .included__icon {
-  display: flex;
+/* What the twelve prices come to, beside the one. */
+.bundle__sum {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  background: var(--accent-soft);
+  gap: 24px;
+  margin: 28px 0 0;
+  padding: 26px 40px;
+  border-radius: 20px;
+  background: #fff3c6;
 }
+
+.bundle__sum dt { font-size: 15px; color: #50575e; }
+.bundle__sum dd { margin: 2px 0 0; font-size: 28px; font-weight: 600; line-height: 1.25; letter-spacing: -.018em; white-space: nowrap; }
+.bundle__sum dd.strike { color: #646970; }
+.bundle__save dd { color: #0b7a3e; }
 
 /* =========================================================================
    Pricing
    ====================================================================== */
 
-.aa-pricing {
-  padding-block: 96px;
-  background: var(--surface-2);
-  border-top: 1px solid var(--surface-2);
-  border-bottom: 1px solid var(--surface-2);
-}
+.aa-pricing { padding-block: 24px; }
 
-.aa-pricing__head {
-  margin-bottom: 40px;
-  text-align: center;
+.aa-pricing__panel {
+  padding: 72px 56px 48px;
+  border-radius: 24px;
+  background: linear-gradient(#eef1fe, #e6ebfd);
 }
-
-.aa-pricing__head h2 {
-  margin-bottom: 8px;
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -.012em;
-}
-
-.aa-pricing__head p { font-size: 15px; color: var(--ink-2); }
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 440px));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  gap: 24px;
   justify-content: center;
   align-items: stretch;
 }
@@ -190,40 +265,36 @@
   flex-direction: column;
   padding: 32px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
+  border-radius: 20px;
   box-shadow: var(--sh-card);
 }
 
-/* The recommended plan is marked by its blue edge and sits flat; only the
-   plain card is lifted. */
-.plan--best { border: 1.5px solid var(--accent); box-shadow: none; }
+.plan--best { box-shadow: inset 0 0 0 2px var(--accent), var(--sh-card); }
 
 .plan__flag {
   position: absolute;
-  top: -11px;
-  left: 28px;
-  padding: 3px 9px;
-  border-radius: var(--r-badge);
+  top: 30px;
+  right: 28px;
+  padding: 5px 11px;
+  border-radius: 7px;
   background: var(--brand);
   color: var(--brand-ink);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+  line-height: 1.4;
 }
 
-/* Where fills are not painted the flag is still a box. */
+/* Where fills and shadows are not painted these are still boxes. */
 @media (forced-colors: active) {
-  .plan__flag {
-    outline: 1px solid;
-    outline-offset: -1px;
-  }
+  .plan,
+  .plan__flag,
+  .bundle__item,
+  .bundle__sum { outline: 1px solid; outline-offset: -1px; }
 }
 
 .plan__name {
   margin-bottom: 12px;
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 600;
 }
 
@@ -234,23 +305,24 @@
 }
 
 .plan__amount {
-  font-size: 44px;
-  font-weight: 600;
-  letter-spacing: -.02em;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.034em;
 }
 
-.plan__per { font-size: 15px; color: var(--ink-2); }
+.plan__per { font-size: 17px; color: var(--ink-2); }
 
 .plan__note {
-  margin: 4px 0 20px;
-  font-size: 13px;
+  margin: 6px 0 24px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 
 .plan__feats {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
   flex: 1;
   margin-bottom: 26px;
 }
@@ -259,125 +331,47 @@
   display: flex;
   gap: 9px;
   align-items: flex-start;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
 }
 
-.plan__feats .tick { width: 18px; height: 18px; margin-top: 2px; }
+.plan__feats .tick { width: 20px; height: 20px; margin-top: 2px; }
 
-.plan .btn { height: 48px; font-size: 15px; font-weight: 600; }
+.plan .btn { height: 52px; font-size: 16px; font-weight: 600; }
 
 .aa-pricing__alt {
-  margin-top: 24px;
-  font-size: 13px;
-  color: var(--ink-2);
+  margin-top: 32px;
+  font-size: 15px;
+  color: #50575e;
   text-align: center;
 }
 
 /* =========================================================================
-   Comparison table
+   A customer
    ====================================================================== */
 
-.compare { padding-block: 96px; }
+.aa-quote { padding-block: 112px 0; }
 
-.compare h2 {
-  margin-bottom: 32px;
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -.012em;
-  text-align: center;
-}
-
-.compare__table {
-  max-width: 860px;
-  margin: 0 auto;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
-}
-
-.compare__row {
+.aa-quote__panel {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 36px;
   align-items: center;
-  border-bottom: 1px solid var(--line-3);
-  font-size: 14px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.compare__row > * { padding: 14px 20px; }
-
-.compare__row--head {
-  /* Inside a lifted card every fill drops one step and the rule fades. */
-  background: var(--surface-3);
-  border-bottom: 1px solid var(--surface-2);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.compare__row--head span:nth-child(2) { text-align: center; color: var(--ink-2); }
-.compare__row--head span:nth-child(3) { text-align: center; color: var(--accent); }
-
-.compare__key { font-weight: 500; }
-.compare__single { text-align: center; color: var(--ink-2); }
-.compare__aa { text-align: center; font-weight: 600; }
-
-/* =========================================================================
-   Testimonial band
-   ====================================================================== */
-
-.aa-quote {
-  padding-block: 96px;
-  background: #fffaea;
-  text-align: center;
-}
-
-.aa-quote .stars {
-  justify-content: center;
-  margin-bottom: 20px;
-}
+.aa-quote__avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; background: var(--surface-3); }
 
 .aa-quote blockquote {
-  max-width: 720px;
-  margin: 0 auto 24px;
-  font-size: 22px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.aa-quote__who {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.aa-quote__avatar {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--surface-3);
-}
-
-.aa-quote__who div { text-align: left; }
-.aa-quote__name { font-size: 14px; font-weight: 600; }
-.aa-quote__place { font-size: 13px; color: #646970; }
-
-/* =========================================================================
-   FAQ section wrapper
-   ====================================================================== */
-
-.aa-faq { padding-block: 96px; }
-
-.aa-faq h2 {
-  margin-bottom: 32px;
-  font-size: 32px;
-  font-weight: 600;
+  margin: 14px 0 16px;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.42;
   letter-spacing: -.012em;
-  text-align: center;
+  text-wrap: pretty;
 }
 
+.aa-quote figcaption { font-size: 15px; color: #646970; }
+.aa-quote figcaption strong { margin-right: 6px; font-weight: 600; color: var(--ink); }

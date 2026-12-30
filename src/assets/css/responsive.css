@@ -99,7 +99,6 @@
      pushes the page sideways. Every multi-column layout that survives past
      this width opts out. */
   .product-hero > *,
-  .shop-aa > *,
   .checkout__grid > *,
   .account__layout > *,
   .contact > *,
@@ -678,7 +677,6 @@
   .answers,
   .guarantee,
   .proof,
-  .shop-aa__card,
   .stat-tile,
   .stat-card,
   .licence-card,
@@ -700,8 +698,7 @@
   .card,
   .buybox,
   .step,
-  .plan,
-  .shop-aa__card { padding-block: 20px; }
+  .plan { padding-block: 20px; }
 
   .h-hero { font-size: 31px; }
   .lede { font-size: 15.5px; }
@@ -836,12 +833,6 @@
   }
 
   .hero__actions .btn { justify-content: center; width: 100%; }
-
-  /* Under full-width buttons, three guarantees are noise; the refund promise
-     is the one that moves a purchase, so it stands alone and centred. */
-  .aa-hero__trust { justify-content: center; }
-
-  .aa-hero__trust > span:nth-child(n + 2) { display: none; }
 
   /* Plugins that pair well (product pages) -------------------------------- */
   .plugin-grid { grid-template-columns: 1fr; }

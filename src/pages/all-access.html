@@ -3,299 +3,258 @@
   "title": "All Access - every YayCommerce plugin, one license",
   "desc": "All 12 YayCommerce plugins plus every future release, on up to 25 sites, with priority support. From $299/yr - over $400 less than buying separately.",
   "css": ["showcase", "all-access"],
+  "js": ["all-access"],
   "nav": "all-access"
 }
 @-->
 
 <!-- ====================================================================
-     Hero
+     Hero: the license, with the plugins running through it
      ================================================================= -->
-<section class="aa-hero wrap--edge">
-  <div class="eyebrow">All Access bundle</div>
+<section class="aa-hero">
   <h1>Every plugin we make. <span>One license.</span></h1>
-  <p class="aa-hero__lede">All 12 YayCommerce plugins&nbsp;- plus every plugin we ship in the future&nbsp;- on up to 25 sites, with priority support. Bought separately, they'd cost $748 a year.</p>
+  <p class="aa-hero__lede">All 12 plugins, up to 25 sites, and every new plugin we ship.</p>
 
   <div class="aa-hero__actions">
-    <a href="#pricing" class="btn btn--primary btn--lg">Get All Access&nbsp;- from $299/yr</a>
+    <a href="#pricing" class="btn btn--primary btn--lg">Get All Access</a>
     <a href="#included" class="btn btn--secondary btn--lg">See what's included</a>
   </div>
 
-  <div class="aa-hero__trust">
-    <span><span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>30-day money-back guarantee</span>
-    <span><span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>Instant download</span>
-    <span><span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>Cancel anytime</span>
+  <!-- The icons run behind the card: pale before it, in full color after it.
+       The list is written once, in the order of the two pictures it is drawn
+       from; all-access.js repeats it and adds the pale half. -->
+  <div class="pass">
+    <div class="pass__belt" aria-hidden="true">
+      <div class="pass__half">
+        <div class="pass__row">
+          <span class="pass__tile" data-name="YayMail"></span>
+          <span class="pass__tile" data-name="YayPricing"></span>
+          <span class="pass__tile" data-name="YayBoost"></span>
+          <span class="pass__tile" data-name="YayCurrency"></span>
+          <span class="pass__tile" data-name="YaySwatches"></span>
+          <span class="pass__tile" data-name="YaySMTP"></span>
+        </div>
+        <div class="pass__row">
+          <span class="pass__tile" data-name="YayExtra"></span>
+          <span class="pass__tile" data-name="YayReviews"></span>
+          <span class="pass__tile" data-name="Yay Wholesale B2B"></span>
+          <span class="pass__tile" data-name="YayMatik"></span>
+          <span class="pass__tile" data-name="YayCheckout"></span>
+          <span class="pass__tile" data-name="YayMail Addons"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="license-box pass__card">
+      <div class="license">
+        <span class="license__shine" aria-hidden="true"></span>
+        <div class="license__top">
+          <img src="assets/img/yaycommerce-logo-navy.webp" alt="YayCommerce" width="566" height="110" decoding="async">
+          <span aria-hidden="true">••••&ensp;2027</span>
+        </div>
+        <div class="license__name license__name--small">All Access</div>
+        <div class="license__price"><strong>$299</strong><span>/year</span></div>
+      </div>
+    </div>
   </div>
+
+  <p class="aa-hero__save"><span class="strike">$748</span> if bought separately <strong>Save 60%</strong></p>
 </section>
 
 <!-- ====================================================================
-     What's in the bundle
+     What's in the bundle. The prices add up to the $748 of the hero.
      ================================================================= -->
-<section id="included" class="included wrap--edge">
-  <div class="included__head">
+<section id="included" class="bundle wrap--edge">
+  <div class="stage__head stage__head--center">
     <h2>Everything in the bundle</h2>
-    <span class="included__value">Value if bought separately: <strong>$748/yr</strong></span>
+    <p>Twelve plugins, one license key.</p>
   </div>
-  <p class="included__lede">12 plugins today&nbsp;- and every plugin we release while your license is active, at no extra cost.</p>
 
-  <ul class="included__grid">
-    <li class="included__item">
-      <span class="included__icon plugin-yaymail"></span>
-      <div class="included__body">
-        <div class="included__name">YayMail</div>
-        <div class="included__tag">WooCommerce email customizer</div>
-      </div>
-      <div class="included__price">
-        <s>$59/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+  <ul class="bundle__grid">
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaymail"></span>
+      <h3>YayMail</h3>
+      <p>WooCommerce email customizer</p>
+      <span class="bundle__price">$59/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yaypricing"></span>
-      <div class="included__body">
-        <div class="included__name">YayPricing</div>
-        <div class="included__tag">Dynamic pricing &amp; discounts</div>
-      </div>
-      <div class="included__price">
-        <s>$99/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaypricing"></span>
+      <h3>YayPricing</h3>
+      <p>Dynamic pricing &amp; discounts</p>
+      <span class="bundle__price">$99/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yaysmtp"></span>
-      <div class="included__body">
-        <div class="included__name">YaySMTP</div>
-        <div class="included__tag">Mail SMTP with logs &amp; tracking</div>
-      </div>
-      <div class="included__price">
-        <s>$29/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yayboost"></span>
+      <h3>YayBoost</h3>
+      <p>Sales booster toolkit</p>
+      <span class="bundle__price">$99/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yaycurrency"></span>
-      <div class="included__body">
-        <div class="included__name">YayCurrency</div>
-        <div class="included__tag">Multi-currency switcher</div>
-      </div>
-      <div class="included__price">
-        <s>$49/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaycurrency"></span>
+      <h3>YayCurrency</h3>
+      <p>Multi-currency switcher</p>
+      <span class="bundle__price">$49/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yayswatches"></span>
-      <div class="included__body">
-        <div class="included__name">YaySwatches</div>
-        <div class="included__tag">Variation swatches</div>
-      </div>
-      <div class="included__price">
-        <s>$39/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yayswatches"></span>
+      <h3>YaySwatches</h3>
+      <p>Variation swatches</p>
+      <span class="bundle__price">$39/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yayextra"></span>
-      <div class="included__body">
-        <div class="included__name">YayExtra</div>
-        <div class="included__tag">Extra product options</div>
-      </div>
-      <div class="included__price">
-        <s>$49/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaysmtp"></span>
+      <h3>YaySMTP</h3>
+      <p>Mail SMTP with logs &amp; tracking</p>
+      <span class="bundle__price">$29/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yayreviews"></span>
-      <div class="included__body">
-        <div class="included__name">YayReviews</div>
-        <div class="included__tag">Advanced customer reviews</div>
-      </div>
-      <div class="included__price">
-        <s>$59/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yayextra"></span>
+      <h3>YayExtra</h3>
+      <p>Extra product options</p>
+      <span class="bundle__price">$49/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yayboost"></span>
-      <div class="included__body">
-        <div class="included__name">YayBoost</div>
-        <div class="included__tag">Sales booster toolkit</div>
-      </div>
-      <div class="included__price">
-        <s>$99/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yayreviews"></span>
+      <h3>YayReviews</h3>
+      <p>Advanced customer reviews</p>
+      <span class="bundle__price">$59/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yay-wholesale-b2b"></span>
-      <div class="included__body">
-        <div class="included__name">Yay Wholesale B2B</div>
-        <div class="included__tag">Wholesale &amp; B2B pricing</div>
-      </div>
-      <div class="included__price">
-        <s>$69/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yay-wholesale-b2b"></span>
+      <h3>Yay Wholesale B2B</h3>
+      <p>Wholesale &amp; B2B pricing</p>
+      <span class="bundle__price">$69/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yaymatik"></span>
-      <div class="included__body">
-        <div class="included__name">YayMatik</div>
-        <div class="included__tag">Store automation</div>
-      </div>
-      <div class="included__price">
-        <s>$59/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaymatik"></span>
+      <h3>YayMatik</h3>
+      <p>Store automation</p>
+      <span class="bundle__price">$59/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yaycheckout"></span>
-      <div class="included__body">
-        <div class="included__name">YayCheckout</div>
-        <div class="included__tag">Checkout page builder</div>
-      </div>
-      <div class="included__price">
-        <s>$99/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaycheckout"></span>
+      <h3>YayCheckout</h3>
+      <p>Checkout page builder</p>
+      <span class="bundle__price">$99/year</span>
     </li>
-    <li class="included__item">
-      <span class="included__icon plugin-yaymail-addons"></span>
-      <div class="included__body">
-        <div class="included__name">YayMail Addons</div>
-        <div class="included__tag">80+ third-party integrations</div>
-      </div>
-      <div class="included__price">
-        <s>$39/yr</s>
-        <span class="included__flag">Included</span>
-      </div>
-    </li>
-    <li class="included__item included__future">
-      <span class="included__icon">
-        <icon name="plus" size="22" color="#3858e9">
-      </span>
-      <div class="included__body">
-        <div class="included__name">Every future plugin</div>
-        <div class="included__tag">New releases land in your account automatically</div>
-      </div>
-      <span class="included__flag">Included</span>
+    <li class="bundle__item">
+      <span class="bundle__icon plugin-yaymail-addons"></span>
+      <h3>YayMail Addons</h3>
+      <p>80+ third-party integrations</p>
+      <span class="bundle__price">$39/year</span>
     </li>
   </ul>
+
+  <dl class="bundle__sum">
+    <div><dt>One by one</dt><dd class="strike">$748/year</dd></div>
+    <div><dt>All Access</dt><dd>$299/year</dd></div>
+    <div class="bundle__save"><dt>You save</dt><dd>$449 every year</dd></div>
+  </dl>
+</section>
+
+<!-- ====================================================================
+     What a single plugin does not give
+     ================================================================= -->
+<section class="basics wrap--edge">
+  <div class="basics__head">
+    <h2>More than a lower price</h2>
+    <p>Three things a single plugin does not come with.</p>
+  </div>
+  <div class="tiles tiles--3 tiles--swipe">
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/all-access/sites.webp" alt="One license key, active on 25 sites" width="1170" height="828" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>One key for 25 sites</h3>
+        <p>Use it on your own stores and on your clients'.</p>
+      </div>
+    </div>
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/all-access/priority.webp" alt="A line of questions with yours in first place" width="1170" height="828" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>First in line for support</h3>
+        <p>Your questions are answered before the rest.</p>
+      </div>
+    </div>
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/all-access/new-plugin.webp" alt="Four plugins and a new one, added to your license" width="1170" height="828" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>New plugins at no extra cost</h3>
+        <p>Each new release joins your license by itself.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================
      Pricing
      ================================================================= -->
 <section id="pricing" class="aa-pricing wrap--edge">
-  <div class="aa-pricing__head">
-    <h2>Pick how you pay</h2>
-    <p>Both options cover up to 25 production sites and include the 30-day guarantee.</p>
-  </div>
-
-  <div class="plans">
-    <div class="plan">
-      <div class="plan__name">Annual</div>
-      <div class="plan__price">
-        <span class="plan__amount">$299</span>
-        <span class="plan__per">/year</span>
-      </div>
-      <p class="plan__note">Renews at the same price. Cancel anytime.</p>
-      <ul class="plan__feats">
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>All 12 plugins + every future release</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Up to 25 production sites</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>One year of updates &amp; priority support</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Save $449 vs. buying separately</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>30-day money-back guarantee</span></li>
-      </ul>
-      <a href="checkout.html" data-product="all-access" data-plan="annual" class="btn btn--secondary">Get Annual&nbsp;- $299/yr</a>
+  <div class="aa-pricing__panel">
+    <div class="stage__head stage__head--center">
+      <h2>Pick how you pay</h2>
+      <p>Both cover up to 25 sites, with 30 days to get your money back.</p>
     </div>
 
-    <div class="plan plan--best">
-      <span class="plan__flag">Best value</span>
-      <div class="plan__name">Lifetime</div>
-      <div class="plan__price">
-        <span class="plan__amount">$999</span>
-        <span class="plan__per">once</span>
+    <div class="plans">
+      <div class="plan">
+        <h3 class="plan__name">Annual</h3>
+        <div class="plan__price">
+          <span class="plan__amount">$299</span>
+          <span class="plan__per">/year</span>
+        </div>
+        <p class="plan__note">Renews at the same price. Cancel anytime.</p>
+        <ul class="plan__feats">
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>All 12 plugins and every new one</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>One year of updates</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>One year of priority support</span></li>
+        </ul>
+        <a href="checkout.html" data-product="all-access" data-plan="annual" class="btn btn--secondary">Get Annual&nbsp;- $299/yr</a>
       </div>
-      <p class="plan__note">Pay once&nbsp;- pays for itself vs. Annual in 3.3 years.</p>
-      <ul class="plan__feats">
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Everything in Annual&nbsp;- forever</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Lifetime updates &amp; priority support</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Future plugins included for life</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>No renewals, ever</span></li>
-          <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>30-day money-back guarantee</span></li>
-      </ul>
-      <a href="checkout.html" data-product="all-access" data-plan="lifetime" class="btn btn--primary">Get Lifetime&nbsp;- $999</a>
-    </div>
-  </div>
 
-  <p class="aa-pricing__alt">Prefer a single plugin? <a href="shop.html">Browse plugins from $29/yr →</a></p>
-</section>
-
-<!-- ====================================================================
-     Comparison
-     ================================================================= -->
-<section class="compare wrap--edge">
-  <h2 id="compare-title">All Access vs. buying separately</h2>
-  <div class="compare__table" role="table" aria-labelledby="compare-title">
-    <div class="compare__row compare__row--head" role="row">
-      <span role="columnheader"><span class="visually-hidden">What you get</span></span>
-      <span role="columnheader">Single plugins</span>
-      <span role="columnheader">All Access</span>
+      <div class="plan plan--best">
+        <span class="plan__flag">Best value</span>
+        <h3 class="plan__name">Lifetime</h3>
+        <div class="plan__price">
+          <span class="plan__amount">$999</span>
+          <span class="plan__per">once</span>
+        </div>
+        <p class="plan__note">Costs less than Annual from the fourth year.</p>
+        <ul class="plan__feats">
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>All 12 plugins and every new one</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Updates for life</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Priority support for life</span></li>
+        </ul>
+        <a href="checkout.html" data-product="all-access" data-plan="lifetime" class="btn btn--primary">Get Lifetime&nbsp;- $999</a>
+      </div>
     </div>
-      <div class="compare__row" role="row">
-        <span class="compare__key" role="rowheader">Plugins included</span>
-        <span class="compare__single" role="cell">1 per license</span>
-        <span class="compare__aa" role="cell">All 12 + future releases</span>
-      </div>
-      <div class="compare__row" role="row">
-        <span class="compare__key" role="rowheader">Sites covered</span>
-        <span class="compare__single" role="cell">1–25 per plugin</span>
-        <span class="compare__aa" role="cell">25 for everything</span>
-      </div>
-      <div class="compare__row" role="row">
-        <span class="compare__key" role="rowheader">Yearly cost for all 12</span>
-        <span class="compare__single" role="cell">$748+</span>
-        <span class="compare__aa" role="cell">$299</span>
-      </div>
-      <div class="compare__row" role="row">
-        <span class="compare__key" role="rowheader">Support</span>
-        <span class="compare__single" role="cell">Standard</span>
-        <span class="compare__aa" role="cell">Priority&nbsp;- first in queue</span>
-      </div>
-      <div class="compare__row" role="row">
-        <span class="compare__key" role="rowheader">New plugin releases</span>
-        <span class="compare__single" role="cell">Purchased separately</span>
-        <span class="compare__aa" role="cell">Included automatically</span>
-      </div>
-      <div class="compare__row" role="row">
-        <span class="compare__key" role="rowheader">Lifetime option</span>
-        <span class="compare__single" role="cell">Per plugin</span>
-        <span class="compare__aa" role="cell">$999 once, everything forever</span>
-      </div>
+
+    <p class="aa-pricing__alt">Prefer a single plugin? <a href="shop.html">Browse plugins from $29/yr →</a></p>
   </div>
 </section>
 
 <!-- ====================================================================
-     Testimonial
+     A customer, in their own words
      ================================================================= -->
 <section class="aa-quote wrap--edge">
-  <span class="stars" role="img" aria-label="5 out of 5 stars"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"></span>
-  <blockquote>“Selling courses and other digital products has been easier with YayCommerce's plugins. Well-done Yay Team!”</blockquote>
-  <div class="aa-quote__who">
+  <figure class="aa-quote__panel">
     <img class="aa-quote__avatar" src="assets/img/people/ridvan-saglam.jpg" alt="" width="128" height="128" loading="lazy" decoding="async">
     <div>
-      <div class="aa-quote__name">Ridvan Saglam</div>
-      <div class="aa-quote__place">North West, England</div>
+      <span class="stars" role="img" aria-label="5 out of 5 stars"><icon name="star" size="18"><icon name="star" size="18"><icon name="star" size="18"><icon name="star" size="18"><icon name="star" size="18"></span>
+      <blockquote>“Selling courses and other digital products has been easier with YayCommerce's plugins. <span class="keep-together">Well-done</span> Yay Team!”</blockquote>
+      <figcaption><strong>Ridvan Saglam</strong> <span>North West, England</span></figcaption>
     </div>
-  </div>
+  </figure>
 </section>
 
 <!-- ====================================================================
      FAQ
      ================================================================= -->
-<section class="aa-faq wrap--edge">
-  <h2>Questions about All Access</h2>
+<section class="questions wrap--edge">
+  <div class="questions__head">
+    <h2>Questions about All Access</h2>
+    <p>Can't find your answer? We are on live chat 24/7.</p>
+    <a href="support.html" class="btn btn--md btn--neutral">Talk to support</a>
+  </div>
   <div class="faq">
       <div class="faq__item is-open">
         <button type="button" class="faq__q" aria-expanded="true">
@@ -336,18 +295,23 @@
 </section>
 
 <!-- ====================================================================
-     Closing: the same panel as at the end of a product page
+     Closing: the panel at the end of Home
      ================================================================= -->
 <section class="closing wrap--edge">
-  <div class="panel panel--blue">
+  <div class="panel panel--blue panel--sun">
     <div class="panel__text">
-      <h2>One license. Every plugin.</h2>
-      <p>Try all 12 plugins for 30 days, or get your money back.</p>
+      <h2>Get every plugin with one license</h2>
+      <p>Try all 12 for 30 days, or get your money back.</p>
       <div class="closing__actions">
         <a href="#pricing" class="btn btn--lg btn--primary">Get All Access</a>
-        <a href="shop.html" class="btn btn--lg closing__free">Browse single plugins</a>
+        <a href="shop.html" class="btn btn--lg closing__free">Browse plugins</a>
       </div>
     </div>
-    <div class="panel__media"><img src="assets/img/features/site/one-license.webp" alt="An All Access card for 25 sites with the icons of the plugins and one license for all of them" width="1400" height="940" loading="lazy" decoding="async"></div>
+    <div class="panel__media">
+      <picture>
+        <source media="(max-width: 620px)" srcset="assets/img/features/all-access/closing-phone.webp" width="1050" height="1302">
+        <img src="assets/img/features/all-access/closing.webp" alt="One All Access license for up to 25 sites, with the icons of all 12 plugins. Together they cost 60% less than one by one" width="2001" height="1440" loading="lazy" decoding="async">
+      </picture>
+    </div>
   </div>
 </section>

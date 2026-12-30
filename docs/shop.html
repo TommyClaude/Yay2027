@@ -14,8 +14,10 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/access.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 <link rel="stylesheet" href="assets/css/shop.responsive.css">
+<link rel="stylesheet" href="assets/css/access.responsive.css">
 </head>
 <body class="">
 <a href="#main" class="skip-link">Skip to content</a>
@@ -89,24 +91,15 @@
           </div>
 
           <div class="mega__bundle">
-            <div class="mega__bundle-kicker">Product bundle</div>
-            <div class="mega__bundle-name">All Access</div>
-            <div class="mega__bundle-icons">
-              <span class="ptile ptile--32 plugin-yaymail" data-name="YayMail"></span>
-              <span class="ptile ptile--32 plugin-yaypricing" data-name="YayPricing"></span>
-              <span class="ptile ptile--32 plugin-yaysmtp" data-name="YaySMTP"></span>
-              <span class="ptile ptile--32 plugin-yaycurrency" data-name="YayCurrency"></span>
-              <span class="ptile ptile--32 plugin-yayswatches" data-name="YaySwatches"></span>
-              <span class="ptile ptile--32 plugin-yayextra" data-name="YayExtra"></span>
-              <span class="ptile ptile--32 plugin-yayreviews" data-name="YayReviews"></span>
-              <span class="ptile ptile--32 plugin-yayboost" data-name="YayBoost"></span>
-              <span class="ptile ptile--32 plugin-yay-wholesale-b2b" data-name="Yay Wholesale B2B"></span>
-              <span class="ptile ptile--32 plugin-yaymatik" data-name="YayMatik"></span>
-              <span class="ptile ptile--32 plugin-yaycheckout" data-name="YayCheckout"></span>
-              <span class="ptile ptile--32 plugin-yaymail-addons" data-name="YayMail Addons"></span>
+            <div class="license-box" aria-hidden="true">
+              <div class="license">
+                <div class="license__top"><img src="assets/img/yaycommerce-logo-navy.webp" alt="" width="566" height="110" loading="lazy" decoding="async"></div>
+                <p class="license__name">All Access</p>
+                <ul class="license__icons"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+              </div>
             </div>
-            <p class="mega__bundle-copy">All 12 plugins + every future release, on up to 25 sites.</p>
-            <div class="mega__bundle-price"><strong>From $299/yr</strong> <span class="muted">· save 60%</span></div>
+            <div class="mega__bundle-price"><strong>$299</strong><span>/year</span> <em>Save 60%</em></div>
+            <p class="mega__bundle-copy">All 12 plugins, up to 25 sites.</p>
             <a href="all-access.html" class="btn btn--primary mega__bundle-cta">View All Access</a>
           </div>
         </div>
@@ -378,51 +371,44 @@
   </div>
 
   <!-- Bundle upsell sits after the grid: the shopper has seen the prices. -->
-  <aside class="shop-aa">
-    <div class="shop-aa__copy">
-      <span class="shop-aa__badge">
-        <svg width="12" height="12" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-        All Access bundle
-      </span>
-      <h2>Need more than one? Get&nbsp;all&nbsp;12&nbsp;plugins</h2>
-      <p class="shop-aa__lede">One license for up to 25 sites, with priority support and future releases.</p>
-
-      <div class="shop-aa__icons">
-        <span class="ptile plugin-yaymail" data-name="YayMail"></span>
-        <span class="ptile plugin-yaypricing" data-name="YayPricing"></span>
-        <span class="ptile plugin-yaysmtp" data-name="YaySMTP"></span>
-        <span class="ptile plugin-yaycurrency" data-name="YayCurrency"></span>
-        <span class="ptile plugin-yayswatches" data-name="YaySwatches"></span>
-        <span class="ptile plugin-yayextra" data-name="YayExtra"></span>
-        <span class="ptile plugin-yayreviews" data-name="YayReviews"></span>
-        <span class="ptile plugin-yayboost" data-name="YayBoost"></span>
-        <span class="ptile plugin-yay-wholesale-b2b" data-name="Yay Wholesale B2B"></span>
-        <span class="ptile plugin-yaymatik" data-name="YayMatik"></span>
-        <span class="ptile plugin-yaycheckout" data-name="YayCheckout"></span>
-        <span class="ptile plugin-yaymail-addons" data-name="YayMail Addons"></span>
+  <aside class="access" aria-label="All Access">
+    <!-- A license card. Its icons are one picture, in the order of this list;
+         each shows its name under the pointer or, through access.js, a tap. -->
+    <div class="license-box">
+      <div class="license">
+        <span class="license__shine" aria-hidden="true"></span>
+        <div class="license__top">
+          <img src="assets/img/yaycommerce-logo-navy.webp" alt="YayCommerce" width="566" height="110" loading="lazy" decoding="async">
+          <span aria-hidden="true">••••&ensp;2027</span>
+        </div>
+        <p class="license__name">All Access</p>
+        <ul class="license__icons">
+          <li><span class="license__tip">YayMail</span></li>
+          <li><span class="license__tip">YayPricing</span></li>
+          <li><span class="license__tip">YayBoost</span></li>
+          <li><span class="license__tip">YayCurrency</span></li>
+          <li><span class="license__tip">YaySwatches</span></li>
+          <li><span class="license__tip">YaySMTP</span></li>
+          <li><span class="license__tip">YayExtra</span></li>
+          <li><span class="license__tip">YayReviews</span></li>
+          <li><span class="license__tip">Yay Wholesale B2B</span></li>
+          <li><span class="license__tip">YayMatik</span></li>
+          <li><span class="license__tip">YayCheckout</span></li>
+          <li><span class="license__tip">YayMail Addons</span></li>
+        </ul>
       </div>
-
-      <ul class="shop-aa__checks">
-        <li><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>All 12 plugins, one license</li>
-        <li><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>Up to 25 sites</li>
-        <li><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>Priority support</li>
-        <li><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>Future plugins included</li>
-      </ul>
     </div>
 
-    <div class="shop-aa__card">
-      <div class="shop-aa__plan">Annual plan</div>
-      <div class="shop-aa__price">
-        <span class="strike">$748</span>
-        <span class="shop-aa__amount">$299</span>
-        <span class="shop-aa__per">/yr</span>
-      </div>
-      <div class="shop-aa__save">Save $449 vs. buying separately</div>
-      <a href="all-access.html" class="btn btn--primary">View All Access</a>
-      <div class="shop-aa__guarantee">
-        <span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
-        30-day money-back guarantee
-      </div>
+    <div class="access__words">
+      <h2>Need more than one? <span class="keep-together">Get all 12.</span></h2>
+      <p class="access__price"><strong>$299</strong> <span>/year</span> <em>Save 60%</em></p>
+      <p class="access__was"><span class="strike">$748</span> if bought separately</p>
+      <ul class="access__list">
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>All 12 plugins</span></li>
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Up to 25 sites</span></li>
+        <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Every new plugin we ship</span></li>
+      </ul>
+      <a href="all-access.html" class="btn btn--primary btn--lg">Get All Access</a>
     </div>
   </aside>
 </section>
@@ -497,5 +483,6 @@
 
 <script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
 <script src="assets/js/shop.js" onerror="document.documentElement.className='no-js'"></script>
+<script src="assets/js/access.js" onerror="document.documentElement.className='no-js'"></script>
 </body>
 </html>

@@ -1,114 +1,39 @@
 /* ===========================================================================
-   All Access - below the design width
-
-   all-access.css describes the page as designed, at 1280px and up. This sheet
-   adapts it down to 320px. It loads after responsive.css (the shared chrome
-   and components), so a rule here outranks a shared one of the same weight.
+   All Access - below the design width. Same steps as every other page.
    ======================================================================== */
 
-/* =========================================================================
-   1279 - just under the drawn width
-   ====================================================================== */
-
-@media (max-width: 1279px) {
-  .aa-hero h1,
-  .included__head h2,
-  .aa-pricing__head h2,
-  .compare h2,
-  .aa-faq h2 { text-wrap: balance; }
-
-  .included__lede,
-  .aa-pricing__head p,
-  .included__tag,
-  .plan__note,
-  .plan__feats li,
-  .aa-quote blockquote { text-wrap: pretty; }
-
-  /* The three guarantees stay whole phrases and take a second row together
-     rather than one of them breaking in two. */
-  .aa-hero__trust {
-    flex-wrap: wrap;
-    gap: 8px 20px;
-  }
-
-  .aa-hero__trust > span { white-space: nowrap; }
-
-  /* The heading and the bundle's value share a line while both fit; the
-     value drops under the heading when they do not, and never breaks. */
-  .included__head {
-    flex-wrap: wrap;
-    gap: 4px 24px;
-  }
-
-  .included__value { white-space: nowrap; }
-
-  /* A price, its "Included" and a plan's flag are single lines. */
-  .included__price,
-  .included__flag,
-  .plan__flag,
-  .plan__price { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .aa-pricing__panel { padding-inline: 40px; }
+  .bundle__item { padding: 20px; }
 }
-
-/* =========================================================================
-   1024 - the nav is a drawer; the page tightens
-   ====================================================================== */
 
 @media (max-width: 1024px) {
-  .aa-hero { padding-block: 88px 80px; }
-  .aa-hero h1 { font-size: 46px; }
-
-  .included,
-  .aa-pricing,
-  .compare,
-  .aa-quote,
-  .aa-faq { padding-block: 80px; }
+  .aa-hero { padding-block: 72px 60px; }
+  .aa-hero h1 { font-size: 48px; }
+  .bundle { padding-block: 88px 12px; }
+  .bundle__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .aa-quote { padding-block: 88px 0; }
 }
 
-/* =========================================================================
-   860 - side-by-side layouts stack
-   ====================================================================== */
-
 @media (max-width: 860px) {
-  .aa-hero { padding-block: 64px; }
-  .aa-hero h1 { font-size: 40px; }
+  .aa-hero { --tile: 76px; --pitch: 108px; padding-block: 56px 48px; }
+  .aa-hero h1 { font-size: 42px; }
+  .aa-hero h1 span { display: block; }
+  .pass { margin-top: 56px; }
+  .pass__card { width: 380px; }
 
-  .aa-hero__lede {
-    margin-bottom: 28px;
-    font-size: 16px;
-  }
+  .bundle { padding-block: 64px 0; }
+  .bundle__sum { padding: 24px 28px; }
+  .bundle__sum dd { font-size: 23px; }
 
-  .included,
-  .aa-pricing,
-  .compare,
-  .aa-quote,
-  .aa-faq { padding-block: 64px; }
+  .aa-pricing__panel { padding: 48px 24px 36px; }
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .plan { padding: 24px 22px; }
+  .plan__flag { top: 22px; right: 20px; }
+  .plan__amount { font-size: 50px; }
 
-  .included__head h2,
-  .aa-pricing__head h2,
-  .compare h2,
-  .aa-faq h2 { font-size: 26px; }
-
-  .included__lede,
-  .compare h2,
-  .aa-faq h2 { margin-bottom: 24px; }
-
-  .aa-pricing__head { margin-bottom: 32px; }
-
-  /* The bundle is one list. "Every future plugin" closes it across the
-     whole width while there are two columns (it was alone on its row). */
-  .included__grid { gap: 12px; }
-
-  /* The two plans stay side by side, which is what makes them a choice.
-     Their rows are shared, so a note that wraps in one card cannot push
-     its list out of line with the other's. */
-  .plans {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .plan { padding: 24px; }
-  .plan__flag { left: 20px; }
-
+  /* The rows of the two plans are shared, so a note that wraps in one card
+     cannot push its list out of line with the other's. */
   @supports (grid-template-rows: subgrid) {
     .plan {
       display: grid;
@@ -118,28 +43,24 @@
     }
   }
 
-  .aa-quote blockquote { font-size: 20px; }
+  .aa-quote { padding-block: 64px 0; }
+  .aa-quote__panel { grid-template-columns: 88px minmax(0, 1fr); gap: 24px; }
+  .aa-quote__avatar { width: 88px; height: 88px; }
+  .aa-quote blockquote { font-size: 21px; }
 }
 
-/* Too narrow for two plans: one column, no wider than the cards were drawn. */
+/* Too narrow for two plans side by side. */
 @media (max-width: 700px) {
-  .included__grid { grid-template-columns: 1fr; }
-
-  .plans {
-    grid-template-columns: minmax(0, 480px);
-    gap: 24px;
-  }
+  .bundle__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: minmax(0, 480px); }
 
   @supports (grid-template-rows: subgrid) {
-    .plan {
-      display: flex;
-      grid-row: auto;
-    }
+    .plan { display: flex; grid-row: auto; }
   }
 }
 
-/* On touch the one text link of the page is thumb-sized without moving. */
-@media (pointer: coarse) and (min-width: 621px) {
+/* The one text link of the page is thumb-sized without moving. */
+@media (pointer: coarse) {
   .aa-pricing__alt a { position: relative; }
 
   .aa-pricing__alt a::after {
@@ -149,157 +70,73 @@
   }
 }
 
-/* =========================================================================
-   620 - phone
-   ====================================================================== */
-
 @media (max-width: 620px) {
-  /* Hero ----------------------------------------------------------------- */
-  .aa-hero { padding-block: 40px 44px; }
-  .aa-hero .eyebrow { margin-bottom: 12px; }
-
-  .aa-hero h1 {
-    margin-bottom: 14px;
-    font-size: 31px;
-    line-height: 1.12;
+  /* The icons fall instead: four columns, two to a row of the page. The card
+     and the columns share both edges. */
+  .aa-hero {
+    --tile: clamp(47px, 14.4vw, 56px);
+    --pitch: 74px;
+    --from: translateY(calc(var(--pitch) * -3));
+    --step: calc((100% - var(--tile)) / 3);
+    padding-block: 40px 40px;
   }
 
-  .aa-hero__lede {
-    margin-bottom: 24px;
-    font-size: 15.5px;
-    line-height: 1.55;
-    text-wrap: balance;
+  .aa-hero h1 { font-size: clamp(26px, 8.4vw, 38px); }
+  .aa-hero__lede { margin-top: 12px; font-size: 16.5px; }
+  .aa-hero__actions { flex-direction: column; margin-top: 24px; }
+  .aa-hero__save { margin-top: 0; font-size: clamp(13.8px, 3.85vw, 16px); }
+  .aa-hero__save strong { margin-left: 3px; }
+
+  .pass { margin: 4px clamp(22px, 8.5vw, 36px) 0; padding-block: 118px; }
+  .pass__card { width: 100%; }
+
+  /* The white edges of the outer icons line up with the card; the belt is wider
+     on both sides, for the shadows. */
+  .pass__belt {
+    inset: 0 -10px;
+    -webkit-mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
+    mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
   }
 
-  .aa-hero__actions {
-    flex-direction: column;
-    align-items: stretch;
-    margin-bottom: 18px;
+  .pass__half { inset: 0 14px; clip-path: inset(50% -14px 0); }
+  .pass__half--pale { clip-path: inset(0 -14px 50%); }
+
+  .pass__row,
+  .pass__row + .pass__row {
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, var(--tile));
+    grid-auto-rows: var(--tile);
+    justify-content: space-between;
+    row-gap: calc(var(--pitch) - var(--tile));
+    width: calc(var(--step) * 2 + var(--tile));
+    animation-duration: 10s;
   }
 
-  .aa-hero__actions .btn {
-    justify-content: center;
-    padding-inline: 16px;
-  }
+  .pass__row + .pass__row { top: calc(var(--pitch) / -2); left: var(--step); }
 
-  /* Sections ------------------------------------------------------------- */
-  .included,
-  .aa-pricing,
-  .compare,
-  .aa-quote,
-  .aa-faq { padding-block: 48px; }
+  .bundle { padding-block: 48px 0; }
+  .bundle__grid { gap: 12px; }
+  .bundle__item { padding: 16px 14px; border-radius: 14px; }
+  .bundle__icon { width: 48px; height: 48px; margin-bottom: 12px; }
+  .bundle__item h3 { font-size: 15.5px; }
+  .bundle__item p { font-size: 13.5px; }
+  .bundle__price { font-size: 13.5px; }
 
-  .included__head h2,
-  .aa-pricing__head h2,
-  .compare h2,
-  .aa-faq h2 {
-    font-size: 23px;
-    line-height: 1.2;
-  }
+  /* Three lines, each with its figure at the end. */
+  .bundle__sum { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 22px; border-radius: 16px; }
+  .bundle__sum > div { display: flex; align-items: baseline; justify-content: space-between; }
+  .bundle__sum dd { margin: 0; font-size: 19px; }
 
-  .included__lede,
-  .compare h2,
-  .aa-faq h2 { margin-bottom: 20px; }
+  .aa-pricing { padding-block: 8px; }
+  .aa-pricing__panel { padding: 36px 14px 28px; border-radius: 20px; }
+  .plan { padding: 24px 20px; }
+  .aa-pricing__alt { margin-top: 24px; }
+  .aa-pricing__alt a { display: inline-block; }
 
-  .aa-pricing__head { margin-bottom: 28px; }
-
-  /* The bundle ----------------------------------------------------------- */
-  .included__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    margin-bottom: 10px;
-  }
-
-  .included__lede { font-size: 14.5px; }
-  .included__grid { gap: 8px; }
-
-  .included__item {
-    gap: 12px;
-    padding: 12px 14px;
-  }
-
-  /* Plans ---------------------------------------------------------------- */
-  .plan { padding: 20px 16px; }
-  .plan__flag { left: 16px; }
-  .plan__name { margin-bottom: 8px; }
-  .plan__amount { font-size: 40px; line-height: 1.2; }
-  .plan__note { margin-bottom: 16px; }
-
-  .plan__feats {
-    gap: 9px;
-    margin-bottom: 20px;
-  }
-
-  .aa-pricing__alt { margin-top: 20px; }
-  .aa-pricing__alt a { position: relative; white-space: nowrap; }
-
-  .aa-pricing__alt a::after {
-    content: "";
-    position: absolute;
-    inset: -14px 0;
-  }
-
-  /* Comparison ------------------------------------------------------------
-     Three columns leave each answer 100px and break "25 for everything" in
-     two. Here a row is its question on one line and the two answers under
-     it, each beneath its own column heading. */
-  .compare__row {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-
-  .compare__row > * {
-    padding: 0 14px 12px;
-    text-align: left;
-  }
-
-  .compare__row--head > * { padding-block: 10px; }
-  .compare__row--head > :first-child { display: none; }
-  .compare__row--head span:nth-child(n) { text-align: left; }
-
-  .compare__row > .compare__key {
-    grid-column: 1 / -1;
-    padding-block: 12px 2px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-
-  .compare__single,
-  .compare__aa { text-wrap: balance; }
-
-  /* Testimonial ---------------------------------------------------------- */
-  .aa-quote .stars { margin-bottom: 14px; }
-
-  .aa-quote blockquote {
-    margin-bottom: 20px;
-    font-size: 18px;
-    line-height: 1.5;
-  }
-}
-
-/* =========================================================================
-   380 - small phones
-   ====================================================================== */
-
-@media (max-width: 380px) {
-  .aa-hero h1 { font-size: 28px; }
-
-  /* A little more of the row goes to the plugin's name and what it does. */
-  .included__item { gap: 10px; }
-  .included__icon { width: 36px; height: 36px; border-radius: 10px; }
-}
-
-/* Between the phone form and the full width the comparison keeps its three
-   columns, with the room moved to the answers: at the design's shares the
-   All Access column is about 150px here and "25 for everything" breaks. */
-@media (min-width: 621px) and (max-width: 1023px) {
-  .compare__row { grid-template-columns: minmax(0, .9fr) minmax(0, .8fr) minmax(0, 1.3fr); }
-  .compare__row > * { padding-inline: 16px; }
-}
-
-@media (min-width: 621px) and (max-width: 700px) {
-  .compare__row { font-size: 13px; }
-  .compare__row > * { padding-inline: 12px; }
+  .aa-quote { padding-block: 48px 0; }
+  .aa-quote__panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .aa-quote__avatar { width: 64px; height: 64px; }
+  .aa-quote blockquote { margin: 10px 0 12px; font-size: 19px; }
 }

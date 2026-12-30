@@ -2,8 +2,8 @@
 {
   "title": "WooCommerce plugins - YayCommerce",
   "desc": "14 WooCommerce and WordPress plugins on one shared framework. Every license includes a year of updates, support, and a 30-day money-back guarantee.",
-  "css": ["shop"],
-  "js": ["shop"],
+  "css": ["shop", "access"],
+  "js": ["shop", "access"],
   "nav": "plugins"
 }
 @-->
@@ -235,51 +235,44 @@
   </div>
 
   <!-- Bundle upsell sits after the grid: the shopper has seen the prices. -->
-  <aside class="shop-aa">
-    <div class="shop-aa__copy">
-      <span class="shop-aa__badge">
-        <icon name="star" size="12">
-        All Access bundle
-      </span>
-      <h2>Need more than one? Get&nbsp;all&nbsp;12&nbsp;plugins</h2>
-      <p class="shop-aa__lede">One license for up to 25 sites, with priority support and future releases.</p>
-
-      <div class="shop-aa__icons">
-        <span class="ptile plugin-yaymail" data-name="YayMail"></span>
-        <span class="ptile plugin-yaypricing" data-name="YayPricing"></span>
-        <span class="ptile plugin-yaysmtp" data-name="YaySMTP"></span>
-        <span class="ptile plugin-yaycurrency" data-name="YayCurrency"></span>
-        <span class="ptile plugin-yayswatches" data-name="YaySwatches"></span>
-        <span class="ptile plugin-yayextra" data-name="YayExtra"></span>
-        <span class="ptile plugin-yayreviews" data-name="YayReviews"></span>
-        <span class="ptile plugin-yayboost" data-name="YayBoost"></span>
-        <span class="ptile plugin-yay-wholesale-b2b" data-name="Yay Wholesale B2B"></span>
-        <span class="ptile plugin-yaymatik" data-name="YayMatik"></span>
-        <span class="ptile plugin-yaycheckout" data-name="YayCheckout"></span>
-        <span class="ptile plugin-yaymail-addons" data-name="YayMail Addons"></span>
+  <aside class="access" aria-label="All Access">
+    <!-- A license card. Its icons are one picture, in the order of this list;
+         each shows its name under the pointer or, through access.js, a tap. -->
+    <div class="license-box">
+      <div class="license">
+        <span class="license__shine" aria-hidden="true"></span>
+        <div class="license__top">
+          <img src="assets/img/yaycommerce-logo-navy.webp" alt="YayCommerce" width="566" height="110" loading="lazy" decoding="async">
+          <span aria-hidden="true">••••&ensp;2027</span>
+        </div>
+        <p class="license__name">All Access</p>
+        <ul class="license__icons">
+          <li><span class="license__tip">YayMail</span></li>
+          <li><span class="license__tip">YayPricing</span></li>
+          <li><span class="license__tip">YayBoost</span></li>
+          <li><span class="license__tip">YayCurrency</span></li>
+          <li><span class="license__tip">YaySwatches</span></li>
+          <li><span class="license__tip">YaySMTP</span></li>
+          <li><span class="license__tip">YayExtra</span></li>
+          <li><span class="license__tip">YayReviews</span></li>
+          <li><span class="license__tip">Yay Wholesale B2B</span></li>
+          <li><span class="license__tip">YayMatik</span></li>
+          <li><span class="license__tip">YayCheckout</span></li>
+          <li><span class="license__tip">YayMail Addons</span></li>
+        </ul>
       </div>
-
-      <ul class="shop-aa__checks">
-        <li><span><icon name="check-bold" size="11"></span>All 12 plugins, one license</li>
-        <li><span><icon name="check-bold" size="11"></span>Up to 25 sites</li>
-        <li><span><icon name="check-bold" size="11"></span>Priority support</li>
-        <li><span><icon name="check-bold" size="11"></span>Future plugins included</li>
-      </ul>
     </div>
 
-    <div class="shop-aa__card">
-      <div class="shop-aa__plan">Annual plan</div>
-      <div class="shop-aa__price">
-        <span class="strike">$748</span>
-        <span class="shop-aa__amount">$299</span>
-        <span class="shop-aa__per">/yr</span>
-      </div>
-      <div class="shop-aa__save">Save $449 vs. buying separately</div>
-      <a href="all-access.html" class="btn btn--primary">View All Access</a>
-      <div class="shop-aa__guarantee">
-        <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
-        30-day money-back guarantee
-      </div>
+    <div class="access__words">
+      <h2>Need more than one? <span class="keep-together">Get all 12.</span></h2>
+      <p class="access__price"><strong>$299</strong> <span>/year</span> <em>Save 60%</em></p>
+      <p class="access__was"><span class="strike">$748</span> if bought separately</p>
+      <ul class="access__list">
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>All 12 plugins</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Up to 25 sites</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Every new plugin we ship</span></li>
+      </ul>
+      <a href="all-access.html" class="btn btn--primary btn--lg">Get All Access</a>
     </div>
   </aside>
 </section>
