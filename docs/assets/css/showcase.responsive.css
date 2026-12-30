@@ -214,6 +214,7 @@
   .closing .panel--sun p { margin-top: 12px; font-size: 16px; }
   .closing__actions { margin-top: 22px; }
   .closing__actions .btn { width: 100%; }
+  .closing__promise { justify-content: center; width: 100%; }
 
   /* The card fills the width: the circle shows in the space under it. */
   .panel--sun .panel__media::before { width: 75%; }
