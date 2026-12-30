@@ -130,16 +130,16 @@
 
   .bundle { padding-block: 48px 0; }
   .bundle__grid { gap: 12px; }
-  .bundle__item { padding: 16px 14px; border-radius: 14px; }
+  .bundle__item { padding: 16px 14px; border-radius: 10px; }
   .bundle__icon { width: 48px; height: 48px; margin-bottom: 12px; }
   .bundle__item h3 { font-size: 15.5px; }
   .bundle__item p { font-size: 13.5px; }
   .bundle__price { font-size: 13.5px; }
 
-  .bundle__sum { border-radius: 14px; }
+  .bundle__sum { border-radius: 10px; }
 
   .aa-pricing { padding-block: 8px; }
-  .aa-pricing__panel { padding: 36px 14px 28px; border-radius: 20px; }
+  .aa-pricing__panel { padding: 36px 14px 28px; border-radius: 12px; }
   .plan { padding: 24px 20px; }
   .aa-pricing__alt { margin-top: 24px; }
   .aa-pricing__alt a { display: inline-block; }

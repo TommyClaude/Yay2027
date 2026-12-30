@@ -34,10 +34,16 @@
               cart); without it the header is a new visitor's: Log in and an
               empty cart
      bodyClass extra class on <body>
+     free     on a product page, true shows the links to the free version on
+              wordpress.org: whatever the page puts between <!--free--> and
+              <!--/free-->. Without it they are left out, as on every page now
 
    The bar at the top is the year-round offer (partials/promo.html). While
    src/sale.json says "active": true it is the sale instead, with a clock to
    the "ends" date given there (ISO, with its time zone).
+
+   The part of a product page made by the landing page tool is put in with
+   <blocks name="..."> (see placeBlocks below).
 
    Icons are single files in src/icons, placed with <icon name="..." size="18">
    and written out as inline <svg> (see "Icons" below).
@@ -81,6 +87,29 @@ function parseFrontMatter(source) {
     throw new Error(`Invalid front matter JSON: ${error.message}`);
   }
   return [meta, source.slice(match[0].length)];
+}
+
+/* The links to a plugin's free version are left out, so that every button leads
+   to Pro, unless a product page asks for them ("free": true). */
+function freeLinks(content, show, where) {
+  const count = (tag) => content.split(tag).length - 1;
+  if (count("<!--free-->") !== count("<!--/free-->")) throw new Error(`${where}: a <!--free--> without its <!--/free-->`);
+  return show
+    ? content.replace(/^ *<!--\/?free-->\n/gm, "")
+    : content.replace(/^ *<!--free-->\n[\s\S]*?<!--\/free-->\n\n?/gm, "");
+}
+
+/* <blocks name="yayboost"> is src/blocks/yayboost.html: the part of a product
+   page that the landing page tool makes (Plugin-Screenshots, features/site.js),
+   from the same blocks that go into the WordPress editor. */
+async function placeBlocks(content, where) {
+  for (const [tag, name] of content.matchAll(/<blocks name="([\w.-]+)">/g)) {
+    const file = path.join(SRC, "blocks", `${name}.html`);
+    if (!existsSync(file)) throw new Error(`${where}: there is no src/blocks/${name}.html. Plugin-Screenshots makes it: node features/site.js`);
+    const blocks = (await readFile(file, "utf8")).trim();
+    content = content.replace(tag, () => blocks);
+  }
+  return content;
 }
 
 /* The bar above the header: the sale while one is on, the year-round offer
@@ -286,6 +315,13 @@ function liveHead(name, meta, site) {
   ].join("\n");
 }
 
+/* In the preview a buy button tells the sample checkout what it sells. The
+   plan chosen on a product page is added by product.js. */
+function sampleLinks(html) {
+  return html.replace(/href="checkout\.html"( data-product="([\w-]+)"(?: data-plan="(\w+)")?)/g, (_, rest, product, period) =>
+    `href="checkout.html?item=${product}${period ? `&amp;period=${period}` : ""}"${rest}`);
+}
+
 /* The preview holds sample orders and prices, so search engines stay out. */
 const PREVIEW_HEAD = '<meta name="robots" content="noindex">';
 
@@ -321,7 +357,8 @@ async function build() {
     const name = file.slice(0, -5);
     if (LIVE && !site.paths[name]) throw new Error(`src/site.json: paths has no "${name}"`);
     const source = await readFile(path.join(SRC, "pages", file), "utf8");
-    const [meta, content] = parseFrontMatter(source);
+    const [meta, body] = parseFrontMatter(source);
+    const content = await placeBlocks(body, `src/pages/${file}`);
 
     const navVars = Object.fromEntries(
       NAV_KEYS.map((key) => [
@@ -370,12 +407,12 @@ async function build() {
       styles,
       scripts,
       header,
-      content: content.trim(),
+      content: freeLinks(content, meta.free === true, `src/pages/${file}`).trim(),
       footer: meta.footer === false ? "" : footers[meta.footer || "default"],
     });
 
     html = placeIcons(html, icons, `src/pages/${file}`).replace(/\{\{year\}\}/g, new Date().getFullYear());
-    if (LIVE) html = connect(html, name, site, missing);
+    html = LIVE ? connect(html, name, site, missing) : sampleLinks(html);
 
     // Live, a page is the index of the folder its address names.
     const target = LIVE ? path.join(site.paths[name], "index.html") : file;

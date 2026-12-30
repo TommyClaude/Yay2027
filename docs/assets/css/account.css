@@ -2,33 +2,36 @@
    YayCommerce - My account
 
    Five views behind a sidebar (dashboard, purchases, downloads, licenses,
-   profile) plus an order-detail view. Denser than the marketing pages: this
-   is a management screen, so it keeps wp-admin's compact rhythm.
+   profile) plus an order-detail view. A white page like the
+   rest of the site: white cards with a hairline, and the site's light blue,
+   yellow and green only in the tiles and the All Access panel.
    ======================================================================== */
 
 .account {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 36px 40px 72px;
+  padding: 48px 40px 96px;
 }
 
 .account h1 {
-  margin-bottom: 4px;
-  font-size: 26px;
+  margin-bottom: 6px;
+  font-size: 36px;
   font-weight: 600;
-  letter-spacing: -.015em;
+  letter-spacing: -.018em;
+  line-height: 1.2;
 }
 
 .account__howdy {
-  margin-bottom: 24px;
-  font-size: 14px;
-  color: var(--ink-2);
+  margin-bottom: 32px;
+  font-size: 16px;
+  color: var(--ink-band);
+  line-height: 1.5;
 }
 
 .account__layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 24px;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 32px;
   align-items: start;
 }
 
@@ -39,32 +42,39 @@
    no ring. */
 .account-view:focus { outline: none; }
 
+/* The heading of a view, or of a part of it. */
+.view-title {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.014em;
+}
+
 /* =========================================================================
    Sidebar
    ====================================================================== */
 
 .account-nav {
-  padding: 6px;
+  padding: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  border-radius: 8px;
+  box-shadow: var(--sh-soft);
 }
 
 .account-nav__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: none;
   border: none;
-  border-radius: var(--r-control);
+  border-radius: 8px;
   color: var(--ink);
   font-family: inherit;
-  font-size: 13.5px;
-  /* The design's rows are buttons, which do not inherit the page's line
-     height: 18px of icon plus 20px of padding makes each row 38px. */
+  font-size: 15px;
   line-height: normal;
   text-align: left;
   cursor: pointer;
@@ -76,15 +86,15 @@
 .account-nav__item svg { color: var(--ink-2); }
 
 .account-nav__item.is-active {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--sand);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .account-nav__item.is-active svg { color: var(--accent); }
 
-.account-nav .menu-sep { margin: 6px 4px; }
-.account-nav .menu-item { padding: 10px 12px; }
+.account-nav .menu-sep { margin: 8px 6px; }
+.account-nav .menu-item { gap: 12px; padding: 12px 14px; border-radius: 8px; font-size: 15px; }
 
 /* =========================================================================
    Panels
@@ -93,103 +103,186 @@
 .panel-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  border-radius: 8px;
+  box-shadow: var(--sh-soft);
 }
 
-/* Inside a lifted card the design fades every divider to #f6f7f7 (and drops
-   every fill one step); a table's own header rule keeps its weight. */
 .panel-card__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--surface-2);
+  padding: 20px 26px 14px;
+  border-bottom: 0;
 }
 
-.panel-card__head strong { font-size: 14px; font-weight: 600; }
+.panel-card__head :is(strong, h2) { font-size: 18px; font-weight: 600; letter-spacing: -.012em; }
+.panel-card__head a { font-size: 14.5px; font-weight: 500; }
 
 .panel-card__foot {
-  padding: 12px 20px;
-  font-size: 12.5px;
-  color: var(--ink-2);
+  padding: 16px 26px 20px;
+  font-size: 14px;
+  color: var(--ink-band);
 }
 
 .panel-note {
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--ink-2);
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--ink-band);
 }
 
 /* =========================================================================
    Dashboard
    ====================================================================== */
 
+/* An update is good news: a plain card with its button, not a warning. */
 .account-notice {
-  margin-bottom: 16px;
-  border-left-color: #dba617;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px 18px 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
 }
 
-.account-notice span { font-size: 13px; }
+.account-notice__words { flex: 1; font-size: 15px; line-height: 1.45; color: var(--ink-band); }
+.account-notice__words strong { display: block; font-weight: 600; color: var(--ink); }
+.account-notice .btn { flex-shrink: 0; height: 40px; padding: 0 18px; font-size: 14px; font-weight: 600; }
 
 .stat-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 44px;
+  padding: 22px 0;
+  background: var(--sand);
+  border-radius: 8px;
 }
 
+/* Three figures on one panel, with a line between them. */
 .stat-tile {
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
+  padding: 4px 28px;
+  border: 0;
+  box-shadow: none;
 }
+
+.stat-tile + .stat-tile { border-left: 1px solid var(--sand-line); }
 
 .stat-tile__label {
-  margin-bottom: 4px;
-  font-size: 12px;
-  color: var(--ink-2);
+  margin-bottom: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.stat-tile__value { font-size: 26px; font-weight: 600; }
+.stat-tile__value { font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -.028em; }
 
 .stat-tile__value small {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 400;
-  color: var(--ink-2);
+  color: var(--ink-band);
+  letter-spacing: 0;
 }
 
 .stat-tile__note {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--ink-2);
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-band);
 }
 
 .stat-tile__note--warn { color: #614d02; }
 
-/* Bundle upsell, sized as a note rather than a banner ------------------- */
-.upsell {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-bottom: 16px;
-  padding: 14px 16px;
-  background: rgba(56, 88, 233, .05);
-  border: 1px solid rgba(56, 88, 233, .25);
-  border-radius: var(--r-control);
-  font-size: 13px;
-  line-height: 1.55;
+/* The plugins of this account -------------------------------------------- */
+.owned {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 44px;
 }
 
-.upsell svg { flex-shrink: 0; margin-top: 1px; }
+.owned__card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--sh-soft);
+}
+
+.owned__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.owned__top .badge { white-space: nowrap; }
+.owned__name { font-size: 17px; font-weight: 600; letter-spacing: -.012em; }
+.owned__meta { margin-top: 2px; font-size: 14px; color: var(--ink-band); }
+.owned__card .meter { margin: 16px 0 20px; }
+
+.owned__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.owned__actions .btn { height: 38px; padding: 0 14px; font-size: 14px; font-weight: 600; }
+.owned__actions a:not(.btn) { font-size: 14px; font-weight: 500; }
+
+/* How many of a license's sites are in use. */
+.meter {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  background: #ebe8e1;
+  border-radius: var(--r-pill);
+}
+
+.meter i {
+  display: block;
+  width: var(--used);
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+
+/* All Access: the license card (components.css) beside one line ----------- */
+.upsell {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 44px;
+  overflow: hidden;   /* the card's shadow ends with the panel */
+  padding: 32px 36px;
+  background: var(--sand);
+  border-radius: 10px;
+}
+
+.upsell .license { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6), 0 14px 28px -12px rgba(120, 80, 0, .35); }
+
+.upsell__words h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+
+
+.upsell__words p { margin: 8px 0 20px; font-size: 15.5px; line-height: 1.55; color: var(--ink-band); text-wrap: pretty; }
+.upsell .btn { height: 44px; padding: 0 20px; font-size: 15px; font-weight: 600; }
 
 .order-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 13px 20px;
+  gap: 18px;
+  padding: 16px 26px;
   border-bottom: 1px solid var(--line-3);
 }
 
@@ -198,8 +291,8 @@
 .order-row:last-child { border-bottom-color: transparent; }
 
 .order-row__id {
-  width: 90px;
-  font-size: 13px;
+  width: 96px;
+  font-size: 14.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -209,12 +302,12 @@
 .order-row__id:hover,
 .table__id:hover { color: var(--accent); }
 
-.order-row__items { flex: 1; font-size: 13px; }
-.order-row__date { font-size: 13px; color: var(--ink-2); }
+.order-row__items { flex: 1; font-size: 14.5px; }
+.order-row__date { font-size: 14.5px; color: var(--ink-band); }
 
 .order-row__total {
-  width: 64px;
-  font-size: 13px;
+  width: 70px;
+  font-size: 14.5px;
   font-weight: 600;
   text-align: right;
 }
@@ -226,24 +319,33 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .table thead th {
-  padding: 10px 14px;
+  padding: 8px 14px 12px;
   border-bottom: 1px solid var(--line);
-  font-weight: 600;
+  font-weight: 500;
   text-align: left;
+  font-size: 14px;
+  color: var(--ink-band);
 }
 
 .table tbody td {
-  padding: 12px 14px;
+  padding: 16px 14px;
   border-bottom: 1px solid var(--line-3);
   vertical-align: middle;
 }
 
 .table tbody tr:last-child td { border-bottom: none; }
 .table tbody tr:hover { background: var(--surface-2); }
+
+/* The first and the last column stand on the card's own padding. */
+.table--orders :is(th, td):first-child { padding-left: 26px; }
+.table--orders :is(th, td):last-child { padding-right: 26px; }
+
+.table__item { display: flex; align-items: center; gap: 10px; }
+.table__item .ptile { border-radius: 8px; }
 
 .table__id { font-weight: 600; white-space: nowrap; }
 .table__total { font-weight: 600; }
@@ -257,15 +359,15 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 16px;
-  font-size: 13px;
-  color: var(--ink-2);
+  font-size: 14.5px;
+  color: var(--ink-band);
 }
 
 .order-crumb a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--ink-2);
+  color: var(--ink-band);
 }
 
 .order-crumb a:hover { color: var(--ink); }
@@ -276,8 +378,8 @@
   margin-bottom: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  border-radius: 8px;
+  box-shadow: var(--sh-soft);
 }
 
 .order-detail__head {
@@ -285,16 +387,16 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--surface-2);
+  padding: 24px 26px;
+  border-bottom: 0;
 }
 
 /* The invoice button is the design's quiet outline: a #ddd edge that
    darkens on hover, lighter than the shared neutral button. */
 .order-detail__invoice {
-  height: 36px;
-  padding: 0 14px;
-  font-size: 13px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
   font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
@@ -315,53 +417,58 @@
   gap: 10px;
 }
 
-.order-detail__title b { font-size: 18px; font-weight: 600; white-space: nowrap; }
+.order-detail__title b { font-size: 22px; font-weight: 600; letter-spacing: -.014em; white-space: nowrap; }
 
 .order-detail__when {
   margin-top: 4px;
-  font-size: 13px;
-  color: var(--ink-2);
+  font-size: 14.5px;
+  color: var(--ink-band);
 }
 
-.order-detail__table { padding: 6px 20px 0; }
+.order-detail__table { padding: 0 26px 10px; }
+.order-detail__table :is(th, td):first-child { padding-left: 0; }
+.order-detail__table :is(th, td):last-child { padding-right: 0; }
+.order-detail__table tbody tr:hover { background: none; }
 
 .order-detail__product {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .order-detail__product img {
-  width: 36px;
-  height: 36px;
-  border-radius: 7px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
 }
 
-.order-detail__product span { font-size: 12px; color: var(--ink-2); }
+.order-detail__product span { font-size: 14px; color: var(--ink-band); }
 
 .order-keys {
-  padding: 16px 20px;
-  border-top: 1px solid var(--surface-2);
-  background: #fafafa;
+  padding: 18px 20px;
+  border-top: 0;
+  background: var(--sand);
+  margin: 0 26px;
+  border-radius: 10px;
 }
 
 .order-keys__label,
 .order-meta__label {
-  margin-bottom: 10px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--ink-2);
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-band);
 }
+
+.order-keys .muted { color: var(--ink-band); }
 
 .order-keys__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 6px 0;
-  font-size: 13.5px;
+  padding: 0;
+  font-size: 15px;
 }
 
 .order-keys__row > span:last-child {
@@ -371,20 +478,20 @@
 }
 
 .order-keys code {
-  padding: 3px 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-badge);
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 0;
+  border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .order-foot {
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: 1fr 300px;
   gap: 24px;
-  padding: 20px;
-  border-top: 1px solid var(--surface-2);
+  padding: 26px;
+  border-top: 0;
 }
 
 .order-meta {
@@ -395,10 +502,12 @@
   justify-content: start;
 }
 
-.order-meta__label { margin-bottom: 6px; }
-.order-meta div > div:last-child { font-size: 13.5px; }
+.order-meta div > div:last-child { font-size: 15px; }
 
-.order-sums { margin: 0; font-size: 13.5px; }
+.order-sums {
+  margin: 0;
+  font-size: 15px;
+}
 
 .order-sums > div {
   display: flex;
@@ -406,19 +515,21 @@
   padding: 5px 0;
 }
 
-.order-sums dt { color: var(--ink-2); }
+.order-sums dt { color: var(--ink-band); }
 .order-sums dd { margin: 0; }
 
 .order-sums > .order-sums__total {
-  margin-top: 4px;
-  padding: 9px 0 0;
-  border-top: 1px solid var(--surface-2);
-  font-size: 15px;
+  margin-top: 8px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
   font-weight: 600;
+  align-items: baseline;
 }
 
 .order-sums__total dt { color: var(--ink); }
-.order-sums__discount dd { color: var(--danger); }
+.order-sums__total dd { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -.024em; }
+.order-sums__discount dd { color: var(--success-deep); font-weight: 600; }
 
 /* The coupon is a small grey chip in the label's own colour. */
 .order-sums__discount code {
@@ -435,13 +546,13 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-soft);
-  font-size: 13px;
-  color: var(--ink-2);
+  padding: 18px 24px;
+  background: var(--sand);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 15px;
+  color: var(--ink-band);
 }
 
 /* =========================================================================
@@ -451,32 +562,33 @@
 .download-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
+  gap: 18px;
+  padding: 18px 26px;
   border-bottom: 1px solid var(--line-3);
 }
 
 .download-row__icon {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
   background: var(--surface-3) center / cover no-repeat;
 }
 
 .download-row__body { flex: 1; min-width: 0; }
-.download-row__name { font-size: 14px; font-weight: 600; }
-.download-row__meta { font-size: 12.5px; color: var(--ink-2); }
-.download-row__lic { font-size: 12.5px; color: var(--ink-2); }
+.download-row__name { font-size: 16px; font-weight: 600; }
+.download-row__name .badge { margin-left: 8px; vertical-align: 1px; }
+.download-row__meta { margin-top: 2px; font-size: 14px; color: var(--ink-band); }
+.download-row__lic { font-size: 14px; color: var(--ink-band); }
 
 .download-row .btn--primary {
-  height: 32px;
-  padding: 0 14px;
-  font-size: 12.5px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
   font-weight: 600;
 }
 
-.download-row .btn--tertiary { height: 24px; font-size: 11px; padding: 0 8px; }
+.download-row .btn--tertiary { height: 40px; padding: 0 8px; font-size: 14px; }
 
 /* =========================================================================
    Licenses
@@ -485,34 +597,34 @@
 .licence-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .licence-card {
-  padding: 18px 20px;
+  padding: 24px 26px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
+  border-radius: 8px;
+  box-shadow: var(--sh-soft);
 }
 
 .licence-card__head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-.licence-card__name { font-size: 15px; font-weight: 600; }
+.licence-card__name { font-size: 18px; font-weight: 600; letter-spacing: -.012em; }
 
 .licence-card__cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-left: auto;
-  height: 32px;
-  padding: 0 14px;
-  font-size: 12.5px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -530,7 +642,7 @@
   border-radius: var(--r-pill);
   background: var(--success);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -543,11 +655,11 @@
 
 .licence-card__label {
   margin-bottom: 6px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .01em;
-  color: var(--ink-2);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-band);
 }
 
 .licence-card__key {
@@ -560,11 +672,11 @@
 .order-keys code { white-space: nowrap; }
 
 .licence-card__key code {
-  padding: 4px 8px;
-  background: var(--surface-3);
-  border-radius: var(--r-badge);
+  padding: 5px 10px;
+  background: var(--surface-2);
+  border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .licence-copy {
@@ -576,7 +688,7 @@
   border: none;
   color: var(--accent);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
   line-height: normal;
   cursor: pointer;
@@ -587,7 +699,8 @@
 .licence-copy svg { display: none; }
 .licence-copy.is-copied svg { display: block; }
 
-.licence-card__value { font-size: 13.5px; }
+.licence-card__value { font-size: 15px; }
+.licence-card .meter { max-width: 190px; margin-top: 10px; }
 
 .licence-toggle {
   padding: 0;
@@ -595,7 +708,7 @@
   border: none;
   color: var(--accent);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -603,9 +716,9 @@
 
 /* Activated sites -------------------------------------------------------- */
 .sites {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--surface-2);
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-3);
 }
 
 .sites > .licence-card__label { margin-bottom: 10px; }
@@ -621,10 +734,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 9px 12px;
+  padding: 13px 16px;
   background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  border: 0;
+  border-radius: 8px;
 }
 
 .site-row .tick { width: 18px; height: 18px; }
@@ -632,13 +745,16 @@
 .site-row__url {
   flex: 1;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
 }
 
-.site-row__date { font-size: 12px; color: var(--ink-2); }
+.site-row__date {
+  font-size: 14px;
+  color: var(--ink-band);
+}
 
 .site-row__off {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--danger);
 }
@@ -654,55 +770,71 @@
 .sites__add .input {
   flex: 1;
   max-width: 380px;
-  height: 36px;
-  font-size: 13px;
+  height: 42px;
+  font-size: 14.5px;
 }
 
-.sites__add .btn { height: 36px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+.sites__add .btn { height: 42px; padding: 0 18px; font-size: 14px; font-weight: 600; }
 
-.sites__slots { font-size: 12px; color: var(--ink-2); }
+.sites__slots { font-size: 14px; color: var(--ink-band); }
 
 .sites__note {
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--ink-2);
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ink-band);
+  line-height: 1.5;
 }
 
 /* =========================================================================
    Profile
    ====================================================================== */
 
-/* The form is the design system's own card: a taller header, and rules at
-   full weight between its sections (the header's included). */
-.profile .panel-card__head {
-  padding: 16px 20px;
-  border-bottom-color: var(--line);
+/* One form in four cards; Save closes it. */
+.profile {
+  display: grid;
+  gap: 16px;
 }
 
-.profile__body { padding: 20px; }
+.profile .panel-card { padding: 26px; }
+
+.profile .field-label {
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.profile .input,
+.profile .select { height: 46px; font-size: 15px; }
+
+.profile .help-text { font-size: 13.5px; color: var(--ink-band); }
+
+/* The last field of a card ends on the card's own padding. */
+.profile .panel-card > :last-child,
+.profile .panel-card > .field-row:last-child > .field { margin-bottom: 0; }
+
+.section-title {
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+}
+
+.section-title + .help-text { margin: -12px 0 18px; }
 
 .profile__foot {
   display: flex;
-  gap: 8px;
+  gap: 16px;
   align-items: center;
-  padding: 14px 20px;
-  border-top: 1px solid var(--line);
 }
 
-.section-title { font-size: 14px; font-weight: 600; }
-
-.divider {
-  height: 1px;
-  margin: 20px -20px;
-  background: var(--line);
-}
+.profile__foot .btn { height: 46px; padding: 0 24px; font-size: 15px; font-weight: 600; }
 
 /* Toggle ------------------------------------------------------------------ */
 .toggle {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -715,10 +847,10 @@
 .toggle__track {
   position: relative;
   flex-shrink: 0;
-  width: 36px;
-  height: 18px;
+  width: 44px;
+  height: 24px;
   border-radius: var(--r-pill);
-  background: var(--ink-2);
+  background: #c3c4c7;
   transition: background .15s;
 }
 
@@ -727,15 +859,15 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #fff;
   transition: left .15s;
 }
 
 .toggle input:checked + .toggle__track { background: var(--accent); }
-.toggle input:checked + .toggle__track::after { left: 21px; }
+.toggle input:checked + .toggle__track::after { left: 23px; }
 
 .toggle input:focus-visible + .toggle__track {
   box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px var(--accent);
@@ -769,6 +901,9 @@
 .no-js .licence-copy,
 .no-js .licence-card__manage { display: none; }
 
+/* The heading written by the rule above stands for the view's own. */
+.no-js .account-view > .view-title:first-child { display: none; }
+
 /* =========================================================================
    Motion and forced colours
    ====================================================================== */
@@ -785,7 +920,14 @@
   .toggle__track { border: 1px solid CanvasText; }
   .toggle__track::after { background: CanvasText; }
   .toggle input:checked + .toggle__track { background: Highlight; }
-  .renew-save { border: 1px solid CanvasText; }
+  .renew-save,
+  .stat-tile,
+  .upsell,
+  .account-notice,
+  .order-keys,
+  .order-help { border: 1px solid CanvasText; }
+  .meter { border: 1px solid CanvasText; }
+  .meter i { background: Highlight; }
 }
 
 /* Below 1025px the view tabs are a bar of their own: with its items gone

@@ -88,7 +88,7 @@
   gap: 10px 28px;
   margin-top: 22px;
   padding: 20px 0;
-  border-top: 1px solid var(--surface-2);
+  border-top: 1px solid var(--sand);
 }
 
 .product-compat li {
@@ -104,7 +104,7 @@
 
 .product-intro {
   padding-top: 28px;
-  border-top: 1px solid var(--surface-2);
+  border-top: 1px solid var(--sand);
 }
 
 .product-intro p:first-child {
@@ -144,7 +144,7 @@
 .buybox__head img {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .buybox__head h1 {
@@ -234,7 +234,7 @@
   gap: 12px;
   width: 100%;
   padding: 13px 14px;
-  background: var(--surface-2);
+  background: var(--sand);
   border: 1px solid var(--line);
   border-radius: var(--r-control);
   box-shadow: none;
@@ -244,7 +244,7 @@
 }
 
 .tier.is-active {
-  background: #eef2ff;
+  background: var(--sand);
   border: 1.5px solid var(--accent);
 }
 
@@ -321,7 +321,7 @@
 /* Purchase CTA ----------------------------------------------------------- */
 .buybox__cta {
   position: relative;
-  margin: 4px 0 10px;
+  margin: 4px 0 16px;
 }
 
 .buybox__cta .btn {
@@ -369,7 +369,7 @@
 }
 
 .buybox__demo {
-  margin: 0 0 18px;
+  margin: -6px 0 18px;
   text-align: center;
 }
 
@@ -417,7 +417,7 @@
   gap: 9px;
   margin: 0;
   padding-top: 16px;
-  border-top: 1px solid var(--surface-2);
+  border-top: 1px solid var(--sand);
   font-size: 13px;
 }
 
@@ -451,7 +451,7 @@
   z-index: 60;
   padding-block: 12px;
   background: var(--surface);
-  border-top: 1px solid var(--surface-2);
+  border-top: 1px solid var(--sand);
   box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, .18);
 }
 
@@ -468,7 +468,7 @@
 .sticky-buy img {
   width: 36px;
   height: 36px;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .sticky-buy__name { font-size: 15px; font-weight: 600; line-height: 1.2; }
@@ -513,7 +513,7 @@
 .sticky-buy__tier:hover { box-shadow: var(--sh-card-hover); }
 
 .sticky-buy__tier.is-active {
-  background: #eef2ff;
+  background: var(--sand);
   border-color: var(--accent);
   box-shadow: none;
 }
@@ -653,8 +653,8 @@
 
 .related {
   padding-block: 80px;
-  background: var(--surface-2);
-  border-top: 1px solid var(--surface-2);
+  background: var(--sand);
+  border-top: 1px solid var(--sand);
 }
 
 .related__head {
@@ -706,7 +706,7 @@
   overflow: hidden;
   background: var(--surface);
   border: none;
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: 0 9px 30px rgba(0, 0, 0, .2);
   color: var(--ink);
 }
@@ -748,7 +748,7 @@
   justify-content: space-between;
   flex-shrink: 0;
   padding: 18px 22px;
-  border-bottom: 1px solid var(--surface-2);
+  border-bottom: 1px solid var(--sand);
 }
 
 .modal__title {

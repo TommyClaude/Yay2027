@@ -49,11 +49,14 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 |---|---|---|
 | Home | `index.html` | Hero, all fourteen plugins by goal, three plugins at work, All Access, why stores stay, customers |
 | Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
-| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
-| Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
+| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards) and `included.css` (what every plan includes), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
+| Product | `yayboost.html` | From the opening to the closing panel it is made of the blocks of the landing page tool (`<blocks name="yayboost">`, files in `src/blocks/` written by `features/site.js` of Plugin-Screenshots: change them there), the same ones that are pasted into the WordPress editor. The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
+| Product | `yaymail.html` | The same pattern: 20 feature pictures from `Plugin-Screenshots`, the emails it covers in place of goals. Conditional logic and other plugins' emails are paid addons and only named in the FAQ |
+| Product | `yaycheckout.html` | The same pattern: features in four stages, the ten templates by kind; no ratings or install counts until there are real ones |
+| Product | `yaymatik.html` | The same pattern: 19 features, the plugin's own templates by goal, screenshots of the real plugin (1.0.0, on a demo store). Its prices stand on the buy box (`data-pricing`), because they differ from the ones in `product.js` |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
-| Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
-| Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |
+| Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through. The cart holds the plan named in the address (`?item=yayboost&plan=1&period=lifetime`) |
+| Thank you | `thank-you.html` | The order checkout has just taken (or a sample), licence key with Copy, three setup steps |
 | My account | `account.html` | Dashboard · Purchases (+ order detail) · Downloads · Licenses · Profile, each with an address (`#licenses`, `#order-YC-10482`) |
 | Docs | `docs.html` | Search across plugins with hidden keywords behind the popular chips; the query lives in the address (`?q=`) |
 | Support | `support.html` | Email / live chat / Messenger. No script of its own |
@@ -249,12 +252,9 @@ rather than styling:
     Home, with their space reserved.
 18. **Kept as rendered although they look like accidents** of the
     prototypes' catch-all selectors, until the owner says otherwise: on
-    checkout the chosen payment tab has tighter corners (6px) than the other
-    (10px), the Billing card has 18px more room at its foot, and the upgrade
-    box loses its shadow when ticked; on All Access the recommended Lifetime
+    All Access the recommended Lifetime
     card is flat while Annual is lifted, and the "every future plugin" row is
-    white with a shadow; on thank-you the steps card has a softer shadow than
-    its neighbours; on the product page the case-study glow is blue.
+    white with a shadow; on the product page the case-study glow is blue.
 
 ## Below the design width
 
@@ -326,12 +326,12 @@ below the design width, in its own `<page>.responsive.css`:
   the summary below 700px. Fields are 44px.
 - **Thank you.** The download button takes the full row, the licence key is
   one centred line that never breaks, Copy sits under it. From 720px down
-  each setup step is a numbered row.
+  each setup step is a numbered row, without its picture.
 - **My account.** At 1024px and below the sidebar is a row of five tabs that
   all fit down to 320px (the old strip scrolled sideways and hid Licenses
-  and Profile), with Log out beside the page title. From 760px down orders
+  and Profile), with Log out beside the page title. From 780px down orders
   are three-line blocks instead of a sideways-scrolling table; stat tiles
-  become rows; a licence card keeps name and status on one line with its
+  and the plugins of the dashboard become rows; a licence card keeps name and status on one line with its
   renewal button across the foot; the profile form stacks.
 - **Docs.** On a phone the field shows a short placeholder ("Search the
   docs": the sentence of examples cannot fit at 16px), "Popular:" takes its
@@ -415,6 +415,10 @@ should come back identical.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
+- **No product page mentions a free version.** Where a table compared Free with Pro
+  stands a card with what every plan includes (`included.css`). YayPricing and
+  YayBoost still hold their links to wordpress.org between `<!--free-->` and
+  `<!--/free-->`; the build leaves them out unless a page says `"free": true`.
 - **A sale is switched on by hand.** `src/sale.json` holds its name, offer,
   code and end date; `"active": true` and a new build put the sale bar on
   every page. The bar goes by itself when the date passes, but checkout
@@ -429,6 +433,16 @@ should come back identical.
   large panels, in the manner of the YayBoost page. The categories and the
   plugin cards became one list, without prices and ratings, and the blog
   section left the page; the header still links to the blog.
+- **Checkout, Thank you and My account of December 30, 2026.** Redrawn in the
+  manner of Home, so they no longer follow the prototypes: white pages and
+  cards, colour in the order panel, the tiles and the All Access offer. The
+  behaviour is the one described above. In the preview a buy button carries its
+  product (`sampleLinks` in `build.mjs`) and the chosen plan (`product.js`) to
+  checkout, which knows the names and prices (`PLANS`, `ACCESS` in
+  `checkout.js`, the same as `PRICING` in `product.js`), and checkout leaves
+  the order for the thank-you page in the tab's `sessionStorage`. The live
+  site has none of this: the store's own pages take over there, and these three
+  are the design to give them.
 - **The All Access panel of Home and the Shop, and the license card.** The
   panel is `access.css`, the card `.license` in `components.css`: it is also in
   the Plugins menu and in the hero of the All Access page. It is HTML: everything on it is
@@ -439,8 +453,8 @@ should come back identical.
   `background-position` rules in
   `components.css` and `all-access.css`. Names show under the pointer, and
   on a tap through `access.js`. The band of light rests four of its six seconds
-  and is gone for anyone who asks for less motion. The prices ($866
-  separately, 65% less) are added up from Shop: change both together.
+  and is gone for anyone who asks for less motion. The prices ($906
+  separately, 67% less) are added up from Shop: change both together.
 - **The hero of All Access.** The fourteen icons run behind the license card:
   pale on the way in, in full color on the way out. The page lists them once
   and `all-access.js` repeats them and adds the pale half (`icons-pale.webp`,

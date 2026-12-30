@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/product.css">
 <link rel="stylesheet" href="assets/css/showcase.css">
-<link rel="stylesheet" href="assets/css/included.css">
+<link rel="stylesheet" href="assets/css/blocks.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 <link rel="stylesheet" href="assets/css/product.responsive.css">
 <link rel="stylesheet" href="assets/css/showcase.responsive.css">
@@ -65,7 +65,7 @@
           <div class="mega__groups">
             <div>
               <div class="mega__group-title">Emails &amp; Notifications</div>
-              <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
+              <a href="yaymail.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
               <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail-addons"></span><span class="mega-row__name">YayMail Addons</span></a>
               <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
               <a href="https://yaycommerce.com/yaymagic-wordpress-email-builder/" class="mega-row"><span class="ptile ptile--28 plugin-yaymagic"></span><span class="mega-row__name">YayMagic</span></a>
@@ -74,7 +74,7 @@
               <div class="mega__group-title">Marketing &amp; Sales</div>
               <a href="yaypricing.html" class="mega-row"><span class="ptile ptile--28 plugin-yaypricing"></span><span class="mega-row__name">YayPricing</span></a>
               <a href="yayboost.html" class="mega-row"><span class="ptile ptile--28 plugin-yayboost"></span><span class="mega-row__name">YayBoost</span></a>
-              <a href="https://yaycommerce.com/yaymatik-automation-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yaymatik"></span><span class="mega-row__name">YayMatik</span></a>
+              <a href="yaymatik.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymatik"></span><span class="mega-row__name">YayMatik</span></a>
             </div>
             <div>
               <div class="mega__group-title">Product Page</div>
@@ -86,7 +86,7 @@
               <div class="mega__group-title">Payments &amp; B2B</div>
               <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
               <a href="https://yaycommerce.com/yay-wholesale-b2b-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
-              <a href="https://yaycommerce.com/yaycheckout-woocommerce-checkout-page-builder/" class="mega-row"><span class="ptile ptile--28 plugin-yaycheckout"></span><span class="mega-row__name">YayCheckout</span></a>
+              <a href="yaycheckout.html" class="mega-row"><span class="ptile ptile--28 plugin-yaycheckout"></span><span class="mega-row__name">YayCheckout</span></a>
               <a href="https://yaycommerce.com/yay-bulk-order-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yay-bulk-order"></span><span class="mega-row__name">Yay Bulk Order</span></a>
             </div>
           </div>
@@ -99,7 +99,7 @@
                 <ul class="license__icons"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
               </div>
             </div>
-            <div class="mega__bundle-price"><strong>$299</strong><span>/year</span> <em>Save 65%</em></div>
+            <div class="mega__bundle-price"><strong>$299</strong><span>/year</span> <em>Save 67%</em></div>
             <ul class="mega__bundle-list">
               <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>All 14 plugins</li>
               <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>Up to 25 sites</li>
@@ -253,7 +253,7 @@
     </a>
 
     <div class="buybox__cta">
-      <a href="checkout.html" data-product="yayboost" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <a href="checkout.html?item=yayboost" data-product="yayboost" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
       <span class="buybox__save" data-save-badge hidden></span>
     </div>
     <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
@@ -277,387 +277,22 @@
 </section>
 
 <!-- ====================================================================
-     Features
+     From "Get more from every visit" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
      ================================================================= -->
-<section class="product-why wrap--edge">
-  <div class="eyebrow">18 boosters, one plugin</div>
-  <h2>Get more from every visit</h2>
-  <p>Offers and social proof, from the product page to the next order.</p>
-  <nav class="jump" aria-label="Features">
-    <a href="#bigger-carts">Bigger carts</a>
-    <a href="#reasons-to-buy">Reasons to buy now</a>
-    <a href="#fewer-lost-sales">Fewer lost sales</a>
-    <a href="#repeat-orders">Repeat orders</a>
-  </nav>
-</section>
-
-<div class="showcase">
-<section id="bigger-carts" class="stage wrap--edge">
-  <div class="stage__head">
-    <h3>Bigger carts</h3>
-    <p>Give shoppers a good reason to add one more item.</p>
-  </div>
-  <article class="panel panel--butter">
-      <div class="panel__text">
-        <h4>Show how close free shipping is</h4>
-        <p>A progress bar tells shoppers how much is left to spend.</p>
-        <ul class="points">
-          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>In the cart, mini cart and checkout</span></li>
-          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Text, progress bar or full detail</span></li>
-          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Your own messages</span></li>
-        </ul>
-      </div>
-      <div class="panel__media"><img src="assets/img/features/yayboost/free-shipping-bar.webp" alt="A cart with a table lamp and a mug; the bar above them says to add $12.00 more for free shipping" width="1400" height="940" loading="lazy" decoding="async"></div>
-  </article>
-  <div class="tiles tiles--2">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/frequently-bought-together.webp" alt="A mug and a candle offered together with a lamp: $81.00 in total, with one button that adds all three to the cart" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Sell the set, not just the lamp</h4>
-        <p>Offer what people often buy together, all added in one click.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/order-bump.webp" alt="A wooden bowl at 20% off, ticked, right above the Place Order button" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>One more item at checkout</h4>
-        <p>A small discounted extra, right above the Place order button.</p>
-      </div>
-    </article>
-  </div>
-  <article class="strip">
-    <div class="strip__media"><img src="assets/img/features/yayboost/one-time-offer.webp" alt="An order for a wireless speaker with a 2-year protection plan ticked for $9.00; the total is $99.00" width="1400" height="940" loading="lazy" decoding="async"></div>
-    <div class="strip__text">
-      <h4>Add a service in one tick</h4>
-      <p>Offer a protection plan or another extra at checkout.</p>
-    </div>
-  </article>
-</section>
-
-<section id="reasons-to-buy" class="stage stage--surface wrap--edge">
-  <div class="stage__head">
-    <h3>Reasons to buy now</h3>
-    <p>Show what is selling, what is running low and what is on sale.</p>
-  </div>
-  <div class="spot">
-    <div class="spot__media"><img src="assets/img/features/yayboost/social-proof.webp" alt="A product page for a lamp that says only 6 left in stock, 30 visitors are viewing and 11 bought this product, with a notice of who bought it 12 minutes ago" width="1400" height="940" loading="lazy" decoding="async"></div>
-    <ul class="spot__facts">
-      <li>
-        <span class="spot__icon spot__icon--blush"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0C6.500 11 8 10 8.500 8c1.500.8 2 2 2 3C12 9.500 12.500 6 12 3z"/></svg></span>
-        <div><h4>Low stock</h4><p>Say how many are left once stock runs low.</p></div>
-      </li>
-      <li>
-        <span class="spot__icon spot__icon--sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <div><h4>Live visitor count</h4><p>Show how many people are looking.</p></div>
-      </li>
-      <li>
-        <span class="spot__icon spot__icon--mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 8h13l1 11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg></span>
-        <div><h4>Purchase count</h4><p>Show how many customers have bought it.</p></div>
-      </li>
-      <li>
-        <span class="spot__icon spot__icon--butter"><svg width="22" height="22" viewBox="-0.17 0.08 24.33 24.33" fill="none" stroke="currentColor" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span>
-        <div><h4>Recent purchases</h4><p>Small notifications of the latest orders.</p></div>
-      </li>
-    </ul>
-  </div>
-  <div class="tiles tiles--3 tiles--swipe">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/sale-countdown.webp" alt="A clay vase on sale for $16.00 with a timer that counts down days, hours, minutes and seconds" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Show when the sale ends</h4>
-        <p>A timer counts down your scheduled sales.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/product-labels.webp" alt="A clock, a vase and a speaker with the labels New, -20% and Best seller" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Point out what is worth a look</h4>
-        <p>Badges like New or -20%, right on your product images.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/recently-added.webp" alt="A notice under a photo of a lamp: someone added this to their cart just now" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Show that things are moving</h4>
-        <p>A popup says when someone adds the product to their cart.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="fewer-lost-sales" class="stage wrap--edge">
-  <div class="stage__head">
-    <h3>Fewer lost sales</h3>
-    <p>Give visitors something to stay for, or an easy way back.</p>
-  </div>
-  <article class="panel panel--sky panel--flip">
-      <div class="panel__text">
-        <h4>Catch shoppers before they leave</h4>
-        <p>Shoppers with items in the cart get a reason to stay.</p>
-        <ul class="points">
-          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Reacts to the pointer or the back button</span></li>
-          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Money off or free shipping</span></li>
-          <li><span class="tick tick--lg"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Coupons that expire when you choose</span></li>
-        </ul>
-      </div>
-      <div class="panel__media"><img src="assets/img/features/yayboost/exit-intent-popup.webp" alt="A popup over a dimmed product page offers a 20% discount as the pointer leaves the window" width="1400" height="940" loading="lazy" decoding="async"></div>
-  </article>
-  <div class="tiles tiles--2 tiles--swipe">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/promotion-wheel.webp" alt="A popup with a prize wheel, an email field and a Spin button" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Make the discount a game</h4>
-        <p>A spin-to-win popup turns visitors into subscribers.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/promotion-popup.webp" alt="The popup builder: blocks such as Image, Coupon and Form beside a popup with a lamp and a coupon code" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Announce the offer your way</h4>
-        <p>Build popups from text, images, forms, coupons and more.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/recently-viewed.webp" alt="A row of recently viewed products: a wooden bowl, a snake plant and a speaker" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Help them find it again</h4>
-        <p>Shoppers see the products they looked at before.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/product-ordering.webp" alt="A shop page with a mug, a lamp and a clock, sorted by best selling first" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Put the right products first</h4>
-        <p>Smarter sorting options for your shop and category pages.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="repeat-orders" class="stage wrap--edge">
-  <div class="stage__head">
-    <h3>Repeat orders</h3>
-    <p>The sale is done. Make it the first of many.</p>
-  </div>
-  <div class="tiles tiles--wide">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/next-order-coupon.webp" alt="The order received page with a coupon code for 10% off the next order" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Turn a first order into a second</h4>
-        <p>A coupon on the thank-you page and in the order email.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/social-share.webp" alt="The order received page with buttons to share the purchase on Facebook, X, Pinterest and WhatsApp" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Let customers spread the word</h4>
-        <p>A share box on the thank-you page.</p>
-      </div>
-    </article>
-  </div>
-</section>
+<!-- Made by "node features/site.js yayboost-sales-booster-for-woocommerce" in TommyClaude/Plugin-Screenshots from features/yayboost-sales-booster-for-woocommerce.yml: change it there, not here. -->
+<div class="lp">
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 7.2cqw, 104px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(24px, 3.9cqw, 56px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:0;margin-bottom:0;text-transform:uppercase;font-size:12.5px;line-height:1.5;font-weight:600;font-style:normal;letter-spacing:0.07em">18 boosters, one plugin</p><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:10px;margin-bottom:0;font-size:clamp(28px, 2.8cqw, 34px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Get more from every visit</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:16.5px;line-height:1.6">Offers and social proof, from the product page to the next order.</p></div><div class="wp-block-buttons is-flex is-wrap is-centered" style="margin-top:32px;margin-bottom:0;--gap:10px"><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#bigger-carts">Bigger carts</a></div><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#reasons-to-buy-now">Reasons to buy now</a></div><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#fewer-lost-sales">Fewer lost sales</a></div><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#repeat-orders">Repeat orders</a></div></div></div>
+<div id="bigger-carts" class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(32px, 5cqw, 72px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(32px, 5cqw, 72px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Bigger carts</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Give shoppers a good reason to add one more item.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#fff3c6;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:36px;padding-right:clamp(22px, 2.6cqw, 40px);padding-bottom:36px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:44.4%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(21px, 2.2cqw, 28px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Show how close free shipping is</h3><p class="has-text-color" style="color:#50575e;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">A progress bar tells shoppers how much is left to spend.</p><div class="wp-block-group is-flow" style="margin-top:20px;margin-bottom:0;--gap:10px"><p class="has-text-color" style="color:#3c434a;margin-top:0;margin-bottom:0;font-size:14.5px;line-height:1.5"><mark style="background-color:rgba(0, 0, 0, 0);color:#00a32a" class="has-inline-color"><strong>✓</strong></mark> In the cart, mini cart and checkout</p><p class="has-text-color" style="color:#3c434a;margin-top:0;margin-bottom:0;font-size:14.5px;line-height:1.5"><mark style="background-color:rgba(0, 0, 0, 0);color:#00a32a" class="has-inline-color"><strong>✓</strong></mark> Text, progress bar or full detail</p><p class="has-text-color" style="color:#3c434a;margin-top:0;margin-bottom:0;font-size:14.5px;line-height:1.5"><mark style="background-color:rgba(0, 0, 0, 0);color:#00a32a" class="has-inline-color"><strong>✓</strong></mark> Your own messages</p></div></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:55.6%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px" src="assets/img/features/yayboost/free-shipping-bar.webp" alt="A cart with a lamp and a mug; a bar above them says to add $12.00 more for free shipping"/></figure></div></div></div><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/frequently-bought-together.webp" alt="A mug and a candle offered together with a lamp: $81.00 in total, with one button that adds all three to the cart"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Sell the set, not just the lamp</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Offer what people often buy together, all added in one click.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/order-bump.webp" alt="A wooden bowl at 20% off, ticked, right above the Place Order button"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">One more item at checkout</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A small discounted extra, right above the Place order button.</p></div></div></div><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#e5f5ec;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center yay-words-first" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:50%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px;aspect-ratio:600/340;object-fit:cover" src="assets/img/features/yayboost/one-time-offer.webp" alt="A checkout with a 2-year protection plan ticked for $9.00; the total goes from $90.00 to $99.00"/></figure></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:32px;padding-right:clamp(22px, 3.8cqw, 56px);padding-bottom:32px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:50%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(20px, 1.9cqw, 24px);line-height:1.25;font-weight:600;font-style:normal;letter-spacing:-0.012em">Add a service in one tick</h3><p class="has-text-color" style="color:#50575e;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">Offer a protection plan or another extra at checkout.</p></div></div></div></div></div>
+<div id="reasons-to-buy-now" class="wp-block-group yay-page alignfull has-background is-constrained" style="background-color:#f7f5f1;margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Reasons to buy now</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Show what is selling, what is running low and what is on sale.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:56px"><div class="wp-block-columns are-vertically-aligned-center" style="--gap:56px;--gap-stacked:32px"><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:54.5%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px" src="assets/img/features/yayboost/social-proof.webp" alt="A product page for a lamp that says only 6 left in stock, 30 visitors are viewing and 11 bought this product, with a notice of who bought it 12 minutes ago"/></figure></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="--gap:26px"><div class="wp-block-group is-flex is-top" style="--gap:16px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#d6352a;background-color:#ffe4e0;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 8L12 13M12 14.5L12 16M4.75 12C4.75 7.99593 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12Z" stroke-linejoin="round" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h4 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Low stock</h4><p class="has-text-color" style="color:#646970;margin-top:3px;margin-bottom:0;font-size:14.5px;line-height:1.55">Say how many are left once stock runs low.</p></div></div><div class="wp-block-group is-flex is-top" style="--gap:16px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#3858e9;background-color:#e8ecfd;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 17V15C4.5 13.8954 5.39543 13 6.5 13H10.5C11.6046 13 12.5 13.8954 12.5 15V17M15 13H17.5C18.6046 13 19.5 13.8954 19.5 15V17M10.25 8.5C10.25 9.4665 9.4665 10.25 8.5 10.25C7.5335 10.25 6.75 9.4665 6.75 8.5C6.75 7.5335 7.5335 6.75 8.5 6.75C9.4665 6.75 10.25 7.5335 10.25 8.5ZM17.25 8.5C17.25 9.4665 16.4665 10.25 15.5 10.25C14.5335 10.25 13.75 9.4665 13.75 8.5C13.75 7.5335 14.5335 6.75 15.5 6.75C16.4665 6.75 17.25 7.5335 17.25 8.5Z" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h4 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Live visitor count</h4><p class="has-text-color" style="color:#646970;margin-top:3px;margin-bottom:0;font-size:14.5px;line-height:1.55">Show how many people are looking.</p></div></div><div class="wp-block-group is-flex is-top" style="--gap:16px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#167a45;background-color:#dff5e8;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12.5L6.8 7L6 5H3.5M9 12.5L8.32692 14.1154C8.05247 14.7741 8.53642 15.5 9.25 15.5H17.5M9 12.5H14.8561C15.2482 12.5 15.6042 12.2708 15.7665 11.9138L17.6787 7.7069C17.8292 7.37585 17.5871 7 17.2235 7H6.8" /> <path d="M8.5 19.25A0.75 0.75 0 1 0 8.5 17.75A0.75 0.75 0 0 0 8.5 19.25Z" fill="currentColor" /> <path d="M15.5 19.25A0.75 0.75 0 1 0 15.5 17.75A0.75 0.75 0 0 0 15.5 19.25Z" fill="currentColor" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h4 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Purchase count</h4><p class="has-text-color" style="color:#646970;margin-top:3px;margin-bottom:0;font-size:14.5px;line-height:1.55">Show how many customers have bought it.</p></div></div><div class="wp-block-group is-flex is-top" style="--gap:16px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#8a4b00;background-color:#fff0c2;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.25 9C16.25 6.65279 14.3472 4.75 12 4.75C9.65279 4.75 7.75 6.65279 7.75 9V12C7.75 13.6 7 15.25 5 15.25H19C17 15.25 16.25 13.6 16.25 12V9Z" /> <path d="M12 19.25C12.6904 19.25 13.25 18.6904 13.25 18H10.75C10.75 18.6904 11.3096 19.25 12 19.25Z" fill="currentColor" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h4 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Recent purchases</h4><p class="has-text-color" style="color:#646970;margin-top:3px;margin-bottom:0;font-size:14.5px;line-height:1.55">Small notifications of the latest orders.</p></div></div></div></div><div class="wp-block-group yay-swipe yay-swipe--three is-flow" style="--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/sale-countdown.webp" alt="A clay vase on sale for $16.00 with a timer that counts down days, hours, minutes and seconds"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Show when the sale ends</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A timer counts down your scheduled sales.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/product-labels.webp" alt="A clock, a vase and a speaker with the labels New, -20% and Best seller"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Point out what is worth a look</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Badges like New or -20%, right on your product images.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/recently-added.webp" alt="A notice under a photo of a lamp: someone added this to their cart just now"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Show that things are moving</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A popup says when someone adds the product to their cart.</p></div></div></div></div></div></div>
+<div id="fewer-lost-sales" class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(32px, 5cqw, 72px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(32px, 5cqw, 72px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Fewer lost sales</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Give visitors something to stay for, or an easy way back.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#e8ecfd;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center yay-words-first" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:55.6%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px" src="assets/img/features/yayboost/exit-intent-popup.webp" alt="A popup over a dimmed product page offers a 20% discount as the pointer leaves the window"/></figure></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:36px;padding-right:clamp(22px, 2.6cqw, 40px);padding-bottom:36px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:44.4%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(21px, 2.2cqw, 28px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Catch shoppers before they leave</h3><p class="has-text-color" style="color:#50575e;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Shoppers with items in the cart get a reason to stay.</p><div class="wp-block-group is-flow" style="margin-top:20px;margin-bottom:0;--gap:10px"><p class="has-text-color" style="color:#3c434a;margin-top:0;margin-bottom:0;font-size:14.5px;line-height:1.5"><mark style="background-color:rgba(0, 0, 0, 0);color:#00a32a" class="has-inline-color"><strong>✓</strong></mark> Reacts to the pointer or the back button</p><p class="has-text-color" style="color:#3c434a;margin-top:0;margin-bottom:0;font-size:14.5px;line-height:1.5"><mark style="background-color:rgba(0, 0, 0, 0);color:#00a32a" class="has-inline-color"><strong>✓</strong></mark> Money off or free shipping</p><p class="has-text-color" style="color:#3c434a;margin-top:0;margin-bottom:0;font-size:14.5px;line-height:1.5"><mark style="background-color:rgba(0, 0, 0, 0);color:#00a32a" class="has-inline-color"><strong>✓</strong></mark> Coupons that expire when you choose</p></div></div></div></div><div class="wp-block-group yay-swipe is-flow" style="--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/promotion-wheel.webp" alt="A popup with a prize wheel, an email field and a Spin button"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Make the discount a game</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A spin-to-win popup turns visitors into subscribers.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/promotion-popup.webp" alt="The popup builder: the blocks Heading, Image, Coupon and Form beside a popup with a lamp and a coupon code"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Announce the offer your way</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Build popups from text, images, forms, coupons and more.</p></div></div></div><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/recently-viewed.webp" alt="A row of recently viewed products: a wooden bowl, a snake plant and a speaker"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Help them find it again</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Shoppers see the products they looked at before.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/product-ordering.webp" alt="A shop page with a mug, a lamp and a clock, sorted by best selling first"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Put the right products first</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Smarter sorting options for your shop and category pages.</p></div></div></div></div></div></div>
+<div id="repeat-orders" class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(32px, 5cqw, 72px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(32px, 5cqw, 72px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Repeat orders</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">The sale is done. Make it the first of many.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);flex-basis:59.2%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px;aspect-ratio:693/400;object-fit:cover" src="assets/img/features/yayboost/next-order-coupon.webp" alt="The order received page with a coupon code for 10% off the next order"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Turn a first order into a second</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A coupon on the thank-you page and in the order email.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);flex-basis:40.8%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px;aspect-ratio:478/400;object-fit:cover" src="assets/img/features/yayboost/social-share.webp" alt="The order received page with buttons to share the purchase on Facebook, X, Pinterest and WhatsApp"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Let customers spread the word</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A share box on the thank-you page.</p></div></div></div></div></div>
+<div class="wp-block-group yay-page alignfull has-background is-constrained" style="background-color:#f7f5f1;margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Not sure where to start? Pick a goal.</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Boosters that work well together, switched on in one click.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(32px, 4cqw, 56px);margin-bottom:0;--gap:24px"><div class="wp-block-columns" style="--gap:24px;--gap-stacked:24px"><div class="wp-block-column is-vertically-aligned-center has-background is-flow" style="border-radius:12px;background-color:#ffffff;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><div class="wp-block-group is-flex" style="--gap:20px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:10px;color:#1e1e1e;background-color:#fff3c6;padding-top:14px;padding-right:14px;padding-bottom:14px;padding-left:14px;width:52px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12.5L6.8 7L6 5H3.5M9 12.5L8.32692 14.1154C8.05247 14.7741 8.53642 15.5 9.25 15.5H17.5M9 12.5H14.8561C15.2482 12.5 15.6042 12.2708 15.7665 11.9138L17.6787 7.7069C17.8292 7.37585 17.5871 7 17.2235 7H6.8" /> <path d="M8.5 19.25A0.75 0.75 0 1 0 8.5 17.75A0.75 0.75 0 0 0 8.5 19.25Z" fill="currentColor" /> <path d="M15.5 19.25A0.75 0.75 0 1 0 15.5 17.75A0.75 0.75 0 0 0 15.5 19.25Z" fill="currentColor" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Increase cart value</h3><div class="wp-block-group is-flex is-wrap" style="margin-top:12px;margin-bottom:0;--gap:8px"><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Free shipping bar</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Order bump</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Frequently bought together</p></div></div></div></div><div class="wp-block-column is-vertically-aligned-center has-background is-flow" style="border-radius:12px;background-color:#ffffff;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><div class="wp-block-group is-flex" style="--gap:20px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:10px;color:#1e1e1e;background-color:#e8ecfd;padding-top:14px;padding-right:14px;padding-bottom:14px;padding-left:14px;width:52px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 17V15C4.5 13.8954 5.39543 13 6.5 13H10.5C11.6046 13 12.5 13.8954 12.5 15V17M15 13H17.5C18.6046 13 19.5 13.8954 19.5 15V17M10.25 8.5C10.25 9.4665 9.4665 10.25 8.5 10.25C7.5335 10.25 6.75 9.4665 6.75 8.5C6.75 7.5335 7.5335 6.75 8.5 6.75C9.4665 6.75 10.25 7.5335 10.25 8.5ZM17.25 8.5C17.25 9.4665 16.4665 10.25 15.5 10.25C14.5335 10.25 13.75 9.4665 13.75 8.5C13.75 7.5335 14.5335 6.75 15.5 6.75C16.4665 6.75 17.25 7.5335 17.25 8.5Z" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Build shopper confidence</h3><div class="wp-block-group is-flex is-wrap" style="margin-top:12px;margin-bottom:0;--gap:8px"><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Recent purchases</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Purchase count</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Live visitor count</p></div></div></div></div></div><div class="wp-block-columns" style="--gap:24px;--gap-stacked:24px"><div class="wp-block-column is-vertically-aligned-center has-background is-flow" style="border-radius:12px;background-color:#ffffff;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><div class="wp-block-group is-flex" style="--gap:20px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:10px;color:#1e1e1e;background-color:#ffece6;padding-top:14px;padding-right:14px;padding-bottom:14px;padding-left:14px;width:52px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99594 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25Z" stroke-linejoin="round" /> <path d="M9.5 12.25H12.25V8" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Create a sense of urgency</h3><div class="wp-block-group is-flex is-wrap" style="margin-top:12px;margin-bottom:0;--gap:8px"><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Sale countdown timer</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Low stock</p></div></div></div></div><div class="wp-block-column is-vertically-aligned-center has-background is-flow" style="border-radius:12px;background-color:#ffffff;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><div class="wp-block-group is-flex" style="--gap:20px"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:10px;color:#1e1e1e;background-color:#e5f5ec;padding-top:14px;padding-right:14px;padding-bottom:14px;padding-left:14px;width:52px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15.2071 6.20711L20.2929 11.2929C20.6834 11.6834 20.6834 12.3166 20.2929 12.7071L15.2071 17.7929C14.8166 18.1834 14.1834 18.1834 13.7929 17.7929L8.70711 12.7071C8.31658 12.3166 8.31658 11.6834 8.70711 11.2929L13.7929 6.20711C14.1834 5.81658 14.8166 5.81658 15.2071 6.20711Z" /> <path d="M9.5 5.5L3.70711 11.2929C3.31658 11.6834 3.31658 12.3166 3.70711 12.7071L9.5 18.5" /></svg></div><div class="wp-block-group is-flow" style="--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:17.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Bring shoppers back</h3><div class="wp-block-group is-flex is-wrap" style="margin-top:12px;margin-bottom:0;--gap:8px"><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Exit popup</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Recently viewed products</p><p class="has-text-color has-background" style="border-radius:999px;color:#3c434a;background-color:#f0f0f1;margin-top:0;margin-bottom:0;padding-top:5px;padding-right:11px;padding-bottom:5px;padding-left:11px;font-size:13.5px;line-height:1.45">Next order coupon</p></div></div></div></div></div></div></div>
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Easy to run, easy to measure</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Each booster has its own switch and settings, and one dashboard shows the results.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group yay-swipe yay-swipe--three is-flow" style="--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/dashboard.webp" alt="The analytics overview for the last 7 days: total revenue, impressions, add to carts and conversion rate"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">See what they bring in</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Impressions, add to carts, conversion rate and revenue in one place.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/live-preview.webp" alt="The discount type of the exit popup next to a live preview of the popup"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Look before you save</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">A live preview shows how the booster will look in your store.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayboost/booster-switches.webp" alt="The Features page with a switch for each booster: two are on and two are off"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Keep your store fast</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Only the boosters you switch on load their scripts.</p></div></div></div></div></div></div>
+<div class="wp-block-group yay-page alignfull has-background is-constrained" style="background-color:#f7f5f1;margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Everything in YayBoost</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Every plan includes every booster. Pick yours by the number of sites you run.</p></div><div class="wp-block-group is-constrained" style="margin-top:clamp(28px, 4cqw, 52px);margin-bottom:0;--gap:0;--content:1080px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#ffffff;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><div class="wp-block-group is-flow" style="padding-top:clamp(24px, 4cqw, 48px);padding-right:clamp(24px, 4cqw, 48px);padding-bottom:clamp(24px, 4cqw, 48px);padding-left:clamp(24px, 4cqw, 48px);--gap:40px"><div class="wp-block-columns yay-list" style="--gap:40px;--gap-stacked:28px"><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#fff3c6;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.75 10.25V19.25H10.25M4.75 10.25H3.75V9L4.75 4.75H8.5M4.75 10.25H8M19.25 10.25V19.25H13.75M19.25 10.25H20.25V9L19.25 4.75H15.5M19.25 10.25H16M13.75 19.25V13.7H10.25V19.25M13.75 19.25H10.25M12 4.75V10.25M12 4.75H15.5M12 4.75H8.5M12 10.25H16M12 10.25H8M16 10.25V9L15.5 4.75M8 10.25V9L8.5 4.75" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Free shipping bar</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">A progress bar on the page and in the mini cart.</p></div><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#e8ecfd;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.75 6C4.75 5.30964 5.30964 4.75 6 4.75H9C9.69036 4.75 10.25 5.30964 10.25 6V9C10.25 9.69036 9.69036 10.25 9 10.25H6C5.30964 10.25 4.75 9.69036 4.75 9V6Z" /> <path d="M4.75 15C4.75 14.3096 5.30964 13.75 6 13.75H9C9.69036 13.75 10.25 14.3096 10.25 15V18C10.25 18.6904 9.69036 19.25 9 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V15Z" /> <path d="M13.75 6C13.75 5.30964 14.3096 4.75 15 4.75H18C18.6904 4.75 19.25 5.30964 19.25 6V9C19.25 9.69036 18.6904 10.25 18 10.25H15C14.3096 10.25 13.75 9.69036 13.75 9V6Z" /> <path d="M13.75 15C13.75 14.3096 14.3096 13.75 15 13.75H18C18.6904 13.75 19.25 14.3096 19.25 15V18C19.25 18.6904 18.6904 19.25 18 19.25H15C14.3096 19.25 13.75 18.6904 13.75 18V15Z" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Frequently bought together</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">Suggest as many products as you like.</p></div><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#ffece6;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 18V6M18 12H6" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Order bump</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">Percentage off, fixed amount, fixed price or free.</p></div></div><div class="wp-block-columns yay-list" style="--gap:40px;--gap-stacked:28px"><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#e5f5ec;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 8L12 13M12 14.5L12 16M4.75 12C4.75 7.99593 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12Z" stroke-linejoin="round" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Low stock</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">On product, shop and category pages, with a progress bar.</p></div><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#fff3c6;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 17V15C4.5 13.8954 5.39543 13 6.5 13H10.5C11.6046 13 12.5 13.8954 12.5 15V17M15 13H17.5C18.6046 13 19.5 13.8954 19.5 15V17M10.25 8.5C10.25 9.4665 9.4665 10.25 8.5 10.25C7.5335 10.25 6.75 9.4665 6.75 8.5C6.75 7.5335 7.5335 6.75 8.5 6.75C9.4665 6.75 10.25 7.5335 10.25 8.5ZM17.25 8.5C17.25 9.4665 16.4665 10.25 15.5 10.25C14.5335 10.25 13.75 9.4665 13.75 8.5C13.75 7.5335 14.5335 6.75 15.5 6.75C16.4665 6.75 17.25 7.5335 17.25 8.5Z" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Live visitor count</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">Real visitors on the product page.</p></div><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#e8ecfd;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12.5L6.8 7L6 5H3.5M9 12.5L8.32692 14.1154C8.05247 14.7741 8.53642 15.5 9.25 15.5H17.5M9 12.5H14.8561C15.2482 12.5 15.6042 12.2708 15.7665 11.9138L17.6787 7.7069C17.8292 7.37585 17.5871 7 17.2235 7H6.8" /> <path d="M8.5 19.25A0.75 0.75 0 1 0 8.5 17.75A0.75 0.75 0 0 0 8.5 19.25Z" fill="currentColor" /> <path d="M15.5 19.25A0.75 0.75 0 1 0 15.5 17.75A0.75 0.75 0 0 0 15.5 19.25Z" fill="currentColor" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Purchase count</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">On product, shop and category pages.</p></div></div><div class="wp-block-columns yay-list" style="--gap:40px;--gap-stacked:28px"><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#ffece6;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.25 9C16.25 6.65279 14.3472 4.75 12 4.75C9.65279 4.75 7.75 6.65279 7.75 9V12C7.75 13.6 7 15.25 5 15.25H19C17 15.25 16.25 13.6 16.25 12V9Z" /> <path d="M12 19.25C12.6904 19.25 13.25 18.6904 13.25 18H10.75C10.75 18.6904 11.3096 19.25 12 19.25Z" fill="currentColor" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Recent purchases</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">Real orders from your store.</p></div><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#e5f5ec;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6.25H6.5C5.80964 6.25 5.25 6.80964 5.25 7.5V17.5C5.25 18.1904 5.80964 18.75 6.5 18.75H16.5C17.1904 18.75 17.75 18.1904 17.75 17.5V14.5M11.5 12.5L18.75 5.25M12.5 5.25H18.75V11.5" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Exit popup</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">Set the coupon’s expiry, its code prefix and the locations.</p></div><div class="wp-block-column is-flow" style="--gap:0"><div class="wp-block-icon" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:8px;color:#1e1e1e;background-color:#fff3c6;padding-top:11px;padding-right:11px;padding-bottom:11px;padding-left:11px;width:44px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19.25 12.5429V4.85C19.25 4.79477 19.20523 4.75 19.15 4.75H11.4571C11.3245 4.75 11.1973 4.80268 11.1036 4.89645L3.8536 12.1464C3.6583 12.3417 3.6583 12.6583 3.8536 12.8536L11.1464 20.1464C11.3417 20.3417 11.6583 20.3417 11.8536 20.1464L19.10355 12.8964C19.19732 12.8027 19.25 12.6755 19.25 12.5429Z" /> <path d="M16.25 8.75a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" fill="currentColor" stroke="none" /></svg></div><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:16px;margin-bottom:0;font-size:17px;line-height:1.35;font-weight:600;font-style:normal">Next order coupon</h3><p class="has-text-color" style="color:#646970;margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.55">For first-time or returning customers.</p></div></div></div><div class="wp-block-group has-background is-flex is-wrap is-apart" style="border-top-left-radius:0px;border-top-right-radius:0px;border-bottom-left-radius:12px;border-bottom-right-radius:12px;background-color:#f7f5f1;padding-top:28px;padding-right:clamp(24px, 4cqw, 48px);padding-bottom:28px;padding-left:clamp(24px, 4cqw, 48px);--gap:16px 24px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:28px;line-height:1.25;font-weight:600;font-style:normal;letter-spacing:-0.02em">From $99/yr</p><p class="has-text-color" style="color:#646970;margin-top:2px;margin-bottom:0;font-size:14px;line-height:1.5">30-day money-back guarantee</p></div><div class="wp-block-buttons is-flex is-wrap" style="--gap:12px"><div class="wp-block-button"><a href="checkout.html?item=yayboost" data-product="yayboost" class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:8px;color:#1e1e1e;background-color:#ffc421;padding-top:15px;padding-right:32px;padding-bottom:15px;padding-left:32px;font-size:16px;font-weight:600;font-style:normal;box-shadow:none">Get YayBoost</a></div></div></div></div></div></div>
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-columns" style="--gap:64px;--gap-stacked:28px"><div class="wp-block-column is-flow" style="flex-basis:34.5%;--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Questions before you buy?</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16px;line-height:1.6">Can't find your answer? We are on live chat 24/7.</p><div class="wp-block-buttons is-flex is-wrap" style="margin-top:24px;margin-bottom:0;--gap:12px"><div class="wp-block-button"><a class="wp-block-button__link has-border-color has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:8px;border-color:#949494;border-style:solid;border-width:1px;color:#1e1e1e;background-color:#ffffff;padding-top:10px;padding-right:16px;padding-bottom:10px;padding-left:16px;font-size:14px;font-weight:600;font-style:normal;box-shadow:none" href="support.html">Talk to support</a></div></div></div><div class="wp-block-column is-flow" style="flex-basis:65.5%;--gap:0"><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal" open><summary>Does YayBoost work with my theme?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Yes, with any well-coded WooCommerce theme. If something looks off, support will help you with it.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Will it slow down my store?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">YayBoost loads scripts only for the boosters you switch on. The ones that are off add nothing to your pages.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Can I run several boosters at once?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Yes. Each booster has its own switch and its own settings, so you can combine them, pause one or change it at any time.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Do the visitor counts and purchase notifications use real data?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">They can. YayBoost counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>What happens when my license expires?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">The plugin keeps working and your settings stay as they are. You stop receiving updates and support until you renew.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>How does the 30-day refund work?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Run YayBoost on your live store for up to 30 days. Not a fit? Chat with us and we refund 100% - no forms, no questions asked.</p></details></div></div></div>
 </div>
-
-<!-- The four combos and what is in them are the ones on the plugin's own dashboard. -->
-<section class="goals wrap--edge">
-  <div class="goals__head">
-    <h2>Not sure where to start? Pick a goal.</h2>
-    <p>Boosters that work well together, switched on in one click.</p>
-  </div>
-  <div class="goals__grid">
-    <div class="goal">
-      <span class="goal__icon goal__icon--butter"><svg width="24" height="24" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="1.88" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span>
-      <div>
-        <h3>Increase cart value</h3>
-        <ul>
-          <li>Free shipping bar</li>
-          <li>Order bump</li>
-          <li>Frequently bought together</li>
-        </ul>
-      </div>
-    </div>
-    <div class="goal">
-      <span class="goal__icon goal__icon--sky"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
-      <div>
-        <h3>Build shopper confidence</h3>
-        <ul>
-          <li>Recent purchases</li>
-          <li>Purchase count</li>
-          <li>Live visitor count</li>
-        </ul>
-      </div>
-    </div>
-    <div class="goal">
-      <span class="goal__icon goal__icon--blush"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-      <div>
-        <h3>Create a sense of urgency</h3>
-        <ul>
-          <li>Sale countdown timer</li>
-          <li>Low stock</li>
-        </ul>
-      </div>
-    </div>
-    <div class="goal">
-      <span class="goal__icon goal__icon--mint"><svg width="24" height="24" viewBox="-0.53 -0.28 25.06 25.06" fill="none" stroke="currentColor" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/></svg></span>
-      <div>
-        <h3>Bring shoppers back</h3>
-        <ul>
-          <li>Exit popup</li>
-          <li>Recently viewed products</li>
-          <li>Next order coupon</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="basics wrap--edge">
-  <div class="basics__head">
-    <h2>Easy to run, easy to measure</h2>
-    <p>Each booster has its own switch and settings, and one dashboard shows the results.</p>
-  </div>
-  <div class="tiles tiles--3 tiles--swipe">
-    <div class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/dashboard.webp" alt="The analytics overview for the last 7 days: total revenue, impressions, add to carts and conversion rate" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h3>See what they bring in</h3>
-        <p>Impressions, add to carts, conversion rate and revenue in one place.</p>
-      </div>
-    </div>
-    <div class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/live-preview.webp" alt="The discount settings of the exit popup next to a live preview of the popup" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h3>Look before you save</h3>
-        <p>A live preview shows how the booster will look in your store.</p>
-      </div>
-    </div>
-    <div class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/booster-switches.webp" alt="The Features page with a switch for each booster: two are on and two are off" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h3>Keep your store fast</h3>
-        <p>Only the boosters you switch on load their scripts.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="included wrap--edge">
-  <div class="included__head">
-    <h2>Everything in YayBoost</h2>
-    <p>Every plan includes every booster. Pick yours by the number of sites you run.</p>
-  </div>
-  <div class="included__card">
-    <ul class="included__list">
-      <li>
-        <span class="included__icon included__icon--butter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h11.500v11H9.500M5 17H2.500V6M14 10h4l3.500 3.500V17h-2M15 17h-1"/><circle cx="7.250" cy="17.500" r="2"/><circle cx="17.250" cy="17.500" r="2"/></svg></span>
-        <h3>Free shipping bar</h3>
-        <p>A progress bar on the page and in the mini cart.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 8.500 4.500-8.500 4.500L3.500 8z"/><path d="m3.500 12 8.500 4.500 8.500-4.500"/><path d="m3.500 16 8.500 4.500 8.500-4.500"/></svg></span>
-        <h3>Frequently bought together</h3>
-        <p>Suggest as many products as you like.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--blush"><svg width="22" height="22" viewBox="-0.25 -0.25 24.25 24.25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.75 6.25v11"/><path d="M6.25 11.75h11"/></svg></span>
-        <h3>Order bump</h3>
-        <p>Percentage off, fixed amount, fixed price or free.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0C6.500 11 8 10 8.500 8c1.500.8 2 2 2 3C12 9.500 12.500 6 12 3z"/></svg></span>
-        <h3>Low stock</h3>
-        <p>On product, shop and category pages, with a progress bar.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--butter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <h3>Live visitor count</h3>
-        <p>Real visitors on the product page.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 8h13l1 11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg></span>
-        <h3>Purchase count</h3>
-        <p>On product, shop and category pages.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--blush"><svg width="22" height="22" viewBox="-6.25 -6 36.5 36.5" fill="none" stroke="currentColor" stroke-width="2.49" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span>
-        <h3>Recent purchases</h3>
-        <p>Real orders from your store.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></span>
-        <h3>Exit popup</h3>
-        <p>Set the coupon’s expiry, its code prefix and the locations.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--butter"><svg width="22" height="22" viewBox="-2.5 -1.75 28.25 28.25" fill="none" stroke="currentColor" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span>
-        <h3>Next order coupon</h3>
-        <p>For <span class="keep-together">first-time</span> or returning customers.</p>
-      </li>
-    </ul>
-    <div class="included__foot">
-      <div>
-        <span class="included__price">From $99<small>/yr</small></span>
-        <span class="included__note">30-day money-back guarantee</span>
-      </div>
-      <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
-    </div>
-  </div>
-</section>
-
-<!-- ====================================================================
-     FAQ - the changelog opens from the version in the buy box
-     ================================================================= -->
-<section id="faq" class="questions wrap--edge">
-  <div class="questions__head">
-    <h2>Questions before you buy?</h2>
-    <p>Can't find your answer? We are on live chat 24/7.</p>
-    <a href="support.html" class="btn btn--md btn--neutral">Talk to support</a>
-  </div>
-  <div class="faq">
-        <div class="faq__item is-open">
-          <button type="button" class="faq__q" aria-expanded="true">
-            <span>Does YayBoost work with my theme?</span>
-            <svg width="20" height="20" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-          </button>
-          <p class="faq__a">Yes, with any well-coded WooCommerce theme. If something looks off, support will help you with it.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>Will it slow down my store?</span>
-            <svg width="20" height="20" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-          </button>
-          <p class="faq__a">YayBoost loads scripts only for the boosters you switch on. The ones that are off add nothing to your pages.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>Can I run several boosters at once?</span>
-            <svg width="20" height="20" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-          </button>
-          <p class="faq__a">Yes. Each booster has its own switch and its own settings, so you can combine them, pause one or change it at any time.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>Do the visitor counts and purchase notifications use real data?</span>
-            <svg width="20" height="20" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-          </button>
-          <p class="faq__a">They can. YayBoost counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>What happens when my license expires?</span>
-            <svg width="20" height="20" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-          </button>
-          <p class="faq__a">The plugin keeps working and your settings stay as they are. You stop receiving updates and support until you renew.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>How does the 30-day refund work?</span>
-            <svg width="20" height="20" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
-          </button>
-          <p class="faq__a">Run YayBoost on your live store for up to 30 days. Not a fit? Chat with us and we refund 100%&nbsp;- no forms, no questions asked.</p>
-        </div>
-    </div>
-</section>
 
 <!-- ====================================================================
      Related plugins
@@ -689,24 +324,23 @@
           <span class="plugin-card__price">From $49<span>/yr</span></span>
         </div>
       </a>
-      <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="plugin-card">
+      <a href="yaymail.html" class="plugin-card">
         <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
         <div class="plugin-card__name">YayMail</div>
         <p class="plugin-card__tag">Design pro WooCommerce emails&nbsp;- premade patterns &amp; 80+ integrations.</p>
         <div class="plugin-card__meta">
           <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
           <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(292)</span><span class="visually-hidden">Rated 4.8 out of 5 from 292 ratings on wordpress.org.</span>
-          <span class="plugin-card__price">From $59<span>/yr</span></span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
         </div>
       </a>
-      <a href="https://yaycommerce.com/yayswatches-variation-swatches-for-woocommerce/" class="plugin-card">
-        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayswatches"></span></div>
-        <div class="plugin-card__name">YaySwatches</div>
-        <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
+      <a href="yaycheckout.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaycheckout"></span></div>
+        <div class="plugin-card__name">YayCheckout</div>
+        <p class="plugin-card__tag">Build your checkout page from ready-made templates and blocks.</p>
         <div class="plugin-card__meta">
-          <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
-          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(9)</span><span class="visually-hidden">Rated 5.0 out of 5 from 9 ratings on wordpress.org.</span>
-          <span class="plugin-card__price">From $39<span>/yr</span></span>
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
         </div>
       </a>
   </div>
@@ -714,26 +348,12 @@
 </section>
 
 <!-- ====================================================================
-     Closing: the panel at the end of Home
+     Closing, from the same tool
      ================================================================= -->
-<section class="closing wrap--edge">
-  <div class="panel panel--blue panel--sun">
-    <div class="panel__text">
-      <h2>Get more from every order</h2>
-      <p>Turn on a booster in one click. No code needed.</p>
-      <div class="closing__actions">
-        <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
-        <span class="closing__promise"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>30-day money-back guarantee</span>
-      </div>
-    </div>
-    <div class="panel__media">
-      <picture>
-        <source media="(max-width: 620px)" srcset="assets/img/features/yayboost/closing-phone.webp" width="1050" height="1302">
-        <img src="assets/img/features/yayboost/closing.webp" alt="Your customer's cart: a table lamp, a mug bought together with it and a wooden bowl from an order bump. The order grows from $45.00 to $77.40, 72% more" width="2001" height="1440" loading="lazy" decoding="async">
-      </picture>
-    </div>
-  </div>
-</section>
+<!-- Made by "node features/site.js yayboost-sales-booster-for-woocommerce" in TommyClaude/Plugin-Screenshots from features/yayboost-sales-booster-for-woocommerce.yml: change it there, not here. -->
+<div class="lp">
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#3858e9;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center yay-closing" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:48px;padding-right:24px;padding-bottom:48px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:44.4%;--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#ffffff;margin-top:0;margin-bottom:0;font-size:clamp(30px, 3.6cqw, 52px);line-height:1.13;font-weight:600;font-style:normal;letter-spacing:-0.024em">Get more from every order</h2><p class="has-text-color" style="color:#ffffff;margin-top:18px;margin-bottom:0;font-size:17.5px;line-height:1.6">Turn on a booster in one click. No code needed.</p><div class="wp-block-buttons is-flex is-wrap" style="margin-top:32px;margin-bottom:0;--gap:12px"><div class="wp-block-button"><a href="checkout.html?item=yayboost" data-product="yayboost" class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:8px;color:#1e1e1e;background-color:#ffc421;padding-top:15px;padding-right:28px;padding-bottom:15px;padding-left:28px;font-size:16px;font-weight:600;font-style:normal;box-shadow:none">Get YayBoost</a></div></div></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:55.6%;--gap:0"><figure class="wp-block-image size-full" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" src="assets/img/features/yayboost/bigger-order.webp" alt="Your customer's cart: a lamp, a mug bought together with it and a wooden bowl from an order bump. The order grows from $45.00 to $77.40, 72% more"/></figure></div></div></div></div>
+</div>
 
 <!-- ====================================================================
      Sticky purchase bar
@@ -767,7 +387,7 @@
       <span data-bar-price>$99/yr</span>
     </div>
 
-    <a href="checkout.html" data-product="yayboost" class="btn btn--primary" data-buy><span>Purchase</span></a>
+    <a href="checkout.html?item=yayboost" data-product="yayboost" class="btn btn--primary" data-buy><span>Purchase</span></a>
   </div>
 </div>
 
@@ -859,7 +479,7 @@
       <div class="site-footer__head">Plugins</div>
       <div class="site-footer__links">
         <a href="yaypricing.html" class="f-link">YayPricing</a>
-        <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="f-link">YayMail</a>
+        <a href="yaymail.html" class="f-link">YayMail</a>
         <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="f-link">YayCurrency</a>
         <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="f-link">YaySMTP</a>
         <a href="shop.html" class="f-link" aria-label="View all plugins">View all plugins →</a>

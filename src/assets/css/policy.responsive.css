@@ -18,7 +18,7 @@
   .policy { padding-block: 32px 56px; }
   .policy__head h1 { font-size: 34px; }
   .policy__lede { font-size: 16.5px; }
-  .policy__short { padding: 22px 22px 24px; border-radius: 16px; }
+  .policy__short { padding: 22px 22px 24px; border-radius: 10px; }
   .policy section { margin-top: 44px; }
   .policy h2 { font-size: 23px; }
   .policy section :is(p, ul) { font-size: 15.5px; }

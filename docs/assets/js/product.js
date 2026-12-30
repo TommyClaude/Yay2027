@@ -28,6 +28,13 @@
     lifetime: { prices: ["$299", "$499", "$999"], anchor: "$1,495", save: "Save $996", suffix: " once", said: " once" }
   };
 
+  /* A plugin with prices of its own names them on the buy box. */
+  var ownPrices = document.querySelector("[data-pricing]");
+  if (ownPrices) {
+    var own = JSON.parse(ownPrices.dataset.pricing);
+    Object.keys(own).forEach(function (period) { Object.assign(PRICING[period], own[period]); });
+  }
+
   var TIERS = ["Single site", "5 sites", "Unlimited sites"];
 
   var state = { billing: "annual", tier: 0 };
@@ -41,7 +48,14 @@
      (data-links, written by the build). A campaign code that site.js has put
      on the address moves along to the plan chosen next. */
   function linkToPlan(link) {
-    if (!link.dataset.links) return;
+    /* The preview's own checkout takes the plan from the address. */
+    if (!link.dataset.links) {
+      var sample = new URL(link.href);
+      sample.searchParams.set("plan", state.tier);
+      sample.searchParams.set("period", state.billing);
+      link.href = sample.href;
+      return;
+    }
     var next = JSON.parse(link.dataset.links)[state.billing][state.tier];
     if (!next) return;
     var url = new URL(next, window.location.href);

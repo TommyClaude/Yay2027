@@ -2,7 +2,7 @@
 {
   "title": "YayBoost - sales booster for WooCommerce",
   "desc": "Free shipping bar, frequently bought together, order bumps, exit popups, social proof and next-order coupons for WooCommerce, in one plugin.",
-  "css": ["product", "showcase", "included"],
+  "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
   "search": true
@@ -116,6 +116,10 @@
     <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
     <span class="visually-hidden" role="status" data-price-status></span>
 
+    <!--free-->
+    <p class="buybox__demo"><a href="https://wordpress.org/plugins/yayboost-sales-booster-for-woocommerce/" target="_blank" rel="noopener">Try the free version ↗</a></p>
+    <!--/free-->
+
     <div class="buybox__guarantee">
       <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
       <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
@@ -134,387 +138,11 @@
 </section>
 
 <!-- ====================================================================
-     Features
+     From "Get more from every visit" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
      ================================================================= -->
-<section class="product-why wrap--edge">
-  <div class="eyebrow">18 boosters, one plugin</div>
-  <h2>Get more from every visit</h2>
-  <p>Offers and social proof, from the product page to the next order.</p>
-  <nav class="jump" aria-label="Features">
-    <a href="#bigger-carts">Bigger carts</a>
-    <a href="#reasons-to-buy">Reasons to buy now</a>
-    <a href="#fewer-lost-sales">Fewer lost sales</a>
-    <a href="#repeat-orders">Repeat orders</a>
-  </nav>
-</section>
-
-<div class="showcase">
-<section id="bigger-carts" class="stage wrap--edge">
-  <div class="stage__head">
-    <h3>Bigger carts</h3>
-    <p>Give shoppers a good reason to add one more item.</p>
-  </div>
-  <article class="panel panel--butter">
-      <div class="panel__text">
-        <h4>Show how close free shipping is</h4>
-        <p>A progress bar tells shoppers how much is left to spend.</p>
-        <ul class="points">
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>In the cart, mini cart and checkout</span></li>
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Text, progress bar or full detail</span></li>
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Your own messages</span></li>
-        </ul>
-      </div>
-      <div class="panel__media"><img src="assets/img/features/yayboost/free-shipping-bar.webp" alt="A cart with a table lamp and a mug; the bar above them says to add $12.00 more for free shipping" width="1400" height="940" loading="lazy" decoding="async"></div>
-  </article>
-  <div class="tiles tiles--2">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/frequently-bought-together.webp" alt="A mug and a candle offered together with a lamp: $81.00 in total, with one button that adds all three to the cart" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Sell the set, not just the lamp</h4>
-        <p>Offer what people often buy together, all added in one click.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/order-bump.webp" alt="A wooden bowl at 20% off, ticked, right above the Place Order button" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>One more item at checkout</h4>
-        <p>A small discounted extra, right above the Place order button.</p>
-      </div>
-    </article>
-  </div>
-  <article class="strip">
-    <div class="strip__media"><img src="assets/img/features/yayboost/one-time-offer.webp" alt="An order for a wireless speaker with a 2-year protection plan ticked for $9.00; the total is $99.00" width="1400" height="940" loading="lazy" decoding="async"></div>
-    <div class="strip__text">
-      <h4>Add a service in one tick</h4>
-      <p>Offer a protection plan or another extra at checkout.</p>
-    </div>
-  </article>
-</section>
-
-<section id="reasons-to-buy" class="stage stage--surface wrap--edge">
-  <div class="stage__head">
-    <h3>Reasons to buy now</h3>
-    <p>Show what is selling, what is running low and what is on sale.</p>
-  </div>
-  <div class="spot">
-    <div class="spot__media"><img src="assets/img/features/yayboost/social-proof.webp" alt="A product page for a lamp that says only 6 left in stock, 30 visitors are viewing and 11 bought this product, with a notice of who bought it 12 minutes ago" width="1400" height="940" loading="lazy" decoding="async"></div>
-    <ul class="spot__facts">
-      <li>
-        <span class="spot__icon spot__icon--blush"><icon name="flame" size="22"></span>
-        <div><h4>Low stock</h4><p>Say how many are left once stock runs low.</p></div>
-      </li>
-      <li>
-        <span class="spot__icon spot__icon--sky"><icon name="eye" size="22"></span>
-        <div><h4>Live visitor count</h4><p>Show how many people are looking.</p></div>
-      </li>
-      <li>
-        <span class="spot__icon spot__icon--mint"><icon name="bag" size="22"></span>
-        <div><h4>Purchase count</h4><p>Show how many customers have bought it.</p></div>
-      </li>
-      <li>
-        <span class="spot__icon spot__icon--butter"><icon name="bell" size="22" glyph="33"></span>
-        <div><h4>Recent purchases</h4><p>Small notifications of the latest orders.</p></div>
-      </li>
-    </ul>
-  </div>
-  <div class="tiles tiles--3 tiles--swipe">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/sale-countdown.webp" alt="A clay vase on sale for $16.00 with a timer that counts down days, hours, minutes and seconds" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Show when the sale ends</h4>
-        <p>A timer counts down your scheduled sales.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/product-labels.webp" alt="A clock, a vase and a speaker with the labels New, -20% and Best seller" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Point out what is worth a look</h4>
-        <p>Badges like New or -20%, right on your product images.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/recently-added.webp" alt="A notice under a photo of a lamp: someone added this to their cart just now" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Show that things are moving</h4>
-        <p>A popup says when someone adds the product to their cart.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="fewer-lost-sales" class="stage wrap--edge">
-  <div class="stage__head">
-    <h3>Fewer lost sales</h3>
-    <p>Give visitors something to stay for, or an easy way back.</p>
-  </div>
-  <article class="panel panel--sky panel--flip">
-      <div class="panel__text">
-        <h4>Catch shoppers before they leave</h4>
-        <p>Shoppers with items in the cart get a reason to stay.</p>
-        <ul class="points">
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Reacts to the pointer or the back button</span></li>
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Money off or free shipping</span></li>
-          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Coupons that expire when you choose</span></li>
-        </ul>
-      </div>
-      <div class="panel__media"><img src="assets/img/features/yayboost/exit-intent-popup.webp" alt="A popup over a dimmed product page offers a 20% discount as the pointer leaves the window" width="1400" height="940" loading="lazy" decoding="async"></div>
-  </article>
-  <div class="tiles tiles--2 tiles--swipe">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/promotion-wheel.webp" alt="A popup with a prize wheel, an email field and a Spin button" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Make the discount a game</h4>
-        <p>A spin-to-win popup turns visitors into subscribers.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/promotion-popup.webp" alt="The popup builder: blocks such as Image, Coupon and Form beside a popup with a lamp and a coupon code" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Announce the offer your way</h4>
-        <p>Build popups from text, images, forms, coupons and more.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/recently-viewed.webp" alt="A row of recently viewed products: a wooden bowl, a snake plant and a speaker" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Help them find it again</h4>
-        <p>Shoppers see the products they looked at before.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/product-ordering.webp" alt="A shop page with a mug, a lamp and a clock, sorted by best selling first" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Put the right products first</h4>
-        <p>Smarter sorting options for your shop and category pages.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="repeat-orders" class="stage wrap--edge">
-  <div class="stage__head">
-    <h3>Repeat orders</h3>
-    <p>The sale is done. Make it the first of many.</p>
-  </div>
-  <div class="tiles tiles--wide">
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/next-order-coupon.webp" alt="The order received page with a coupon code for 10% off the next order" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Turn a first order into a second</h4>
-        <p>A coupon on the thank-you page and in the order email.</p>
-      </div>
-    </article>
-    <article class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/social-share.webp" alt="The order received page with buttons to share the purchase on Facebook, X, Pinterest and WhatsApp" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h4>Let customers spread the word</h4>
-        <p>A share box on the thank-you page.</p>
-      </div>
-    </article>
-  </div>
-</section>
-</div>
-
-<!-- The four combos and what is in them are the ones on the plugin's own dashboard. -->
-<section class="goals wrap--edge">
-  <div class="goals__head">
-    <h2>Not sure where to start? Pick a goal.</h2>
-    <p>Boosters that work well together, switched on in one click.</p>
-  </div>
-  <div class="goals__grid">
-    <div class="goal">
-      <span class="goal__icon goal__icon--butter"><icon name="cart" size="24"></span>
-      <div>
-        <h3>Increase cart value</h3>
-        <ul>
-          <li>Free shipping bar</li>
-          <li>Order bump</li>
-          <li>Frequently bought together</li>
-        </ul>
-      </div>
-    </div>
-    <div class="goal">
-      <span class="goal__icon goal__icon--sky"><icon name="user" size="24"></span>
-      <div>
-        <h3>Build shopper confidence</h3>
-        <ul>
-          <li>Recent purchases</li>
-          <li>Purchase count</li>
-          <li>Live visitor count</li>
-        </ul>
-      </div>
-    </div>
-    <div class="goal">
-      <span class="goal__icon goal__icon--blush"><icon name="clock" size="24"></span>
-      <div>
-        <h3>Create a sense of urgency</h3>
-        <ul>
-          <li>Sale countdown timer</li>
-          <li>Low stock</li>
-        </ul>
-      </div>
-    </div>
-    <div class="goal">
-      <span class="goal__icon goal__icon--mint"><icon name="redo" size="24" glyph="34"></span>
-      <div>
-        <h3>Bring shoppers back</h3>
-        <ul>
-          <li>Exit popup</li>
-          <li>Recently viewed products</li>
-          <li>Next order coupon</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="basics wrap--edge">
-  <div class="basics__head">
-    <h2>Easy to run, easy to measure</h2>
-    <p>Each booster has its own switch and settings, and one dashboard shows the results.</p>
-  </div>
-  <div class="tiles tiles--3 tiles--swipe">
-    <div class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/dashboard.webp" alt="The analytics overview for the last 7 days: total revenue, impressions, add to carts and conversion rate" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h3>See what they bring in</h3>
-        <p>Impressions, add to carts, conversion rate and revenue in one place.</p>
-      </div>
-    </div>
-    <div class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/live-preview.webp" alt="The discount settings of the exit popup next to a live preview of the popup" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h3>Look before you save</h3>
-        <p>A live preview shows how the booster will look in your store.</p>
-      </div>
-    </div>
-    <div class="tile-card">
-      <div class="tile-card__media"><img src="assets/img/features/yayboost/booster-switches.webp" alt="The Features page with a switch for each booster: two are on and two are off" width="1400" height="940" loading="lazy" decoding="async"></div>
-      <div class="tile-card__text">
-        <h3>Keep your store fast</h3>
-        <p>Only the boosters you switch on load their scripts.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="included wrap--edge">
-  <div class="included__head">
-    <h2>Everything in YayBoost</h2>
-    <p>Every plan includes every booster. Pick yours by the number of sites you run.</p>
-  </div>
-  <div class="included__card">
-    <ul class="included__list">
-      <li>
-        <span class="included__icon included__icon--butter"><icon name="truck" size="22"></span>
-        <h3>Free shipping bar</h3>
-        <p>A progress bar on the page and in the mini cart.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--sky"><icon name="layers" size="22"></span>
-        <h3>Frequently bought together</h3>
-        <p>Suggest as many products as you like.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--blush"><icon name="plus" size="22"></span>
-        <h3>Order bump</h3>
-        <p>Percentage off, fixed amount, fixed price or free.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--mint"><icon name="flame" size="22"></span>
-        <h3>Low stock</h3>
-        <p>On product, shop and category pages, with a progress bar.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--butter"><icon name="eye" size="22"></span>
-        <h3>Live visitor count</h3>
-        <p>Real visitors on the product page.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--sky"><icon name="bag" size="22"></span>
-        <h3>Purchase count</h3>
-        <p>On product, shop and category pages.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--blush"><icon name="bell" size="22"></span>
-        <h3>Recent purchases</h3>
-        <p>Real orders from your store.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--mint"><icon name="log-out" size="22"></span>
-        <h3>Exit popup</h3>
-        <p>Set the coupon’s expiry, its code prefix and the locations.</p>
-      </li>
-      <li>
-        <span class="included__icon included__icon--butter"><icon name="tag" size="22"></span>
-        <h3>Next order coupon</h3>
-        <p>For <span class="keep-together">first-time</span> or returning customers.</p>
-      </li>
-    </ul>
-    <div class="included__foot">
-      <div>
-        <span class="included__price">From $99<small>/yr</small></span>
-        <span class="included__note">30-day money-back guarantee</span>
-      </div>
-      <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
-    </div>
-  </div>
-</section>
-
-<!-- ====================================================================
-     FAQ - the changelog opens from the version in the buy box
-     ================================================================= -->
-<section id="faq" class="questions wrap--edge">
-  <div class="questions__head">
-    <h2>Questions before you buy?</h2>
-    <p>Can't find your answer? We are on live chat 24/7.</p>
-    <a href="support.html" class="btn btn--md btn--neutral">Talk to support</a>
-  </div>
-  <div class="faq">
-        <div class="faq__item is-open">
-          <button type="button" class="faq__q" aria-expanded="true">
-            <span>Does YayBoost work with my theme?</span>
-            <icon name="chevron-down" size="20" color="#757575">
-          </button>
-          <p class="faq__a">Yes, with any well-coded WooCommerce theme. If something looks off, support will help you with it.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>Will it slow down my store?</span>
-            <icon name="chevron-down" size="20" color="#757575">
-          </button>
-          <p class="faq__a">YayBoost loads scripts only for the boosters you switch on. The ones that are off add nothing to your pages.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>Can I run several boosters at once?</span>
-            <icon name="chevron-down" size="20" color="#757575">
-          </button>
-          <p class="faq__a">Yes. Each booster has its own switch and its own settings, so you can combine them, pause one or change it at any time.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>Do the visitor counts and purchase notifications use real data?</span>
-            <icon name="chevron-down" size="20" color="#757575">
-          </button>
-          <p class="faq__a">They can. YayBoost counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>What happens when my license expires?</span>
-            <icon name="chevron-down" size="20" color="#757575">
-          </button>
-          <p class="faq__a">The plugin keeps working and your settings stay as they are. You stop receiving updates and support until you renew.</p>
-        </div>
-        <div class="faq__item">
-          <button type="button" class="faq__q" aria-expanded="false">
-            <span>How does the 30-day refund work?</span>
-            <icon name="chevron-down" size="20" color="#757575">
-          </button>
-          <p class="faq__a">Run YayBoost on your live store for up to 30 days. Not a fit? Chat with us and we refund 100%&nbsp;- no forms, no questions asked.</p>
-        </div>
-    </div>
-</section>
+<blocks name="yayboost">
 
 <!-- ====================================================================
      Related plugins
@@ -546,24 +174,23 @@
           <span class="plugin-card__price">From $49<span>/yr</span></span>
         </div>
       </a>
-      <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="plugin-card">
+      <a href="yaymail.html" class="plugin-card">
         <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
         <div class="plugin-card__name">YayMail</div>
         <p class="plugin-card__tag">Design pro WooCommerce emails&nbsp;- premade patterns &amp; 80+ integrations.</p>
         <div class="plugin-card__meta">
           <icon name="star" size="14" color="#f0b849">
           <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(292)</span><span class="visually-hidden">Rated 4.8 out of 5 from 292 ratings on wordpress.org.</span>
-          <span class="plugin-card__price">From $59<span>/yr</span></span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
         </div>
       </a>
-      <a href="https://yaycommerce.com/yayswatches-variation-swatches-for-woocommerce/" class="plugin-card">
-        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayswatches"></span></div>
-        <div class="plugin-card__name">YaySwatches</div>
-        <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
+      <a href="yaycheckout.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaycheckout"></span></div>
+        <div class="plugin-card__name">YayCheckout</div>
+        <p class="plugin-card__tag">Build your checkout page from ready-made templates and blocks.</p>
         <div class="plugin-card__meta">
-          <icon name="star" size="14" color="#f0b849">
-          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(9)</span><span class="visually-hidden">Rated 5.0 out of 5 from 9 ratings on wordpress.org.</span>
-          <span class="plugin-card__price">From $39<span>/yr</span></span>
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
         </div>
       </a>
   </div>
@@ -571,26 +198,9 @@
 </section>
 
 <!-- ====================================================================
-     Closing: the panel at the end of Home
+     Closing, from the same tool
      ================================================================= -->
-<section class="closing wrap--edge">
-  <div class="panel panel--blue panel--sun">
-    <div class="panel__text">
-      <h2>Get more from every order</h2>
-      <p>Turn on a booster in one click. No code needed.</p>
-      <div class="closing__actions">
-        <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
-        <span class="closing__promise"><icon name="check-bold" size="12">30-day money-back guarantee</span>
-      </div>
-    </div>
-    <div class="panel__media">
-      <picture>
-        <source media="(max-width: 620px)" srcset="assets/img/features/yayboost/closing-phone.webp" width="1050" height="1302">
-        <img src="assets/img/features/yayboost/closing.webp" alt="Your customer's cart: a table lamp, a mug bought together with it and a wooden bowl from an order bump. The order grows from $45.00 to $77.40, 72% more" width="2001" height="1440" loading="lazy" decoding="async">
-      </picture>
-    </div>
-  </div>
-</section>
+<blocks name="yayboost.closing">
 
 <!-- ====================================================================
      Sticky purchase bar

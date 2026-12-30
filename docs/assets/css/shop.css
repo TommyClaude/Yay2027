@@ -10,7 +10,7 @@
   padding-block: 56px 0;
   background: var(--band);
   /* The rule is the color the band ends in: 1px for the tabs to sit on. */
-  border-bottom: 1px solid #e6ebfd;
+  border-bottom: 1px solid var(--sand-line);
 }
 
 .shop-head h1 {

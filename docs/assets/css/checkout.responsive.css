@@ -27,13 +27,14 @@
    ====================================================================== */
 
 @media (max-width: 1279px) {
-  /* The summary keeps the share of the row it was drawn with (400 of 1040)
-     down to 330px, the least its rows need. */
-  .checkout__grid { grid-template-columns: minmax(0, 1fr) clamp(330px, calc(100% * 400 / 1040), 400px); }
+  /* The summary narrows with the page, down to 340px, the least its rows
+     need. */
+  .checkout__grid {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, calc(100% * 460 / 1200), 460px);
+    gap: clamp(20px, 2.4vw, 40px);
+  }
 
-  /* The design leaves 18px under the Country field. Where nothing was
-     drawn, the Billing card ends as the other two do. */
-  .step__country { margin-bottom: 0; }
+  .step { padding-inline: 24px; }
 
   /* Copy that wraps at other places than drawn should not end on a word of
      its own, and a title should break into even lines. */
@@ -43,6 +44,7 @@
   .who__mail,
   .summary__meta,
   .bump__note,
+  .checkout__lede,
   .paynote,
   .payredirect,
   .pay__fineprint,
@@ -74,8 +76,8 @@
   @container step (max-width: 399px) {
     .who {
       display: grid;
-      grid-template-columns: 32px minmax(0, 1fr) auto;
-      gap: 0 12px;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: 0 10px;
       align-items: baseline;
     }
 
@@ -87,7 +89,8 @@
       margin-top: 2px;
     }
 
-    .who__name { grid-area: 1 / 2; }
+    .who__avatar { width: 36px; height: 36px; font-size: 13px; }
+    .who__name { grid-area: 1 / 2; font-size: 14.5px; }
     .who__switch { grid-area: 1 / 3; }
     .who__mail { grid-area: 2 / 2 / auto / -1; }
 
@@ -171,8 +174,8 @@
 
   @media (max-width: 620px) {
     .who { flex-wrap: wrap; }
-    .who__body { flex: 1 0 calc(100% - 44px); }
-    .who__switch { margin-left: 44px; }
+    .who__body { flex: 1 0 calc(100% - 54px); }
+    .who__switch { margin-left: 54px; }
 
     .step__country { width: 100%; }
 
@@ -190,6 +193,24 @@
   }
 }
 
+/* Beside the form on a small laptop the summary has 340 to 420px: its rows
+   give up their air before their words. */
+@media (max-width: 1100px) {
+  .summary__applied,
+  .summary__head,
+  .coupon { padding-inline: 20px; }
+
+  .summary__line,
+  .summary__empty { margin-inline: 20px; }
+
+  .bump { width: calc(100% - 40px); margin-inline: 20px; }
+  .totals { margin-inline: 20px; }
+  .pay { padding-inline: 20px; }
+
+  .guarantee,
+  .proof { padding-inline: 20px; }
+}
+
 /* =========================================================================
    860 - one column
    ====================================================================== */
@@ -201,7 +222,7 @@
 
   .checkout__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 20px;
   }
 
   .summary { position: static; }
@@ -288,18 +309,16 @@
   /* Page frame: half the desktop's air above and below. */
   .checkout { padding-block: 24px 40px; }
 
-  .checkout h1 {
-    margin-bottom: 16px;
-    font-size: 24px;
-  }
+  .checkout h1 { font-size: 28px; }
+  .checkout__lede { margin: 6px 0 20px; font-size: 15px; }
 
   .checkout__grid,
   .checkout__steps,
-  .summary { gap: 12px; }
+  .summary { gap: 14px; }
 
-  .step { padding-block: 18px; }
-  .step__head { margin-bottom: 14px; }
-  .who { padding: 12px; }
+  .step { padding: 20px 16px; border-radius: 8px; }
+  .step__head { margin-bottom: 16px; }
+  .who { padding: 14px; }
   .field-row { gap: 12px; }
 
   /* Fields are thumb-sized where they are filled in with a thumb. */
@@ -311,36 +330,37 @@
      card's width. */
   .payfields {
     grid-template-columns: 1fr 1fr;
-    gap: 12px 10px;
-    padding: 12px;
+    gap: 14px 12px;
   }
 
   .payfields > :first-child { grid-column: 1 / -1; }
 
-  /* Order summary. The shared phone rule pads every card 16px, but this
-     card has no padding of its own: each of its rows is padded, so that the
-     rules between them run edge to edge. The rows take the 16px instead. */
-  .summary__card { padding-inline: 0; }
+  /* Order summary: 16px inside the panel, for its words and its rows. */
+  .summary__card { padding-inline: 0; border-radius: 8px; }
+
+  .summary__head { padding: 20px 16px 14px; }
 
   .summary__applied,
-  .summary__head,
-  .summary__line,
-  .summary__empty,
-  .coupon,
-  .totals { padding-inline: 16px; }
+  .coupon { padding-inline: 16px; }
 
-  .summary__line { gap: 10px; }
+  .summary__line,
+  .summary__empty { margin-inline: 16px; }
+
+  .summary__line { gap: 12px; padding: 14px; }
+  .summary__empty { padding-inline: 16px; }
 
   .bump {
+    gap: 12px;
     width: calc(100% - 32px);
     margin-inline: 16px;
-    padding: 12px;
+    padding: 16px 14px;
   }
 
-  .pay { padding: 0 16px 16px; }
+  .totals { margin-inline: 16px; }
+  .pay { padding: 0 16px 20px; }
 
   .guarantee,
-  .proof { padding-block: 16px; }
+  .proof { padding-block: 20px; border-radius: 8px; }
 
   .guarantee__head { gap: 14px; }
 
@@ -366,6 +386,10 @@
 @media (max-width: 380px) {
   /* Logo, "Secure checkout" and the account need 358px. */
   .secure-mark__more { display: none; }
+
+  .summary__line { gap: 10px; padding: 14px 12px; }
+  .summary__icon { width: 38px; height: 38px; border-radius: 8px; }
+  .summary__name { font-size: 15px; }
 }
 
 /* The emptied cart's two buttons: equal halves, 44px, on a phone and on

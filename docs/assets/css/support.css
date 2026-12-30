@@ -31,7 +31,7 @@
 .support-status {
   display: inline-block;
   padding: 7px 16px 7px 14px;
-  border-radius: 18px;
+  border-radius: 12px;
   background: #fff;
   font-size: 14px;
   line-height: 22px;
@@ -71,7 +71,7 @@
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 10px;
   box-shadow: var(--sh-soft);
 }
 
@@ -146,7 +146,7 @@
   padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
   color: inherit;
   transition: border-color .15s, box-shadow .15s;
 }
@@ -164,8 +164,8 @@
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  background: #e8ecfd;
+  border-radius: 8px;
+  background: var(--sand);
 }
 
 .answer__text { flex: 1; }
