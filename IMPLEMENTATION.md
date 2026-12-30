@@ -177,9 +177,9 @@ rather than styling:
 1. **Static cards don't react to hover.** The prototype's catch-all selectors
    gave a hover shadow to any bordered box, including ones that aren't
    clickable; the design conversation repeatedly asked for the opposite. Only
-   cards that are links react, and softly: over .3s the whole card takes a
+   cards that are links react, and softly: over .15s the whole card takes a
    faint warm tint (`--hover-tint`) and a slightly wider shadow (`--sh-lift`).
-   No blue, no heavy shadow, and the card does not move. On Home's three picture cards the picture also grows by 2.5% inside
+   No blue, no heavy shadow, and the card does not move. On Home's three picture cards the picture also grows by 2% inside
    its frame, unless the visitor asks for reduced motion. For the same reason
    the text links with an arrow hover like text links.
 2. **The header shadow is on every page.** The prototype had it everywhere

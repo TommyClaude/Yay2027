@@ -70,7 +70,7 @@
   --r-pill: 9999px;
 
   /* --- Hover: colors and shadows fade, nothing moves ---------------------- */
-  --fade: .3s ease;
+  --fade: .15s ease-out;
   --hover-tint: #fdfcf9;   /* the faint warm fill of a white card under the pointer */
 
   /* --- Elevation (elevated style) --------------------------------------- */

@@ -27,7 +27,7 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background .2s ease, box-shadow .2s ease, color .2s ease;
+  transition: background .15s ease-out, box-shadow .15s ease-out, color .15s ease-out;
 }
 
 /* The ring is a shadow so it can be two-tone. The outline is invisible
