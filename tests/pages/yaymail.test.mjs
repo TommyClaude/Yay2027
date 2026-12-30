@@ -54,11 +54,11 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
   const isOpen = (page) => page.evaluate(() => document.querySelector('[data-changelog]').open);
   expect(!await isOpen(h.page), 'the changelog is open on arrival');
   const log = await h.page.evaluate(() => ({
-    trigger: [...document.querySelectorAll('[data-changelog-open]')].map((a) => `${a.getAttribute('href')} ${a.target}`.trim()),
+    trigger: [...document.querySelectorAll('[data-changelog-open]')].map((e) => e.tagName),
     links: document.querySelectorAll('[data-changelog] a').length,
     versions: document.querySelectorAll('[data-changelog] .changelog__ver').length,
   }));
-  expect(log.trigger.every((t) => t === '#changelog'), `"See what's new" points elsewhere: ${log.trigger}`);
+  expect(log.trigger.join() === 'BUTTON', `"See what's new" is not a button: ${log.trigger}`);
   expect(log.links === 0, 'the changelog holds a link away');
   expect(await h.page.evaluate(() => document.querySelectorAll('main a[href*="wordpress.org"]').length) === 0, 'the page links to the free version');
   expect(log.versions === 32, `the changelog shows ${log.versions} versions`);
