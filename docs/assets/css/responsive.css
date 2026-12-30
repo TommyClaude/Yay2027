@@ -960,6 +960,9 @@
     grid-template-columns: 1fr;
     gap: 44px;
     padding-block: 56px 64px;
+    /* The storefront is under the words now, and the figure with it. */
+    background-position: left calc(50% + 60px) bottom -180px, 50% 100%;
+    background-size: auto 680px, auto;
   }
 
   /* Under the copy the illustration keeps its drawn size rather than
@@ -977,9 +980,8 @@
     grid-template-columns: 1fr;
     gap: 36px;
     padding-block: 64px;
+    background-position: left calc(50% + 200px) bottom -260px, 0 0;
   }
-
-  .aa-band__glow--soft { display: none; }
 
   .aa-card { max-width: 420px; }
 
@@ -1186,7 +1188,7 @@
   }
 
   .promo__link { padding: 0 2px; }
-  .promo__link:hover { background: none; color: var(--brand); }
+  .promo__link:hover { background: none; color: #fff; }
 
   .promo__link-text {
     position: absolute;
@@ -1392,6 +1394,8 @@
   .hero {
     gap: 36px;
     padding-block: 40px 48px;
+    background-position: left calc(50% + 51px) bottom -102px, 50% 100%;
+    background-size: auto 520px, auto;
   }
 
   .band-categories { padding-block: 48px 4px; }
@@ -1424,12 +1428,16 @@
   .aa-band__checks li,
   .aa-card__list li { text-wrap: pretty; }
 
-  /* The warm glow sits behind the price card on a wide screen; here only
-     its edge would show, as a stain in the corner. */
   .aa-band { padding-block: 48px; }
-  .aa-band__glow { display: none; }
   .aa-band__checks { grid-template-columns: 1fr; }
   .aa-card { max-width: none; }
+
+  .aa-card::before {
+    top: -26px;
+    right: -12px;
+    width: 96px;
+    height: 96px;
+  }
 
   /* Ten icons in a row: on a narrow card they shrink together rather than
      squeezing the last one or running out of the card. */

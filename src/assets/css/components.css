@@ -185,7 +185,7 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
 .chip-card--top { background: var(--accent-soft); color: var(--accent); }
 .chip-card--new { background: var(--accent); color: #fff; }
 
-/* Outline pill used on the dark All Access band ------------------------- */
+/* Outline pill used on the All Access band ------------------------- */
 .pill-outline {
   display: inline-flex;
   align-items: center;

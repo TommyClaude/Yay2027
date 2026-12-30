@@ -19,8 +19,8 @@
   gap: 24px;
   min-height: 38px;
   padding-block: 6px;
-  background: var(--dark);
-  color: var(--ink-4);
+  background: var(--accent);
+  color: #fff;
   font-size: 13px;
 }
 
@@ -35,7 +35,7 @@
   color: #fff;
 }
 
-.promo__price { color: #fff; font-weight: 600; }
+.promo__price { font-weight: 600; }
 
 .promo__timer {
   padding: 2px 8px;
@@ -50,7 +50,7 @@
 .promo__link {
   padding: 3px 10px;
   border-radius: var(--r-inline);
-  color: var(--brand);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -60,7 +60,7 @@
   text-decoration: none;
 }
 
-/* The blue focus ring is too faint on the dark bar; white is not. */
+/* The blue focus ring would vanish on the blue bar; white does not. */
 .promo__link:focus-visible { outline-color: #fff; }
 
 /* =========================================================================

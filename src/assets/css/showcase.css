@@ -138,7 +138,6 @@
 
 .panel--butter { background: #fff3c6; }
 .panel--sky { background: #e8ecfd; }
-.panel--blue { background: var(--accent); }
 
 .panel__text { padding: 40px 24px 40px 56px; }
 
@@ -551,24 +550,42 @@
    ====================================================================== */
 
 .closing { padding-block: 112px; }
+
+/* Light falls on the picture; the figure of the logo leaps behind its card,
+   and the round head of that figure is the sun drawn in the picture. The
+   ground under the words stays at the accent or darker. */
+.closing .panel {
+  --light: 44% 95% at 80% 42%;
+  background:
+    url("../img/shapes/figure-closing.svg") right -150px top -96px / auto 1040px no-repeat,
+    radial-gradient(var(--light), #6f8aff, transparent),
+    linear-gradient(100deg, #2f4ddb, var(--accent) 50%);
+  box-shadow: 0 32px 56px -32px rgba(47, 77, 219, .6);
+}
+
 .closing .panel__text { padding-block: 48px; }
-.closing h2 { font-size: 38px; color: #fff; }
-.closing .panel__text p { margin-top: 16px; color: #fff; }
+.closing h2 { font-size: clamp(30px, 2.95vw, 38px); color: #fff; }
+.closing .panel__text p { margin-top: 16px; color: #fff; text-wrap: balance; }
 
 .closing img {
   width: 100%;
   height: auto;
 }
 
+/* Side by side the buttons keep their own width; where they no longer fit on
+   one line, both take the full one. */
 .closing__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  width: fit-content;
   margin-top: 34px;
 }
 
-.closing__actions .btn { padding-inline: 17px; font-size: 14.5px; }
-.closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.closing__actions .btn { flex: 1 0 auto; padding-inline: 17px; font-size: 14.5px; }
+.closing .btn--primary { box-shadow: 0 12px 24px -10px rgba(8, 23, 82, .55); }
+.closing .btn--primary:hover { background: #ffd566; }
+.closing__free { background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
 .closing__free:hover { background: #fff; color: var(--accent); text-decoration: none; }
 
 /* The shared focus ring is blue outside: here its two tones trade places. */

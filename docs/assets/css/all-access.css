@@ -8,7 +8,10 @@
 
 .aa-hero {
   padding-block: 112px 96px;
-  background: var(--surface-2);
+  background:
+    url("../img/shapes/figure-light.svg") calc(50% + 575px) 30px / auto 640px no-repeat,
+    radial-gradient(700px 420px at 50% 0, #fff, transparent),
+    linear-gradient(var(--tint), var(--surface-2));
   /* The elevated style fades a band's rule to the band's own grey. */
   border-bottom: 1px solid var(--surface-2);
   text-align: center;
@@ -31,7 +34,7 @@
   margin: 0 auto 32px;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--ink-2);
+  color: #50575e;
   text-wrap: balance;
 }
 
@@ -50,7 +53,7 @@
   align-items: center;
   gap: 20px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: #50575e;
 }
 
 .aa-hero__trust span { display: flex; align-items: center; gap: 6px; }
