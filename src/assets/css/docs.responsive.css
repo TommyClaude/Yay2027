@@ -14,8 +14,6 @@
 @media (max-width: 1279px) {
   /* The field is 560px wide by design and never wider than its column. */
   .docs-hero .search { width: min(560px, 100%); }
-
-  .docs-help__note { text-wrap: pretty; }
 }
 
 /* Three cards across hold every article title on one line down to 1025px
@@ -29,22 +27,7 @@
 @media (max-width: 1024px) {
   .docs-start__grid { grid-template-columns: repeat(2, 1fr); }
   .docs-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* Three across leaves the tenth card alone on its row. With every plugin
-   showing it takes the whole row and lies on its side, plugin on the left
-   and articles beside it, so the row reads as finished. A search shows any
-   number of cards, and they stay as they are. */
-@media (min-width: 1025px) {
-  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    column-gap: 20px;
-    align-items: center;
-  }
-
-  .docs-grid:not(.is-filtered) > .docs-card:last-child:nth-child(3n + 1) .docs-card__head { margin-bottom: 0; }
+  .docs-grid > .ask { grid-column: 1 / -1; }
 }
 
 @media (max-width: 860px) {
@@ -53,7 +36,6 @@
   .docs-plugins { padding-block: 40px 64px; }
   .docs-grid { gap: 16px; }
   .docs-card { padding: 16px; }
-  .docs-help { margin-top: 40px; padding: 24px; }
 }
 
 /* Under 681px two cards across would break the longer article titles. */
@@ -77,8 +59,7 @@
 
   .docs-hero h1 {
     margin-bottom: 6px;
-    font-size: 28px;
-    line-height: 1.15;
+    font-size: 31px;
     text-wrap: balance;
   }
 
@@ -152,27 +133,6 @@
 
   .docs-empty { padding: 32px 0 8px; }
   .docs-empty__body { text-wrap: balance; }
-
-  /* Help band: icon and words side by side, the button a full-width row. */
-  .docs-help {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 28px;
-    padding: 16px;
-  }
-
-  .docs-help__icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .docs-help__body { flex: 1 1 0; min-width: 0; }
-
-  .docs-help .btn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 /* Small phones: a tile is too narrow for icon and label side by side in two

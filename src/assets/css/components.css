@@ -766,3 +766,63 @@ a.card:hover {
 @media (prefers-reduced-motion: reduce) {
   .license__shine { display: none; }
 }
+
+/* =========================================================================
+   "Ask us" - the last tile of a card grid (Shop, Docs)
+
+   A tile as tall as its row, or, where it has the whole row, a strip with
+   its button at the end. It answers to its own width, not the screen's.
+   ====================================================================== */
+
+.ask {
+  container: ask / inline-size;
+  border-radius: var(--r-card);
+  background: var(--band);
+}
+
+.ask__in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 22px;
+}
+
+.ask__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: var(--r-card);
+  background: var(--accent);
+}
+
+.ask__title { margin-bottom: 4px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+
+.ask__note {
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-band);
+  text-wrap: pretty;
+}
+
+.ask .btn {
+  flex-shrink: 0;
+  height: 40px;
+  margin-top: auto;
+  padding: 0 18px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@container ask (min-width: 520px) {
+  .ask__in { flex-direction: row; align-items: center; gap: 18px; padding: 22px 26px; }
+  .ask__icon, .ask__note { margin-bottom: 0; }
+  .ask__text { flex: 1; }
+  .ask .btn { margin-top: 0; }
+}

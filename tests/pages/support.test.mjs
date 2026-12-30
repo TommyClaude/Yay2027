@@ -84,12 +84,12 @@ await check('a card title, a button label and the answer links each stay on one 
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('the headline is one line from 390px up, the answers title from 350px up, and the status line is one line from 400px up and never more than two, with its dot before the first word', async () => {
+await check('the headline is one line from 390px up, the answers title from 440px up, and the status line is one line from 360px up and never more than two, with its dot before the first word', async () => {
   const bad = await sweep(320, 1300, 10, (w, m) => {
-    if (m.answersTitle > (w >= 350 ? 1 : 2)) return `the answers title is on ${m.answersTitle} lines`;
+    if (m.answersTitle > (w >= 440 ? 1 : 2)) return `the answers title is on ${m.answersTitle} lines`;
     if (w >= 390 && m.h1 !== 1) return `headline on ${m.h1} lines`;
     if (m.h1 > 2) return `headline on ${m.h1} lines`;
-    if (w >= 400 && m.status !== 1) return `status on ${m.status} lines`;
+    if (w >= 360 && m.status !== 1) return `status on ${m.status} lines`;
     if (m.status > 2) return `status on ${m.status} lines`;
     if (!m.dotOnFirstLine) return 'the status dot has left the first word';
     return '';
@@ -103,19 +103,19 @@ await check('from 861px the three channels sit side by side, equally tall, with 
     if (!(a.card.r <= b.card.x && b.card.r <= c.card.x)) return 'cards are not three across';
     if (Math.abs(a.card.h - b.card.h) > 0.6 || Math.abs(b.card.h - c.card.h) > 0.6) return 'cards differ in height';
     if (Math.abs(a.btn.y - b.btn.y) > 0.6 || Math.abs(b.btn.y - c.btn.y) > 0.6) return 'buttons are not level';
-    if (m.cards.some((k) => k.art.b > k.body.y + 0.6)) return 'the illustration is not above the copy';
+    if (m.cards.some((k) => k.art.b > k.body.y + 0.6)) return 'the picture is not above the copy';
     return '';
   });
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('from 621px to 860px each channel is a row: illustration on the left filling the card\'s height, copy beside it', async () => {
+await check('from 621px to 860px each channel is a row: picture on the left filling the card\'s height, copy beside it', async () => {
   const bad = await sweep(621, 860, 20, (w, m) => {
     for (const k of m.cards) {
       if (k.card.w < w - 80) return 'a card does not take the row';
-      if (k.art.r > k.body.x + 0.6) return 'the illustration is not beside the copy';
-      if (Math.abs(k.art.h - (k.card.h - 2)) > 0.6) return 'the illustration does not fill the card\'s height';
-      if (k.art.w < 200 || k.art.w > k.body.w) return `the illustration is ${Math.round(k.art.w)}px wide`;
+      if (k.art.r > k.body.x + 0.6) return 'the picture is not beside the copy';
+      if (Math.abs(k.art.h - (k.card.h - 2)) > 0.6) return 'the picture does not fill the card\'s height';
+      if (k.art.w < 200 || k.art.w > k.body.w) return `the picture is ${Math.round(k.art.w)}px wide`;
       if (Math.abs(k.title.x - k.btn.x) > 0.6) return 'title and button do not share a left edge';
     }
     return '';
@@ -123,21 +123,14 @@ await check('from 621px to 860px each channel is a row: illustration on the left
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('on a phone each channel is one compact row: a narrow illustration beside the copy from 381px, stacked and shallow below, with a full-width 44px button', async () => {
+await check('on a phone each channel is one card: the picture across the top, the copy under it, with a full-width 44px button', async () => {
   const bad = await sweep(320, 620, 20, (w, m) => {
     for (const k of m.cards) {
       if (Math.abs(k.card.x - 16) > 0.6 || Math.abs(k.card.r - (w - 16)) > 0.6) return 'a card is not 16px from the screen edges';
-      if (w > 380) {
-        if (k.art.r > k.body.x + 0.6) return 'the illustration is not beside the copy';
-        if (k.art.w > 120) return `the illustration is ${Math.round(k.art.w)}px wide`;
-        if (k.art.h < k.card.h - 3) return 'the illustration panel is shorter than its card';
-        if (k.card.h > 200) return `a card is ${Math.round(k.card.h)}px tall`;
-      } else {
-        if (k.art.b > k.body.y + 0.6) return 'the illustration is not above the copy';
-        if (k.art.h > k.art.w * 0.51) return `the illustration is ${Math.round(k.art.h)}px deep`;
-      }
+      if (k.art.b > k.body.y + 0.6) return 'the picture is not above the copy';
+      if (Math.abs(k.art.h - k.art.w * 9 / 16) > 1) return `the picture is ${Math.round(k.art.h)}px deep`;
       if (k.btn.h < 44) return `button is ${k.btn.h}px tall`;
-      if (Math.abs(k.btn.r - (k.card.r - 17)) > 0.6 || Math.abs(k.btn.x - (k.body.x + 16)) > 1.6) return 'button does not fill the copy column';
+      if (Math.abs(k.btn.r - (k.body.r - 20)) > 0.6 || Math.abs(k.btn.x - (k.body.x + 20)) > 0.6) return 'button does not fill the copy column';
     }
     if (m.answers[1].y < m.answers[0].b) return 'the two answer links are not stacked';
     return '';
@@ -145,17 +138,20 @@ await check('on a phone each channel is one compact row: a narrow illustration b
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('a channel card is grey and only the panel behind its illustration carries the sampled colour, so a picture that fails to load leaves a coloured panel of the right size', async () => {
+await check('every channel shows its own picture, whole, on a panel of the same color', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const got = await h.page.evaluate(() => [...document.querySelectorAll('.channel')].map((c) => {
-    const art = c.querySelector('.channel__art');
-    return { card: getComputedStyle(c).backgroundColor, art: getComputedStyle(art).backgroundColor, h: art.getBoundingClientRect().height };
-  }));
+  const got = await h.page.evaluate(async () => Promise.all([...document.querySelectorAll('.channel__art')].map(async (img) => {
+    await img.decode();
+    const c = document.createElement('canvas'); c.width = c.height = 1;
+    c.getContext('2d').drawImage(img, 0, 0, 4, 4, 0, 0, 1, 1);
+    const px = [...c.getContext('2d').getImageData(0, 0, 1, 1).data].slice(0, 3);
+    const fill = getComputedStyle(img).backgroundColor.match(/\d+/g).map(Number);
+    return { src: img.getAttribute('src').split('/').pop(), fit: getComputedStyle(img).objectFit, off: Math.max(...px.map((v, i) => Math.abs(v - fill[i]))), h: img.getBoundingClientRect().height };
+  })));
   await close(h);
-  expect(got.length === 3, `${got.length} channel cards`);
-  expect(got.every((g) => g.card === 'rgb(246, 247, 247)'), `card fills: ${got.map((g) => g.card).join(', ')}`);
-  expect(got.map((g) => g.art).join('|') === 'rgb(211, 241, 220)|rgb(241, 239, 211)|rgb(211, 230, 241)', `panel fills: ${got.map((g) => g.art).join(', ')}`);
-  expect(got.every((g) => g.h > 200), 'an illustration panel has collapsed');
+  expect(got.map((g) => g.src).join('|') === 'email.webp|chat.webp|messenger.webp', got.map((g) => g.src).join(' | '));
+  expect(got.every((g) => g.fit === 'contain' && g.h > 200), 'a picture is cut or has collapsed');
+  expect(got.every((g) => g.off <= 4), `picture and panel differ by ${got.map((g) => g.off).join(', ')}`);
 });
 
 await check('on a touch tablet every channel button has a target at least 44px tall', async () => {
@@ -169,19 +165,19 @@ await check('on a touch tablet every channel button has a target at least 44px t
   expect(got.length === 3 && got.every(Boolean), `targets reach 44px: ${got.join(', ')}`);
 });
 
-await check('the page has one h1, each channel and the answers block is headed by an h2, and the illustrations are hidden from assistive technology', async () => {
+await check('the page has one h1, each channel and the answers block is headed by an h2, and the pictures are hidden from assistive technology', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const got = await h.page.evaluate(() => ({
     h1: document.querySelectorAll('main h1').length,
     h2: [...document.querySelectorAll('main h2')].map((e) => e.textContent.trim()),
-    art: [...document.querySelectorAll('.channel__art')].every((e) => e.getAttribute('aria-hidden') === 'true'),
+    art: [...document.querySelectorAll('.channel__art')].every((e) => e.getAttribute('alt') === ''),
     unnamed: [...document.querySelectorAll('main section')].filter((s) => !s.getAttribute('aria-label') && !document.getElementById(s.getAttribute('aria-labelledby') || '-')).length,
     links: [...document.querySelectorAll('main a')].filter((a) => !a.getAttribute('href') || !a.textContent.trim()).length,
   }));
   await close(h);
   expect(got.h1 === 1, `${got.h1} h1`);
-  expect(got.h2.join('|') === 'Get help via email|Live chat on chat box|Live chat on Messenger|Answers might already be waiting for you', `h2: ${got.h2.join(' | ')}`);
-  expect(got.art, 'an illustration is exposed');
+  expect(got.h2.join('|') === 'Email|Live chat|Messenger|Your answer might already be here', `h2: ${got.h2.join(' | ')}`);
+  expect(got.art, 'an picture is exposed');
   expect(got.unnamed === 0, `${got.unnamed} unnamed sections`);
   expect(got.links === 0, `${got.links} links without an address or a name`);
 });

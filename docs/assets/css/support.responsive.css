@@ -7,49 +7,28 @@
 
    The three channel cards take three forms:
      861px and up   three across, as designed (tighter inside below 1180px)
-     621 to 860px   one per row, the illustration beside the copy
-     620px and down one per row, a shallower illustration above the copy
+     621 to 860px   one per row, the picture beside the copy
+     620px and down one per row, a shallower picture above the copy
    ======================================================================== */
 
-/* A headline or a card title that has to break breaks evenly, and the notes
-   never leave one word on a last line. */
 @media (max-width: 1279px) {
   .support-hero h1,
-  .channel__title,
   .answers__title { text-wrap: balance; }
-
-  .channel__note { text-wrap: pretty; }
 }
 
-/* 1180: a third of the column is under 360px. The body gives its side
-   padding to the copy so "Live chat on Messenger" stays on one line down to
-   861px. */
 @media (max-width: 1180px) {
-  .channel__body { padding: 22px 18px 26px; }
-}
-
-/* On a touch tablet the 42px buttons get a 44px target; the button itself
-   stays as drawn. */
-@media (pointer: coarse) and (min-width: 621px) {
-  .channel .btn { position: relative; }
-
-  .channel .btn::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-  }
+  .channels__grid,
+  .answers__grid { gap: 20px; }
+  .channel__body { padding: 20px 20px 24px; }
 }
 
 /* =========================================================================
-   860 - a channel is a row: illustration on the left, copy on the right
-
-   Three across would squeeze the titles onto two lines, and three stacked
-   cards with full-width artwork would each fill a tablet screen. The
-   illustration fills its panel here (cover) since the panel's shape now
-   follows the copy beside it.
+   860 - a channel is a row: the picture on the left, copy on the right
    ====================================================================== */
 
-@media (min-width: 621px) and (max-width: 860px) {
+@media (max-width: 860px) {
+  .support-hero { padding-block: 60px 52px; }
+  .support-hero h1 { font-size: 42px; }
   .channels { padding-block: 40px 16px; }
 
   .channels__grid {
@@ -57,33 +36,20 @@
     gap: 16px;
   }
 
-  .channel {
-    flex-direction: row;
-    text-align: left;
-  }
+  .channel { flex-direction: row; }
 
-  .channel__art {
-    flex: none;
-    width: 42%;
-    min-height: 190px;
-    aspect-ratio: auto;
-    background-size: cover;
-  }
+  /* Its own shape: the row is as tall as the picture, or, with a wide font,
+     as the copy, and the panel's fill takes up the rest. */
+  .channel__art { flex: none; width: 42%; height: auto; }
 
   .channel__body {
-    align-items: flex-start;
     justify-content: center;
     padding: 24px 28px;
   }
 
-  .channel__note {
-    flex: none;
-    margin-bottom: 16px;
-  }
+  .channel__note { flex: none; margin-bottom: 16px; }
 
-  .support-hero { padding-block: 56px 48px; }
-  .answers { padding-block: 24px 64px; }
-  .answers__panel { padding: 22px 24px; }
+  .answers { padding-block: 32px 72px; }
 }
 
 /* =========================================================================
@@ -91,96 +57,40 @@
    ====================================================================== */
 
 @media (max-width: 620px) {
-  .support-hero { padding-block: 36px 32px; }
+  .support-hero { padding-block: 40px 36px; }
 
-  .support-hero h1 {
-    margin-bottom: 8px;
-    font-size: 31px;
-    line-height: 1.15;
-  }
+  .support-hero h1 { font-size: clamp(28px, 8.6vw, 34px); }
 
   .support-hero__lede {
-    font-size: 15px;
-    text-wrap: balance;
+    margin-block: 10px 18px;
+    font-size: 16px;
   }
 
-  /* The status line is a sentence with its dot in front, so when it has to
-     break (under about 380px) it breaks as centred text, evenly, and the
-     dot stays against the first word. */
-  .support-status {
-    display: block;
-    text-wrap: balance;
-  }
-
-  .support-status__dot {
-    display: inline-block;
-    margin-right: 7px;
-    vertical-align: 1px;
-  }
+  .support-status { padding-inline: 13px 15px; font-size: 13.5px; }
 
   .channels { padding-block: 24px 8px; }
 
-  .channels__grid {
+  .channel { flex-direction: column; }
+
+  /* The whole picture at the panel's height, the fill at its sides. */
+  .channel__art { width: 100%; aspect-ratio: 16 / 9; }
+
+  .channel__body { padding: 18px 20px 20px; }
+  .channel__title { font-size: 20px; }
+
+  .channel .btn { width: 100%; }
+
+  .answers { padding-block: 28px 52px; }
+
+  .answers__title {
+    margin-bottom: 16px;
+    font-size: 23px;
+  }
+
+  .answers__grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 
-  /* A channel is a row: its drawing in a narrow panel on the left, the
-     words and the button beside it. Stacked, each drawing took a third of
-     a screen and the three channels ran to three screens. */
-  .channel {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    text-align: left;
-  }
-
-  /* The whole drawing, small, on its sampled colour: nothing of it is cut
-     off whatever the panel's height turns out to be. */
-  .channel__art {
-    aspect-ratio: auto;
-    min-height: 100%;
-    background-position: center;
-    background-size: contain;
-  }
-
-  .channel__body {
-    align-items: flex-start;
-    padding: 14px 16px 16px;
-  }
-
-  .channel__title { margin-bottom: 4px; }
-  .channel__note { flex: none; margin-bottom: 12px; }
-
-  .channel .btn {
-    width: 100%;
-    height: 44px;
-    font-size: 14px;
-  }
-
-  .answers { padding-block: 12px 44px; }
-  .answers__panel { padding: 16px; }
-  .answers__title { margin-bottom: 12px; }
-
-  .answers__grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-}
-
-/* Small phones: beside a 112px drawing the words would have about 150px.
-   The channel stacks again, the drawing half as deep as designed. */
-@media (max-width: 380px) {
-  .channel {
-    display: flex;
-    text-align: center;
-  }
-
-  .channel__art {
-    aspect-ratio: 16 / 8;
-    min-height: 0;
-    background-position: center 18%;
-    background-size: auto 125%;
-  }
-
-  .channel__body { align-items: center; }
+  .answer { gap: 14px; padding: 16px; }
 }

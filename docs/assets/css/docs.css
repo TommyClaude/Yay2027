@@ -8,24 +8,22 @@
 
 .docs-hero {
   padding-block: 64px 56px;
-  background: var(--surface-2);
-  /* The elevated style fades a divider on a grey surface into the surface:
-     the line keeps its pixel of height and is not seen. */
-  border-bottom: 1px solid var(--surface-2);
+  background: var(--band);
   text-align: center;
 }
 
 .docs-hero h1 {
   margin-bottom: 8px;
-  font-size: 36px;
+  font-size: 44px;
   font-weight: 600;
-  letter-spacing: -.015em;
+  line-height: 1.15;
+  letter-spacing: -.022em;
 }
 
 .docs-hero__lede {
   margin-bottom: 28px;
-  font-size: 15.5px;
-  color: var(--ink-2);
+  font-size: 17.5px;
+  color: var(--ink-band);
 }
 
 .docs-hero .search {
@@ -64,10 +62,10 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--ink-band);
 }
 
-/* A chip is a lifted control in the elevated style: a white pill on the grey
+/* A chip is a lifted control in the elevated style: a white pill on the blue
    band with the card shadow, which deepens under the pointer while the label
    turns blue. */
 .docs-chip {
@@ -216,6 +214,9 @@
 
 .docs-card__links svg { flex-shrink: 0; }
 
+/* A search shows any number of cards: "ask us" then takes a row of its own. */
+.docs-grid.is-filtered > .ask { grid-column: 1 / -1; }
+
 /* Empty state ------------------------------------------------------------ */
 .docs-empty {
   padding: 56px 0;
@@ -240,43 +241,5 @@
   height: 40px;
   padding: 0 18px;
   font-size: 13.5px;
-  font-weight: 600;
-}
-
-/* =========================================================================
-   Still stuck?
-   ====================================================================== */
-
-.docs-help {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 48px;
-  padding: 28px 32px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-}
-
-.docs-help__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-inline);
-  background: var(--accent-soft);
-}
-
-.docs-help__body { flex: 1; }
-.docs-help__title { font-size: 15px; font-weight: 600; }
-.docs-help__note { font-size: 13.5px; color: var(--ink-2); }
-
-.docs-help .btn {
-  flex-shrink: 0;
-  height: 44px;
-  padding: 0 20px;
-  font-size: 14px;
   font-weight: 600;
 }

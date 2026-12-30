@@ -34,7 +34,7 @@ await check('every picture is served by the site, loads, says what it shows and 
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
     await settle(h.page);
-    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img')].flatMap((img) => {
+    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img, .closing img')].flatMap((img) => {
       const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
       if (!src.startsWith('assets/')) out.push(`${src} is remote`);
       if (!img.naturalWidth) out.push(`${src} does not load`);

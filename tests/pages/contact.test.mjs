@@ -169,17 +169,19 @@ await check('on a phone every field has 16px text and a 44px height, the email f
 
 // ---- layout --------------------------------------------------------------
 
-await check('at 1280px and up the photograph keeps the 4:4.5 box of the design beside the form', async () => {
+await check('at 1280px and up the photograph stands beside the form at 4:3, and it loads', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const r = await h.page.evaluate(() => {
-    const p = document.querySelector('.contact__photo').getBoundingClientRect(), f = document.querySelector('.contact-form').getBoundingClientRect();
-    return { ratio: p.width / p.height, beside: p.right < f.left, w: p.width };
+  const r = await h.page.evaluate(async () => {
+    const img = document.querySelector('.contact__photo');
+    await img.decode();
+    const p = img.getBoundingClientRect(), f = document.querySelector('.contact-form').getBoundingClientRect();
+    return { ratio: p.width / p.height, beside: p.right < f.left, w: p.width, file: img.naturalWidth };
   });
-  expect(Math.abs(r.ratio - 4 / 4.5) < 0.005 && r.beside && Math.abs(r.w - 476.1) < 1, JSON.stringify(r));
+  expect(Math.abs(r.ratio - 4 / 3) < 0.005 && r.beside && Math.abs(r.w - 476.1) < 1 && r.file === 852, JSON.stringify(r));
   await close(h);
 });
 
-await check('from 320px to 1300px nothing in a card pokes out of it, the number cards in a row are the same width, no button or number wraps, and the headline is at most two lines with "right choice!" in one piece', async () => {
+await check('from 320px to 1300px nothing in a card pokes out of it, the number cards in a row are the same width, no button or number wraps, and the headline is at most two lines with "Let\'s talk." in one piece', async () => {
   const bad = [];
   for (const [from, to] of [[320, 1020], [1030, 1300]]) {
     const h = await open(browser, PAGE, { width: from });
@@ -212,7 +214,7 @@ await check('from 320px to 1300px nothing in a card pokes out of it, the number 
         const rows = [...new Set(words)];
         if (rows.length > 2) out.push(`headline on ${rows.length} lines`);
         const mark = document.querySelector('.contact-hero__mark').getClientRects().length;
-        if (mark > 1) out.push('"right choice!" breaks under its underline');
+        if (mark > 1) out.push('"Let\'s talk." breaks under its underline');
         return out;
       });
       if (found.length) bad.push(`${width}px: ${found[0]}`);

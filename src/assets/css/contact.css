@@ -16,14 +16,14 @@
 
 .contact-hero h1 {
   max-width: 760px;
-  margin: 0 auto 14px;
+  margin: 0 auto 24px;
   font-size: 48px;
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -.02em;
 }
 
-/* Hand-drawn brand underline under "right choice!" */
+/* Hand-drawn brand underline under "Let's talk." */
 .contact-hero__mark {
   position: relative;
   white-space: nowrap;
@@ -38,8 +38,9 @@
 }
 
 .contact-hero__lede {
-  font-size: 17px;
-  color: var(--ink-2);
+  font-size: 18px;
+  color: var(--ink-band);
+  text-wrap: balance;
 }
 
 /* =========================================================================
@@ -56,35 +57,32 @@
   padding: 0 40px 32px;
 }
 
-/* An image with its space reserved: the box is the design's 4:4.5 whatever
-   the file turns out to be, and stays as a grey panel if it fails to load. */
 .contact__photo {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 4.5;
-  margin-bottom: 24px;
-  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 28px;
+  border-radius: 16px;
   background: var(--surface-3);
   object-fit: cover;
-  object-position: center top;
 }
 
 .contact__points {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  font-size: 14px;
+  gap: 14px;
+  font-size: 16px;
 }
 
 .contact__points li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--ink-2);
+  gap: 12px;
+  color: var(--ink-band);
 }
 
-.contact__points .tick { width: 19px; height: 19px; }
+.contact__points .tick { width: 22px; height: 22px; }
 
 /* Form card -------------------------------------------------------------- */
 .contact-form {
@@ -201,17 +199,15 @@
 }
 
 /* =========================================================================
-   Statement band
+   Statement panel
    ====================================================================== */
 
-.statement {
-  margin-top: 64px;
-  padding-block: 96px 104px;
-  padding-inline: max(40px, calc((100% - 1120px) / 2));
-  background: var(--surface-2);
-  /* A divider on the page fades to the surface colour in this style, so the
-     band starts without a drawn edge; the pixel of height is the design's. */
-  border-top: 1px solid var(--surface-2);
+.statement { padding-block: 72px 96px; }
+
+.statement__panel {
+  padding: 72px;
+  border-radius: 24px;
+  background: var(--band);
 }
 
 .statement__grid {
@@ -221,7 +217,7 @@
   align-items: center;
 }
 
-.statement .eyebrow { margin-bottom: 16px; }
+.statement .eyebrow { margin-bottom: 16px; color: var(--ink-band); }
 
 .statement h2 {
   margin: 0 0 16px;
@@ -236,8 +232,8 @@
   max-width: 480px;
   margin: 0 0 32px;
   font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-2);
+  line-height: 1.6;
+  color: var(--ink-band);
   text-wrap: pretty;
 }
 
@@ -252,9 +248,7 @@
 .stat-card {
   padding: 24px 22px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  border-radius: 14px;
 }
 
 .stat-card__value {
@@ -274,7 +268,7 @@
 
 .stat-card__label {
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
-  color: var(--ink-2);
+  color: var(--ink-band);
 }

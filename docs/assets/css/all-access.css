@@ -15,7 +15,7 @@
   --pitch: 128px;            /* from one icon to the next */
   --from: translateX(calc(var(--pitch) * -6));  /* six icons, then it repeats */
   padding-block: 88px 72px;
-  background: linear-gradient(#eef1fe, #e6ebfd);
+  background: var(--band);
   text-align: center;
 }
 
@@ -248,7 +248,7 @@
 .aa-pricing__panel {
   padding: 72px 56px 48px;
   border-radius: 24px;
-  background: linear-gradient(#eef1fe, #e6ebfd);
+  background: var(--band);
 }
 
 .plans {

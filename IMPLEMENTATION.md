@@ -302,7 +302,8 @@ where it would read as a list bullet.
 **All ten pages have had this pass.** What each of the other nine does
 below the design width, in its own `<page>.responsive.css`:
 
-- **Shop.** The tabs are an edge-to-edge strip that scrolls from 1024px
+- **Shop.** "Not sure which one?" fills the last row of the full list; shop.js
+  keeps it last, and gives it a row of its own in a filtered view. The tabs are an edge-to-edge strip that scrolls from 1024px
   down, with the chosen tab brought into view. Cards go two across at 860px
   and become list rows on a phone (icon beside name, rating and price
   beneath). A card too narrow for its foot drops the install count, by its
@@ -335,10 +336,10 @@ below the design width, in its own `<page>.responsive.css`:
 - **Docs.** On a phone the field shows a short placeholder ("Search the
   docs": the sentence of examples cannot fit at 16px), "Popular:" takes its
   own line over two rows of two chips, and the "getting started" tiles go
-  two across. From 681 to 1024px the ninth card, alone on its row, lies
-  across it with its articles beside its name.
-- **Support.** From 621 to 860px each channel is a row, illustration at the
-  side; on a phone a compact card with a half-depth illustration and a
+  two across. The "Can't find what you need?" tile ends the grid: a tile
+  three across, a strip of its own two across and after a search.
+- **Support.** From 621 to 860px each channel is a row, its picture at the
+  side; on a phone the picture lies across the top at 16:9, whole, over a
   full-width button. The status line breaks into two even lines when it
   must, dot before the first word.
 - **Contact.** One column at 860px with the form first and the photograph a

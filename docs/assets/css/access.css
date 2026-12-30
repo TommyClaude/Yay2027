@@ -10,7 +10,7 @@
   align-items: center;
   padding: 80px 72px;
   border-radius: 24px;
-  background: linear-gradient(#eef1fe, #e6ebfd);
+  background: var(--band);
 }
 
 .access h2 {

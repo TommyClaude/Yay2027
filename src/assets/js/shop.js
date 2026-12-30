@@ -16,6 +16,7 @@
   var grid = document.querySelector("[data-shop-grid]");
   if (!grid) return;
 
+  var ask = grid.querySelector(".ask");
   var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-plugin]"));
   var tabStrip = document.querySelector(".shop-tabs");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".shop-tab[data-cat]"));
@@ -92,7 +93,7 @@
     var arranged = sorted.every(function (card, index) { return grid.children[index] === card; });
     if (!arranged) {
       var held = grid.contains(document.activeElement) ? document.activeElement : null;
-      sorted.forEach(function (card) { grid.appendChild(card); });
+      sorted.forEach(function (card) { grid.insertBefore(card, ask); });
       if (held) held.focus();
     }
 
@@ -101,6 +102,7 @@
     });
 
     grid.hidden = visible.length === 0;
+    grid.classList.toggle("is-filtered", visible.length !== cards.length);
 
     if (empty) {
       empty.hidden = visible.length !== 0;

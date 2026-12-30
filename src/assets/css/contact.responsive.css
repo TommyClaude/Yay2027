@@ -32,10 +32,8 @@
 
   .contact-form { padding: 32px; }
 
-  .statement {
-    padding-block: 72px 80px;
-    padding-inline: var(--gutter-edge);
-  }
+  .statement { padding-block: 56px 72px; }
+  .statement__panel { padding: 48px 40px; }
 
   .statement__grid { gap: 40px; }
   .statement h2 { font-size: 30px; }
@@ -47,9 +45,8 @@
 /* =========================================================================
    860 - one column
 
-   The form is what the page is for, so it comes first; the photograph, a
-   tall portrait beside the form, becomes a band under it with the three
-   promises alongside.
+   The form is what the page is for, so it comes first; the photograph moves
+   under it with the three promises alongside.
    ====================================================================== */
 
 @media (max-width: 860px) {
@@ -67,16 +64,12 @@
     align-items: center;
   }
 
-  .contact__photo {
-    aspect-ratio: 4 / 3;
-    margin-bottom: 0;
-  }
+  .contact__photo { margin-bottom: 0; }
 
-  .contact__points { gap: 14px; }
   .contact__points li { align-items: flex-start; }
   .contact__points .tick { margin-top: 1px; }
 
-  .statement { margin-top: 24px; }
+  .statement { padding-block: 48px 64px; }
 
   .statement__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -161,8 +154,11 @@
   .contact__points { gap: 10px; }
   .contact__points li span:last-child { text-wrap: pretty; }
 
-  .statement {
-    padding-block: 44px 48px;
+  .statement { padding-block: 32px 48px; }
+
+  .statement__panel {
+    padding: 28px 20px;
+    border-radius: 20px;
   }
 
   .statement__grid { gap: 28px; }
