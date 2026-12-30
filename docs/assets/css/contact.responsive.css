@@ -96,6 +96,12 @@
   .statement__lede { max-width: 560px; }
 }
 
+/* Two columns at their narrowest: less air between the icons, so that each
+   keeps its 20px. */
+@media (min-width: 861px) and (max-width: 920px) {
+  .stat-card__icons { gap: 3px; }
+}
+
 /* Where a card is wide enough for icons of 20px and more, the eleven take one
    row, not six and five. */
 @media (min-width: 720px) and (max-width: 860px), (min-width: 381px) and (max-width: 620px) {

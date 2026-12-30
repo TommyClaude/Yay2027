@@ -33,6 +33,12 @@
   .home-why h2 { font-size: 30px; }
 }
 
+/* Three across at their narrowest: two of the three titles take two lines, so
+   all three keep room for two and the sentences start on one line. */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .home-work .tile-card h3 { min-height: 2.6em; }
+}
+
 @media (max-width: 860px) {
   .hero,
   .home-why { grid-template-columns: minmax(0, 1fr); }
