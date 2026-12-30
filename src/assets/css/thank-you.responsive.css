@@ -94,7 +94,7 @@
   .steps { margin-bottom: 48px; }
 
   .order__item { flex-wrap: wrap; gap: 14px; padding: 18px 16px; }
-  .order__icon { width: 48px; height: 48px; border-radius: 13px; }
+  .order__icon { width: 48px; height: 48px; border-radius: 10px; }
   .order__body { flex: 1 1 calc(100% - 62px); }
   .order__actions { flex: 1 0 100%; align-items: stretch; gap: 0; }
   .order__actions .btn { height: 48px; font-size: 15px; }
