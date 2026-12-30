@@ -243,7 +243,7 @@
 /* One row where there is room for it, two where there is not. */
 .shop-aa__icons {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 38px));
+  grid-template-columns: repeat(12, minmax(0, 38px));
   gap: 8px;
   margin-bottom: 24px;
 }

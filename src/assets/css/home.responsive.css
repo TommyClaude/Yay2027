@@ -29,7 +29,6 @@
   .home-section { padding-block: 60px; }
 
   .home-head h2,
-  .home-access h2,
   .home-why h2 { font-size: 30px; }
 }
 
@@ -55,8 +54,10 @@
   .home-section { padding-block: 48px; }
   .home-head { margin-bottom: 32px; }
 
-  /* Words first, then the picture, in every panel. */
-  .home-access .panel__media { order: 1; }
+  .access { --card-w: 360px; --card-h: 240px; --tile: 76px; --pitch: 108px; }
+  .access h2 { font-size: 40px; }
+  .access__card { padding: 26px; }
+  .access__price strong { font-size: 78px; }
 }
 
 @media (max-width: 620px) {
@@ -72,7 +73,6 @@
   .home-section { padding-block: 40px; }
 
   .home-head h2,
-  .home-access h2,
   .home-why h2 { font-size: 26px; }
 
   .home-head { display: block; margin-bottom: 26px; }
@@ -82,8 +82,59 @@
   .goal-col h3 { margin-bottom: 18px; }
   .goal-col ul { gap: 18px; }
 
-  .home-access .btn { width: 100%; }
-  .home-access__price { margin: 16px 0 20px; }
+  /* The icons fall instead: four columns, two to a row of the page. The card
+     and the columns share both edges. */
+  .access {
+    --card-w: 100%;
+    --card-h: 190px;
+    --tile: 56px;
+    --pitch: 74px;
+    --from: translateY(calc(var(--pitch) * -3));
+    --step: calc((100% - var(--tile)) / 3);
+    padding: 34px clamp(22px, 7.2vw, 30px) 40px;
+    border-radius: 20px;
+  }
+
+  .access h2 { font-size: 36px; }
+  .access__lede { font-size: 16px; }
+  .access__stage { margin: 0; padding-block: 118px; }
+
+  .access__card { padding: 20px; border-radius: 16px; background-size: 256px auto, auto, auto; }
+  .access__top { font-size: 12px; }
+  .access__top img { width: 100px; }
+  .access__name { font-size: 17px; }
+  .access__price { gap: 8px; font-size: 14px; }
+  .access__price strong { margin: 8px 0 -3px -3px; font-size: 62px; }
+
+  /* Ten pixels wider than the card on both sides, for the white edges. */
+  .access__belt {
+    inset: 0 -10px;
+    -webkit-mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
+    mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
+  }
+
+  .access__half { inset: 0 10px; clip-path: inset(50% -10px 0); }
+  .access__half--pale { clip-path: inset(0 -10px 50%); }
+
+  .access__row,
+  .access__row + .access__row {
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, var(--tile));
+    grid-auto-rows: var(--tile);
+    justify-content: space-between;
+    row-gap: calc(var(--pitch) - var(--tile));
+    width: calc(var(--step) * 2 + var(--tile));
+    animation-duration: 10s;
+  }
+
+  .access__row + .access__row { top: calc(var(--pitch) / -2); left: var(--step); }
+
+  /* On one line from 360px up; the badge moves below on anything narrower. */
+  .access__save { margin: 0 0 20px; font-size: clamp(13.8px, 3.85vw, 16px); }
+  .access__save strong { margin-left: 3px; }
+  .access .btn { width: 100%; }
 
   .home-why { gap: 32px; }
   .home-why ul { gap: 26px 24px; margin-top: 26px; }

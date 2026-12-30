@@ -48,8 +48,7 @@
 .is-home picture { display: block; }
 
 .hero img,
-.home-work img,
-.home-access img {
+.home-work img {
   width: 100%;
   height: auto;
 }
@@ -69,7 +68,6 @@
 }
 
 .home-head h2,
-.home-access h2,
 .home-why h2 {
   font-size: 36px;
   font-weight: 600;
@@ -148,22 +146,228 @@
    All Access
    ====================================================================== */
 
-.home-access__price {
-  margin: 22px 0 26px;
-  font-size: 17px;
+/* The icons run behind the card, pale on the way in and in full color on the
+   way out: one license switches every plugin on. */
+.access {
+  --card-w: 424px;
+  --card-h: 276px;
+  --tile: 92px;
+  --pitch: 128px;            /* from one icon to the next */
+  --from: translateX(calc(var(--pitch) * -6));  /* six icons, then it repeats */
+  padding: 56px 40px 64px;
+  border-radius: 24px;
+  background: linear-gradient(#eef1fe, #e6ebfd);
+  text-align: center;
+}
+
+.access h2 {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.027em;
+}
+
+.access__lede {
+  margin-top: 12px;
+  text-wrap: balance;
+  font-size: 19px;
+  line-height: 1.45;
   color: #50575e;
 }
 
-.home-access__price strong {
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  color: var(--ink);
+.access__stage {
+  position: relative;
+  margin: 46px -40px 0;
 }
 
-.home-access__price strong + span { margin-left: 4px; }
-.home-access__price .strike { margin-left: 10px; color: #646970; }
+/* ---- the card ---- */
+
+.access__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-inline: auto;
+  padding: 30px;
+  border-radius: 24px;
+  background:
+    url("../img/features/home/access-rings.svg") right bottom no-repeat,
+    radial-gradient(95% 95% at 10% 0, rgba(255, 255, 255, .2), transparent),
+    linear-gradient(135deg, #3549c6, #1f2f94 52%, #121b5c);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, .17),
+    0 3px 8px rgba(28, 42, 122, .2),
+    0 24px 48px rgba(63, 82, 184, .34);
+  color: #fff;
+  text-align: left;
+}
+
+.access__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  color: #aab6ee;
+}
+
+.access__top img { width: 146px; height: auto; }
+
+.access__name {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.012em;
+}
+
+.access__price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 19px;
+  line-height: 1;
+  color: #c3cdf8;
+}
+
+/* A line box the height of the digits, so the price ends on the padding. */
+.access__price strong {
+  margin: 10px 0 -5px -4px;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.038em;
+  color: #fff;
+}
+
+/* ---- the icons ---- */
+
+.access__belt {
+  position: absolute;
+  inset: -24px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+
+.access__half {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.access__half--pale { clip-path: inset(0 50% 0 0); }
+
+.access__row {
+  position: absolute;
+  top: calc(50% - var(--tile) - 18px);
+  left: 0;
+  display: flex;
+  gap: calc(var(--pitch) - var(--tile));
+  animation: access-run 24s linear infinite;
+}
+
+.access__row + .access__row {
+  top: calc(50% + 18px);
+  left: calc(var(--pitch) / -2);
+}
+
+@keyframes access-run {
+  from { transform: var(--from); }
+  to { transform: translate(0); }
+}
+
+/* An icon can be read, and its name with it, once nothing moves. */
+.access__stage.is-paused .access__row,
+.access:focus-within .access__row { animation-play-state: paused; }
+
+@media (hover: hover) {
+  .access__belt:hover .access__row { animation-play-state: paused; }
+}
+
+.access__tile {
+  flex: none;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 24%;
+  background: #fff6d9 center / cover no-repeat;
+  box-shadow: 0 0 0 4px #fff, 0 9px 20px rgba(122, 90, 16, .15);
+}
+
+/* YayMail's resting frame: one movement at a time. */
+.access__tile.plugin-yaymail[class] { background-image: url("../img/plugins/yaymail-still.png"); }
+
+/* The pale icons are one picture, six by two, in the order of the page. */
+.access__half--pale .access__tile[class] {
+  background: url("../img/features/home/access-pale.webp") 0 0 / 600% 200% no-repeat;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.access__half--pale .access__tile:nth-child(6n + 2)[class] { background-position-x: 20%; }
+.access__half--pale .access__tile:nth-child(6n + 3)[class] { background-position-x: 40%; }
+.access__half--pale .access__tile:nth-child(6n + 4)[class] { background-position-x: 60%; }
+.access__half--pale .access__tile:nth-child(6n + 5)[class] { background-position-x: 80%; }
+.access__half--pale .access__tile:nth-child(6n + 6)[class] { background-position-x: 100%; }
+.access__half--pale .access__row + .access__row .access__tile[class] { background-position-y: 100%; }
+
+/* The name of the icon under the pointer or the finger. home.js moves it: it
+   stands outside the belt, which would cut it off. */
+.access__tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.access__tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--arrow, 0px));
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+/* ---- under the card ---- */
+
+.access__save {
+  margin: 44px 0 26px;
+  font-size: 17.5px;
+  line-height: 32px;
+  color: #50575e;
+}
+
+.access__save .strike { margin-right: 4px; font-weight: 500; color: inherit; }
+
+.access__save strong {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 .7em;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .92em;
+  font-weight: 600;
+}
+
+.access .btn { height: 52px; padding-inline: 30px; font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .access__row { animation: none; }
+}
 
 /* =========================================================================
    Why stores stay

@@ -65,7 +65,7 @@
             <div>
               <div class="mega__group-title">Emails &amp; Notifications</div>
               <a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
-              <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail Addons</span></a>
+              <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail-addons"></span><span class="mega-row__name">YayMail Addons</span></a>
               <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
               <a href="https://yaycommerce.com/yaymagic-wordpress-email-builder/" class="mega-row"><span class="ptile ptile--28 plugin-yaymagic"></span><span class="mega-row__name">YayMagic</span></a>
             </div>
@@ -105,9 +105,10 @@
               <span class="ptile ptile--32 plugin-yay-wholesale-b2b" data-name="Yay Wholesale B2B"></span>
               <span class="ptile ptile--32 plugin-yaymatik" data-name="YayMatik"></span>
               <span class="ptile ptile--32 plugin-yaycheckout" data-name="YayCheckout"></span>
+              <span class="ptile ptile--32 plugin-yaymail-addons" data-name="YayMail Addons"></span>
             </div>
             <p class="mega__bundle-copy">All 12 plugins + every future release, on up to 25 sites.</p>
-            <div class="mega__bundle-price"><strong>From $299/yr</strong> <span class="muted">· save $400+</span></div>
+            <div class="mega__bundle-price"><strong>From $299/yr</strong> <span class="muted">· save 60%</span></div>
             <a href="all-access.html" class="btn btn--primary mega__bundle-cta">View All Access</a>
           </div>
         </div>
@@ -216,7 +217,7 @@
       <ul>
         <li><a href="https://yaycommerce.com/yaymail-woocommerce-email-customizer/" class="plugin-row is-plain"><span class="ptile ptile--44 plugin-yaymail"></span><span><strong>YayMail</strong><span>Email customizer</span></span></a></li>
         <li><a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="plugin-row is-plain"><span class="ptile ptile--44 plugin-yaysmtp"></span><span><strong>YaySMTP</strong><span>Email delivery and logs</span></span></a></li>
-        <li><a href="https://yaycommerce.com/yaymail-addons/" class="plugin-row is-plain"><span class="ptile ptile--44 plugin-yaymail"></span><span><strong>YayMail Addons</strong><span>80+ integrations</span></span></a></li>
+        <li><a href="https://yaycommerce.com/yaymail-addons/" class="plugin-row is-plain"><span class="ptile ptile--44 plugin-yaymail-addons"></span><span><strong>YayMail Addons</strong><span>80+ integrations</span></span></a></li>
         <li><a href="https://yaycommerce.com/yaymagic-wordpress-email-builder/" class="plugin-row is-plain"><span class="ptile ptile--44 plugin-yaymagic"></span><span><strong>YayMagic</strong><span>WordPress emails</span></span></a></li>
       </ul>
     </div>
@@ -273,15 +274,49 @@
 <!-- ====================================================================
      All Access
      ================================================================= -->
-<section class="home-section home-access wrap">
-  <div class="panel panel--sky panel--flip">
-    <div class="panel__media"><img src="assets/img/features/home/all-plugins.webp" alt="The icons of eleven YayCommerce plugins, and a place for the next one" width="1200" height="840" loading="lazy" decoding="async"></div>
-    <div class="panel__text">
-      <h2>Every plugin. One license.</h2>
-      <p>All 12 plugins on up to 25 sites, and every new one we ship.</p>
-      <div class="home-access__price"><strong>$299</strong><span>/year</span> <span class="strike">$700+</span></div>
-      <a href="all-access.html" class="btn btn--primary btn--lg">Get All Access</a>
+<section class="home-section wrap">
+  <div class="access">
+    <h2>Every plugin. <span class="keep-together">One license.</span></h2>
+    <p class="access__lede">All 12 plugins, up to 25 sites, and every new plugin we ship.</p>
+
+    <!-- The icons run behind the card: pale before it, in full color after it.
+         The list is written once; home.js repeats it and adds the pale half. -->
+    <div class="access__stage">
+      <div class="access__belt" aria-hidden="true">
+        <div class="access__half">
+          <div class="access__row">
+            <span class="access__tile plugin-yaymail" data-name="YayMail"></span>
+            <span class="access__tile plugin-yayboost" data-name="YayBoost"></span>
+            <span class="access__tile plugin-yayswatches" data-name="YaySwatches"></span>
+            <span class="access__tile plugin-yayextra" data-name="YayExtra"></span>
+            <span class="access__tile plugin-yay-wholesale-b2b" data-name="Yay Wholesale B2B"></span>
+            <span class="access__tile plugin-yaycheckout" data-name="YayCheckout"></span>
+          </div>
+          <div class="access__row">
+            <span class="access__tile plugin-yaypricing" data-name="YayPricing"></span>
+            <span class="access__tile plugin-yaycurrency" data-name="YayCurrency"></span>
+            <span class="access__tile plugin-yaysmtp" data-name="YaySMTP"></span>
+            <span class="access__tile plugin-yayreviews" data-name="YayReviews"></span>
+            <span class="access__tile plugin-yaymatik" data-name="YayMatik"></span>
+            <span class="access__tile plugin-yaymail-addons" data-name="YayMail Addons"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="access__card">
+        <div class="access__top">
+          <img src="assets/img/yaycommerce-logo-white.webp" alt="YayCommerce" width="566" height="110" loading="lazy" decoding="async">
+          <span aria-hidden="true">••••&ensp;2027</span>
+        </div>
+        <div>
+          <div class="access__name">All Access</div>
+          <div class="access__price"><strong>$299</strong><span>/year</span></div>
+        </div>
+      </div>
     </div>
+
+    <p class="access__save"><span class="strike">$748</span> if bought separately <strong>Save 60%</strong></p>
+    <a href="all-access.html" class="btn btn--primary btn--lg">Get All Access</a>
   </div>
 </section>
 
@@ -433,5 +468,6 @@
 </footer>
 
 <script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
+<script src="assets/js/home.js" onerror="document.documentElement.className='no-js'"></script>
 </body>
 </html>

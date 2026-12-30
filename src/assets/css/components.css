@@ -451,6 +451,7 @@ a.card:hover {
    host or tells it who is visiting. `[class]` adds no condition, only weight:
    the image then survives the `background` shorthand of the box it is on. */
 .plugin-yaymail[class] { background-image: url("../img/plugins/yaymail.gif"); }
+.plugin-yaymail-addons[class] { background-image: url("../img/plugins/yaymail-addons.png"); }
 .plugin-yaypricing[class] { background-image: url("../img/plugins/yaypricing.png"); }
 .plugin-yaysmtp[class] { background-image: url("../img/plugins/yaysmtp.png"); }
 .plugin-yaycurrency[class] { background-image: url("../img/plugins/yaycurrency.png"); }
