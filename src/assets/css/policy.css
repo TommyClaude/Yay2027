@@ -1,0 +1,113 @@
+/* ===========================================================================
+   YayCommerce - Policy pages
+   One column of text with a list of its parts beside it.
+   ======================================================================== */
+
+.policy {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 720px);
+  gap: 56px 72px;
+  padding-block: 72px 104px;
+}
+
+.policy__head { grid-column: 2; }
+
+.policy__head h1 {
+  margin-top: 16px;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+
+.policy__lede {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #50575e;
+  text-wrap: pretty;
+}
+
+.policy__date {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* The parts ------------------------------------------------------------- */
+.policy__toc {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.policy__toc ol {
+  display: grid;
+  gap: 12px;
+}
+
+.policy__toc a { font-size: 14.5px; color: #50575e; }
+.policy__toc a:hover { color: var(--accent); }
+
+/* The text ---------------------------------------------------------------- */
+.policy__short {
+  padding: 28px 32px 30px;
+  background: #e8ecfd;
+  border-radius: 20px;
+}
+
+.policy__short h2 { font-size: 20px; }
+
+.policy__short ul {
+  display: grid;
+  gap: 11px;
+  margin-top: 16px;
+}
+
+.policy__short li {
+  display: flex;
+  gap: 11px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.policy__short .tick { margin-top: 3px; background: #fff; }
+
+.policy section {
+  margin-top: 56px;
+  scroll-margin-top: 96px;
+}
+
+.policy h2 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.014em;
+}
+
+.policy h3 {
+  margin-top: 28px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.policy section :is(p, ul) {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3c434a;
+}
+
+.policy h3 + p { margin-top: 6px; }
+
+.policy section ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.policy section li::marker { color: var(--ink-3); }
+.policy section strong { font-weight: 600; color: var(--ink); }
+.policy section a { text-decoration: underline; text-underline-offset: 3px; }

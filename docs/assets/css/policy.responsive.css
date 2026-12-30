@@ -1,0 +1,25 @@
+/* ===========================================================================
+   Policy pages - below the design width. Same steps as every other page.
+   ======================================================================== */
+
+@media (max-width: 1024px) {
+  .policy { grid-template-columns: 180px minmax(0, 1fr); gap: 44px 44px; }
+}
+
+@media (max-width: 860px) {
+  /* The list of parts would push the text off a phone's first screen, and the
+     headings are short enough to scan. */
+  .policy { display: block; max-width: 784px; margin-inline: auto; padding-block: 44px 72px; }
+  .policy__toc { display: none; }
+  .policy__short { margin-top: 32px; }
+}
+
+@media (max-width: 620px) {
+  .policy { padding-block: 32px 56px; }
+  .policy__head h1 { font-size: 34px; }
+  .policy__lede { font-size: 16.5px; }
+  .policy__short { padding: 22px 22px 24px; border-radius: 16px; }
+  .policy section { margin-top: 44px; }
+  .policy h2 { font-size: 23px; }
+  .policy section :is(p, ul) { font-size: 15.5px; }
+}

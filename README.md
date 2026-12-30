@@ -1,7 +1,7 @@
 # YayCommerce website
 
 Marketing and account site for the YayCommerce WooCommerce plugin suite:
-eleven pages, built as plain static HTML, CSS and JavaScript.
+twelve pages, built as plain static HTML, CSS and JavaScript.
 
 **Live:** https://tommyclaude.github.io/Yay2027/
 
@@ -15,7 +15,7 @@ eleven pages, built as plain static HTML, CSS and JavaScript.
 | [Checkout](https://tommyclaude.github.io/Yay2027/checkout.html) | Order bump, coupons, card / PayPal |
 | [Thank you](https://tommyclaude.github.io/Yay2027/thank-you.html) | Order, licence key, setup steps |
 | [My account](https://tommyclaude.github.io/Yay2027/account.html) | Dashboard, purchases, downloads, licences, profile |
-| [Docs](https://tommyclaude.github.io/Yay2027/docs.html) · [Support](https://tommyclaude.github.io/Yay2027/support.html) · [Contact](https://tommyclaude.github.io/Yay2027/contact.html) | |
+| [Docs](https://tommyclaude.github.io/Yay2027/docs.html) · [Support](https://tommyclaude.github.io/Yay2027/support.html) · [Contact](https://tommyclaude.github.io/Yay2027/contact.html) · [Privacy policy](https://tommyclaude.github.io/Yay2027/privacy.html) | |
 
 ## Working on it
 

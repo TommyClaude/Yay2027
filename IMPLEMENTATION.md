@@ -58,6 +58,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Docs | `docs.html` | Search across plugins with hidden keywords behind the popular chips; the query lives in the address (`?q=`) |
 | Support | `support.html` | Email / live chat / Messenger. No script of its own |
 | Contact | `contact.html` | Ideas and partnerships only; product help routes to Support. The email field is checked |
+| Privacy policy | `privacy.html` | A draft for the owner to check: it carries a "Draft for review" badge until the date and the open facts are settled |
 
 Each page was measured against its prototype word by word and box by box at
 1280, 1440 and 1920px, in its opening state and in every other state it has
@@ -355,7 +356,7 @@ would have wrapped on a real phone were given room or a designed break.
 ## Images
 
 Icons, portraits and marks are served from `src/assets/img/` on every page:
-the eleven plugin icons, the testimonial portraits, the blog thumbnails, the
+the plugin icons, the testimonial portraits, the blog thumbnails, the
 team photograph and the payment marks (`img/pay`, with their licence). A box
 shows a plugin's icon by carrying its class (`plugin-yaymail`), so the address
 lives in one place. YayMail's icon is an animation; anyone whose device asks
