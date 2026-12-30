@@ -425,7 +425,8 @@
   vertical-align: middle;
 }
 
-.versus thead th { padding-block: 32px 28px; vertical-align: bottom; }
+.versus thead th { padding-block: 32px 28px; vertical-align: top; }
+.versus thead th:first-child { vertical-align: bottom; }
 .versus tbody th { width: 31%; font-weight: 600; }
 .versus td { width: 28%; color: #646970; }
 

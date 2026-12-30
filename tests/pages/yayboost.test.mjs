@@ -97,6 +97,13 @@ await check('the changelog keeps visitors on the page: every release is listed, 
   }
 });
 
+await check('no link or button leads to the free version', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const out = await h.page.evaluate(() => [...document.querySelectorAll('main a[href*="wordpress.org"], dialog a[href*="wordpress.org"]')].map((a) => a.textContent.trim()));
+  await close(h);
+  expect(out.length === 0, out.join(' ; '));
+});
+
 await check('nothing of YayPricing is left but its related card, and the site links here', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const left = await h.page.evaluate(() => { const main = document.querySelector('main').cloneNode(true); main.querySelector('.related').remove(); return /yaypricing/i.test(main.innerHTML); });

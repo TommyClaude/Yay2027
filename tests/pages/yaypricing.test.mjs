@@ -128,7 +128,7 @@ const ONE_LINE = [
   '.breadcrumb a', '.breadcrumb [aria-current]',
   '.buybox__head h1', '.buybox__head .chip-card', '.buybox__score', '.buybox__installs',
   '.billing button', '.tier__sites', '.tier__note', '.tier__flag', '.tier__price',
-  '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__demo a', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
+  '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
   '.product-compat li', '.quote figcaption',
   '.related__all', '.plugin-card__name', '.plugin-card__price',
   '.closing .btn',
@@ -275,7 +275,7 @@ await check('phone: every button is at least 44px tall, every link that stands a
       .filter((el) => el.getBoundingClientRect().height > 0 && el.getBoundingClientRect().height < 43.5)
       .map((el) => `${el.innerText.replace(/\s+/g, ' ').trim().slice(0, 20)} is ${Math.round(el.getBoundingClientRect().height)}px tall`));
     bad.push(...short.map((s) => `${width}px: ${s}`));
-    const links = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .related__all, .related__more a, .gallery__thumb', min: 44 });
+    const links = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .related__all, .related__more a, .gallery__thumb', min: 44 });
     bad.push(...links.map((s) => `${width}px: ${s}`));
     // The two links of the spec list are 27px apart: each has its half of that gap and the free side.
     bad.push(...(await h.page.evaluate(reach, { selector: '.buybox__specs a', min: 32 })).map((s) => `${width}px: ${s}`));
@@ -290,7 +290,7 @@ await check('phone: every button is at least 44px tall, every link that stands a
     });
     if (face.length) bad.push(`${width}px: the purchase button does not answer at ${face.slice(0, 3).join(' ; ')}`);
     await h.page.evaluate(() => document.querySelector('[data-changelog-open]').click());
-    bad.push(...(await h.page.evaluate(reach, { selector: '.modal__close, .changelog__more', min: 44 })).map((s) => `${width}px: ${s}`));
+    bad.push(...(await h.page.evaluate(reach, { selector: '.modal__close', min: 44 })).map((s) => `${width}px: ${s}`));
     await h.page.evaluate(() => document.querySelector('[data-changelog-close]').click());
     await showBar(h.page);
     const bar = await h.page.evaluate(() => document.querySelector('.sticky-buy .btn').getBoundingClientRect().height);
@@ -305,14 +305,14 @@ await check('a wide touch screen shows the drawn page with nothing moved, and it
     coarse: matchMedia('(pointer: coarse)').matches,
     // The page's own content: the shared footer below it has touch rules of its own.
     height: document.querySelector('main').getBoundingClientRect().height,
-    boxes: [...document.querySelectorAll('.billing button, .tier, .buybox__demo a, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
+    boxes: [...document.querySelectorAll('.billing button, .tier, .related__all')].map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(','); }).join(' | '),
   }));
   const mouse = await open(browser, PAGE, { width: 1366, touch: false });
   const drawn = await measure(mouse.page);
   await close(mouse);
   const h = await open(browser, PAGE, { width: 1366, touch: true });
   const touched = await measure(h.page);
-  const tight = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .buybox__demo a, .related__all, .related__more a', min: 44 });
+  const tight = await h.page.evaluate(reach, { selector: '.breadcrumb a, .buybox__score a, .related__all, .related__more a', min: 44 });
   await h.page.evaluate(() => document.querySelector('[data-changelog-open]').click());
   const inside = await h.page.evaluate(reach, { selector: '.modal__close', min: 44 });
   await close(h);
@@ -490,6 +490,38 @@ await check('"See what\'s new" opens the changelog; Escape and the close button 
   const linked = await open(browser, PAGE, { width: 1440, hash: '#changelog' });
   expect(await isOpen(linked.page), '#changelog does not open the changelog');
   await close(linked);
+});
+
+await check('the changelog keeps visitors on the page: every release is listed, nothing in it or its link leads away, and its last line can be reached', async () => {
+  for (const width of [390, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.getAttribute('href'), a.target].join(); });
+    expect(link === '#changelog,', `the link goes to "${link}"`);
+    const tabs = [];
+    h.context.on('page', () => tabs.push(1));
+    const before = h.page.url();
+    await h.page.click('[data-changelog-open]');
+    await h.page.waitForTimeout(300);
+    expect(!tabs.length && h.page.url() === before, 'the click leaves the page');
+    const log = await h.page.evaluate(() => {
+      const box = document.querySelector('[data-changelog]');
+      const last = box.querySelector('.changelog > :last-child li:last-child');
+      last.scrollIntoView({ block: 'end' });
+      const r = last.getBoundingClientRect(), d = box.getBoundingClientRect(), c = box.querySelector('.modal__close').getBoundingClientRect();
+      return { links: box.querySelectorAll('a').length, versions: [...box.querySelectorAll('.changelog__ver strong')].map((v) => v.textContent).join(), seen: r.bottom <= Math.min(d.bottom, innerHeight) + 1, close: c.top >= 0 && c.bottom <= innerHeight };
+    });
+    await close(h);
+    expect(log.links === 0, `${log.links} links in the changelog`);
+    expect(log.versions === '3.6.3,3.6.2,3.6.0,3.5.7.2,3.5.7,3.5.6,3.5.5,3.5.4,3.5.3,3.5.2.2,3.5.2.1,3.5.2,3.5.1,3.5,3.4,3.3,3.2,3.1,3.0,2.5.3,2.5.2,2.5.1,2.5,2.4.9,2.4.8,2.4.7,2.4.6,2.4.5,2.4.4,2.4.3,2.4.2,2.4.1,2.4,2.3.1,2.3,2.2,2.1,2.0,1.9,1.8,1.7,1.6,1.5,1.4.1,1.4,1.3,1.2,1.1,1.0', log.versions);
+    expect(log.seen && log.close, `${width}px: the last line or the close button is out of reach`);
+  }
+});
+
+await check('no link or button leads to the free version', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const out = await h.page.evaluate(() => [...document.querySelectorAll('main a[href*="wordpress.org"], dialog a[href*="wordpress.org"]')].map((a) => a.textContent.trim()));
+  await close(h);
+  expect(out.length === 0, out.join(' ; '));
 });
 
 await check('every picture is served by the site, loads, says what it shows and keeps its proportions', async () => {
