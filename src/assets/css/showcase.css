@@ -228,20 +228,11 @@
 
 .spot__facts li {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
 }
 
-.spot__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--sh-card);
-  color: var(--accent);
-}
+.spot__icon { color: #8a5a00; }
 
 .spot h4 { font-size: 17px; line-height: 1.35; }
 
@@ -439,19 +430,7 @@
   gap: 14px;
 }
 
-.versus__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-}
-
-.versus__icon--butter { background: #fff3c6; }
-.versus__icon--sky { background: #e8ecfd; }
-.versus__icon--blush { background: #ffece6; }
-.versus__icon--mint { background: #e5f5ec; }
+.versus__icon { flex: none; color: #8a5a00; }
 
 .versus__what {
   display: flex;
@@ -551,17 +530,7 @@
 
 .closing { padding-block: 112px; }
 
-/* Light falls on the picture; the figure of the logo leaps behind its card,
-   and the round head of that figure is the sun drawn in the picture. The
-   ground runs from cream under the words to the brand yellow. */
-.closing .panel {
-  --light: 44% 95% at 80% 42%;
-  background:
-    url("../img/shapes/figure-closing.svg") right -150px top -96px / auto 1040px no-repeat,
-    radial-gradient(var(--light), rgba(255, 246, 214, .6), rgba(255, 246, 214, 0)),
-    linear-gradient(105deg, #fff1c2, #ffc737);
-  box-shadow: 0 32px 56px -32px rgba(190, 130, 0, .5);
-}
+.closing .panel { background: linear-gradient(105deg, #ffedbc, #ffdc7d); }
 
 .closing .panel__text { padding-block: 48px; }
 .closing h2 { font-size: clamp(30px, 2.95vw, 38px); }
@@ -583,7 +552,7 @@
 }
 
 .closing__actions .btn { flex: 1 0 auto; padding-inline: 17px; font-size: 14.5px; }
-.closing .btn--primary { background: var(--ink); color: #fff; box-shadow: 0 12px 24px -10px rgba(90, 60, 0, .6); }
+.closing .btn--primary { background: var(--ink); color: #fff; }
 .closing .btn--primary:hover { background: #3c434a; }
 .closing__free { background: rgba(255, 255, 255, .75); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(30, 30, 30, .3); }
 .closing__free:hover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); text-decoration: none; }

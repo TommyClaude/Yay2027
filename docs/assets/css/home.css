@@ -12,12 +12,7 @@
   gap: 64px;
   align-items: center;
   padding-block: 112px 96px;
-  /* The figure of the logo leaps behind the storefront, on a soft light, and
-     both have faded out where the next section begins. */
-  background:
-    linear-gradient(rgba(255, 255, 255, 0), #fff) 0 100% / 100% 150px no-repeat,
-    url("../img/shapes/figure-light.svg") calc(50% + 352px) 14px / auto 820px no-repeat,
-    radial-gradient(620px 460px at calc(50% + 330px) 52%, var(--tint), transparent);
+  background: linear-gradient(var(--tint), #fff);
 }
 
 /* Both halves are containers: what they show depends on the room they are
@@ -32,18 +27,13 @@
 .hero__badge {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 22px;
-  padding: 6px 14px 6px 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  box-shadow: var(--sh-hairline);
+  gap: 6px;
+  margin-bottom: 18px;
 }
 
 .hero__badge-text {
   font-size: 13.5px;
-  color: var(--ink-2);
+  color: #50575e;
 }
 
 .hero__badge-text strong { color: var(--ink); }
@@ -66,7 +56,7 @@
 
 .mock {
   position: relative;
-  padding: 20px 30px 34px 0;
+  padding: 20px 30px 20px 0;
 }
 
 .mock__window {
@@ -247,9 +237,8 @@
 .mock__toast {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 8px;
-  padding: 10px 20px 10px 150px;
+  padding: 10px 20px;
   background: var(--surface);
   border-top: 1px solid var(--surface-2);
   font-size: 12px;
@@ -261,39 +250,19 @@
 /* Feature call-out pills floating over the mock -------------------------- */
 .mock__tag {
   position: absolute;
+  right: 0;
   padding: 4px 10px;
   border-radius: var(--r-pill);
   background: var(--brand);
   color: var(--brand-ink);
   font-size: 11px;
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
 }
 
-.mock__tag--currency { top: 44px; right: 0; }
-.mock__tag--swatches { top: 148px; right: 8px; }
-.mock__tag--pricing { bottom: 96px; right: -6px; }
-/* Low enough to stay clear of the toast's text. */
-.mock__tag--boost { bottom: 20px; right: 24px; }
-
-.mock__stat {
-  position: absolute;
-  bottom: 0;
-  left: -20px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
-}
-
-.mock__stat-value {
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--success-deep);
-}
-
-.mock__stat-label { font-size: 12px; color: var(--ink-2); }
+.mock__tag--currency { top: 44px; }
+.mock__tag--swatches { top: 148px; }
+.mock__tag--pricing { bottom: 82px; }
+.mock__tag--boost { bottom: 27px; }
 
 /* =========================================================================
    Catalogue bands
@@ -303,8 +272,6 @@
   border-top: 1px solid var(--surface-2);
   padding-block: 96px 8px;
 }
-
-.band-categories .eyebrow { margin-bottom: 10px; }
 
 .band-featured { padding-block: 80px 96px; }
 
@@ -329,30 +296,14 @@
    ====================================================================== */
 
 .aa-band {
-  /* Its own layer, so that the sun of the price card stays in front of it. */
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 400px;
   gap: 64px;
   align-items: center;
   padding-block: 96px;
-  background:
-    url("../img/shapes/figure-band.svg") calc(50% + 330px) -190px / auto 1040px no-repeat,
-    linear-gradient(100deg, #fff9e6, #ffe7a3);
+  background: var(--tint);
   color: var(--ink);
 }
-
-.aa-band__copy { position: relative; }
-
-.aa-band__copy .pill-outline {
-  margin-bottom: 16px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--ink);
-}
-
-.aa-band__copy .pill-outline svg { color: #f0b849; }
 
 .aa-band__copy h2 { margin: 0 0 14px; }
 
@@ -383,25 +334,11 @@
 
 /* Price card ------------------------------------------------------------- */
 .aa-card {
-  position: relative;
   padding: 28px;
   background: var(--surface);
   border-radius: var(--r-card);
   box-shadow: var(--sh-card);
   color: var(--ink);
-}
-
-/* The same sun as behind the card of the closing panel. */
-.aa-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -38px;
-  right: -40px;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  background: linear-gradient(var(--brand), #ffb01f);
 }
 
 .aa-card__head {
@@ -462,23 +399,6 @@
   padding: 8px 0;
 }
 
-.aa-card__list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--surface-2);
-}
-
-.aa-card__list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-
 /* =========================================================================
    Three plugins at work: the picture cards of the product pages (showcase.css)
    ====================================================================== */
@@ -534,32 +454,6 @@ a.tile-card:hover {
   object-fit: cover;
 }
 
-.why-photo__stat {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
-  pointer-events: none;
-}
-
-.why-photo__stat strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-/* Block, so the line takes its own 11.5px line-height instead of the taller
-   strut of the 13px parent - two pixels of height on a 55px chip. */
-.why-photo__stat span { display: block; font-size: 11.5px; color: var(--ink-2); }
-
 .why-card {
   display: flex;
   flex-direction: column;
@@ -569,43 +463,13 @@ a.tile-card:hover {
   box-shadow: var(--sh-soft);
 }
 
-.why-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: auto;
-}
-
-.why-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-card);
-  background: var(--brand);
-}
-
+/* The number leads; there is nothing beside it. */
 .why-card__stat {
-  text-align: right;
-}
-
-.why-card__stat strong {
-  display: block;
-  font-size: 28px;
+  margin-bottom: auto;
+  font-size: 34px;
   font-weight: 600;
-  letter-spacing: -.015em;
+  letter-spacing: -.02em;
   line-height: 1;
-}
-
-.why-card__stat span {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--ink-2);
 }
 
 .why-card__title {

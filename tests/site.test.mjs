@@ -913,7 +913,7 @@ await check('phone: nothing in the storefront illustration covers anything else'
     const h = await open(browser, 'index', { width, height: 852 });
     const hits = await h.page.evaluate(() => {
       const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
-      const tags = [...document.querySelectorAll('.mock__tag, .mock__stat')].filter(vis);
+      const tags = [...document.querySelectorAll('.mock__tag')].filter(vis);
       // The things a label must not sit on: text and controls inside the window.
       const content = [...document.querySelectorAll('.mock__title, .mock__price-was, .mock__price-now, .mock__currency, .mock__swatch, .mock__swatch-label, .mock__table span, .mock__table strong, .mock__cart, .mock__toast span:not(.tick), .mock__sale, .mock__url')].filter(vis);
       const out = [];
@@ -1009,7 +1009,7 @@ await check('between phone and desktop the storefront illustration never clips o
       if (lines('.mock__title') > 1) out.push('title wraps');
       if (document.querySelector('.mock__toast').getBoundingClientRect().height > 40) out.push('toast wraps');
       const vw = document.documentElement.clientWidth;
-      for (const t of document.querySelectorAll('.mock__tag, .mock__stat')) { const b = t.getBoundingClientRect(); if (b.width && (b.left < 0 || b.right > vw)) out.push(`${t.textContent.trim().slice(0, 11)} off screen`); }
+      for (const t of document.querySelectorAll('.mock__tag')) { const b = t.getBoundingClientRect(); if (b.width && (b.left < 0 || b.right > vw)) out.push(`${t.textContent.trim().slice(0, 11)} off screen`); }
       return [...new Set(out)];
     });
     await close(h);
@@ -1101,18 +1101,13 @@ await check('a 1280px window that loses width to a scrollbar still shows the her
   // Windows at 150% scaling, or a Mac with a mouse: the window counts as 1280px
   // for media queries while the page is laid out 15 to 17px narrower.
   const measure = (page) => page.evaluate(() => {
-    const lead = document.querySelector('.mock__toast-lead');
     const blurb = document.querySelector('.site-footer__blurb');
     const range = document.createRange(); range.selectNodeContents(blurb);
-    const stat = document.querySelector('.mock__stat').getBoundingClientRect();
-    const tick = document.querySelector('.mock__toast .tick').getBoundingClientRect();
     return {
       layout: document.documentElement.clientWidth,
-      lead: getComputedStyle(lead).display !== 'none',
       boost: getComputedStyle(document.querySelector('.mock__tag--boost')).bottom,
       tracks: getComputedStyle(document.querySelector('.mock__table-row')).gridTemplateColumns.split(' ').map((v) => Math.round(parseFloat(v))).join(' '),
       blurbLines: new Set([...range.getClientRects()].map((q) => Math.round(q.top))).size,
-      cardToTick: tick.left - stat.right,
     };
   });
   const plain = await open(browser, 'index', { width: 1280 });
@@ -1125,11 +1120,9 @@ await check('a 1280px window that loses width to a scrollbar still shows the her
     const r = await measure(h.page);
     await close(h);
     expect(r.layout < 1280, `${bar}px scrollbar: the page is laid out ${r.layout}px wide, so the scrollbar is not taking width`);
-    expect(r.lead, `${bar}px scrollbar: the toast lost its first half`);
     expect(r.boost === designed.boost, `${bar}px scrollbar: the last label sits ${r.boost} from the bottom, ${designed.boost} as designed`);
     const even = r.tracks.split(' ').map(Number);
     expect(Math.max(...even) - Math.min(...even) <= 1, `${bar}px scrollbar: the discount table's columns are ${r.tracks}, not equal as designed`);
-    expect(r.cardToTick > 8, `${bar}px scrollbar: the result card is ${Math.round(r.cardToTick)}px from the toast's tick`);
     expect(r.blurbLines === designed.blurbLines, `${bar}px scrollbar: the footer blurb is on ${r.blurbLines} lines, ${designed.blurbLines} as designed`);
   }
   await windows.close();
