@@ -1,13 +1,52 @@
 /* ===========================================================================
    YayCommerce - Order confirmation
 
-   Copy-to-clipboard for the licence key. The button confirms in place, so
+   The order that checkout has just taken, and copy-to-clipboard for the
+   licence key. The button confirms in place, so
    there is no doubt about whether the copy worked, and a status line says
    the same to a screen reader (a changed button label is not announced).
    ======================================================================== */
 
 (function () {
   "use strict";
+
+  /* checkout.js leaves the order in the tab's own storage. Without one (the
+     page opened by its address) the sample order in the page stays. */
+  function showOrder() {
+    var order = null;
+    try { order = JSON.parse(sessionStorage.getItem("yay-order")); } catch (error) { /* no order */ }
+    if (!order || typeof order.price !== "number" || !/^[a-z0-9-]+$/.test(order.id)) return;
+
+    var put = function (name, text) { document.querySelector("[data-order-" + name + "]").textContent = text; };
+    var money = function (n) { return "$" + n.toFixed(2); };
+    var day = function (date) { return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
+
+    var today = new Date();
+    var renewal = new Date(today);
+    renewal.setFullYear(today.getFullYear() + 1);
+    var saving = order.price * (order.rate || 0);
+    var bundle = order.id === "all-access";
+
+    if (order.first) put("first", order.first);
+    put("when", day(today) + ", paid " + (order.pay === "paypal" ? "with PayPal" : "by card"));
+    put("terms", order.sites + ", " + (order.period === "lifetime" ? "yours for life" : "renews on " + day(renewal)));
+    put("line", order.name + ", " + order.sites);
+    put("price", money(order.price));
+    put("saving", "\u2212" + money(saving));
+    put("total", money(order.price - saving));
+    document.querySelector("[data-order-discount]").hidden = !saving;
+    document.getElementById("order-name").textContent = order.name;
+
+    var icon = document.querySelector("[data-order-icon]");
+    icon.className = "order__icon " + (bundle ? "order__icon--bundle" : "plugin-" + order.id);
+    if (bundle) icon.appendChild(document.querySelector("[data-bundle-star]").content.cloneNode(true));
+
+    var licence = document.querySelector("[data-licence-key]");
+    var letters = bundle ? "YAYA" : order.id.slice(0, 4).toUpperCase();
+    licence.textContent = letters + licence.textContent.trim().slice(4);
+  }
+
+  showOrder();
 
   var button = document.querySelector("[data-copy-licence]");
   var key = document.querySelector("[data-licence-key]");

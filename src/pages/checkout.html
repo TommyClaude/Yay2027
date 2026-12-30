@@ -12,6 +12,7 @@
 
 <div class="checkout">
   <h1>Checkout</h1>
+  <p class="checkout__lede">Your download and license key arrive the moment you pay.</p>
 
   <div class="checkout__grid">
     <!-- The three steps are one form. Its button sits in the order summary
@@ -31,7 +32,7 @@
           <span class="who__avatar" aria-hidden="true">TN</span>
           <div class="who__body">
             <div class="who__name">Trung Nguyen</div>
-            <div class="who__mail">trung@yaystore.com · licenses will be added to this account</div>
+            <div class="who__mail">trung@yaystore.com · your license goes to this account</div>
           </div>
           <a href="#" class="who__switch">Switch account</a>
         </div>
@@ -137,12 +138,12 @@
         </div>
 
         <div class="summary__line" data-line-item>
-          <span class="summary__icon plugin-yaypricing"></span>
+          <span class="summary__icon plugin-yaypricing" data-item-icon></span>
           <div class="summary__body">
-            <div class="summary__name">YayPricing Pro</div>
-            <div class="summary__meta">5 sites · Annual license (renews yearly)</div>
+            <div class="summary__name" data-item-name>YayPricing Pro</div>
+            <div class="summary__meta" data-item-meta>5 sites, billed yearly</div>
           </div>
-          <span class="summary__price">$99.50</span>
+          <span class="summary__price" data-item-price>$199</span>
           <button type="button" class="summary__remove" aria-label="Remove YayPricing Pro" data-remove-item>
             <icon name="close" size="16">
           </button>
@@ -150,18 +151,18 @@
 
         <div class="summary__line" data-line-bundle hidden>
           <span class="summary__icon summary__icon--bundle">
-            <icon name="star" size="20" color="#3858e9">
+            <icon name="star" size="24" color="#141e66">
           </span>
           <div class="summary__body">
-            <div class="summary__name">All Access&nbsp;- Annual</div>
-            <div class="summary__meta">All 14 plugins · 25 sites · replaces your items</div>
+            <div class="summary__name">All Access</div>
+            <div class="summary__meta" data-bundle-meta>14 plugins, 25 sites, billed yearly</div>
           </div>
-          <span class="summary__price">$299.00</span>
+          <span class="summary__price" data-bundle-price>$299</span>
         </div>
 
         <div class="summary__empty" data-cart-empty hidden>
           <strong>Your cart is empty</strong>
-          <p>Note: annual licenses renew automatically, so each checkout covers one subscription.</p>
+          <p>Pick a plugin, or undo to bring the last one back.</p>
           <div>
             <a href="shop.html" class="btn btn--secondary">Browse plugins</a>
             <button type="button" class="btn btn--tertiary" data-restore-cart>Undo remove</button>
@@ -172,9 +173,10 @@
           <button type="button" class="bump" data-bump aria-pressed="false">
             <span class="bump__box"><icon name="check" size="18" weight="3.8"></span>
             <span class="bump__text">
-              <span class="bump__title">Upgrade to All Access&nbsp;- $299/yr</span>
-              <span class="bump__note">Get all 14 plugins on 25 sites instead. <span data-bump-note>That's just $199.50 more than your current cart.</span></span>
+              <span class="bump__title">Get All Access</span>
+              <span class="bump__note">All 14 plugins on 25 sites. <span data-bump-note>Only $100 more.</span></span>
             </span>
+            <span class="bump__price"><b data-bump-price>$299</b> <span data-bump-period>/year</span></span>
           </button>
 
           <div class="coupon">
@@ -197,22 +199,22 @@
 
           <dl class="totals">
             <div class="totals__row" data-row-subtotal hidden>
-              <dt>Subtotal</dt><dd data-subtotal>$99.50</dd>
+              <dt>Subtotal</dt><dd data-subtotal>$199.00</dd>
             </div>
             <div class="totals__row totals__row--discount" data-row-discount hidden>
-              <dt>Discount (30%)</dt><dd data-discount>−$29.85</dd>
+              <dt>Discount (30%)</dt><dd data-discount>−$59.70</dd>
             </div>
             <div class="totals__total">
-              <dt>Total</dt><dd data-total>$99.50</dd>
+              <dt>Total</dt><dd data-total>$199.00</dd>
             </div>
           </dl>
 
           <div class="pay">
-            <button type="submit" form="checkout-form" class="btn btn--primary" data-pay-card><span data-pay-label>Pay $99.50</span></button>
+            <button type="submit" form="checkout-form" class="btn btn--primary" data-pay-card><span data-pay-label>Pay $199.00</span></button>
             <button type="submit" form="checkout-form" class="pay__paypal" data-pay-paypal hidden>
               <img src="assets/img/pay/paypal-logo.svg" alt="Pay with PayPal" width="780" height="500">
             </button>
-            <p class="pay__fineprint">By purchasing you agree to our <a href="https://yaycommerce.com/terms-and-conditions/">license terms</a>. Annual licenses renew automatically&nbsp;- cancel anytime.</p>
+            <p class="pay__fineprint">By purchasing you agree to our <a href="https://yaycommerce.com/terms-and-conditions/">license terms</a>. <span data-terms>Annual licenses renew automatically. Cancel anytime.</span></p>
           </div>
         </div>
 
@@ -225,15 +227,15 @@
         <div class="guarantee__head">
           <div class="guarantee__seal" aria-hidden="true"><b>30</b><span>days</span></div>
           <div>
-            <div class="guarantee__title">100% risk-free&nbsp;- unconditional money-back guarantee</div>
-            <div class="guarantee__note">Not a fit? Full refund within 30 days, no questions asked.</div>
+            <div class="guarantee__title">30-day <span class="keep-together">money-back</span> guarantee</div>
+            <div class="guarantee__note">Not a fit? Get a full refund, no questions asked.</div>
           </div>
         </div>
 
         <ul class="guarantee__points">
           <li>
             <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
-            <span>Instant delivery&nbsp;- download &amp; license keys in your inbox</span>
+            <span>Download and license key right away</span>
           </li>
           <li>
             <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
@@ -256,12 +258,13 @@
           <icon name="star" size="14">
           <icon name="star" size="14">
         </span>
-        <blockquote>"Support is the real feature. They debugged a conflict on a staging copy and shipped a patch in two days."</blockquote>
+        <blockquote>“Selling courses and other digital products has been easier with YayCommerce's plugins. Well-done Yay Team!”</blockquote>
         <figcaption class="proof__who">
-          <span class="proof__name">Alicia T.</span>
+          <img src="assets/img/people/ridvan-saglam.jpg" alt="Ridvan Saglam" width="128" height="128" loading="lazy" decoding="async">
+          <span><span class="proof__name">Ridvan Saglam</span><span class="proof__place">North West, England</span></span>
           <span class="proof__verified">
-            <icon name="badge-check" size="13" color="#008a20">
-            Verified customer
+            <icon name="badge-check" size="15" color="#008a20">
+            Verified
           </span>
         </figcaption>
       </figure>

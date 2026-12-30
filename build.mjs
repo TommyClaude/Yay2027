@@ -299,6 +299,13 @@ function liveHead(name, meta, site) {
   ].join("\n");
 }
 
+/* In the preview a buy button tells the sample checkout what it sells. The
+   plan chosen on a product page is added by product.js. */
+function sampleLinks(html) {
+  return html.replace(/href="checkout\.html"( data-product="([\w-]+)"(?: data-plan="(\w+)")?)/g, (_, rest, product, period) =>
+    `href="checkout.html?item=${product}${period ? `&amp;period=${period}` : ""}"${rest}`);
+}
+
 /* The preview holds sample orders and prices, so search engines stay out. */
 const PREVIEW_HEAD = '<meta name="robots" content="noindex">';
 
@@ -388,7 +395,7 @@ async function build() {
     });
 
     html = placeIcons(html, icons, `src/pages/${file}`).replace(/\{\{year\}\}/g, new Date().getFullYear());
-    if (LIVE) html = connect(html, name, site, missing);
+    html = LIVE ? connect(html, name, site, missing) : sampleLinks(html);
 
     // Live, a page is the index of the folder its address names.
     const target = LIVE ? path.join(site.paths[name], "index.html") : file;

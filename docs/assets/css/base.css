@@ -37,6 +37,8 @@
   --surface-3: #f0f0f1;
   --surface-hover: #f5f5f6;
   --band: linear-gradient(#eef1fe, #e6ebfd);  /* page heads and panels */
+  --sand: #f7f5f1;     /* quiet panels of checkout, thank you and account */
+  --sand-line: #e6e2da;
   --dark: #1d2327;
   --dark-2: #2c3338;
   --dark-3: #3c434a;

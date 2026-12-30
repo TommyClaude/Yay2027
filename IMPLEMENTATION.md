@@ -52,8 +52,8 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
-| Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
-| Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |
+| Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through. The cart holds the plan named in the address (`?item=yayboost&plan=1&period=lifetime`) |
+| Thank you | `thank-you.html` | The order checkout has just taken (or a sample), licence key with Copy, three setup steps |
 | My account | `account.html` | Dashboard · Purchases (+ order detail) · Downloads · Licenses · Profile, each with an address (`#licenses`, `#order-YC-10482`) |
 | Docs | `docs.html` | Search across plugins with hidden keywords behind the popular chips; the query lives in the address (`?q=`) |
 | Support | `support.html` | Email / live chat / Messenger. No script of its own |
@@ -249,12 +249,9 @@ rather than styling:
     Home, with their space reserved.
 18. **Kept as rendered although they look like accidents** of the
     prototypes' catch-all selectors, until the owner says otherwise: on
-    checkout the chosen payment tab has tighter corners (6px) than the other
-    (10px), the Billing card has 18px more room at its foot, and the upgrade
-    box loses its shadow when ticked; on All Access the recommended Lifetime
+    All Access the recommended Lifetime
     card is flat while Annual is lifted, and the "every future plugin" row is
-    white with a shadow; on thank-you the steps card has a softer shadow than
-    its neighbours; on the product page the case-study glow is blue.
+    white with a shadow; on the product page the case-study glow is blue.
 
 ## Below the design width
 
@@ -326,12 +323,12 @@ below the design width, in its own `<page>.responsive.css`:
   the summary below 700px. Fields are 44px.
 - **Thank you.** The download button takes the full row, the licence key is
   one centred line that never breaks, Copy sits under it. From 720px down
-  each setup step is a numbered row.
+  each setup step is a numbered row, without its picture.
 - **My account.** At 1024px and below the sidebar is a row of five tabs that
   all fit down to 320px (the old strip scrolled sideways and hid Licenses
-  and Profile), with Log out beside the page title. From 760px down orders
+  and Profile), with Log out beside the page title. From 780px down orders
   are three-line blocks instead of a sideways-scrolling table; stat tiles
-  become rows; a licence card keeps name and status on one line with its
+  and the plugins of the dashboard become rows; a licence card keeps name and status on one line with its
   renewal button across the foot; the profile form stacks.
 - **Docs.** On a phone the field shows a short placeholder ("Search the
   docs": the sentence of examples cannot fit at 16px), "Popular:" takes its
@@ -433,6 +430,16 @@ should come back identical.
   large panels, in the manner of the YayBoost page. The categories and the
   plugin cards became one list, without prices and ratings, and the blog
   section left the page; the header still links to the blog.
+- **Checkout, Thank you and My account of December 30, 2026.** Redrawn in the
+  manner of Home, so they no longer follow the prototypes: white pages and
+  cards, colour in the order panel, the tiles and the All Access offer. The
+  behaviour is the one described above. In the preview a buy button carries its
+  product (`sampleLinks` in `build.mjs`) and the chosen plan (`product.js`) to
+  checkout, which knows the names and prices (`PLANS`, `ACCESS` in
+  `checkout.js`, the same as `PRICING` in `product.js`), and checkout leaves
+  the order for the thank-you page in the tab's `sessionStorage`. The live
+  site has none of this: the store's own pages take over there, and these three
+  are the design to give them.
 - **The All Access panel of Home and the Shop, and the license card.** The
   panel is `access.css`, the card `.license` in `components.css`: it is also in
   the Plugins menu and in the hero of the All Access page. It is HTML: everything on it is

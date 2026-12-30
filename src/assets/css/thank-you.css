@@ -4,54 +4,75 @@
    The job here is time-to-value, not more selling: get the plugin installed
    and the licence activated. Deliberately no refund reminder - that only
    makes the exit prominent at the moment of buyer's remorse.
+
+   A band in the site's light blue carries the good news and the order stands
+   half in it; the steps follow as picture cards, as on Home.
    ======================================================================== */
 
 body.is-confirmation {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--surface-2);
+  background: var(--surface);
 }
 
 body.is-confirmation main { flex: 1; }
 
 .confirmation {
   width: 100%;
-  max-width: 760px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 56px 40px 80px;
+  padding: 0 40px 96px;
+  position: relative;
 }
+
+/* The band runs from edge to edge and ends behind the order card. */
+.confirmation::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  z-index: -1;
+  height: 440px;
+  background: var(--sand);
+}
+
+/* A scrollbar takes its width off the page but not off 100vw. */
+body.is-confirmation { overflow-x: clip; }
 
 /* =========================================================================
    Headline
    ====================================================================== */
 
 .confirmation__head {
-  margin-bottom: 32px;
+  margin-bottom: 40px;
   text-align: center;
+  padding-top: 64px;
 }
 
 .confirmation__seal {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 18px;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
   border-radius: 50%;
-  background: var(--success-badge-bg);
+  background: var(--success-deep);
+  box-shadow: 0 0 0 10px rgba(0, 138, 32, .12);
 }
 
 .confirmation__head h1 {
-  margin-bottom: 8px;
-  font-size: 30px;
+  margin-bottom: 12px;
+  font-size: 44px;
   font-weight: 600;
-  letter-spacing: -.015em;
+  letter-spacing: -.022em;
+  line-height: 1.15;
 }
 
 .confirmation__meta {
-  font-size: 15px;
-  color: var(--ink-2);
+  font-size: 17px;
+  color: var(--ink-band);
+  line-height: 1.5;
 }
 
 .confirmation__meta strong { color: var(--ink); }
@@ -65,58 +86,82 @@ body.is-confirmation main { flex: 1; }
   overflow: hidden;
   margin-bottom: 16px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(70, 55, 25, .06), 0 24px 56px -16px rgba(70, 55, 25, .2);
+  max-width: 760px;
+  margin: 0 auto 88px;
 }
 
 .order__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--surface-2);
+  padding: 24px 32px 0;
+  border-bottom: 0;
 }
 
-.order__head h2 { font-size: 15px; font-weight: 600; }
-.order__when { font-size: 12.5px; color: var(--ink-2); }
+.order__head h2 { font-size: 20px; font-weight: 600; letter-spacing: -.012em; }
+.order__when { font-size: 14px; color: var(--ink-band); }
 
 .order__item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--line-3);
+  gap: 18px;
+  padding: 24px 32px;
+  border-bottom: 0;
 }
 
 .order__icon {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 9px;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
   background: var(--surface-3) center / cover no-repeat;
 }
 
+/* The bundle has no icon of its own: the star on the yellow of its license. */
+.order__icon--bundle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffe27a, #ffb70f);
+  color: #141e66;
+}
+
 .order__body { flex: 1; min-width: 0; }
-.order__name { font-size: 14.5px; font-weight: 600; }
-.order__terms { font-size: 12.5px; color: var(--ink-2); }
+.order__name {
+  font-size: 18px;
+  font-weight: 600;
+}
+.order__terms {
+  font-size: 14.5px;
+  color: var(--ink-band);
+  margin-top: 2px;
+  line-height: 1.45;
+}
 
 .order__actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-.order__actions .btn { height: 38px; padding: 0 16px; font-size: 13px; font-weight: 600; }
+.order__actions .btn {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
 
 /* The design sets its arrow 12px from the label, twice a button's own gap. */
 .order__actions .btn svg { margin-right: 6px; }
 
 .order__docs {
-  font-size: 12.5px;
-  color: var(--ink-2);
+  font-size: 14px;
+  color: var(--ink-band);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -125,17 +170,20 @@ body.is-confirmation main { flex: 1; }
 
 /* Licence key ------------------------------------------------------------ */
 .licence {
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--line-3);
+  padding: 18px 20px 20px;
+  border-bottom: 0;
+  margin: 0 32px;
+  background: var(--sand);
+  border-radius: 14px;
 }
 
 .licence__label {
   margin-bottom: 8px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--ink-2);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
 .licence__row {
@@ -146,101 +194,140 @@ body.is-confirmation main { flex: 1; }
 
 .licence__key {
   flex: 1;
-  padding: 8px 12px;
-  background: var(--surface-2);
-  border-radius: var(--r-hair);
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: 9px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 16px;
   white-space: nowrap;
   /* One click or one long press takes the whole key, with or without Copy. */
   -webkit-user-select: all;
   user-select: all;
+  letter-spacing: .02em;
 }
 
 /* Copy needs script; without it the key above is still there to select. */
 .no-js [data-copy-licence] { display: none; }
 
-.licence__row .btn { height: 36px; padding: 0 14px; font-size: 13px; font-weight: 600; }
+.licence__row .btn {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* White on the panel, so it reads as a button of its own. */
+.licence__row .btn { background: var(--surface); }
+.licence__row .btn:hover { background: var(--surface-hover); }
 
 /* Totals - the saving stays visible, so the purchase keeps feeling good --- */
 .order__totals {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 14px 24px;
+  gap: 10px;
+  padding: 24px 32px 28px;
 }
 
 .order__totals > div {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .order__totals dt,
-.order__totals dd { color: var(--ink-2); }
+.order__totals dd { color: var(--ink-band); }
 
 .order__totals .code { padding: 2px 7px; background: var(--surface-2); }
-.order__discount dd { color: var(--danger); font-weight: 600; }
+.order__discount dd { color: var(--success-deep); font-weight: 600; }
 
 .order__paid {
   align-items: baseline;
-  margin-top: 2px;
-  padding-top: 9px;
-  border-top: 1px solid var(--surface-2);
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
-.order__paid dt { font-size: 14px; font-weight: 600; color: var(--ink); }
-.order__paid dd { font-size: 18px; font-weight: 600; color: var(--ink); }
+.order__paid dt {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.order__paid dd {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -.028em;
+}
 
 /* =========================================================================
    Three steps
    ====================================================================== */
 
 .steps {
-  margin-bottom: 16px;
-  padding: 22px 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-soft);
+  margin-bottom: 88px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .steps__title {
-  margin-bottom: 16px;
-  font-size: 15px;
+  margin-bottom: 36px;
+  font-size: 32px;
   font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  text-align: center;
 }
 
 .steps__grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 20px;
+  gap: 24px;
 }
+
+.steps__grid li {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--sh-soft);
+}
+
+.steps__art { display: block; width: 100%; height: auto; }
+
+.steps__art text { font-family: var(--font); }
+
+.steps__text { padding: 26px 28px 30px; }
 
 .steps__num {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  margin-bottom: 10px;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 14px;
   border-radius: 50%;
   background: var(--ink);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .steps__name {
-  margin-bottom: 4px;
-  font-size: 13.5px;
+  margin-bottom: 6px;
+  font-size: 18.5px;
   font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.012em;
 }
 
 .steps__note {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-band);
 }
 
 /* =========================================================================
@@ -250,12 +337,12 @@ body.is-confirmation main { flex: 1; }
 .confirm-help {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
+  gap: 20px;
+  padding: 28px 32px;
+  background: var(--sand);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
 }
 
 .confirm-help__icon {
@@ -263,17 +350,32 @@ body.is-confirmation main { flex: 1; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-inline);
-  background: var(--accent-soft);
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--surface);
 }
 
 .confirm-help__body { flex: 1; }
-.confirm-help__title { font-size: 13.5px; font-weight: 600; }
-.confirm-help__note { font-size: 12.5px; color: var(--ink-2); }
+.confirm-help__title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+}
+.confirm-help__note {
+  font-size: 15px;
+  color: var(--ink-band);
+  margin-top: 2px;
+}
 
-.confirm-help .btn { flex-shrink: 0; height: 36px; padding: 0 14px; font-size: 13px; }
+.confirm-help .btn {
+  flex-shrink: 0;
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--surface);
+}
 
 /* Forced colours drop every fill: the step numbers and the key keep an edge
    so they still read as a badge and a field. */
@@ -281,4 +383,7 @@ body.is-confirmation main { flex: 1; }
   .steps__num,
   .licence__key,
   .confirmation__seal { outline: 1px solid; outline-offset: -1px; }
+  .order,
+  .steps__grid li,
+  .confirm-help { border: 1px solid CanvasText; }
 }

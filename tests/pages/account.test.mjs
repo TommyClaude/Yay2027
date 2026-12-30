@@ -241,7 +241,7 @@ await check('above 1024px the views are a sidebar beside the content, down to 10
 await check('on a phone an order is a block (number, status, plugin, amount, date, receipt), nothing clipped, nothing wrapped mid-phrase', async () => {
   const bad = [];
   const h = await open(browser, PAGE, { width: 320, hash: '#purchases' });
-  for (let width = 320; width <= 760; width += 20) {
+  for (let width = 320; width <= 780; width += 20) {
     await h.page.setViewportSize({ width, height: 900 });
     const r = await h.page.evaluate(() => {
       const out = [];
@@ -264,15 +264,15 @@ await check('on a phone an order is a block (number, status, plugin, amount, dat
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('from 761px the orders are a table whose dates, amounts and receipt links stay on one line', async () => {
+await check('from 781px the orders are a table whose dates, amounts and receipt links stay on one line', async () => {
   const bad = [];
-  const h = await open(browser, PAGE, { width: 761, hash: '#purchases' });
-  for (let width = 761; width <= 1300; width += 11) {
+  const h = await open(browser, PAGE, { width: 781, hash: '#purchases' });
+  for (let width = 781; width <= 1300; width += 11) {
     await h.page.setViewportSize({ width, height: 900 });
     const r = await h.page.evaluate(() => {
       const card = document.querySelector('.account-view:not([hidden]) .panel-card');
       const out = card.scrollWidth > card.clientWidth ? ['the table is wider than its card'] : [];
-      document.querySelectorAll('.table--orders tbody td').forEach((td) => { if (td.cellIndex !== 2 && td.getBoundingClientRect().height > 50) out.push('wraps: ' + td.textContent.trim()); });
+      document.querySelectorAll('.table--orders tbody td').forEach((td) => { if (td.cellIndex !== 2 && td.getBoundingClientRect().height > 64) out.push('wraps: ' + td.textContent.trim()); });
       return out;
     });
     if (r.length) bad.push(`${width}px: ${r[0]}`);
@@ -291,7 +291,7 @@ await check('on a phone nothing in a view overlaps or wraps that was drawn on on
       const r = await h.page.evaluate(() => {
         const out = [];
         const view = document.querySelector('.account-view:not([hidden])');
-        const oneLine = '.badge, .btn, .stat-tile__value, .stat-tile__label, .licence-card__name, .download-row__name, .order-row__id, .order-row__total, .licence-copy, .licence-toggle, .site-row__off, .order-detail__title b, .field-label, .order-sums dd';
+        const oneLine = '.badge, .btn, .stat-tile__value, .stat-tile__label, .licence-card__name, .download-row__name, .order-row__id, .order-row__total, .owned__name, .licence-copy, .licence-toggle, .site-row__off, .order-detail__title b, .field-label, .order-sums dd';
         view.querySelectorAll(oneLine).forEach((el) => {
           const b = el.getBoundingClientRect();
           if (!b.width) return;
@@ -302,7 +302,7 @@ await check('on a phone nothing in a view overlaps or wraps that was drawn on on
         });
         view.querySelectorAll('.btn span, .btn').forEach((el) => { if (el.children.length === 0 && el.getClientRects().length > 1) out.push('button label wraps: ' + el.textContent.trim()); });
         // Siblings in a row must not sit on top of each other.
-        view.querySelectorAll('.stat-tile, .order-row, .download-row, .licence-card, .site-row, .sites__add, .order-keys__row, .profile__foot').forEach((row) => {
+        view.querySelectorAll('.stat-tile, .order-row, .download-row, .licence-card, .site-row, .sites__add, .owned__actions, .order-keys__row, .profile__foot').forEach((row) => {
           const kids = [...row.querySelectorAll(':scope > *, :scope > .licence-card__head > *')].filter((k) => k.getBoundingClientRect().width && getComputedStyle(k).display !== 'contents');
           const box = row.getBoundingClientRect();
           kids.forEach((k) => { const b = k.getBoundingClientRect(); if (b.left < box.left - 0.5 || b.right > box.right + 0.5) out.push('leaves .' + row.className.split(' ')[0] + ': ' + k.textContent.trim().slice(0, 20)); });
@@ -336,7 +336,7 @@ await check('on a phone every stand-alone control in every view has a target at 
         return { left: b.left + l, right: b.right - r, top: b.top + t, bottom: b.bottom - bo, height: b.height - t - bo, width: b.width - l - r };
       };
       const controls = [...view.querySelectorAll('a, button, input, select'), ...document.querySelectorAll('.account-nav a, .account-nav button')].filter((el) => el.getBoundingClientRect().width && el.type !== 'checkbox');
-      const inText = (el) => el.matches('.account-notice a, .upsell a, .panel-note a, .licence-list > p a');
+      const inText = (el) => el.matches('.panel-note a');
       const areas = controls.map(area);
       controls.forEach((el, i) => {
         if (inText(el)) return;

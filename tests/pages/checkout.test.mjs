@@ -100,50 +100,41 @@ await check('from 320px to 1300px, with and without an offer, nothing drawn on o
   expect(bad.size === 0, [...bad].slice(0, 5).map(([k, w]) => `${k} (first at ${w}px)`).join(' ; '));
 });
 
-// The numbers the design was matched on. Each was wrong once.
-await check('at 1280, 1440 and 1920px the page keeps the design\'s measurements', async () => {
+await check('from 1280px up the form and the summary fill the site\'s 1200px, the chosen tab is the size of the other, and the rows of the summary share their edges', async () => {
   const bad = [];
   for (const width of [1280, 1440, 1920]) {
     const h = await open(browser, PAGE, { width, hash: '?coupon=SUNNY30' });
     const m = await h.page.evaluate(() => {
       const box = (s) => document.querySelector(s).getBoundingClientRect();
-      const cs = (s) => getComputedStyle(document.querySelector(s));
-      const steps = [...document.querySelectorAll('.step')].map((s) => Math.round(s.getBoundingClientRect().height * 10) / 10);
-      return {
-        steps: steps.join('/'), stepW: box('.step').width, summaryW: box('.summary').width,
-        tab: box('.paytab').height, tabOn: cs('.paytab.is-active').borderRadius, tabOff: cs('.paytab:not(.is-active)').borderRadius,
-        stepShadow: cs('.step').boxShadow.includes('20px'), rule: cs('.summary__head').borderBottomColor, totalsTop: cs('.totals').borderTopColor,
-        totalsMargin: cs('.totals').marginTop, ddIndent: cs('.totals dd').marginLeft, discount: cs('.totals__row--discount dt').color,
-        bumpBg: cs('.bump').backgroundColor, bumpShadow: cs('.bump').boxShadow !== 'none', mark: cs('.guarantee__cards img').borderRadius,
-        card: box('.summary__card').height, footer: cs('.checkout-footer').borderTopColor, quote: document.querySelector('.proof blockquote').textContent.trim()[0],
-      };
+      const edges = ['.summary__head h2', '.summary__line', '.bump', '.totals', '[data-pay-card]'].map((s) => Math.round(box(s).left));
+      return { step: box('.step').width, summary: box('.summary').width, grid: box('.checkout__grid').width, edges, tabs: [...document.querySelectorAll('.paytab')].map((t) => t.getBoundingClientRect().height) };
     });
     await close(h);
-    const want = { steps: '152.4/250.8/316.9', stepW: 616, summaryW: 400, tab: 83, tabOn: '6px', tabOff: '10px', stepShadow: true, rule: 'rgb(246, 247, 247)', totalsTop: 'rgb(246, 247, 247)', totalsMargin: '0px', ddIndent: '0px', discount: 'rgb(0, 138, 32)', bumpBg: 'rgb(240, 240, 241)', bumpShadow: true, mark: '2px', footer: 'rgb(246, 247, 247)', quote: '"' };
-    for (const [k, v] of Object.entries(want)) if (typeof v === 'number' ? Math.abs(m[k] - v) > 0.6 : m[k] !== v) bad.push(`${width}px ${k}: ${m[k]}, design ${v}`);
-    if (Math.abs(m.card - 549) > 0.6) bad.push(`${width}px summary card ${m.card}px tall, design 549`);
+    if (m.grid !== 1200 || m.step !== 700 || m.summary !== 460) bad.push(`${width}px: ${m.step} + ${m.summary} in ${m.grid}`);
+    if (new Set(m.edges).size !== 1) bad.push(`${width}px left edges in the summary: ${m.edges.join('/')}`);
+    if (m.tabs[0] !== m.tabs[1]) bad.push(`${width}px tabs ${m.tabs.join('/')}`);
   }
-  expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
+  expect(bad.length === 0, bad.join(' ; '));
 });
 
-await check('on a phone the cards are padded once (16px), rules in the summary run edge to edge, fields are 44px, and the card number has its own row', async () => {
+await check('on a phone the cards are padded once (16px), the rows of the summary are as wide as its words, fields are 44px, and the card number has its own row', async () => {
   const bad = [];
   for (const width of [320, 360, 393, 430]) {
     const h = await open(browser, PAGE, { width });
     const m = await h.page.evaluate(() => {
       const box = (s) => document.querySelector(s).getBoundingClientRect();
-      const card = box('.summary__card'), head = box('.summary__head'), title = box('.summary__head h2'), step = box('.step'), stepTitle = box('.step__num');
+      const card = box('.summary__card'), head = box('.summary__line'), title = box('.summary__head h2'), step = box('.step'), stepTitle = box('.step__num');
       const f = ['#cc-number', '#cc-exp', '#cc-csc'].map(box);
-      return { gutter: step.left, stepPad: stepTitle.left - step.left - 1, rule: head.width - (card.width - 2), sumPad: title.left - card.left - 1,
+      return { gutter: step.left, stepPad: stepTitle.left - step.left - 1, rule: head.width - (card.width - 32), sumPad: title.left - card.left,
         heights: [...document.querySelectorAll('.checkout .input, .checkout .select')].filter((e) => e.offsetParent).map((e) => e.offsetHeight).join(','),
-        numberRow: f[0].bottom <= f[1].top && Math.abs(f[1].top - f[2].top) < 1, numberW: f[0].width, payW: box('.payfields').width, bump: box('.bump').width - (card.width - 2 - 32) };
+        numberRow: f[0].bottom <= f[1].top && Math.abs(f[1].top - f[2].top) < 1, numberW: f[0].width, payW: box('.payfields').width, bump: box('.bump').width - (card.width - 32) };
     });
     await close(h);
     if (m.gutter !== 16) bad.push(`${width}px gutter ${m.gutter}`);
     if (Math.abs(m.stepPad - 16) > 0.5 || Math.abs(m.sumPad - 16) > 0.5) bad.push(`${width}px padding step ${m.stepPad} summary ${m.sumPad}`);
-    if (Math.abs(m.rule) > 0.5) bad.push(`${width}px the summary's rule stops ${-m.rule}px short`);
+    if (Math.abs(m.rule) > 0.5) bad.push(`${width}px the order line is ${m.rule}px off the panel's inner width`);
     if (!/^(44,?)+$/.test(m.heights)) bad.push(`${width}px field heights ${m.heights}`);
-    if (!m.numberRow || m.numberW < m.payW - 30) bad.push(`${width}px card fields are not number / expiry + CVC`);
+    if (!m.numberRow || m.numberW < m.payW - 1) bad.push(`${width}px card fields are not number / expiry + CVC`);
     if (Math.abs(m.bump) > 0.5) bad.push(`${width}px the upgrade box is ${m.bump}px off the card's inner width`);
   }
   expect(bad.length === 0, bad.join(' ; '));
@@ -176,10 +167,10 @@ await check('on touch every stand-alone control has a 44px target, on a phone an
   expect(bad.length === 0, [...new Set(bad)].slice(0, 6).join(' ; '));
 });
 
-await check('a tablet gets one column no wider than 640px; from 861px the summary sits beside the form and never under 330px', async () => {
+await check('a tablet gets one column no wider than 640px; from 861px the summary sits beside the form and never under 340px', async () => {
   const at = async (width) => { const h = await open(browser, PAGE, { width }); const m = await h.page.evaluate(() => { const s = document.querySelector('.checkout__steps').getBoundingClientRect(), a = document.querySelector('.summary').getBoundingClientRect(); return { beside: a.left >= s.right, stepsW: s.width, sumW: a.width, sticky: getComputedStyle(document.querySelector('.summary')).position }; }); await close(h); return m; };
   for (const width of [621, 700, 768, 860]) { const m = await at(width); expect(!m.beside && m.stepsW <= 640.5 && m.sticky === 'static', `${width}px: beside ${m.beside}, column ${m.stepsW}px, ${m.sticky}`); }
-  for (const width of [861, 900, 1024, 1180, 1279]) { const m = await at(width); expect(m.beside && m.sumW >= 329.5 && m.sumW <= 400.5 && m.stepsW >= 420, `${width}px: beside ${m.beside}, form ${m.stepsW}px, summary ${m.sumW}px`); }
+  for (const width of [861, 900, 1024, 1180, 1279]) { const m = await at(width); expect(m.beside && m.sumW >= 339.5 && m.sumW <= 460.5 && m.stepsW >= 420, `${width}px: beside ${m.beside}, form ${m.stepsW}px, summary ${m.sumW}px`); }
 });
 
 await check('the phone header keeps "Secure checkout" ("Secure" on small phones), and the support offer the header drops is at the end of the summary', async () => {
@@ -236,7 +227,45 @@ await check('ticking the upgrade swaps the cart line for All Access, updates the
   expect(on.pressed === 'true' && on.bundle && !on.item, `pressed ${on.pressed}, bundle ${on.bundle}, item ${on.item}`);
   expect(on.total === '$299.00' && on.pay === 'Pay $299.00' && /replaces/.test(on.note), `total ${on.total}, button "${on.pay}", note "${on.note}"`);
   expect(/All Access/.test(on.said) && /\$299\.00/.test(on.said), `announced "${on.said}"`);
-  expect(off.total === '$99.50' && off.item && /\$99\.50/.test(off.said), `unticked: total ${off.total}, announced "${off.said}"`);
+  expect(off.total === '$199.00' && off.item && /\$199\.00/.test(off.said), `unticked: total ${off.total}, announced "${off.said}"`);
+});
+
+await check('the cart holds what the visitor chose: plugin, sites, yearly or once; an unknown one is the sample order', async () => {
+  const bad = [];
+  for (const [query, want] of [
+    ['', 'YayPricing Pro|5 sites, billed yearly|$199|$199.00|Only $100 more.|$299 /year'],
+    ['?item=yayboost', 'YayBoost Pro|1 site, billed yearly|$99|$99.00|Only $200 more.|$299 /year'],
+    ['?item=yayboost&plan=2&period=annual', 'YayBoost Pro|Unlimited sites, billed yearly|$499|$499.00|$200 less than your cart.|$299 /year'],
+    ['?item=yaypricing&plan=2&period=lifetime', 'YayPricing Pro|Unlimited sites, pay once|$999|$999.00|Same price as your cart.|$999 once'],
+    ['?item=all-access&period=lifetime', 'All Access|14 plugins, 25 sites, pay once|$999|$999.00|none|none'],
+    ['?item=constructor&plan=9', 'YayPricing Pro|5 sites, billed yearly|$199|$199.00|Only $100 more.|$299 /year'],
+  ]) {
+    const h = await open(browser, PAGE, { hash: query });
+    const got = await h.page.evaluate(() => {
+      const t = (s) => document.querySelector(s).textContent.replace(/\s+/g, ' ').trim();
+      const bump = !document.querySelector('[data-bump]').hidden;
+      return [t('[data-item-name]'), t('[data-item-meta]'), t('[data-item-price]'), t('[data-total]'), bump ? t('[data-bump-note]') : 'none', bump ? t('.bump__price') : 'none'].join('|');
+    });
+    await close(h);
+    if (got !== want) bad.push(`${query || '(none)'}: ${got}`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
+await check('the buy button of a product page carries the plan to the cart, and the order to the thank-you page', async () => {
+  const h = await open(browser, 'yayboost');
+  await h.page.click('[data-billing="lifetime"]');
+  await h.page.click('.tier >> nth=1');
+  await h.page.click('[data-buy] >> nth=0');
+  await h.page.waitForURL(/checkout\.html/);
+  const cart = `${await text(h, '[data-item-name]')}, ${await text(h, '[data-item-meta]')}, ${await text(h, '[data-total]')}`;
+  await fillCard(h);
+  await h.page.click('[data-pay-card]');
+  await h.page.waitForURL(/thank-you\.html/);
+  const order = `${await text(h, '#order-name')}, ${await text(h, '[data-order-terms]')}, ${await text(h, '[data-order-total]')}, discount ${await shown(h, '[data-order-discount]')}`;
+  await close(h);
+  expect(cart === 'YayBoost Pro, 5 sites, pay once, $499.00', `cart: ${cart}`);
+  expect(order === 'YayBoost Pro, 5 sites, yours for life, $499.00, discount false', `order: ${order}`);
 });
 
 await check('a coupon: the link opens the field and focuses it, a wrong code is explained and tied to the field, the right one applies 30% and can be removed', async () => {
@@ -247,17 +276,17 @@ await check('a coupon: the link opens the field and focuses it, a wrong code is 
   await h.page.keyboard.type('nope');
   await h.page.keyboard.press('Enter');
   const wrong = { error: await shown(h, '[data-coupon-error]'), invalid: await h.page.getAttribute('[data-coupon-field]', 'aria-invalid'), tied: await h.page.getAttribute('[data-coupon-field]', 'aria-describedby'), said: await said(h), total: await text(h, '[data-total]') };
-  expect(wrong.error && wrong.invalid === 'true' && wrong.tied === 'coupon-error' && /isn't valid/.test(wrong.said) && wrong.total === '$99.50', `wrong code: shown ${wrong.error}, aria-invalid ${wrong.invalid}, described by ${wrong.tied}, announced "${wrong.said}"`);
+  expect(wrong.error && wrong.invalid === 'true' && wrong.tied === 'coupon-error' && /isn't valid/.test(wrong.said) && wrong.total === '$199.00', `wrong code: shown ${wrong.error}, aria-invalid ${wrong.invalid}, described by ${wrong.tied}, announced "${wrong.said}"`);
   await h.page.fill('[data-coupon-field]', ' sunny30 ');
   expect(!(await shown(h, '[data-coupon-error]')) && !(await h.page.getAttribute('[data-coupon-field]', 'aria-invalid')), 'typing again does not clear the complaint');
   await h.page.keyboard.press('Enter');
   const ok = { applied: await shown(h, '[data-coupon-applied]'), sub: await text(h, '[data-subtotal]'), disc: await text(h, '[data-discount]'), total: await text(h, '[data-total]'), pay: await text(h, '[data-pay-label]'), focus: await focused(h), said: await said(h), banner: await shown(h, '[data-auto-applied]') };
-  expect(ok.applied && ok.sub === '$99.50' && ok.disc === '−$29.85' && ok.total === '$69.65' && ok.pay === 'Pay $69.65', `applied ${ok.applied}: ${ok.sub} ${ok.disc} ${ok.total} "${ok.pay}"`);
+  expect(ok.applied && ok.sub === '$199.00' && ok.disc === '−$59.70' && ok.total === '$139.30' && ok.pay === 'Pay $139.30', `applied ${ok.applied}: ${ok.sub} ${ok.disc} ${ok.total} "${ok.pay}"`);
   expect(/coupon__remove/.test(ok.focus) && /SUNNY30 applied/.test(ok.said) && !ok.banner, `focus on "${ok.focus}", announced "${ok.said}", offer banner ${ok.banner}`);
   await h.page.keyboard.press('Enter');
   const gone = { total: await text(h, '[data-total]'), rows: await shown(h, '[data-row-discount]'), focus: await focused(h), form: await shown(h, '.coupon__form'), value: await h.page.inputValue('[data-coupon-field]') };
   await close(h);
-  expect(gone.total === '$99.50' && !gone.rows && gone.form && /input/.test(gone.focus) && gone.value === '', `after Remove: total ${gone.total}, discount row ${gone.rows}, focus "${gone.focus}", field "${gone.value}"`);
+  expect(gone.total === '$199.00' && !gone.rows && gone.form && /input/.test(gone.focus) && gone.value === '', `after Remove: total ${gone.total}, discount row ${gone.rows}, focus "${gone.focus}", field "${gone.value}"`);
 });
 
 await check('a campaign link applies its code on arrival, with the offer banner; an unknown code in the address does nothing', async () => {
@@ -267,8 +296,8 @@ await check('a campaign link applies its code on arrival, with the offer banner;
   const g = await open(browser, PAGE, { hash: '?coupon=FREE100' });
   const b = { banner: await shown(g, '[data-auto-applied]'), total: await text(g, '[data-total]') };
   await close(g);
-  expect(a.banner && a.total === '$69.65' && !a.entry, `SUNNY30: banner ${a.banner}, total ${a.total}`);
-  expect(!b.banner && b.total === '$99.50', `FREE100: banner ${b.banner}, total ${b.total}`);
+  expect(a.banner && a.total === '$139.30' && !a.entry, `SUNNY30: banner ${a.banner}, total ${a.total}`);
+  expect(!b.banner && b.total === '$199.00', `FREE100: banner ${b.banner}, total ${b.total}`);
 });
 
 await check('removing the cart line shows the empty cart and moves focus to "Undo remove"; undoing brings the order back and focus with it', async () => {

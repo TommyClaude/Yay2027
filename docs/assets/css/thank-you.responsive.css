@@ -5,10 +5,11 @@
    adapts it down to 320px. It loads after responsive.css (the shared chrome
    and components), so a rule here outranks a shared one of the same weight.
 
-   The page is one 680px column, so nothing changes until the screen is
-   narrower than the column and its gutters (760px). Two steps: 720px, where
-   three steps side by side get too narrow for their titles, and 620px, the
-   phone, where the download button and the key take the full width.
+   The order is one 760px column, so it does not change until the screen is
+   narrower than that and its gutters. Three steps: 1024px, where the picture
+   cards tighten, 720px, where three of them side by side get too narrow for
+   their titles, and 620px, the phone, where the download button and the key
+   take the full width.
    ======================================================================== */
 
 .confirmation__head h1 { text-wrap: balance; }
@@ -31,52 +32,70 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .confirmation__head h1 { font-size: 38px; }
+  .steps__grid { gap: 16px; }
+  .steps__text { padding: 20px 20px 24px; }
+  .steps__name { font-size: 17px; }
+}
+
 @media (max-width: 760px) {
   .confirmation { padding-inline: 24px; }
+  .order,
+  .steps { margin-bottom: 64px; }
 }
 
 @media (max-width: 720px) {
   /* Each step becomes a row: its number in the margin, title and note
-     beside it. Shorter than three stacked blocks and it reads as a list. */
-  .steps__grid { grid-template-columns: 1fr; gap: 14px; }
+     beside it, without its picture. Shorter than three stacked cards and it
+     reads as a list. */
+  .steps__grid { grid-template-columns: 1fr; gap: 12px; }
+  .steps__art { display: none; }
 
-  .steps__grid li {
+  .steps__text {
     display: grid;
-    grid-template-columns: 26px 1fr;
-    column-gap: 12px;
+    grid-template-columns: 28px 1fr;
+    column-gap: 14px;
+    padding: 20px;
   }
 
   .steps__num { grid-row: 1 / span 2; margin: 0; }
-  .steps__name { align-self: center; min-height: 26px; margin: 0; padding-top: 3px; }
+  .steps__name { align-self: center; min-height: 28px; margin: 0 0 2px; padding-top: 3px; }
 }
 
 @media (max-width: 620px) {
-  .confirmation { padding: 28px 16px 40px; }
+  .confirmation { padding: 0 16px 56px; }
+  .confirmation::before { height: 380px; }
 
-  .confirmation__head { margin-bottom: 24px; }
+  .confirmation__head { margin-bottom: 28px; padding-top: 36px; }
 
   .confirmation__seal {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 14px;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 8px rgba(0, 138, 32, .12);
   }
 
   .confirmation__seal svg { width: 28px; height: 28px; }
 
-  .confirmation__head h1 { font-size: 24px; }
-  .confirmation__meta { font-size: 14px; }
+  .confirmation__head h1 { font-size: 30px; }
+  .confirmation__meta { font-size: 15px; }
 
   /* Cards: 16px inside, like every card on a phone. */
   .order__head {
     flex-wrap: wrap;
     gap: 2px 12px;
-    padding: 14px 16px;
+    padding: 20px 16px 0;
   }
 
   /* Icon and name on one line, the two actions full-width beneath: the
      download button is the point of this page and gets the whole row. */
-  .order__item { flex-wrap: wrap; gap: 14px; padding: 16px; }
-  .order__body { flex: 1 1 calc(100% - 58px); }
+  .order,
+  .steps { margin-bottom: 48px; }
+
+  .order__item { flex-wrap: wrap; gap: 14px; padding: 18px 16px; }
+  .order__icon { width: 48px; height: 48px; border-radius: 13px; }
+  .order__body { flex: 1 1 calc(100% - 62px); }
   .order__actions { flex: 1 0 100%; align-items: stretch; gap: 0; }
   .order__actions .btn { height: 48px; font-size: 15px; }
 
@@ -95,31 +114,31 @@
 
   /* The key never breaks mid-string: it takes the row, larger, and Copy is
      a full-width button under it. */
-  .licence { padding: 16px; }
+  .licence { margin: 0 16px; padding: 16px; }
   .licence__row { flex-direction: column; align-items: stretch; }
 
   .licence__key {
     flex: none;
     padding: 12px 8px;
     font-size: 15px;
+    letter-spacing: 0;
     text-align: center;
   }
 
   .licence__row .btn { height: 44px; font-size: 14px; }
 
-  .order__totals { padding: 14px 16px; }
+  .order__totals { padding: 18px 16px 20px; }
   .order__totals > div { gap: 12px; }
   .order__totals dd { flex-shrink: 0; }
 
-  .steps { padding: 16px; }
-  .steps__title { margin-bottom: 14px; }
-  .steps__name { font-size: 14px; }
-  .steps__note { font-size: 13px; }
+  .steps__title { margin-bottom: 20px; font-size: 24px; text-wrap: balance; }
+  .steps__text { padding: 18px 16px; }
+  .steps__name { font-size: 16.5px; }
 
   .confirm-help {
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 16px;
+    gap: 14px;
+    padding: 20px 16px;
   }
 
   .confirm-help__body { flex: 1 1 0; min-width: 0; }
@@ -128,8 +147,10 @@
 }
 
 @media (max-width: 380px) {
-  /* 24 characters of the key need 217px at 15px; a 320px screen has 254. */
-  .licence__key { font-size: 14px; }
+  /* 24 characters of the key need 217px at 15px; a 320px screen has 240. */
+  .licence__key { padding-inline: 4px; font-size: 14px; }
+
+  .steps__title { font-size: 21px; }
 }
 
 /* A touched tablet: the desktop layout with 44px buttons. */
