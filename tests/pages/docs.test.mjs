@@ -232,7 +232,7 @@ await check('typing shows only the plugins whose name, keywords or articles matc
   await h.page.fill(FIELD, 'yaymail license');
   expect((await shownCards(h.page)).length === 0, `"yaymail license" shows ${await shownCards(h.page)}`);
   await h.page.fill(FIELD, '');
-  expect((await shownCards(h.page)).length === 9, 'an emptied field does not bring all nine cards back');
+  expect((await shownCards(h.page)).length === 10, 'an emptied field does not bring all ten cards back');
   expect(h.errors.length === 0, h.errors.join(' ; '));
   await close(h);
 });
@@ -248,7 +248,7 @@ await check('a search that matches nothing shows the message with the words type
   expect(state.shown && state.title === 'No docs match "zebra"', `message: ${state.shown ? state.title : 'not shown'}`);
   expect(state.grid === 0, `the empty grid still takes ${state.grid}px`);
   await h.page.click('[data-docs-clear]');
-  expect((await shownCards(h.page)).length === 9, 'the cards did not come back');
+  expect((await shownCards(h.page)).length === 10, 'the cards did not come back');
   const after = await h.page.evaluate((sel) => ({
     value: document.querySelector(sel).value,
     focused: document.activeElement === document.querySelector(sel),
@@ -285,7 +285,7 @@ await check('a pressed chip pressed again takes its search away, and typing some
   await h.page.click(chip('Currency rates'));
   await h.page.click(chip('Currency rates'));
   const value = await h.page.inputValue(FIELD);
-  expect(value === '' && (await shownCards(h.page)).length === 9, `field "${value}", ${(await shownCards(h.page)).length} cards`);
+  expect(value === '' && (await shownCards(h.page)).length === 10, `field "${value}", ${(await shownCards(h.page)).length} cards`);
   await close(h);
 });
 
@@ -308,7 +308,7 @@ await check('Escape in the field clears the search', async () => {
   await h.page.fill(FIELD, 'smtp');
   await h.page.focus(FIELD);
   await h.page.keyboard.press('Escape');
-  expect(await h.page.inputValue(FIELD) === '' && (await shownCards(h.page)).length === 9, 'the search is still applied');
+  expect(await h.page.inputValue(FIELD) === '' && (await shownCards(h.page)).length === 10, 'the search is still applied');
   await close(h);
 });
 
@@ -321,7 +321,7 @@ await check('what a search found is announced: how many plugins, none, or all of
   expect(await said() === 'status: ', `before any search it says "${await said()}"`);
   await h.page.fill(FIELD, 'email');
   await h.page.waitForTimeout(450);
-  expect(await said() === 'status: 3 plugins match "email".', await said());
+  expect(await said() === 'status: 4 plugins match "email".', await said());
   await h.page.fill(FIELD, 'smtp');
   await h.page.waitForTimeout(450);
   expect(await said() === 'status: 1 plugin matches "smtp".', await said());
@@ -330,7 +330,7 @@ await check('what a search found is announced: how many plugins, none, or all of
   expect(await said() === 'status: No docs match "zebra".', await said());
   await h.page.fill(FIELD, '');
   await h.page.waitForTimeout(450);
-  expect(await said() === 'status: Showing all 9 plugins.', await said());
+  expect(await said() === 'status: Showing all 10 plugins.', await said());
     // Typed a letter at a time it is said once, when the typing stops.
   const heard = await h.page.evaluate(() => { window.__said = []; new MutationObserver(() => window.__said.push(document.querySelector('[data-docs-status]').textContent)).observe(document.querySelector('[data-docs-status]'), { childList: true, characterData: true, subtree: true }); });
   await h.page.type(FIELD, 'license', { delay: 30 });
@@ -374,7 +374,7 @@ await check('with a search showing, two columns keep every card the same shape',
   const h = await open(browser, PAGE, { width: 768, hash: '?q=license' });
   const widths = await h.page.evaluate(() => [...document.querySelectorAll('[data-doc]')].map((c) => Math.round(c.getBoundingClientRect().width)));
   await close(h);
-  expect(widths.length === 9 && new Set(widths).size === 1, `card widths: ${widths.join(', ')}`);
+  expect(widths.length === 10 && new Set(widths).size === 1, `card widths: ${widths.join(', ')}`);
 });
 
 // ==========================================================================
@@ -389,7 +389,7 @@ await check('with script off every plugin card shows and the search that could d
     empty: document.querySelector('[data-docs-empty]').getBoundingClientRect().height,
   }));
   await close(h);
-  expect(state.cards === 9, `${state.cards} cards show`);
+  expect(state.cards === 10, `${state.cards} cards show`);
   expect(state.field === 0 && state.chips === 0, `field ${state.field}px, chips ${state.chips}px`);
   expect(state.empty === 0, 'the empty message shows');
 });

@@ -203,8 +203,6 @@ await check('from 320px to 1300px nothing in a card pokes out of it, the number 
         for (let i = 1; i < cards.length; i++) {
           if (Math.abs(cards[i].top - cards[i - 1].top) < 1 && Math.abs(cards[i].width - cards[i - 1].width) > 1) out.push(`number cards ${Math.round(cards[i - 1].width)}px and ${Math.round(cards[i].width)}px wide in one row`);
         }
-        const tiles = [...document.querySelectorAll('.stat-card__icons .ptile')].map((t) => t.getBoundingClientRect());
-        if (tiles.some((t) => Math.abs(t.width - t.height) > 0.5 || t.width < 20)) out.push('a plugin icon is squashed');
         const h1 = document.querySelector('.contact-hero h1');
         const words = [];
         const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);

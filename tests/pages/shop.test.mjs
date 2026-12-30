@@ -70,7 +70,7 @@ await check('each category tab shows exactly its plugins, says how many, and sta
     expect(await h.page.locator('.shop-tab.is-active').count() === 1, `${cat}: more than one tab looks chosen`);
   }
   await tab(h.page, 'All').click();
-  expect((await shown(h.page)).length === 12, 'All does not bring the twelve back');
+  expect((await shown(h.page)).length === 14, 'All does not bring the fourteen back');
   expect(h.errors.length === 0, h.errors.join(' ; '));
   await close(h);
 });
@@ -84,7 +84,7 @@ await check('a ?cat= link from Home arrives filtered, and an unknown category ar
     await close(h);
   }
   const h = await open(browser, PAGE, { hash: '?cat=Nonsense' });
-  expect((await shown(h.page)).length === 12 && same(await pressed(h.page), ['All']), 'an unknown category does not fall back to All');
+  expect((await shown(h.page)).length === 14 && same(await pressed(h.page), ['All']), 'an unknown category does not fall back to All');
   await close(h);
 });
 
@@ -131,7 +131,7 @@ await check('a search with no match says so with the term as typed, and Clear se
     focus: document.activeElement === document.querySelector('[data-shop-search]'),
     emptyShown: document.querySelector('[data-shop-empty]').getBoundingClientRect().height > 0,
   }));
-  expect((await shown(h.page)).length === 12, 'Clear search does not bring the twelve back');
+  expect((await shown(h.page)).length === 14, 'Clear search does not bring the fourteen back');
   expect(after.value === '' && !after.emptyShown, 'the field or the empty state was left as it was');
   expect(after.focus, 'focus was dropped instead of going to the search field');
   await close(h);
@@ -196,13 +196,13 @@ await check('the number of results is announced after a filter changes, and not 
   await close(h);
 });
 
-await check('without script all twelve plugins are listed and the controls that need it are left out', async () => {
+await check('without script all fourteen plugins are listed and the controls that need it are left out', async () => {
   const h = await open(browser, PAGE, { js: false });
   const state = await h.page.evaluate(() => {
     const seen = (sel) => [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().height > 0).length;
     return { cards: seen('.shop-card'), controls: seen('.shop-controls, .shop-tabs, [data-shop-empty]'), band: seen('.shop-aa') };
   });
-  expect(state.cards === 12, `${state.cards} cards`);
+  expect(state.cards === 14, `${state.cards} cards`);
   expect(state.controls === 0, 'search, sort, tabs or the empty state are shown though they cannot work');
   expect(state.band === 1, 'the All Access band is missing');
   await close(h);

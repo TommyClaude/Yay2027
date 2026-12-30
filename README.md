@@ -7,8 +7,8 @@ eleven pages, built as plain static HTML, CSS and JavaScript.
 
 | | |
 |---|---|
-| [Home](https://tommyclaude.github.io/Yay2027/) | Hero, all twelve plugins by goal, plugins at work, All Access, customers |
-| [Shop](https://tommyclaude.github.io/Yay2027/shop.html) | All 12 plugins with search, category tabs and sort |
+| [Home](https://tommyclaude.github.io/Yay2027/) | Hero, all fourteen plugins by goal, plugins at work, All Access, customers |
+| [Shop](https://tommyclaude.github.io/Yay2027/shop.html) | All 14 plugins with search, category tabs and sort |
 | [YayPricing](https://tommyclaude.github.io/Yay2027/yaypricing.html) | Product page: gallery, buy box, features, customer quotes, FAQ; the changelog opens from the version |
 | [YayBoost](https://tommyclaude.github.io/Yay2027/yayboost.html) | Product page: gallery, buy box, features, FAQ; the changelog opens from the version |
 | [All Access](https://tommyclaude.github.io/Yay2027/all-access.html) | Bundle: contents, annual vs lifetime, comparison |

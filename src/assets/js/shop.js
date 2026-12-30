@@ -1,7 +1,7 @@
 /* ===========================================================================
    YayCommerce - Shop filtering
 
-   All twelve cards ship in the HTML, so the catalogue is complete without
+   All fourteen cards ship in the HTML, so the catalogue is complete without
    JavaScript and readable by crawlers. This layer hides the ones that don't
    match and moves the rest into their sorted order, so nothing is rebuilt
    and the cards keep their markup.

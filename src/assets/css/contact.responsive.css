@@ -14,16 +14,6 @@
   /* Wherever the headline takes two lines, they are two even ones. */
   .contact-hero h1 { text-wrap: balance; }
 
-  /* The plugin icons are six fixed 26px squares; in a card narrower than
-     the design's they shrink with it instead of poking out of its edge. */
-  .stat-card__icons { grid-template-columns: repeat(6, minmax(0, 26px)); }
-
-  .stat-card__icons .ptile {
-    width: auto;
-    height: auto;
-    aspect-ratio: 1;
-  }
-
   /* The rating and its stars part before they are squeezed. */
   .stat-card__row { flex-wrap: wrap; }
 }
@@ -94,18 +84,6 @@
   }
 
   .statement__lede { max-width: 560px; }
-}
-
-/* Two columns at their narrowest: less air between the icons, so that each
-   keeps its 20px. */
-@media (min-width: 861px) and (max-width: 920px) {
-  .stat-card__icons { gap: 3px; }
-}
-
-/* Where a card is wide enough for icons of 20px and more, the eleven take one
-   row, not six and five. */
-@media (min-width: 720px) and (max-width: 860px), (min-width: 381px) and (max-width: 620px) {
-  .stat-card__icons { grid-template-columns: repeat(11, minmax(0, 26px)); }
 }
 
 /* =========================================================================
@@ -204,17 +182,11 @@
 
   .statement .btn { width: 100%; }
 
-  /* Two numbers side by side, then the rating and the plugins each on a
-     full row, where the stars and the plugin icons have a line to themselves. */
   .statement__stats { gap: 10px; }
 
   .stat-card { padding-block: 16px; }
   .stat-card__value { font-size: 28px; }
   .stat-card__label { margin-top: 6px; }
-
-  .stat-card:nth-child(n + 3) { grid-column: 1 / -1; }
-
-  .stat-card__icons + .stat-card__label { margin-top: 10px; }
 }
 
 /* =========================================================================

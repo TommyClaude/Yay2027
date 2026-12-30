@@ -129,14 +129,14 @@ await check('on a phone no field has text under 16px (Safari would zoom the page
 
 // ---------------------------------------------------------------------------
 group('Header at desktop width');
-await check('the Plugins menu opens on hover, lists twelve plugins, and closes on leave', async () => {
+await check('the Plugins menu opens on hover, lists fourteen plugins, and closes on leave', async () => {
   const h = await open(browser, 'index');
   const mega = h.page.locator('.mega');
   expect(!(await mega.isVisible()), 'menu is open before any hover');
   await h.page.hover('.has-mega > .nav-link');
   await h.page.waitForTimeout(150);
   expect(await mega.isVisible(), 'menu did not open on hover');
-  expect((await h.page.locator('.mega .mega-row').count()) === 12, 'expected 12 plugin rows');
+  expect((await h.page.locator('.mega .mega-row').count()) === 14, 'expected 14 plugin rows');
   const box = await mega.boundingBox();
   expect(box.x >= 0 && box.x + box.width <= 1440, 'menu is cut off by the viewport');
   await h.page.mouse.move(700, 800);
@@ -583,7 +583,7 @@ await check('with JavaScript off, Home shows its content, every nav link has a d
   const accountOpens = await own.page.locator('.account-menu').isVisible();
   await close(own);
   expect(megaOpens, 'desktop: the Plugins menu cannot be opened without JavaScript');
-  expect(info.h1 > 0 && info.cards === 12, 'content missing without JavaScript');
+  expect(info.h1 > 0 && info.cards === 14, 'content missing without JavaScript');
   const dead = info.navLinks.filter((href) => !href || href === '#');
   expect(info.navLinks.length === 5 && dead.length === 0, `${dead.length} of ${info.navLinks.length} nav links go nowhere`);
   expect(accountOpens, 'desktop: the account menu cannot be opened without JavaScript');
@@ -919,15 +919,15 @@ await check('phone: footer link groups sit two-up and the signup spans the row',
   expect(r.signupWidth > r.vw - 40, 'signup block does not span the row');
 });
 
-await check('Home lists all twelve plugins, three to a goal, and no name or line in that list wraps or leaves its column', async () => {
+await check('Home lists all fourteen plugins, three or four to a goal, and no name or line in that list wraps or leaves its column', async () => {
   const bad = [];
   for (const width of [320, 360, 393, 621, 768, 861, 1024, 1025, 1100, 1180, 1280, 1440]) {
     const h = await open(browser, 'index', { width, height: 900 });
     const r = await h.page.evaluate(() => {
       const out = [];
       const rows = [...document.querySelectorAll('.plugin-row')];
-      if (rows.length !== 12) out.push(`${rows.length} plugins`);
-      for (const col of document.querySelectorAll('.goal-col')) if (col.querySelectorAll('.plugin-row').length !== 3) out.push(`"${col.querySelector('h3').textContent}" does not hold three`);
+      if (rows.length !== 14) out.push(`${rows.length} plugins`);
+      for (const col of document.querySelectorAll('.goal-col')) if (col.querySelectorAll('.plugin-row').length < 3) out.push(`"${col.querySelector('h3').textContent}" holds fewer than three`);
       for (const row of rows) {
         const col = row.closest('.goal-col').getBoundingClientRect();
         if (row.getBoundingClientRect().height > 50) out.push(`"${row.querySelector('strong').textContent}" wraps`);

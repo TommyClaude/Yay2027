@@ -438,7 +438,6 @@ a.card:hover {
 }
 
 .ptile--28 { width: 28px; height: 28px; }
-.ptile--26 { width: 26px; height: 26px; border-radius: var(--r-badge); }
 .ptile--32 { width: 32px; height: 32px; border-radius: 7px; }
 .ptile--44 { width: 44px; height: 44px; border-radius: 12px; }
 
@@ -457,6 +456,8 @@ a.card:hover {
 .plugin-yay-wholesale-b2b[class] { background-image: url("../img/plugins/yay-wholesale-b2b.png"); }
 .plugin-yaymatik[class] { background-image: url("../img/plugins/yaymatik.png"); }
 .plugin-yaycheckout[class] { background-image: url("../img/plugins/yaycheckout.png"); }
+.plugin-yay-bulk-order[class] { background-image: url("../img/plugins/yay-bulk-order.png"); }
+.plugin-yaymagic[class] { background-image: url("../img/plugins/yaymagic.png"); }
 
 /* YayMail's icon is an animation. Anyone who asks their device for less
    motion gets its resting frame instead. */

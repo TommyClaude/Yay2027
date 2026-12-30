@@ -278,11 +278,3 @@
   line-height: 1.4;
   color: var(--ink-2);
 }
-
-.stat-card__icons {
-  display: grid;
-  grid-template-columns: repeat(6, 26px);
-  gap: 5px;
-}
-
-.stat-card__icons + .stat-card__label { margin-top: 12px; }

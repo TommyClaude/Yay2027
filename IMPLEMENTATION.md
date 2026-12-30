@@ -47,8 +47,8 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 
 | Page | File | Notes |
 |---|---|---|
-| Home | `index.html` | Hero, all twelve plugins by goal, three plugins at work, All Access, why stores stay, customers |
-| Shop | `shop.html` | Search, category tabs and sort over the 12 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
+| Home | `index.html` | Hero, all fourteen plugins by goal, three plugins at work, All Access, why stores stay, customers |
+| Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
 | Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | All Access | `all-access.html` | Bundle contents, annual vs lifetime, comparison, FAQ. No script of its own |
@@ -102,8 +102,8 @@ correct:
 - **A link whose destination does not exist yet (`href="#"`) goes nowhere**
   instead of jumping to the top of the page.
 - **Without script each page still reads.** Controls that only script can
-  work are left out and what they would have revealed is laid out: all twelve
-  plugins, all nine docs cards, every My account view and order, the
+  work are left out and what they would have revealed is laid out: all fourteen
+  plugins, all ten docs cards, every My account view and order, the
   FAQ answers. A page script that fails to load drops the page to the same
   layout.
 - **Reduced motion and forced colours** are honoured on every page: chosen
