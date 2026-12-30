@@ -60,7 +60,6 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
   }));
   expect(log.trigger.join() === 'BUTTON', `"See what's new" is not a button: ${log.trigger}`);
   expect(log.links === 0, 'the changelog holds a link away');
-  expect(await h.page.evaluate(() => document.querySelectorAll('main a[href*="wordpress.org"]').length) === 0, 'the page links to the free version');
   expect(log.versions === 32, `the changelog shows ${log.versions} versions`);
   for (const shut of [() => h.page.keyboard.press('Escape'), () => h.page.click('[data-changelog-close]')]) {
     await h.page.click('[data-changelog-open]');
@@ -79,6 +78,22 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
   const linked = await open(browser, PAGE, { width: 1440, hash: '#changelog' });
   expect(await isOpen(linked.page), '#changelog does not open the changelog');
   await close(linked);
+});
+
+await check('the page says nothing of a free version and links to none, and a paid plan is chosen on arrival', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const found = await h.page.evaluate(() => {
+    const parts = [...document.querySelectorAll('main, dialog, .sticky-buy')];
+    const words = parts.map((el) => el.textContent.replace(/\s+/g, ' ')).join(' ') + document.title + document.querySelector('meta[name="description"]').content;
+    return {
+      out: parts.flatMap((el) => [...el.querySelectorAll('a[href*="wordpress.org"]')].map((a) => a.href)),
+      words: words.match(/.{0,30}(free (version|plugin|edition|plan)|for free|try it free|\$0(?![.\d])|Yay\w+ Pro\b|with Pro\b|\bPro (adds|counts|gives)|\bPro:|\blite version).{0,20}/gi) || [],
+      price: document.querySelector('[data-cta-label]').textContent,
+    };
+  });
+  await close(h);
+  expect(!found.out.length && !found.words.length, [...found.out, ...found.words].join(' ; '));
+  expect(/\$99/.test(found.price), `the button says "${found.price}"`);
 });
 
 await check('nothing of YayBoost is left but its related card, and the site links here', async () => {
