@@ -374,6 +374,11 @@
    1180 - tighten the frame
    ====================================================================== */
 
+@media (max-width: 1279px) {
+  /* The sun stays whole inside the narrower gutter. */
+  .aa-card::before { right: -22px; }
+}
+
 @media (max-width: 1180px) {
   :root {
     --gutter: 40px;
@@ -961,8 +966,8 @@
     gap: 44px;
     padding-block: 56px 64px;
     /* The storefront is under the words now, and the figure with it. */
-    background-position: left calc(50% + 60px) bottom -180px, 50% 100%;
-    background-size: auto 680px, auto;
+    background-position: 0 100%, left calc(50% + 60px) bottom -180px, 50% 100%;
+    background-size: 100% 110px, auto 680px, auto;
   }
 
   /* Under the copy the illustration keeps its drawn size rather than
@@ -984,6 +989,13 @@
   }
 
   .aa-card { max-width: 420px; }
+
+  .aa-card::before {
+    top: -24px;
+    right: -26px;
+    width: 96px;
+    height: 96px;
+  }
 
   .tstm-grid,
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1394,8 +1406,8 @@
   .hero {
     gap: 36px;
     padding-block: 40px 48px;
-    background-position: left calc(50% + 51px) bottom -102px, 50% 100%;
-    background-size: auto 520px, auto;
+    background-position: 0 100%, left calc(50% + 36px) bottom -96px, 50% 100%;
+    background-size: 100% 80px, auto 512px, auto;
   }
 
   .band-categories { padding-block: 48px 4px; }
@@ -1432,12 +1444,7 @@
   .aa-band__checks { grid-template-columns: 1fr; }
   .aa-card { max-width: none; }
 
-  .aa-card::before {
-    top: -26px;
-    right: -12px;
-    width: 96px;
-    height: 96px;
-  }
+  .aa-card::before { right: -12px; }
 
   /* Ten icons in a row: on a narrow card they shrink together rather than
      squeezing the last one or running out of the card. */
@@ -1479,6 +1486,15 @@
    just, and not at all in a slightly wider font. Here they take a form that
    cannot wrap badly.
    ====================================================================== */
+
+@media (max-width: 360px) {
+  /* The storefront is lower here: the sun keeps clear of the words above it
+     and of the first call-out. */
+  .hero {
+    background-position: 0 100%, left 50% bottom -70px, 50% 100%;
+    background-size: 100% 80px, auto 476px, auto;
+  }
+}
 
 @media (max-width: 380px) {
   /* Promo bar: the whole bar is still the link; the arrow is what there is

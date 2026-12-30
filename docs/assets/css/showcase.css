@@ -588,6 +588,9 @@
 .closing__free { background: rgba(255, 255, 255, .75); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(30, 30, 30, .3); }
 .closing__free:hover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); text-decoration: none; }
 
+/* The shadows above must not take the place of the shared focus ring. */
+.closing .btn:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+
 .modal--log { width: min(600px, calc(100% - 48px)); }
 .modal--log .modal__body { padding: 26px 28px 30px; }
 

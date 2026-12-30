@@ -145,7 +145,7 @@ await check('on a phone each channel is one compact row: a narrow illustration b
   expect(bad.length === 0, bad.slice(0, 6).join(' ; '));
 });
 
-await check('a channel card is grey and only the panel behind its illustration carries the sampled colour, so a picture that fails to load leaves a coloured panel of the right size', async () => {
+await check('a channel card is light cream and only the panel behind its illustration carries the sampled colour, so a picture that fails to load leaves a coloured panel of the right size', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const got = await h.page.evaluate(() => [...document.querySelectorAll('.channel')].map((c) => {
     const art = c.querySelector('.channel__art');
@@ -153,7 +153,7 @@ await check('a channel card is grey and only the panel behind its illustration c
   }));
   await close(h);
   expect(got.length === 3, `${got.length} channel cards`);
-  expect(got.every((g) => g.card === 'rgb(246, 247, 247)'), `card fills: ${got.map((g) => g.card).join(', ')}`);
+  expect(got.every((g) => g.card === 'rgb(252, 249, 241)'), `card fills: ${got.map((g) => g.card).join(', ')}`);
   expect(got.map((g) => g.art).join('|') === 'rgb(211, 241, 220)|rgb(241, 239, 211)|rgb(211, 230, 241)', `panel fills: ${got.map((g) => g.art).join(', ')}`);
   expect(got.every((g) => g.h > 200), 'an illustration panel has collapsed');
 });

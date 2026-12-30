@@ -12,8 +12,10 @@
   gap: 64px;
   align-items: center;
   padding-block: 112px 96px;
-  /* The figure of the logo leaps behind the storefront, on a soft light. */
+  /* The figure of the logo leaps behind the storefront, on a soft light, and
+     both have faded out where the next section begins. */
   background:
+    linear-gradient(rgba(255, 255, 255, 0), #fff) 0 100% / 100% 150px no-repeat,
     url("../img/shapes/figure-light.svg") calc(50% + 352px) 14px / auto 820px no-repeat,
     radial-gradient(620px 460px at calc(50% + 330px) 52%, var(--tint), transparent);
 }
