@@ -18,7 +18,7 @@
   .closing { padding-block: 88px; }
 
   .questions { gap: 44px; }
-  .closing h2 { font-size: 30px; }
+  .closing h2 { font-size: 28px; }
 
   .tiles,
   .goals__grid { gap: 20px; }
@@ -29,6 +29,12 @@
   .tiles--wide .tile-card__media { height: 300px; }
   .versus th,
   .versus td { padding-inline: 20px; }
+}
+
+/* Still beside its picture, the text gets an equal half, so that a heading
+   keeps to two lines. */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .closing .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
@@ -87,6 +93,13 @@
   .questions h2,
   .closing h2 { font-size: 27px; }
   .closing .panel__text { padding-block: 36px 12px; }
+
+  /* The picture is under the words now, and its light and figure with it. */
+  .closing .panel {
+    --light: 90% 40% at 50% 80%;
+    background-position: left calc(50% + 70px) bottom -190px, 0 0, 0 0;
+    background-size: auto 720px, auto, auto;
+  }
   .basics__head { margin-bottom: 32px; }
   .versus__head { margin-bottom: 46px; }
 

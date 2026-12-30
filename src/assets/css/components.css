@@ -56,19 +56,15 @@
 }
 
 .btn--secondary {
-  color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .btn--secondary:hover {
-  background: rgba(56, 88, 233, .04);
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-  color: var(--accent);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
 }
-
-/* The design system gives the button no hover colour of its own. One that is
-   a link darkens the way every link does; one that is a <button> does not. */
-a.btn--secondary:hover { color: var(--accent-hover); }
 
 .btn--tertiary { color: var(--accent); }
 .btn--tertiary:hover {
@@ -76,7 +72,7 @@ a.btn--secondary:hover { color: var(--accent-hover); }
   color: var(--accent);
 }
 
-/* As with the secondary button: one that is a link darkens its label too. */
+/* One that is a link darkens its label the way every link does. */
 a.btn--tertiary:hover { color: var(--accent-hover); }
 
 .btn--neutral {
@@ -182,10 +178,10 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
 }
 
 .chip-card--best { background: var(--success-badge-bg); color: var(--success-badge-ink); }
-.chip-card--top { background: var(--accent-soft); color: var(--accent); }
-.chip-card--new { background: var(--accent); color: #fff; }
+.chip-card--top { background: var(--tint); color: #6b4a00; }
+.chip-card--new { background: var(--brand); color: var(--brand-ink); }
 
-/* Outline pill used on the dark All Access band ------------------------- */
+/* Outline pill used on the All Access band ------------------------- */
 .pill-outline {
   display: inline-flex;
   align-items: center;
@@ -322,7 +318,7 @@ a.panel:hover {
   width: 40px;
   height: 40px;
   border-radius: var(--r-card);
-  background: var(--accent-soft);
+  background: var(--brand);
 }
 
 .cat-card__body { flex: 1; }

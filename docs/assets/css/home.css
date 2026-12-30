@@ -12,6 +12,10 @@
   gap: 64px;
   align-items: center;
   padding-block: 112px 96px;
+  /* The figure of the logo leaps behind the storefront, on a soft light. */
+  background:
+    url("../img/shapes/figure-light.svg") calc(50% + 352px) 14px / auto 820px no-repeat,
+    radial-gradient(620px 460px at calc(50% + 330px) 52%, var(--tint), transparent);
 }
 
 /* Both halves are containers: what they show depends on the room they are
@@ -47,6 +51,7 @@
 .hero__lede {
   max-width: 520px;
   margin-bottom: 28px;
+  color: #50575e;
 }
 
 .hero__actions {
@@ -116,7 +121,7 @@
   width: 100%;
   aspect-ratio: 3 / 3.6;
   overflow: hidden;
-  background: #e8ecfd;
+  background: #fff3c6;
   border-radius: var(--r-tile);
 }
 
@@ -322,36 +327,18 @@
    ====================================================================== */
 
 .aa-band {
-  position: relative;
+  /* Its own layer, so that the sun of the price card stays in front of it. */
+  isolation: isolate;
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 400px;
   gap: 64px;
   align-items: center;
   padding-block: 96px;
-  background: #fffaea;
+  background:
+    url("../img/shapes/figure-band.svg") calc(50% + 330px) -190px / auto 1040px no-repeat,
+    linear-gradient(100deg, #fff9e6, #ffe7a3);
   color: var(--ink);
-}
-
-.aa-band__glow {
-  position: absolute;
-  top: -140px;
-  right: 280px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 196, 33, .28), transparent 65%);
-  pointer-events: none;
-}
-
-.aa-band__glow--soft {
-  top: auto;
-  right: auto;
-  bottom: -40px;
-  left: -60px;
-  width: 380px;
-  height: 380px;
-  background: radial-gradient(circle, rgba(255, 196, 33, .14), transparent 65%);
 }
 
 .aa-band__copy { position: relative; }
@@ -400,6 +387,19 @@
   border-radius: var(--r-card);
   box-shadow: var(--sh-card);
   color: var(--ink);
+}
+
+/* The same sun as behind the card of the closing panel. */
+.aa-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -38px;
+  right: -40px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: linear-gradient(var(--brand), #ffb01f);
 }
 
 .aa-card__head {
@@ -580,8 +580,8 @@ a.tile-card:hover {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--r-inline);
-  background: var(--accent-soft);
+  border-radius: var(--r-card);
+  background: var(--brand);
 }
 
 .why-card__stat {

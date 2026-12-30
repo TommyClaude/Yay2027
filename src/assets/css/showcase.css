@@ -138,7 +138,7 @@
 
 .panel--butter { background: #fff3c6; }
 .panel--sky { background: #e8ecfd; }
-.panel--blue { background: var(--accent); }
+.panel--blush { background: #ffece6; }
 
 .panel__text { padding: 40px 24px 40px 56px; }
 
@@ -477,15 +477,14 @@
 .versus td:last-child {
   position: relative;
   width: 41%;
-  background: #f4f6ff;
-  border-inline: 2px solid var(--accent);
-  border-bottom-color: #e0e6fc;
+  background: #fffbec;
+  border-inline: 2px solid var(--brand);
+  border-bottom-color: #f7ecc8;
   color: var(--ink);
 }
 
 .versus td:last-child { font-weight: 500; }
-.versus td:last-child .versus__what svg { background: var(--accent); color: #fff; }
-.versus thead th:last-child .versus__plan { color: var(--accent); }
+.versus td:last-child .versus__what svg { background: var(--brand); color: var(--brand-ink); }
 
 /* The frame's two ends reach past the card, above and below. */
 .versus thead th:last-child::before,
@@ -494,8 +493,8 @@
   position: absolute;
   inset-inline: -2px;
   height: 18px;
-  border: 2px solid var(--accent);
-  background: #f4f6ff;
+  border: 2px solid var(--brand);
+  background: #fffbec;
 }
 
 .versus thead th:last-child::before {
@@ -546,33 +545,48 @@
 
 /* =========================================================================
    Closing: the last panel, with the order all of it leads to. The one strong
-   block of a page, so its words are white and its pictures have no ground of
-   their own.
+   block of a page: its pictures have no ground of their own, and its first
+   button is ink, because a yellow one would be lost on yellow.
    ====================================================================== */
 
 .closing { padding-block: 112px; }
+
+/* Light falls on the picture; the figure of the logo leaps behind its card,
+   and the round head of that figure is the sun drawn in the picture. The
+   ground runs from cream under the words to the brand yellow. */
+.closing .panel {
+  --light: 44% 95% at 80% 42%;
+  background:
+    url("../img/shapes/figure-closing.svg") right -150px top -96px / auto 1040px no-repeat,
+    radial-gradient(var(--light), rgba(255, 246, 214, .6), rgba(255, 246, 214, 0)),
+    linear-gradient(105deg, #fff1c2, #ffc737);
+  box-shadow: 0 32px 56px -32px rgba(190, 130, 0, .5);
+}
+
 .closing .panel__text { padding-block: 48px; }
-.closing h2 { font-size: 38px; color: #fff; }
-.closing .panel__text p { margin-top: 16px; color: #fff; }
+.closing h2 { font-size: clamp(30px, 2.95vw, 38px); }
+.closing .panel__text p { margin-top: 16px; color: #3c434a; text-wrap: balance; }
 
 .closing img {
   width: 100%;
   height: auto;
 }
 
+/* Side by side the buttons keep their own width; where they no longer fit on
+   one line, both take the full one. */
 .closing__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  width: fit-content;
   margin-top: 34px;
 }
 
-.closing__actions .btn { padding-inline: 17px; font-size: 14.5px; }
-.closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
-.closing__free:hover { background: #fff; color: var(--accent); text-decoration: none; }
-
-/* The shared focus ring is blue outside: here its two tones trade places. */
-.closing .btn:focus-visible { box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px #fff; }
+.closing__actions .btn { flex: 1 0 auto; padding-inline: 17px; font-size: 14.5px; }
+.closing .btn--primary { background: var(--ink); color: #fff; box-shadow: 0 12px 24px -10px rgba(90, 60, 0, .6); }
+.closing .btn--primary:hover { background: #3c434a; }
+.closing__free { background: rgba(255, 255, 255, .75); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(30, 30, 30, .3); }
+.closing__free:hover { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); text-decoration: none; }
 
 .modal--log { width: min(600px, calc(100% - 48px)); }
 .modal--log .modal__body { padding: 26px 28px 30px; }

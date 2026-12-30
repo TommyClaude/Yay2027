@@ -19,8 +19,8 @@
   gap: 24px;
   min-height: 38px;
   padding-block: 6px;
-  background: var(--dark);
-  color: var(--ink-4);
+  background: var(--brand);
+  color: var(--brand-ink);
   font-size: 13px;
 }
 
@@ -32,16 +32,18 @@
 
 .promo__code {
   font-family: var(--font-mono);
-  color: #fff;
+  font-weight: 600;
 }
 
-.promo__price { color: #fff; font-weight: 600; }
+/* The yellow chip would vanish on the yellow bar. */
+.promo .chip-brand { background: #fff; }
+
+.promo__price { font-weight: 600; }
 
 .promo__timer {
   padding: 2px 8px;
   border-radius: var(--r-badge);
-  background: rgba(255, 255, 255, .14);
-  color: #fff;
+  background: rgba(255, 255, 255, .5);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: .03em;
@@ -50,18 +52,18 @@
 .promo__link {
   padding: 3px 10px;
   border-radius: var(--r-inline);
-  color: var(--brand);
+  color: var(--brand-ink);
   font-weight: 600;
 }
 
 .promo__link:hover {
-  background: var(--brand);
+  background: #fff;
   color: var(--brand-ink);
   text-decoration: none;
 }
 
-/* The blue focus ring is too faint on the dark bar; white is not. */
-.promo__link:focus-visible { outline-color: #fff; }
+/* The blue focus ring is faint on the yellow bar; ink is not. */
+.promo__link:focus-visible { outline-color: var(--brand-ink); }
 
 /* =========================================================================
    Header
