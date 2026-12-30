@@ -36,6 +36,7 @@ straight from `main`, so pushing a rebuild publishes the site.
 ```
 src/pages/        one file per page: front matter + the <main> content
 src/partials/     shared chrome: head, promo bar, header, footer
+src/blocks/       parts of product pages made by the landing page tool (never edited here)
 src/icons/        one file per icon, placed with <icon name="..." size="18">
 src/assets/       css, js, images
 src/site.json     the live site: page addresses, store links, forms

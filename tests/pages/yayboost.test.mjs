@@ -34,17 +34,17 @@ await check('every picture is served by the site, loads, says what it shows and 
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
     await settle(h.page);
-    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img, .closing img')].flatMap((img) => {
+    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .lp img')].flatMap((img) => {
       const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
       if (!src.startsWith('assets/')) out.push(`${src} is remote`);
       if (!img.naturalWidth) out.push(`${src} does not load`);
       if (!img.alt) out.push(`${src} has no alt`);
-      if (img.closest('.showcase') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
+      if (img.closest('.lp') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
       return out;
     }));
-    const count = await h.page.locator('.showcase img').count();
+    const count = await h.page.locator('.lp img').count();
     await close(h);
-    expect(count === 15, `${count} feature pictures`);
+    expect(count === 19, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
 });
@@ -55,13 +55,33 @@ await check('no button or link leads to the free version, no table compares it, 
     const seen = await h.page.evaluate(() => ({
       free: [...document.querySelectorAll('main a')].filter((a) => /wordpress\.org\/plugins\/[\w-]+\/$/.test(a.href) && /\bfree\b/i.test(a.textContent)).length,
       tables: document.querySelectorAll('.versus').length,
-      closing: document.querySelectorAll('.closing__actions a').length,
+      closing: document.querySelectorAll('.yay-closing a').length,
     }));
     await close(h);
     expect(seen.free === 0, `${width}px: ${seen.free} links to the free version`);
     expect(seen.tables === 0, `${width}px: the Free against Pro table is back`);
     expect(seen.closing === 1, `${width}px: ${seen.closing} buttons at the end`);
   }
+});
+
+await check('the part made by the landing page tool is connected to the site: buttons, support, jump links, questions, swiped cards', async () => {
+  const h = await open(browser, PAGE, { width: 390 });
+  const seen = await h.page.evaluate(() => ({
+    buy: [...document.querySelectorAll('.lp a[data-product="yayboost"]')].map((a) => a.getAttribute('href')).join(),
+    loose: [...document.querySelectorAll('.lp a')].filter((a) => { const to = a.getAttribute('href'); return !to || (to.startsWith('#') && !document.getElementById(to.slice(1))); }).map((a) => a.textContent),
+    support: document.querySelectorAll('.lp a[href="support.html"]').length,
+    rows: [...document.querySelectorAll('.yay-swipe')].map((row) => row.scrollWidth > row.clientWidth + 100 && new Set([...row.querySelectorAll('.wp-block-column')].map((c) => Math.round(c.getBoundingClientRect().top))).size === 1),
+    open: document.querySelectorAll('.yay-question[open]').length,
+    raw: document.querySelectorAll('blocks').length,
+  }));
+  await h.page.locator('.yay-question summary').nth(1).click();
+  const now = await h.page.locator('.yay-question[open]').count();
+  await close(h);
+  expect(seen.buy === 'checkout.html?item=yayboost,checkout.html?item=yayboost', `buy buttons lead to ${seen.buy}`);
+  expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
+  expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
+  expect(seen.rows.length === 3 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
+  expect(seen.open === 1 && now === 2, 'the questions do not open');
 });
 
 await check('"See what\'s new" opens the changelog, Escape and the close button shut it and give focus back, #changelog opens it, and choosing a plan sets the price', async () => {

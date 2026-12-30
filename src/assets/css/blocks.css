@@ -1,0 +1,122 @@
+/* Made by "node features/site.js" in TommyClaude/Plugin-Screenshots from page.css and page-extras.css: change them there. */
+/* Shows a landing page (page.js) outside WordPress: what WordPress and the Brandy theme add to its blocks. The looks
+   of the page itself are on the blocks. Used for preview.png and in Screenshot Studio. */
+.lp { container-type: inline-size; color: #1e1e1e; background: #fff; font: 400 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Inter Variable", "Helvetica Neue", sans-serif; }
+.lp * { box-sizing: border-box; }
+.lp :is(h1, h2, h3, h4, p, figure) { margin: 0; }
+.lp strong { font-weight: 700; }
+.lp a { color: inherit; text-decoration: none; }
+.lp img { display: block; width: 100%; height: auto; }
+.lp .wp-block-image[class] { min-width: 0; }
+.lp .has-text-align-center { text-align: center; }
+
+/* A column of flex items: the gap is the parent's own, where a margin would read the child's --gap. */
+.lp .is-flow, .lp .is-constrained { display: flex; flex-direction: column; gap: var(--gap, 0); }
+.lp .is-flow > * { min-width: 0; }
+.lp .is-constrained > * { width: 100%; max-width: var(--content); margin-inline: auto; }
+.lp .is-flex, .lp .is-grid, .lp .wp-block-columns { display: flex; gap: var(--gap, 0); }
+.lp .is-flex { align-items: center; }
+.lp .is-flex.is-top { align-items: flex-start; }
+.lp .is-flex.is-wrap { flex-wrap: wrap; }
+.lp .is-flex.is-centered { justify-content: center; }
+.lp .is-flex.is-apart { justify-content: space-between; }
+.lp .is-flex.is-stack { flex-direction: column; align-items: stretch; justify-content: space-between; }
+.lp .is-flex > * { min-width: 0; }
+.lp .is-flex > .wp-block-icon { flex: none; }
+.lp .is-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+.lp .is-grid.is-auto { grid-template-columns: repeat(auto-fill, minmax(min(var(--least), 100%), 1fr)); }
+.lp .wp-block-columns { align-items: normal; }
+.lp .are-vertically-aligned-center { align-items: center; }
+.lp .wp-block-column { flex: 1 1 0; min-width: 0; }
+.lp .wp-block-column[style*="flex-basis"] { flex-grow: 0; flex-shrink: 1; }
+.lp .are-vertically-aligned-center > .wp-block-column { align-self: center; }
+
+.lp .wp-block-button__width { flex-basis: 100%; }
+.lp .wp-block-button__width .wp-block-button__link { display: block; }
+.lp .wp-block-button__link { display: inline-block; line-height: 1.42; text-align: center; }
+.lp .wp-block-icon svg { display: block; box-sizing: border-box; aspect-ratio: 1; }
+.lp .wp-block-details summary { cursor: pointer; }
+
+/* As on the website: columns stand under each other below 782px. */
+@container (max-width: 781px) {
+  .lp .wp-block-columns:not(.is-not-stacked-on-mobile) { flex-wrap: wrap; gap: var(--gap-stacked); }
+  .lp .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column { flex-basis: 100% !important; }
+}
+
+/* What a landing page made of blocks can do more, on a website that has these lines. In WordPress they go into
+   Appearance > Customize > Additional CSS, once for all pages; the YayCommerce website gets them from site.js. The page
+   is whole without them: everything then stands in one column on a phone. The names are given in page.js; each rule
+   stays inside .yay-page, so nothing else on the website changes. */
+.yay-page :is(h2, h3, h4) { text-wrap: balance; }
+.yay-page p { text-wrap: pretty; }
+.yay-page .wp-block-button__link:hover { filter: brightness(.96); }
+
+/* Questions: a chevron at the end of the line in place of the small triangle in front. */
+.yay-page .yay-question > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.yay-page .yay-question > summary::-webkit-details-marker { display: none; }
+.yay-page .yay-question > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 0; border: solid #757575; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.yay-page .yay-question[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+
+/* A tablet held upright: cards keep standing beside each other. */
+@media (min-width: 600px) and (max-width: 781px) {
+  .yay-page .wp-block-columns.wp-block-columns.yay-cards { flex-wrap: nowrap !important; gap: 20px; }
+  .yay-page .wp-block-columns.wp-block-columns.yay-cards > .wp-block-column { flex: 1 1 0 !important; }
+}
+
+@media (max-width: 781px) {
+  /* The words before the picture, also where the picture stands on the left. */
+  .yay-page .yay-words-first > .wp-block-column:last-child { order: -1; }
+
+  /* What every plan holds: the icon beside the words. */
+  .yay-page .yay-list > .wp-block-column { display: grid !important; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-content: start; }
+  .yay-page .yay-list > .wp-block-column:empty { display: none !important; }
+  .yay-page .yay-list .wp-block-icon { grid-row: 1 / span 2; }
+  .yay-page .yay-list :is(h3, p) { grid-column: 2; margin-top: 0 !important; }
+  .yay-page .yay-list p { margin-top: 3px !important; }
+}
+
+@media (max-width: 599px) {
+  /* The last panel: a button across it, and the picture without its empty left side. */
+  .yay-page .yay-closing .wp-block-button { flex-basis: 100%; }
+  .yay-page .yay-closing .wp-block-button__link { display: block; text-align: center; }
+  .yay-page .yay-closing .wp-block-column:first-child { padding: 28px 22px 8px !important; }
+  .yay-page .yay-closing img { aspect-ratio: 1.3; object-fit: cover; object-position: 100% 50%; }
+}
+
+/* Three cards or more are one row that is swiped; the next one shows at the edge. Four stand two by two on a tablet. */
+@media (max-width: 781px) {
+  .yay-page .yay-swipe--three.yay-swipe {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    margin-inline: clamp(-24px, -4vw, -16px) !important;
+    margin-bottom: -26px !important;
+    padding: 4px clamp(16px, 4vw, 24px) 30px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: clamp(16px, 4vw, 24px);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .yay-page .yay-swipe--three.yay-swipe::-webkit-scrollbar { display: none; }
+  .yay-page .yay-swipe--three.yay-swipe > .yay-cards { display: contents !important; }
+  .yay-page .yay-swipe--three.yay-swipe > .wp-block-columns.wp-block-columns.yay-cards > .wp-block-column { flex: 0 0 min(82%, 330px) !important; scroll-snap-align: start; }
+}
+@media (max-width: 599px) {
+  .yay-page .yay-swipe {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    margin-inline: clamp(-24px, -4vw, -16px) !important;
+    margin-bottom: -26px !important;
+    padding: 4px clamp(16px, 4vw, 24px) 30px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: clamp(16px, 4vw, 24px);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .yay-page .yay-swipe::-webkit-scrollbar { display: none; }
+  .yay-page .yay-swipe > .yay-cards { display: contents !important; }
+  .yay-page .yay-swipe > .wp-block-columns.wp-block-columns.yay-cards > .wp-block-column { flex: 0 0 min(82%, 330px) !important; scroll-snap-align: start; }
+}
