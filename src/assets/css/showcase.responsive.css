@@ -218,7 +218,7 @@
   .questions__head p { margin: 8px 0 18px; font-size: 15px; }
   .closing .panel__text { padding: 28px 22px 8px; }
   .closing .panel__text p { margin-top: 10px; }
-  .closing__actions { margin-top: 22px; }
+  .closing__actions { width: auto; margin-top: 22px; }
   .closing__actions .btn { width: 100%; }
   .modal--log { width: calc(100% - 24px); }
   .modal--log .modal__body { padding: 20px 18px 24px; }

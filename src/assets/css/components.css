@@ -541,7 +541,7 @@ a.panel:hover {
   align-items: center;
   gap: 7px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: #50575e;
 }
 
 .check-list {

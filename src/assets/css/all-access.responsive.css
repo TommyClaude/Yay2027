@@ -53,8 +53,20 @@
    1024 - the nav is a drawer; the page tightens
    ====================================================================== */
 
+@media (max-width: 1180px) {
+  .aa-hero {
+    background-position: right -118px top 24px, 0 0, 0 0;
+    background-size: auto 480px, auto, auto;
+  }
+}
+
 @media (max-width: 1024px) {
-  .aa-hero { padding-block: 88px 80px; }
+  /* The heading takes the whole width: no room for the figure beside it. */
+  .aa-hero {
+    padding-block: 88px 80px;
+    background: linear-gradient(var(--tint), var(--surface-2));
+  }
+
   .aa-hero h1 { font-size: 46px; }
 
   .included,
