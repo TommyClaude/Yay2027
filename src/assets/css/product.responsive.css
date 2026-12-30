@@ -416,10 +416,14 @@
    380 - small phones
    ====================================================================== */
 
-@media (max-width: 380px) {
-  /* The trail is 332px long. It starts at "Plugins" here; the logo above it
+@media (max-width: 389px) {
+  /* The trail is up to 389px with the page's sides. It starts at "Plugins" here; the logo above it
      is the way home. */
   .breadcrumb__first { display: none; }
+}
+
+@media (max-width: 380px) {
+  .breadcrumb { gap: 5px; }
 
   /* Purchase bar: the icon is what there is no room for. */
   .sticky-buy img { display: none; }

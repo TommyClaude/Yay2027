@@ -295,6 +295,7 @@
 }
 
 .goals__grid {
+  grid-auto-rows: 1fr;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
@@ -487,7 +488,7 @@
   color: #646970;
 }
 
-.versus__keep { white-space: nowrap; }
+.versus__what .versus__keep { white-space: nowrap; }
 
 /* What a plan leaves out: words only, in line with the words beside a tick. */
 .versus__none { padding-left: 32px; }

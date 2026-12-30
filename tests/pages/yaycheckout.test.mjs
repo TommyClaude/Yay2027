@@ -80,8 +80,17 @@ await check('Free against Pro: what Free leaves out says so in words, has no tic
       return { row: el.closest('tr').querySelector('th').textContent.trim(), column: el.closest('td').dataset.label, text: el.textContent.trim(), tick: !!el.querySelector('svg'), lines: Math.round(box.height / parseFloat(getComputedStyle(el).lineHeight)), color: getComputedStyle(el).color };
     }));
     await close(h);
-    expect(cells.map((c) => c.row).join() === 'Address suggestions,Import from other checkout plugins,Export and import', `${width}px: ${cells.map((c) => c.row)}`);
+    expect(cells.map((c) => c.row).join() === 'Address suggestions,Import from other plugins,Export and import', `${width}px: ${cells.map((c) => c.row)}`);
     for (const c of cells) expect(c.column === 'Free' && c.text === 'Not included' && !c.tick && c.lines === 1 && c.color === 'rgb(100, 105, 112)', `${width}px: ${JSON.stringify(c)}`);
+  }
+});
+
+await check('no word of the table runs out of its cell on small phones', async () => {
+  for (const width of [320, 355, 390]) {
+    const h = await open(browser, PAGE, { width });
+    const out = await h.page.evaluate(() => [...document.querySelectorAll('.versus__what, .versus__none')].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent.trim()));
+    await close(h);
+    expect(out.length === 0, `${width}px: ${out}`);
   }
 });
 
