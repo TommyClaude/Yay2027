@@ -86,8 +86,8 @@
 .account-nav__item svg { color: var(--ink-2); }
 
 .account-nav__item.is-active {
-  background: #e8ecfd;
-  color: var(--accent);
+  background: var(--sand);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -134,39 +134,39 @@
    Dashboard
    ====================================================================== */
 
-/* An update is good news: a yellow strip with its button, not a warning. */
+/* An update is good news: a plain card with its button, not a warning. */
 .account-notice {
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
   padding: 16px 18px 16px 20px;
-  background: #fff3c6;
-  border: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: none;
 }
 
-.account-notice__words { flex: 1; font-size: 15px; line-height: 1.45; color: #4a3500; }
+.account-notice__words { flex: 1; font-size: 15px; line-height: 1.45; color: var(--ink-band); }
 .account-notice__words strong { display: block; font-weight: 600; color: var(--ink); }
 .account-notice .btn { flex-shrink: 0; height: 40px; padding: 0 18px; font-size: 14px; font-weight: 600; }
 
 .stat-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
   margin-bottom: 44px;
+  padding: 22px 0;
+  background: var(--sand);
+  border-radius: 20px;
 }
 
+/* Three figures on one panel, with a line between them. */
 .stat-tile {
-  padding: 22px 24px;
-  background: #e8ecfd;
+  padding: 4px 28px;
   border: 0;
-  border-radius: 18px;
   box-shadow: none;
 }
 
-.stat-tile--mint { background: #e5f5ec; }
-.stat-tile--butter { background: #fff3c6; }
+.stat-tile + .stat-tile { border-left: 1px solid var(--sand-line); }
 
 .stat-tile__label {
   margin-bottom: 8px;
@@ -239,7 +239,7 @@
   display: block;
   height: 6px;
   overflow: hidden;
-  background: #e8ecfd;
+  background: #ebe8e1;
   border-radius: var(--r-pill);
 }
 
@@ -260,9 +260,11 @@
   margin-bottom: 44px;
   overflow: hidden;   /* the card's shadow ends with the panel */
   padding: 32px 36px;
-  background: var(--band);
+  background: var(--sand);
   border-radius: 24px;
 }
+
+.upsell .license { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6), 0 14px 28px -12px rgba(120, 80, 0, .35); }
 
 .upsell__words h2 {
   font-size: 24px;
@@ -445,7 +447,7 @@
 .order-keys {
   padding: 18px 20px;
   border-top: 0;
-  background: #fff3c6;
+  background: var(--sand);
   margin: 0 26px;
   border-radius: 14px;
 }
@@ -458,8 +460,7 @@
   color: var(--ink-band);
 }
 
-.order-keys__label { color: #5c4300; }
-.order-keys .muted { color: #5c4300; }
+.order-keys .muted { color: var(--ink-band); }
 
 .order-keys__row {
   display: flex;
@@ -546,7 +547,7 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 18px 24px;
-  background: var(--band);
+  background: var(--sand);
   border: 0;
   border-radius: 16px;
   box-shadow: none;

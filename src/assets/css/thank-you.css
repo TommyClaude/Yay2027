@@ -33,7 +33,7 @@ body.is-confirmation main { flex: 1; }
   inset: 0 calc(50% - 50vw) auto;
   z-index: -1;
   height: 440px;
-  background: var(--band);
+  background: var(--sand);
 }
 
 /* A scrollbar takes its width off the page but not off 100vw. */
@@ -88,7 +88,7 @@ body.is-confirmation { overflow-x: clip; }
   background: var(--surface);
   border: 0;
   border-radius: 20px;
-  box-shadow: 0 2px 6px rgba(56, 72, 160, .06), 0 24px 56px -16px rgba(56, 72, 160, .24);
+  box-shadow: 0 2px 6px rgba(70, 55, 25, .06), 0 24px 56px -16px rgba(70, 55, 25, .2);
   max-width: 760px;
   margin: 0 auto 88px;
 }
@@ -173,7 +173,7 @@ body.is-confirmation { overflow-x: clip; }
   padding: 18px 20px 20px;
   border-bottom: 0;
   margin: 0 32px;
-  background: #fff3c6;
+  background: var(--sand);
   border-radius: 14px;
 }
 
@@ -183,7 +183,7 @@ body.is-confirmation { overflow-x: clip; }
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
-  color: #5c4300;
+  color: var(--ink);
 }
 
 .licence__row {
@@ -216,9 +216,9 @@ body.is-confirmation { overflow-x: clip; }
   font-weight: 600;
 }
 
-/* White on the yellow, so it reads as a button of its own. */
+/* White on the panel, so it reads as a button of its own. */
 .licence__row .btn { background: var(--surface); }
-.licence__row .btn:hover { background: #f5f7ff; }
+.licence__row .btn:hover { background: var(--surface-hover); }
 
 /* Totals - the saving stays visible, so the purchase keeps feeling good --- */
 .order__totals {
@@ -310,8 +310,8 @@ body.is-confirmation { overflow-x: clip; }
   height: 28px;
   margin-bottom: 14px;
   border-radius: 50%;
-  background: #e8ecfd;
-  color: var(--accent);
+  background: var(--ink);
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
 }
@@ -339,7 +339,7 @@ body.is-confirmation { overflow-x: clip; }
   align-items: center;
   gap: 20px;
   padding: 28px 32px;
-  background: var(--band);
+  background: var(--sand);
   border: 0;
   border-radius: 20px;
   box-shadow: none;

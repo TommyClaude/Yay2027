@@ -297,12 +297,12 @@
   .panel-note,
   .sites__note { text-wrap: pretty; }
 
-  /* Dashboard: three tiles side by side cannot hold their labels, and three
-     tall tiles push the plugins off the first screen. Each becomes a row,
+  /* Dashboard: three figures side by side cannot hold their labels, and three
+     tall blocks push the plugins off the first screen. Each becomes a row,
      what it counts on the left and the figure on the right. */
   .stat-row {
     grid-template-columns: 1fr;
-    gap: 8px;
+    padding: 4px 0;
     margin-bottom: 36px;
   }
 
@@ -311,9 +311,10 @@
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 12px;
     align-items: center;
-    padding: 14px 16px;
-    border-radius: 14px;
+    padding: 14px 18px;
   }
+
+  .stat-tile + .stat-tile { border-top: 1px solid var(--sand-line); border-left: 0; }
 
   .stat-tile__label {
     grid-area: 1 / 1;
