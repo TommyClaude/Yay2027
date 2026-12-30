@@ -51,6 +51,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
 | Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
+| Product | `yaymatik.html` | The same pattern: 19 features, the plugin's own templates by goal, screenshots of the real plugin (1.0.0, on a demo store). Its prices stand on the buy box (`data-pricing`), because they differ from the ones in `product.js` |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through |
 | Thank you | `thank-you.html` | Order, licence key with Copy, three setup steps |

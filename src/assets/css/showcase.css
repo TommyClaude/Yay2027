@@ -259,6 +259,12 @@
   color: var(--accent);
 }
 
+/* An icon that stands for a note in the picture wears that note's colors. */
+.spot__icon--blush { background: #ffe4e0; box-shadow: none; color: #d6352a; }
+.spot__icon--sky { background: #e8ecfd; box-shadow: none; }
+.spot__icon--mint { background: #dff5e8; box-shadow: none; color: #167a45; }
+.spot__icon--butter { background: #fff0c2; box-shadow: none; color: #8a4b00; }
+
 .spot h4 { font-size: 17px; line-height: 1.35; }
 
 .spot__facts p {
@@ -295,6 +301,7 @@
 }
 
 .goals__grid {
+  grid-auto-rows: 1fr;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
@@ -419,7 +426,8 @@
   vertical-align: middle;
 }
 
-.versus thead th { padding-block: 32px 28px; vertical-align: bottom; }
+.versus thead th { padding-block: 32px 28px; vertical-align: top; }
+.versus thead th:first-child { vertical-align: bottom; }
 .versus tbody th { width: 31%; font-weight: 600; }
 .versus td { width: 28%; color: #646970; }
 
@@ -487,7 +495,10 @@
   color: #646970;
 }
 
-.versus__keep { white-space: nowrap; }
+.versus__what .versus__keep { white-space: nowrap; }
+
+/* What a plan leaves out: words only, in line with the words beside a tick. */
+.versus__none { padding-left: 32px; }
 
 .versus th:last-child,
 .versus td:last-child {
@@ -600,6 +611,20 @@
   .panel--sun .panel__text { padding-right: 0; }
 }
 
+/* What the buyer risks, beside the button it speaks for. */
+.panel--sun .closing__actions:has(.closing__promise) { align-items: center; gap: 14px 22px; }
+
+.closing__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.closing__promise svg { flex: none; color: var(--brand); }
+
 .closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
 .closing__free:hover { background: #fff; color: var(--accent); text-decoration: none; }
 
@@ -608,6 +633,8 @@
 
 .modal--log { width: min(600px, calc(100% - 48px)); }
 .modal--log .modal__body { padding: 26px 28px 30px; }
+/* Tags of one width, so that the sentences beside them start on one line. */
+.modal--log .tag { min-width: 68px; text-align: center; }
 
 @media (forced-colors: active) {
   .tile-card,
