@@ -257,7 +257,7 @@ a:has(> span):hover { text-decoration: none; }
 .muted { color: var(--ink-2); }
 
 .strike {
-  color: var(--ink-3);
+  color: var(--ink-2);
   text-decoration: line-through;
 }
 

@@ -219,7 +219,7 @@
 .mock__table span,
 .mock__table strong { padding: 5px 10px; }
 
-.mock__table strong { color: var(--success-deep); }
+.mock__table strong { color: #00701a; }
 .mock__table-row span { color: var(--ink-2); }
 
 /* Part of a drawing, not a button: it must not answer the pointer. Its blue is
@@ -269,7 +269,6 @@
    ====================================================================== */
 
 .band-categories {
-  border-top: 1px solid var(--surface-2);
   padding-block: 96px 8px;
 }
 

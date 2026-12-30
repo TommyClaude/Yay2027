@@ -248,7 +248,7 @@
     background: none;
   }
 
-  .versus thead tr { background: #f4f6ff; }
+  .versus thead tr { background: #fffbec; }
   .versus thead th { padding-block: 0; }
   .versus thead th:first-child,
   .versus thead .btn { display: none; }
