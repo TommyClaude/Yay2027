@@ -105,14 +105,14 @@ and the pages stay editable from the admin.
 
 | Plugin | From, per year | | Plugin | From, per year |
 |---|---|---|---|---|
-| YayMail | $59 | | YayBoost | $99 |
+| YayMail | $99 | | YayBoost | $99 |
 | YayMail Addons | $39 | | YayMatik | $59 |
 | YaySMTP | $29 | | YayCheckout | $99 |
 | YayCurrency | $49 | | YaySwatches | $39 |
 | YayPricing | $99 | | YayExtra | $49 |
 | Yay Wholesale B2B | $69 | | YayReviews | $59 |
 
-YayPricing and YayBoost, every plan: $99, $199 and $499 a year, or $299, $499
+YayPricing, YayBoost and YayMail, every plan: $99, $199 and $499 a year, or $299, $499
 and $999 once (single site, 5 sites, unlimited sites).
 
 On December 30, 2026 the current site sold some of these for more: YayCurrency,

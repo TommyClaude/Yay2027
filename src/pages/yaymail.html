@@ -1,0 +1,701 @@
+<!--@
+{
+  "title": "YayMail - WooCommerce email customizer",
+  "desc": "Design your WooCommerce emails with drag and drop: ready-made templates, product blocks, order progress, your own header and footer, no code.",
+  "css": ["product", "showcase"],
+  "js": ["product"],
+  "nav": "plugins",
+  "search": true
+}
+@-->
+
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <icon name="chevron-right" size="14" color="#949494" class="breadcrumb__first">
+  <a href="shop.html">Plugins</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <a href="shop.html?cat=Emails%20%26%20Notifications">Emails &amp; Notifications</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <span aria-current="page">YayMail</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yaymail/email-builder.webp" alt="The drag-and-drop email builder, with an order email open" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>The drag-and-drop email builder, with an order email open</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymail/email-builder.webp" alt="The drag-and-drop email builder, with an order email open" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymail/order-email.webp" alt="An order email designed with YayMail, as the customer receives it" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymail/before-after.webp" alt="The default WooCommerce email next to a YayMail template" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymail/templates.webp" alt="Six of the ready-made templates for the order email" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymail/preview.webp" alt="An email previewed with a real order at phone size" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Tested up to WordPress 7.2</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>WPML and Polylang ready</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Right-to-left languages</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>YayMail turns the plain emails WooCommerce sends into emails that look like your store: your logo, your colors, your words and the real order.</p>
+      <p>Start from a ready-made template, move the blocks where you want them, and see each email before a customer does.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox">
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yaymail-still.png" alt="" width="40" height="40">
+      <h1>YayMail</h1>
+      <span class="chip-card chip-card--best">Bestseller</span>
+    </div>
+    <p class="buybox__tagline">Email customizer for WooCommerce</p>
+    <!-- The free version's figures on wordpress.org, December 28, 2026. -->
+    <div class="buybox__rating">
+      <span class="stars" role="img" aria-label="Rated 4.8 out of 5"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"></span>
+      <span class="buybox__score"><strong>4.8</strong> <a href="https://wordpress.org/support/plugin/yaymail/reviews/" target="_blank" rel="noopener">(292 ratings)</a></span>
+      <span class="buybox__installs"><span class="buybox__sep" aria-hidden="true"> · </span>50,000+ active installs</span>
+    </div>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one store<span class="tier__once">, or $299 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$99</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 stores<span class="tier__once">, or $499 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><strong data-tier-price>$199</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $999 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$499</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 14 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html" data-product="yaymail" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <p class="buybox__demo"><a href="https://wordpress.org/plugins/yaymail/" target="_blank" rel="noopener">Try the free version ↗</a></p>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Version</dt><dd><span class="mono">4.4.9</span> · <a href="https://docs.yaycommerce.com/yaymail/other-links/changelog" target="_blank" rel="noopener" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Last updated</dt><dd>December 17, 2026</dd></div>
+      <div><dt>Requires</dt><dd><span class="keep-together">WordPress 4.7+</span> · <span class="keep-together">PHP 7.2+</span></dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaymail" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     Features
+     ================================================================= -->
+<section class="product-why wrap--edge">
+  <div class="eyebrow">30+ elements, no code</div>
+  <h2>Order emails that look like your store</h2>
+  <p>Design them with blocks, fill them with the real order, and keep them consistent.</p>
+  <nav class="jump" aria-label="Features">
+    <a href="#design">Design without code</a>
+    <a href="#next-order">Invite the next order</a>
+    <a href="#whole-order">Show the whole order</a>
+    <a href="#one-change">Change it once</a>
+  </nav>
+</section>
+
+<div class="showcase">
+<section id="design" class="stage wrap--edge">
+  <div class="stage__head">
+    <h3>Design without code</h3>
+    <p>Drag, drop and type until the email looks right.</p>
+  </div>
+  <article class="panel panel--butter">
+      <div class="panel__text">
+        <h4>Build the email block by block</h4>
+        <p>Drag in a logo, a button or the order itself, and see the email take shape.</p>
+        <ul class="points">
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>30+ built-in elements</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Style every block on its own</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Undo and redo as you go</span></li>
+        </ul>
+      </div>
+      <div class="panel__media"><img src="assets/img/features/yaymail/builder.webp" alt="An Elements panel with Logo, Text, Image and Button beside an order email to Anna; a hand drops a View your order button into it" width="1400" height="940" loading="lazy" decoding="async"></div>
+  </article>
+  <div class="tiles tiles--2">
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/template-library.webp" alt="Three ready-made email designs side by side: Modern, Next Gen and Classic. Next Gen is selected" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Start from a finished design</h4>
+        <p>Pick a ready-made template, then make it yours.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/patterns.webp" alt="A list of section groups, Header, Banner, Gallery and Offer, beside three ready-made banners; one of them is being dragged" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Drag in whole sections</h4>
+        <p>Headers, banners, galleries and offers, already designed for you.</p>
+      </div>
+    </article>
+  </div>
+  <article class="strip strip--blush">
+    <div class="strip__media"><img src="assets/img/features/yaymail/inline-edit.webp" alt="An email whose heading, Thanks, Anna!, is being edited in place, with a text cursor at the end" width="1400" height="940" loading="lazy" decoding="async"></div>
+    <div class="strip__text">
+      <h4>Click the words and type</h4>
+      <p>Change the text right on the email, where your customer will read it.</p>
+    </div>
+  </article>
+</section>
+
+<section id="next-order" class="stage stage--surface wrap--edge">
+  <div class="stage__head">
+    <h3>Invite the next order</h3>
+    <p>Customers look for their order email. Give them a reason to come back.</p>
+  </div>
+  <div class="spot">
+    <div class="spot__media"><img src="assets/img/features/yaymail/product-blocks.webp" alt="An order email with the section You may also like: a hoodie for $45.00, a cap for $18.00 and sunglasses for $90.00, each with a Shop now button" width="1400" height="940" loading="lazy" decoding="async"></div>
+    <ul class="spot__facts">
+      <li>
+        <span class="spot__icon"><icon name="star-outline" size="22"></span>
+        <div><h4>Featured products</h4><p>Related products, or picks by category.</p></div>
+      </li>
+      <li>
+        <span class="spot__icon"><icon name="plus" size="22"></span>
+        <div><h4>Cross-sells and up-sells</h4><p>What goes well with their order.</p></div>
+      </li>
+      <li>
+        <span class="spot__icon"><icon name="chat" size="22"></span>
+        <div><h4>Products with reviews</h4><p>Let happy customers do the talking.</p></div>
+      </li>
+      <li>
+        <span class="spot__icon"><icon name="tag" size="22"></span>
+        <div><h4>Offers and banners</h4><p>Blocks for your next promotion.</p></div>
+      </li>
+    </ul>
+  </div>
+  <div class="tiles tiles--3 tiles--swipe">
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/countdown.webp" alt="The words Offer ends in, a timer at 3 days, 8 hours, 45 minutes and 20 seconds, and a Shop now button" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Count down to the last day</h4>
+        <p>A timer in the email shows how much time is left.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/latest-posts.webp" alt="An email with two blog posts, How to wash wool and Dress for the sun, each with a picture and a Read more link" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Share your latest posts</h4>
+        <p>Give customers something to read while they wait.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/social-icons.webp" alt="The footer of an email: Follow Oak &amp; Ivy, with Facebook, Instagram, TikTok and YouTube icons in the store's green" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Stay in touch</h4>
+        <p>Link to your social pages, with icons in your colors.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="whole-order" class="stage wrap--edge">
+  <div class="stage__head">
+    <h3>Show the whole order</h3>
+    <p>Answer the questions customers would otherwise write to you about.</p>
+  </div>
+  <article class="panel panel--sky panel--flip">
+      <div class="panel__text">
+        <h4>Choose what the order table shows</h4>
+        <p>Turn details on or off for every product in it.</p>
+        <ul class="points">
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Product image, SKU and description</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Regular price crossed out on sale items</span></li>
+          <li><span class="tick tick--lg"><icon name="check-bold" size="11" color="#00a32a"></span><span>Colors, borders and layout</span></li>
+        </ul>
+      </div>
+      <div class="panel__media"><img src="assets/img/features/yaymail/order-table.webp" alt="An order email with a hoodie for $45.00 and a T-shirt for $14.00 instead of $18.00, total $59.00, beside switches for image, SKU and description" width="1400" height="940" loading="lazy" decoding="async"></div>
+  </article>
+  <div class="tiles tiles--2 tiles--swipe">
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/order-progress.webp" alt="Three steps of an order: Ordered is checked off, Processing is the current one, Completed is still to come" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Tell them where the order is</h4>
+        <p>A progress bar shows the step the order has reached.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/shipment-tracking.webp" alt="An email that says Your order is on its way, with the tracking number and a Track my order button" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Show the tracking number</h4>
+        <p>Works with WooCommerce Shipment Tracking, Advanced Shipment Tracking and more.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/checkout-fields.webp" alt="The gift note Happy birthday, Mom! typed at checkout, and the same note in the order email" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Carry over checkout details</h4>
+        <p>Show fields from plugins such as Checkout Field Editor, like a gift note.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/attachments.webp" alt="The end of an order email with one attachment, size-guide.pdf" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Attach a file</h4>
+        <p>Add a size guide or your terms to one email or to all of them.</p>
+      </div>
+    </article>
+  </div>
+  <article class="strip strip--blush">
+    <div class="strip__media"><img src="assets/img/features/yaymail/languages.webp" alt="The same email heading in English, French and German: Thank you, Anna! Merci, Anna ! Danke, Anna!" width="1400" height="940" loading="lazy" decoding="async"></div>
+    <div class="strip__text">
+      <h4>Write in your customer's language</h4>
+      <p>Design a version per language with WPML, Polylang or TranslatePress.</p>
+    </div>
+  </article>
+</section>
+
+<section id="one-change" class="stage wrap--edge">
+  <div class="stage__head">
+    <h3>Change it once</h3>
+    <p>Update a shared section or color without opening every email.</p>
+  </div>
+  <div class="tiles tiles--wide">
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/synced-patterns.webp" alt="A section that says Free returns, marked Synced, with arrows to the same section in three emails" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Edit one section, update every email</h4>
+        <p>Synced patterns carry a change to every email that uses them.</p>
+      </div>
+    </article>
+    <article class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/global-colors.webp" alt="A Global colors panel with Brand, Header and Text beside an email that wears the same greens" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h4>Share one set of brand colors</h4>
+        <p>Change a shared color and your emails follow.</p>
+      </div>
+    </article>
+  </div>
+  <article class="strip">
+    <div class="strip__media"><img src="assets/img/features/yaymail/header-footer.webp" alt="Three emails with the same green header and the same footer, and different content between them" width="1400" height="940" loading="lazy" decoding="async"></div>
+    <div class="strip__text">
+      <h4>Use one header and footer</h4>
+      <p>Design them once. Any email can still have its own.</p>
+    </div>
+  </article>
+</section>
+</div>
+
+<!-- The names are WooCommerce's own; the list is in the plugin's docs under Email templates, the last one in the changelog of 4.4.7. -->
+<section class="goals wrap--edge">
+  <div class="goals__head">
+    <h2>For every moment of an order</h2>
+    <p>The emails WooCommerce sends, each one yours to design.</p>
+  </div>
+  <div class="goals__grid">
+    <div class="goal">
+      <span class="goal__icon goal__icon--butter"><icon name="truck" size="24"></span>
+      <div>
+        <h3>While the order moves</h3>
+        <ul>
+          <li>Order on-hold</li>
+          <li>Processing order</li>
+          <li>Completed order</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goal">
+      <span class="goal__icon goal__icon--sky"><icon name="bell" size="24"></span>
+      <div>
+        <h3>Keep everyone informed</h3>
+        <ul>
+          <li>New order</li>
+          <li>Customer note</li>
+          <li>Customer invoice</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goal">
+      <span class="goal__icon goal__icon--blush"><icon name="undo" size="24"></span>
+      <div>
+        <h3>When plans change</h3>
+        <ul>
+          <li>Cancelled order</li>
+          <li>Failed order</li>
+          <li>Refunded order</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goal">
+      <span class="goal__icon goal__icon--mint"><icon name="user" size="24"></span>
+      <div>
+        <h3>Customer accounts</h3>
+        <ul>
+          <li>New account</li>
+          <li>Reset password</li>
+          <li>Verify email address</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="basics wrap--edge">
+  <div class="basics__head">
+    <h2>Be sure before you send</h2>
+    <p>Check every email first, and keep a way back.</p>
+  </div>
+  <div class="tiles tiles--3 tiles--swipe">
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/real-order-preview.webp" alt="Order #94 chosen for the preview, and its email shown on a desktop screen and on a phone" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>Preview with a real order</h3>
+        <p>See the email on desktop and mobile, then send yourself a test.</p>
+      </div>
+    </div>
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/revisions.webp" alt="A list of revisions: today, yesterday and December 12. Yesterday has a Restore button" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>Go back to an earlier version</h3>
+        <p>Restore an earlier revision when you liked it better.</p>
+      </div>
+    </div>
+    <div class="tile-card">
+      <div class="tile-card__media"><img src="assets/img/features/yaymail/export-templates.webp" alt="The file templates.zip on its way from an old store to a new one, with the same two email templates in both" width="1400" height="940" loading="lazy" decoding="async"></div>
+      <div class="tile-card__text">
+        <h3>Take your templates with you</h3>
+        <p>Export them as a .zip file, unzip it and import them into another store.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="versus wrap--edge">
+  <div class="versus__head">
+    <h2>What you get with Pro</h2>
+    <p>Design your emails for free. Pro adds product blocks, synced patterns and more.</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="versus__label">Feature</span></th>
+        <th scope="col">
+          <span class="versus__plan">Free</span>
+          <span class="versus__price">$0</span>
+          <a href="https://wordpress.org/plugins/yaymail/" class="btn btn--md btn--neutral" target="_blank" rel="noopener">Try the free version ↗</a>
+        </th>
+        <th scope="col">
+          <span class="versus__plan">Pro</span>
+          <span class="versus__price">From $99<small>/yr</small></span>
+          <a href="checkout.html" data-product="yaymail" class="btn btn--md btn--primary">Get YayMail Pro</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="layers" size="20"></span>Email builder</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Drag and drop, with 30+ elements</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus countdowns, containers and columns inside columns</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="file" size="20"></span>Ready-made sections</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Headers, banners, footers and more</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus your own, saved to a library</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="redo" size="20"></span>Synced patterns</span></th>
+        <td data-label="Free"><span class="versus__what versus__what--none"><icon name="close" size="12"><span>Not included</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Edit once, updated wherever you use them</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="bag" size="20"></span>Product blocks</span></th>
+        <td data-label="Free"><span class="versus__what versus__what--none"><icon name="close" size="12"><span>Not included</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Featured products, <span class="versus__keep">cross-sells</span>, reviews and offers</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="settings" size="20"></span>Colors</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Set in each email</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus global colors shared by all emails</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="link" size="20"></span>Attachments</span></th>
+        <td data-label="Free"><span class="versus__what versus__what--none"><icon name="close" size="12"><span>Not included</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Files for one email or for all</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="truck" size="20"></span>Tracking and checkout fields</span></th>
+        <td data-label="Free"><span class="versus__what versus__what--none"><icon name="close" size="12"><span>Not included</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>From the supported plugins in your store</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="globe" size="20"></span>Translation plugins</span></th>
+        <td data-label="Free"><span class="versus__what versus__what--none"><icon name="close" size="12"><span>Not included</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>WPML, Polylang, TranslatePress and more</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="chat" size="20"></span>Support</span></th>
+        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>WordPress.org forum</span></span></td>
+        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>1-on-1 live chat</span></span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ====================================================================
+     FAQ - the changelog opens from the version in the buy box
+     ================================================================= -->
+<section id="faq" class="questions wrap--edge">
+  <div class="questions__head">
+    <h2>Questions before you buy?</h2>
+    <p>Can't find your answer? We are on live chat 24/7.</p>
+    <a href="support.html" class="btn btn--md btn--neutral">Talk to support</a>
+  </div>
+  <div class="faq">
+        <div class="faq__item is-open">
+          <button type="button" class="faq__q" aria-expanded="true">
+            <span>Do I need to know code?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">No. You build an email by dragging elements into place and typing your text. If you do write CSS, there is a box for your own styles.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>Which emails can I design?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">The order and account emails that WooCommerce sends itself. For the emails of other plugins, such as WooCommerce Subscriptions or Bookings, there are <a href="https://yaycommerce.com/yaymail-addons/">YayMail Addons</a>. They are sold separately and work with Free and Pro.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>What happens to the emails I leave alone?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Nothing. YayMail only takes over the templates you switch on. All others go out the way WooCommerce sends them.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>I use the free version. Will I keep my designs?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Yes. Deactivate and delete the free plugin, then install Pro. Your settings and templates come back on their own.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>Can I show content only to some customers?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Yes, with the Conditional Logic addon. It shows or hides parts of an email by order total, product, country and more. It is sold separately and works with Free and Pro.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>What happens when my license expires?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">The plugin keeps working on your site. You stop receiving updates and support until you renew.</p>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false">
+            <span>How does the 30-day refund work?</span>
+            <icon name="chevron-down" size="20" color="#757575">
+          </button>
+          <p class="faq__a">Run YayMail on your live store for up to 30 days. Not a fit? Tell our support team and we refund 100%, no questions asked. This covers new purchases, not renewals.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with YayMail</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaysmtp"></span></div>
+        <div class="plugin-card__name">YaySMTP</div>
+        <p class="plugin-card__tag">Reliable email delivery through 15+ SMTP providers, with logs.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.9</strong><span class="visually-hidden">Rated 4.9 out of 5.</span>
+          <span class="plugin-card__price">From $29<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="https://yaycommerce.com/yaymail-addons/" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail-addons"></span></div>
+        <div class="plugin-card__name">YayMail Addons</div>
+        <p class="plugin-card__tag">Design the emails of other plugins, such as Subscriptions and Bookings.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">For Free and Pro</span>
+          <span class="plugin-card__price">From $39<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaypricing.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaypricing"></span></div>
+        <div class="plugin-card__name">YayPricing</div>
+        <p class="plugin-card__tag">Dynamic pricing, BOGO deals, bulk discounts &amp; scheduled flash sales.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(72)</span><span class="visually-hidden">Rated 5.0 out of 5 from 72 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yayboost.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayboost"></span></div>
+        <div class="plugin-card__name">YayBoost</div>
+        <p class="plugin-card__tag">18 sales boosters, from order bumps to a free shipping bar.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 14 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing: the panel at the end of Home
+     ================================================================= -->
+<section class="closing wrap--edge">
+  <div class="panel panel--blue panel--sun">
+    <div class="panel__text">
+      <h2>Make every email yours</h2>
+      <p>Try it for 30 days, or get your money back.</p>
+      <div class="closing__actions">
+        <a href="checkout.html" data-product="yaymail" class="btn btn--lg btn--primary">Get YayMail</a>
+        <a href="https://wordpress.org/plugins/yaymail/" class="btn btn--lg closing__free" target="_blank" rel="noopener">Try it free ↗</a>
+      </div>
+    </div>
+    <div class="panel__media">
+      <picture>
+        <source media="(max-width: 620px)" srcset="assets/img/features/yaymail/closing-phone.webp" width="1050" height="1302">
+        <img src="assets/img/features/yaymail/closing.webp" alt="An order email in your customer's inbox, with notes on what is yours in it: your logo, your words and your colors" width="2001" height="1440" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase YayMail" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yaymail-still.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">YayMail</div>
+      <div class="sticky-buy__note"><icon name="check-bold" size="12" color="#00a32a">30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$99</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><em data-tier-price>$199</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$499</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$99/yr</span>
+    </div>
+
+    <a href="checkout.html" data-product="yaymail" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>
+
+<!-- Changelog - opened by "See what's new" beside the version, or by the
+     address #changelog. Without script that link goes to the full one. -->
+<dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
+  <div class="modal__head">
+    <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yaymail-still.png" alt="" width="28" height="28">What's new in YayMail</h2>
+    <button type="button" class="modal__close" aria-label="Close" data-changelog-close><icon name="close" size="20" glyph="23"></button>
+  </div>
+  <div class="modal__body">
+    <div class="changelog">
+          <div>
+            <div class="changelog__ver"><strong>4.4.9</strong><span>December 17, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Email health check (experimental), and support for the "Payment gateway enabled" email.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Faster admin pages: templates and patterns load only when needed.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A faulty hook from another plugin no longer breaks checkout.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>4.4.8</strong><span>October 30, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Easier to work with template variants.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Issues with template variants and conditional logic.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>4.4.7</strong><span>October 13, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>WooCommerce 11.2 emails, such as the customer review request.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Safer backup import, and patterns that got stuck while loading.</span></li>
+            </ul>
+          </div>
+        <a href="https://docs.yaycommerce.com/yaymail/other-links/changelog" class="changelog__more" target="_blank" rel="noopener">Full changelog →</a>
+      </div>
+  </div>
+</dialog>

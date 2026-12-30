@@ -216,6 +216,8 @@
   border-radius: 20px;
 }
 
+.strip--blush { background: #ffece6; }
+
 .strip__media { height: 340px; }
 
 .strip__media img {
@@ -487,7 +489,7 @@
   color: #646970;
 }
 
-.versus__keep { white-space: nowrap; }
+.versus__what .versus__keep { white-space: nowrap; }
 
 .versus th:last-child,
 .versus td:last-child {
