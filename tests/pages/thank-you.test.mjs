@@ -195,9 +195,10 @@ await check('on a phone the download button and Copy span the card and every con
         const a = controls[i], b = controls[j];
         if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) out.push(`"${a.name}" and "${b.name}" overlap`);
       }
-      for (const sel of ['.order__actions .btn', '[data-copy-licence]', '.confirm-help .btn']) {
+      // Copy stands inside the key's own box, which is padded 16px more.
+      for (const [sel, inset] of [['.order__actions .btn', 0], ['[data-copy-licence]', 32], ['.confirm-help .btn', 0]]) {
         const w = document.querySelector(sel).getBoundingClientRect().width;
-        if (Math.abs(w - inner) > 1) out.push(`${sel} is ${w.toFixed(0)}px wide in a ${inner.toFixed(0)}px card`);
+        if (Math.abs(w + inset - inner) > 1) out.push(`${sel} is ${w.toFixed(0)}px wide in a ${inner.toFixed(0)}px card`);
       }
       const gutter = document.querySelector('.order').getBoundingClientRect().left;
       if (Math.abs(gutter - 16) > 0.5) out.push(`the side gutter is ${gutter}px`);
@@ -236,13 +237,13 @@ await check('at the design width the order row keeps its download button on the 
     const box = (s) => document.querySelector(s).getBoundingClientRect();
     const name = box('.order__name'), dl = box('.order__actions .btn'), docs = box('.order__docs'), key = box('.licence__key'), copy = box('[data-copy-licence]'), card = box('.order');
     return {
-      dlRight: dl.left > name.right && Math.abs(card.right - 1 - 24 - dl.right) < 0.6,
+      dlRight: dl.left > name.right && Math.abs(card.right - 32 - dl.right) < 0.6,
       docsUnder: docs.top >= dl.bottom && Math.abs((docs.left + docs.right) / 2 - (dl.left + dl.right) / 2) < 0.6,
       keyRow: key.right <= copy.left && key.top < copy.bottom && copy.top < key.bottom,
       width: card.width,
     };
   });
-  expect(r.width === 680, `the column is ${r.width}px wide, not 680`);
+  expect(r.width === 760, `the column is ${r.width}px wide, not 760`);
   expect(r.dlRight, 'the download button is not at the right edge of the row');
   expect(r.docsUnder, 'Documentation is not centred under the download button');
   expect(r.keyRow, 'the key and Copy are not on one row');

@@ -15,8 +15,35 @@
   var root = document.querySelector(".checkout");
   if (!root) return;
 
-  var ITEM = { name: "YayPricing Pro", price: 99.5 };
-  var BUNDLE = { name: "All Access", price: 299 };
+  /* What can be bought from this site, in the order of the plans on the
+     product pages: single site, 5 sites, unlimited sites. The prices are
+     those of PRICING in product.js. */
+  var SITES = ["1 site", "5 sites", "Unlimited sites"];
+  var PLANS = { annual: [99, 199, 499], lifetime: [299, 499, 999] };
+  var ACCESS = { annual: 299, lifetime: 999 };
+  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro" };
+
+  /* The buy buttons say what was chosen (?item=yayboost&plan=1&period=lifetime,
+     written by build.mjs and product.js). Anything unknown is the sample
+     order: YayPricing Pro for 5 sites. */
+  function chosen() {
+    var query;
+    try { query = new URLSearchParams(location.search); } catch (error) { query = { get: function () { return null; } }; }
+
+    var id = query.get("item");
+    var period = query.get("period") === "lifetime" ? "lifetime" : "annual";
+    if (id === "all-access") return { id: id, name: "All Access", period: period, sites: "25 sites", price: ACCESS[period] };
+
+    var known = Object.prototype.hasOwnProperty.call(PLUGINS, id || "");
+    var plan = known ? Number(query.get("plan")) : 1;
+    if (!SITES[plan]) plan = 0;
+    if (!known) { id = "yaypricing"; period = "annual"; }
+    return { id: id, name: PLUGINS[id], period: period, sites: SITES[plan], price: PLANS[period][plan] };
+  }
+
+  var ITEM = chosen();
+  var BUNDLE = { id: "all-access", name: "All Access", period: ITEM.period, sites: "25 sites", price: ACCESS[ITEM.period] };
+  var RENEWS = ITEM.period === "lifetime" ? "pay once" : "billed yearly";
   var COUPON = { code: "SUNNY30", rate: 0.3 };
 
   var state = {
@@ -28,6 +55,7 @@
   };
 
   var money = function (n) { return "$" + n.toFixed(2); };
+  var round = function (n) { return "$" + n; };
 
   var el = function (selector) { return root.querySelector(selector); };
   var all = function (selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
@@ -44,6 +72,34 @@
   function total() {
     var sub = subtotal();
     return sub - (state.coupon ? sub * COUPON.rate : 0);
+  }
+
+  /* The line, the upgrade and the small print of the chosen plan. They stay
+     the same for as long as the page is open. */
+  function renderItem() {
+    var bundle = ITEM.id === BUNDLE.id;
+    el("[data-item-icon]").className = "summary__icon " + (bundle ? "summary__icon--bundle" : "plugin-" + ITEM.id);
+    if (bundle) el("[data-item-icon]").appendChild(el("[data-line-bundle] svg").cloneNode(true));
+    el("[data-item-name]").textContent = ITEM.name;
+    el("[data-item-meta]").textContent = (bundle ? "14 plugins, " : "") + ITEM.sites + ", " + RENEWS;
+    el("[data-item-price]").textContent = round(ITEM.price);
+    el("[data-remove-item]").setAttribute("aria-label", "Remove " + ITEM.name);
+
+    el("[data-bump]").hidden = bundle;
+    el("[data-bump-price]").textContent = round(BUNDLE.price);
+    el("[data-bump-period]").textContent = ITEM.period === "lifetime" ? "once" : "/year";
+    el("[data-bundle-price]").textContent = round(BUNDLE.price);
+    el("[data-bundle-meta]").textContent = "14 plugins, 25 sites, " + RENEWS;
+    el("[data-terms]").textContent = ITEM.period === "lifetime"
+      ? "Lifetime licenses are paid once and never renew."
+      : "Annual licenses renew automatically. Cancel anytime.";
+  }
+
+  /* What the upgrade costs next to the plan in the cart. */
+  function difference() {
+    var more = BUNDLE.price - ITEM.price;
+    if (more > 0) return "Only " + round(more) + " more.";
+    return more < 0 ? round(-more) + " less than your cart." : "Same price as your cart.";
   }
 
   function render() {
@@ -74,13 +130,13 @@
     bump.classList.toggle("is-on", state.bump);
     bump.setAttribute("aria-pressed", String(state.bump));
     el("[data-bump-note]").textContent = state.bump
-      ? "Added - replaces the plugin in your cart."
-      : "That's just " + money(Math.max(0, BUNDLE.price - (state.removed ? 0 : ITEM.price))) + " more than your current cart.";
+      ? "It replaces the plugin in your cart."
+      : difference();
 
     /* Coupon */
     el("[data-coupon-applied]").hidden = !state.coupon;
     el("[data-coupon-entry]").hidden = !!state.coupon;
-    el("[data-auto-applied]").hidden = !(state.coupon && state.autoApplied);
+    el("[data-auto-applied]").hidden = empty || !(state.coupon && state.autoApplied);
 
     /* Totals - subtotal and discount only appear once there is a discount */
     el("[data-row-subtotal]").hidden = !state.coupon;
@@ -411,6 +467,16 @@
          in again from its history), and a card number must not be waiting
          there. */
       cardFields.forEach(function (field) { field.value = ""; });
+
+      /* The thank-you page shows this order. */
+      var bought = state.bump ? BUNDLE : ITEM;
+      try {
+        sessionStorage.setItem("yay-order", JSON.stringify({
+          id: bought.id, name: bought.name, sites: bought.sites, period: bought.period,
+          price: bought.price, coupon: state.coupon, rate: state.coupon ? COUPON.rate : 0,
+          pay: state.pay, first: el("#b-first").value.trim(),
+        }));
+      } catch (error) { /* storage is blocked: that page shows its sample order */ }
       window.location.assign(form.getAttribute("action"));
     });
   }
@@ -435,5 +501,6 @@
     /* No URLSearchParams - the page still works, just without auto-apply. */
   }
 
+  renderItem();
   render();
 })();

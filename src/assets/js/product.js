@@ -41,7 +41,14 @@
      (data-links, written by the build). A campaign code that site.js has put
      on the address moves along to the plan chosen next. */
   function linkToPlan(link) {
-    if (!link.dataset.links) return;
+    /* The preview's own checkout takes the plan from the address. */
+    if (!link.dataset.links) {
+      var sample = new URL(link.href);
+      sample.searchParams.set("plan", state.tier);
+      sample.searchParams.set("period", state.billing);
+      link.href = sample.href;
+      return;
+    }
     var next = JSON.parse(link.dataset.links)[state.billing][state.tier];
     if (!next) return;
     var url = new URL(next, window.location.href);

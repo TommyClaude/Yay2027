@@ -41,10 +41,10 @@
 <div class="confirmation">
   <div class="confirmation__head">
     <div class="confirmation__seal">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#008a20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>
     </div>
-    <h1>Thank you, Trung&nbsp;- you're all set!</h1>
-    <p class="confirmation__meta">Order <strong class="mono">#YC-10513</strong> · A receipt and your license key were sent to <strong>trung@yaystore.com</strong></p>
+    <h1>Thank you, <span data-order-first>Trung</span>! You're all set.</h1>
+    <p class="confirmation__meta">Order <strong class="mono">#YC-10513</strong> is confirmed. Your receipt is on its way to <strong>trung@yaystore.com</strong></p>
   </div>
 
   <!-- ==================================================================
@@ -53,14 +53,15 @@
   <section class="order" aria-labelledby="order-title">
     <div class="order__head">
       <h2 id="order-title">Your order</h2>
-      <span class="order__when">July 18, 2026 · Paid with PayPal</span>
+      <span class="order__when" data-order-when>July 18, 2026, paid with PayPal</span>
     </div>
 
     <div class="order__item">
-      <span class="order__icon plugin-yaypricing"></span>
+      <span class="order__icon plugin-yaypricing" data-order-icon></span>
+      <template data-bundle-star><svg width="28" height="28" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></template>
       <div class="order__body">
         <div class="order__name" id="order-name">YayPricing Pro</div>
-        <div class="order__terms">5 sites · Annual license · renews Jul 18, 2027</div>
+        <div class="order__terms" data-order-terms>5 sites, renews on July 18, 2027</div>
       </div>
       <div class="order__actions">
         <a href="#" class="btn btn--primary" aria-describedby="order-name">
@@ -83,16 +84,16 @@
 
     <dl class="order__totals">
       <div>
-        <dt>YayPricing Pro · 5 sites · Annual</dt>
-        <dd>$99.50</dd>
+        <dt data-order-line>YayPricing Pro, 5 sites</dt>
+        <dd data-order-price>$199.00</dd>
       </div>
-      <div class="order__discount">
+      <div class="order__discount" data-order-discount>
         <dt>Coupon <code class="code">SUNNY30</code></dt>
-        <dd>−$29.85</dd>
+        <dd data-order-saving>−$59.70</dd>
       </div>
       <div class="order__paid">
         <dt>Total paid</dt>
-        <dd>$69.65</dd>
+        <dd data-order-total>$139.30</dd>
       </div>
     </dl>
   </section>
@@ -104,19 +105,62 @@
     <h2 class="steps__title" id="steps-title">Get up and running in 3 steps</h2>
     <ol class="steps__grid">
       <li>
-        <div class="steps__num" aria-hidden="true">1</div>
-        <h3 class="steps__name">Install the plugin</h3>
-        <p class="steps__note">Upload the zip in wp-admin → Plugins → Add New → Upload, then activate.</p>
+        <svg class="steps__art" viewBox="0 0 384 230" aria-hidden="true">
+          <rect width="384" height="230" fill="#fff3c6"/>
+          <filter id="step-a" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#8a5a00" flood-opacity=".16"/></filter>
+          <rect x="72" y="38" width="240" height="154" rx="16" fill="#fff" filter="url(#step-a)"/>
+          <rect x="92" y="58" width="200" height="72" rx="10" fill="#fffaea" stroke="#f0b400" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <path d="M184 73h13l8 8v28a3 3 0 0 1-3 3h-18a3 3 0 0 1-3-3V76a3 3 0 0 1 3-3z" fill="#ffc421"/>
+          <path d="M197 73l8 8h-8z" fill="#fff3c6"/>
+          <path d="M193 88v13m-5-5 5 5 5-5" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="92" y="165" font-size="14" font-weight="600" fill="#1e1e1e">plugin.zip</text>
+          <rect x="206" y="146" width="86" height="30" rx="7" fill="#3858e9"/>
+          <text x="249" y="166" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Install</text>
+        </svg>
+        <div class="steps__text">
+          <div class="steps__num" aria-hidden="true">1</div>
+          <h3 class="steps__name">Install the plugin</h3>
+          <p class="steps__note">In your WordPress admin, open Plugins, choose Add New, and upload the zip.</p>
+        </div>
       </li>
       <li>
-        <div class="steps__num" aria-hidden="true">2</div>
-        <h3 class="steps__name">Activate your license</h3>
-        <p class="steps__note">In wp-admin, go to YayCommerce → License and paste your key.</p>
+        <svg class="steps__art" viewBox="0 0 384 230" aria-hidden="true">
+          <rect width="384" height="230" fill="#e8ecfd"/>
+          <filter id="step-b" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3848a0" flood-opacity=".16"/></filter>
+          <rect x="60" y="54" width="264" height="122" rx="16" fill="#fff" filter="url(#step-b)"/>
+          <text x="80" y="84" font-size="14" font-weight="600" fill="#1e1e1e">License key</text>
+          <rect x="80" y="98" width="224" height="38" rx="8" fill="#fff" stroke="#3858e9" stroke-width="1.5"/>
+          <g fill="#1e1e1e"><circle cx="100" cy="117" r="3"/><circle cx="112" cy="117" r="3"/><circle cx="124" cy="117" r="3"/><circle cx="136" cy="117" r="3"/><circle cx="156" cy="117" r="3"/><circle cx="168" cy="117" r="3"/><circle cx="180" cy="117" r="3"/><circle cx="192" cy="117" r="3"/></g>
+          <circle cx="88" cy="155" r="8" fill="#008a20"/>
+          <path d="M84.5 155l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="103" y="160" font-size="13.5" font-weight="600" fill="#008a20">Active</text>
+        </svg>
+        <div class="steps__text">
+          <div class="steps__num" aria-hidden="true">2</div>
+          <h3 class="steps__name">Activate your license</h3>
+          <p class="steps__note">Open the YayCommerce menu, choose License, and paste your key.</p>
+        </div>
       </li>
       <li>
-        <div class="steps__num" aria-hidden="true">3</div>
-        <h3 class="steps__name">Explore the settings</h3>
-        <p class="steps__note">Find the plugin under the YayCommerce menu and dive in.</p>
+        <svg class="steps__art" viewBox="0 0 384 230" aria-hidden="true">
+          <rect width="384" height="230" fill="#e5f5ec"/>
+          <filter id="step-c" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0b5a33" flood-opacity=".16"/></filter>
+          <rect x="72" y="42" width="240" height="146" rx="16" fill="#fff" filter="url(#step-c)"/>
+          <rect x="92" y="72" width="104" height="9" rx="4.5" fill="#cfd8d3"/>
+          <rect x="248" y="66" width="40" height="22" rx="11" fill="#3858e9"/>
+          <circle cx="277" cy="77" r="8" fill="#fff"/>
+          <rect x="92" y="110" width="84" height="9" rx="4.5" fill="#cfd8d3"/>
+          <rect x="248" y="104" width="40" height="22" rx="11" fill="#3858e9"/>
+          <circle cx="277" cy="115" r="8" fill="#fff"/>
+          <rect x="92" y="148" width="116" height="9" rx="4.5" fill="#cfd8d3"/>
+          <rect x="248" y="142" width="40" height="22" rx="11" fill="#c9cfcc"/>
+          <circle cx="259" cy="153" r="8" fill="#fff"/>
+        </svg>
+        <div class="steps__text">
+          <div class="steps__num" aria-hidden="true">3</div>
+          <h3 class="steps__name">Explore the settings</h3>
+          <p class="steps__note">Find the plugin in the same menu and switch on what you need.</p>
+        </div>
       </li>
     </ol>
   </section>
@@ -126,8 +170,8 @@
       <svg width="22" height="22" viewBox="-4.25 -4.25 32.75 32.75" fill="none" stroke="#3858e9" stroke-width="2.23" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
     </span>
     <div class="confirm-help__body">
-      <h2 class="confirm-help__title" id="help-title">Stuck on setup? Real engineers are on the queue 24/7</h2>
-      <div class="confirm-help__note">Chat with us and we'll reply within 8 business hours&nbsp;- usually much faster.</div>
+      <h2 class="confirm-help__title" id="help-title">Stuck on setup?</h2>
+      <div class="confirm-help__note">Real engineers are here 24/7, with a reply within 8 business hours.</div>
     </div>
     <a href="support.html" class="btn btn--secondary">Chat with us</a>
   </section>
