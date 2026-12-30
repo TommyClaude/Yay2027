@@ -7,7 +7,7 @@ eleven pages, built as plain static HTML, CSS and JavaScript.
 
 | | |
 |---|---|
-| [Home](https://tommyclaude.github.io/Yay2027/) | Hero, catalogue, All Access, plugins at work, testimonials, blog |
+| [Home](https://tommyclaude.github.io/Yay2027/) | Hero, all ten plugins by goal, plugins at work, All Access, customers |
 | [Shop](https://tommyclaude.github.io/Yay2027/shop.html) | All 10 plugins with search, category tabs and sort |
 | [YayPricing](https://tommyclaude.github.io/Yay2027/yaypricing.html) | Product page: gallery, buy box, features, customer quotes, FAQ; the changelog opens from the version |
 | [YayBoost](https://tommyclaude.github.io/Yay2027/yayboost.html) | Product page: gallery, buy box, features, FAQ; the changelog opens from the version |
@@ -38,11 +38,10 @@ tests/            browser checks and a visual regression script
 
 Layout is desktop-first. A page sheet (`shop.css`) describes the page as
 designed, at 1280px and up. What adapts it down to 320px is kept apart and
-loaded after it: `responsive.css` for everything the pages share and for
-Home, then the page's own `shop.responsive.css`. The steps are at 1180, 1024
+loaded after it: `responsive.css` for everything the pages share, then the
+page's own `shop.responsive.css`. The steps are at 1180, 1024
 (where the nav becomes a drawer), 860 and 620px, with smaller adjustments
-just under the design width and on small phones. A few Home components
-additionally adapt to the width of their own column.
+just under the design width and on small phones.
 
 Icons are a single soft line set. To restyle one everywhere, edit its file in
 `src/icons`; `src/icons/README.md` describes the style and where each drawing

@@ -1,5 +1,9 @@
 /* ===========================================================================
    YayCommerce - Home
+
+   A white page. Colour lives only inside large rounded panels, one picture
+   to a panel, and everything between them stands on the page without a box.
+   The panels, cards and closing come from showcase.css.
    ======================================================================== */
 
 /* =========================================================================
@@ -8,669 +12,237 @@
 
 .hero {
   display: grid;
-  grid-template-columns: 1.02fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
   gap: 64px;
   align-items: center;
-  padding-block: 112px 96px;
+  padding-block: 40px 72px;
 }
 
-/* Both halves are containers: what they show depends on the room they are
-   given, not on the screen, because the same column is 540px wide beside the
-   copy on a laptop and 330px wide under it on a phone. */
-.hero__copy,
-.hero__visual { min-width: 0; }
-
-.hero__copy { container: hero-copy / inline-size; }
-.hero__visual { container: hero-visual / inline-size; }
-
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 22px;
-  padding: 6px 14px 6px 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  box-shadow: var(--sh-hairline);
-}
-
-.hero__badge-text {
-  font-size: 13.5px;
-  color: var(--ink-2);
-}
-
-.hero__badge-text strong { color: var(--ink); }
-
-.hero h1 { margin-bottom: 20px; }
+.hero .h-hero { font-size: 54px; text-wrap: balance; }
 
 .hero__lede {
-  max-width: 520px;
-  margin-bottom: 28px;
+  max-width: 480px;
+  margin-top: 22px;
+  color: #50575e;
 }
 
 .hero__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 26px;
+  margin-top: 34px;
 }
 
-/* Storefront mock -------------------------------------------------------- */
-
-.mock {
-  position: relative;
-  padding: 20px 30px 34px 0;
-}
-
-.mock__window {
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
-}
-
-/* Inside a lifted surface the elevated style drops every fill one step
-   (white to #f6f7f7, #f6f7f7 to #f0f0f1) and fades every divider to #f6f7f7,
-   so the window reads as one object rather than a stack of outlined boxes. */
-.mock__chrome {
+.hero__proof {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 14px;
-  background: var(--surface-3);
-  border-bottom: 1px solid var(--surface-2);
-}
-
-.mock__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--line-2);
-}
-
-.mock__url {
-  margin-left: 10px;
-  padding: 3px 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  font-size: 11px;
-  color: var(--ink-2);
-}
-
-.mock__body {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 20px;
-  padding: 20px;
-}
-
-.mock__media { position: relative; }
-
-.mock__photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 3 / 3.6;
-  overflow: hidden;
-  background: #e8ecfd;
-  border-radius: var(--r-tile);
-}
-
-.mock__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.mock__sale {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 3px 9px;
-  border-radius: var(--r-badge);
-  background: var(--danger);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.mock__title {
-  font-size: 16.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.mock__price {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 6px 0 10px;
-}
-
-.mock__price-was { font-size: 13px; }
-.mock__price-now { font-size: 17px; font-weight: 600; color: var(--ink); }
-
-.mock__currency {
-  margin-left: auto;
-  padding: 2px 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-badge);
-  font-size: 12px;
-  color: var(--ink);
-}
-
-.mock__swatches {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.mock__swatch {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 1px var(--line-2);
-}
-
-.mock__swatch--blue { background: #a5cfdb; }
-.mock__swatch--charcoal { background: #39414b; }
-.mock__swatch--slate { background: #7a92a8; }
-
-.mock__swatch.is-selected {
-  border-color: var(--accent);
-  box-shadow: none;
-}
-
-.mock__swatch-label {
-  margin-left: 4px;
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-.mock__table {
-  overflow: hidden;
-  margin-bottom: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-}
-
-.mock__table-head,
-.mock__table-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-.mock__table-head {
-  background: var(--surface-3);
-  color: var(--ink-2);
-  font-size: 11.5px;
-}
-
-.mock__table-row {
-  border-top: 1px solid var(--surface-2);
-  font-size: 12px;
-}
-
-.mock__table span,
-.mock__table strong { padding: 5px 10px; }
-
-.mock__table strong { color: var(--success-deep); }
-.mock__table-row span { color: var(--ink-2); }
-
-/* Part of a drawing, not a button: it must not answer the pointer. Its blue is
-   the shop's, as in every feature picture; yellow buttons are this site's own. */
-.mock__cart {
-  background: var(--accent);
-  color: #fff;
-  width: 100%;
-  height: 38px;
-  font-size: 13px;
-  font-weight: 600;
-  pointer-events: none;
-}
-
-.mock__toast {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 10px 20px 10px 150px;
-  background: var(--surface);
-  border-top: 1px solid var(--surface-2);
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-.mock__toast strong { color: var(--ink); }
-
-/* Feature call-out pills floating over the mock -------------------------- */
-.mock__tag {
-  position: absolute;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  background: var(--brand);
-  color: var(--brand-ink);
-  font-size: 11px;
-  font-weight: 600;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
-}
-
-.mock__tag--currency { top: 44px; right: 0; }
-.mock__tag--swatches { top: 148px; right: 8px; }
-.mock__tag--pricing { bottom: 96px; right: -6px; }
-/* Low enough to stay clear of the toast's text. */
-.mock__tag--boost { bottom: 20px; right: 24px; }
-
-.mock__stat {
-  position: absolute;
-  bottom: 0;
-  left: -20px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
-}
-
-.mock__stat-value {
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--success-deep);
-}
-
-.mock__stat-label { font-size: 12px; color: var(--ink-2); }
-
-/* =========================================================================
-   Catalogue bands
-   ====================================================================== */
-
-.band-categories {
-  border-top: 1px solid var(--surface-2);
-  padding-block: 96px 8px;
-}
-
-.band-categories .eyebrow { margin-bottom: 10px; }
-
-.band-featured { padding-block: 80px 96px; }
-
-.cat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-/* 6 plugins shown → 3 per row (the locked v3.2 default). */
-.plugin-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-/* Shown on phones only, see responsive.css. */
-.band-featured__more { display: none; }
-
-/* =========================================================================
-   All Access band
-   ====================================================================== */
-
-.aa-band {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 64px;
-  align-items: center;
-  padding-block: 96px;
-  background: #fffaea;
-  color: var(--ink);
-}
-
-.aa-band__glow {
-  position: absolute;
-  top: -140px;
-  right: 280px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 196, 33, .28), transparent 65%);
-  pointer-events: none;
-}
-
-.aa-band__glow--soft {
-  top: auto;
-  right: auto;
-  bottom: -40px;
-  left: -60px;
-  width: 380px;
-  height: 380px;
-  background: radial-gradient(circle, rgba(255, 196, 33, .14), transparent 65%);
-}
-
-.aa-band__copy { position: relative; }
-
-.aa-band__copy .pill-outline {
-  margin-bottom: 16px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  color: var(--ink);
-}
-
-.aa-band__copy .pill-outline svg { color: #f0b849; }
-
-.aa-band__copy h2 { margin: 0 0 14px; }
-
-.aa-band__copy p {
-  max-width: 520px;
-  margin: 0 0 28px;
-  font-size: 16px;
-  line-height: 1.6;
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.5;
   color: #50575e;
 }
 
-.aa-band__checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 28px;
+.hero__proof strong { font-weight: 600; color: var(--ink); }
+.hero__proof svg { flex: none; color: var(--warning); }
+
+.hero__visual {
+  overflow: hidden;
+  background: #fff3c6;
+  border-radius: 28px;
 }
 
-.aa-band__checks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #3c434a;
-}
-
-.aa-band__checks .tick { margin-top: 1px; }
-
-/* Price card ------------------------------------------------------------- */
-.aa-card {
-  position: relative;
-  padding: 28px;
-  background: var(--surface);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
-  color: var(--ink);
-}
-
-.aa-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.aa-card__label {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--ink-2);
-}
-
-.aa-card__price {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.aa-card__anchor { font-size: 14px; }
-
-.aa-card__amount {
-  font-size: 44px;
-  font-weight: 600;
-  letter-spacing: -.02em;
-}
-
-.aa-card__per { font-size: 15px; color: var(--ink-2); }
-
-.aa-card__icons {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 14px;
-}
-
-.aa-card__more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--r-badge);
-  background: var(--surface-2);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.aa-card .btn--lg { margin: 18px 0 10px; }
-
-.aa-card__alt {
-  text-align: center;
-  padding: 8px 0;
-}
-
-.aa-card__list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--surface-2);
-}
-
-.aa-card__list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-
-/* =========================================================================
-   Three plugins at work: the picture cards of the product pages (showcase.css)
-   ====================================================================== */
-
-a.tile-card {
-  color: inherit;
-  transition: box-shadow .15s ease;
-}
-
-a.tile-card:hover {
-  box-shadow: var(--sh-blog-hover);
-  color: inherit;
-}
-
-.work .tile-card img {
+.hero img,
+.home-work img,
+.home-access img {
   width: 100%;
   height: auto;
 }
 
-.tile-card__plugin {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
 /* =========================================================================
-   Why stores stay - bento
+   Sections
    ====================================================================== */
 
-.why-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 16px;
-}
+.home-section { padding-block: 72px; }
 
-.why-photo {
-  position: relative;
-  grid-row: span 2;
-  min-height: 420px;
-  overflow: hidden;
-  border-radius: var(--r-card);
-}
-
-.why-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.why-photo__stat {
-  position: absolute;
-  top: 16px;
-  left: 16px;
+.home-head {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-card);
-  pointer-events: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
 }
 
-.why-photo__stat strong {
-  display: block;
-  font-size: 14px;
+.home-head h2,
+.home-access h2,
+.home-why h2 {
+  font-size: 36px;
   font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -.018em;
+  text-wrap: balance;
 }
 
-/* Block, so the line takes its own 11.5px line-height instead of the taller
-   strut of the 13px parent - two pixels of height on a 55px chip. */
-.why-photo__stat span { display: block; font-size: 11.5px; color: var(--ink-2); }
-
-.why-card {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  background: var(--surface);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-soft);
-}
-
-.why-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: auto;
-}
-
-.why-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-inline);
-  background: var(--accent-soft);
-}
-
-.why-card__stat {
-  text-align: right;
-}
-
-.why-card__stat strong {
-  display: block;
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -.015em;
-  line-height: 1;
-}
-
-.why-card__stat span {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--ink-2);
-}
-
-.why-card__title {
-  margin: 22px 0 5px;
-  font-size: 15.5px;
-  font-weight: 600;
-}
-
-.why-card__body {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
+.home-head a { flex: none; font-size: 16px; font-weight: 500; }
 
 /* =========================================================================
-   Testimonials
+   Every plugin, in four columns
    ====================================================================== */
 
-.tstm-grid {
+.goal-cols {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
 }
 
-.tstm-card {
+.goal-col h3 {
+  margin-bottom: 24px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.goal-col h3 a { color: var(--ink); }
+.goal-col h3 a:hover { color: var(--accent); }
+
+.goal-col ul { display: grid; gap: 24px; }
+
+.plugin-row {
   display: flex;
-  flex-direction: column;
-  padding: 26px;
-  box-shadow: var(--sh-soft);
+  align-items: center;
+  gap: 14px;
+  line-height: 1.45;
 }
 
-.tstm-card .stars { margin-bottom: 14px; }
+.plugin-row .ptile { flex: none; }
 
-.tstm-card__quote {
-  flex: 1;
-  margin: 0 0 18px;
-  font-size: 15px;
-  line-height: 1.6;
+.plugin-row strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
   color: var(--ink);
 }
 
-.tstm-card__who {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.tstm-card__avatar {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--surface-3);
-}
-
-.tstm-card__name { font-size: 14px; font-weight: 600; }
-.tstm-card__role { font-size: 13px; color: var(--ink-2); }
-
-.tstm-card .badge { margin-left: auto; }
+.plugin-row strong + span { font-size: 14.5px; color: #646970; }
+.plugin-row:hover strong { color: var(--accent); }
 
 /* =========================================================================
-   Blog
+   What the plugins do in a store
    ====================================================================== */
 
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.home-work .panel__text { padding-block: 32px; }
+
+/* Every coloured block of this page is flat: no shadow under panel or card,
+   and a card is one colour from edge to edge. */
+.is-home .panel,
+.home-work .tile-card { box-shadow: none; }
+
+.home-work .panel { color: inherit; }
+.home-work .tile-card__text { padding: 4px 48px 44px; }
+.home-work .tile-card h3 { font-size: 24px; }
+.home-work .tile-card p { margin-top: 10px; font-size: 16.5px; }
+.tile-card--butter { background: #fff3c6; }
+.tile-card--mint { background: #e5f5ec; }
+
+.more {
+  display: block;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent);
 }
+
+a:hover > * > .more { text-decoration: underline; }
+
+/* =========================================================================
+   All Access
+   ====================================================================== */
+
+.home-access__price {
+  margin: 22px 0 26px;
+  font-size: 17px;
+  color: #50575e;
+}
+
+.home-access__price strong {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.home-access__price strong + span { margin-left: 4px; }
+.home-access__price .strike { margin-left: 10px; color: #646970; }
+
+/* =========================================================================
+   Why stores stay
+   ====================================================================== */
+
+.home-why {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px;
+  align-items: center;
+}
+
+.home-why img {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.home-why ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 40px;
+  margin-top: 40px;
+}
+
+.home-why li {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #50575e;
+  text-wrap: pretty;
+}
+
+.home-why li strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  color: var(--accent);
+}
+
+/* =========================================================================
+   Customers
+   ====================================================================== */
+
+.quotes-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+}
+
+.quotes-row blockquote {
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.quotes-row figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.quotes-row img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.quotes-row strong { display: block; font-weight: 600; }
+.quotes-row strong + span { color: #646970; }

@@ -45,7 +45,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 
 | Page | File | Notes |
 |---|---|---|
-| Home | `index.html` | Hero storefront illustration, catalogue, All Access band, three plugins at work, bento, testimonials, blog |
+| Home | `index.html` | Hero, all ten plugins by goal, three plugins at work, All Access, why stores stay, customers |
 | Shop | `shop.html` | Search, category tabs and sort over the 10 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
 | Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards, Free against Pro), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
@@ -169,9 +169,8 @@ rather than styling:
 1. **Static cards don't react to hover.** The prototype's catch-all selectors
    gave a hover shadow to any bordered box, including ones that aren't
    clickable; the design conversation repeatedly asked for the opposite. Only
-   links lift here. For the same reason the "Read story →" and "Visit the
-   blog →" text links hover like text links: in the Home prototype they carry
-   the blog card's class by accident and pick up its heavy shadow.
+   links lift here. For the same reason the text links with an
+   arrow hover like text links.
 2. **The header shadow is on every page.** The prototype had it everywhere
    except Home, which was an oversight in a shared component.
 3. **The header is Home's on every page.** The prototypes were drawn at
@@ -181,10 +180,9 @@ rather than styling:
    throughout. Log out has the door-and-arrow icon in its menu on every page:
    the request was for the header menu to use the same icons as the My account
    sidebar, and the Home prototype alone kept a back-chevron.
-4. **The "Add to cart" inside the hero illustration is part of a drawing.** It
-   does not take the pointer or darken on hover, and assistive technology gets
-   the whole illustration as one described image, with none of the words
-   drawn inside it.
+4. **The pictures of a store are drawings.** The hero and the panels on Home
+   are images with a description, not interfaces: nothing in them takes the
+   pointer.
 5. **Semantics and labels.** Tier and tab controls are real `<button>`s, forms
    have labels, menus carry `aria-*` and can be reached by keyboard, and a skip
    link is the first Tab stop. The prototypes used click handlers on divs.
@@ -251,8 +249,7 @@ rather than styling:
     box loses its shadow when ticked; on All Access the recommended Lifetime
     card is flat while Annual is lifted, and the "every future plugin" row is
     white with a shadow; on thank-you the steps card has a softer shadow than
-    its neighbours; on the product page the case-study glow is blue where
-    Home's band has a yellow one.
+    its neighbours; on the product page the case-study glow is blue.
 
 ## Below the design width
 
@@ -260,7 +257,7 @@ The prototypes were only drawn at 1280px and up, so everything narrower was
 decided here rather than ported. It is kept out of the page sheets and loaded
 after them, which keeps the desktop rendering identical to what was checked
 against the design: `src/assets/css/responsive.css` holds what the pages
-share and Home, and each other page has its own `<page>.responsive.css`,
+share, and each page has its own `<page>.responsive.css`,
 loaded last so that a page's rule outranks a shared one of the same weight.
 
 Steps by screen width, each named for what actually breaks there: **1279px**
@@ -273,32 +270,11 @@ where two tight single lines take a safer form). One guard holds at every
 width: when the header bar is short of room its search field narrows (and
 goes at 1200px); a nav label never breaks onto two lines.
 
-Four pieces of Home answer to their own width instead of the screen's, with
-container queries, because the screen does not say how much room they have:
-the same column is 540px wide beside the copy on a laptop and 330px wide under
-it on a phone.
-
-- **The hero copy** drops "Trusted by" from the proof badge when its column
-  can no longer hold the sentence on one line, and shows two guarantees
-  instead of three when three would leave one alone on a second row.
-- **The storefront illustration** has two drawings. In a column of 528px or
-  more it is the one from the design (the design's own column is 538.6px;
-  the margin is for a 1280px window that loses 15 to 17px to a scrollbar).
-  From 480 to 527px it is the same drawing with a shortened toast, which the
-  result card would otherwise cover. Below 480px it is the same composition
-  made smaller: photo beside details, each plugin label hanging off the right
-  edge next to the thing it does, the result card off the bottom left. A
-  browser without container queries hides it where only the small drawing
-  would fit.
-- **A testimonial card** too narrow for its name row moves its "Verified
-  customer" badge up opposite the stars, so the name and place never wrap.
-
 On phones:
 
 - the promo bar is a single line that keeps the offer (and the countdown during a sale), and
   the whole bar is the link;
-- plugin cards and blog posts become list rows (icon or thumbnail on the left),
-  and a "View all 10 plugins" button follows the list;
+- the related plugin cards of a product page become list rows (icon on the left);
 - headings are balanced, so where they break does not depend on a few pixels
   of difference between one phone's font and another's;
 - section paddings are roughly half the desktop values;
@@ -311,9 +287,7 @@ On phones:
 - every field on every page has 16px text, so Safari does not zoom the page
   when one takes focus (and leave it zoomed).
 
-On tablets a group of three cards that would leave one alone on its row gives
-that card the full row, category cards go two-up until four fit with their
-names on one line, and the footer puts its four link groups on one row with
+On tablets the four groups of plugins on Home go two-up, and the footer puts its four link groups on one row with
 the signup across the row beneath.
 
 In running copy the hyphen that stands in for a dash is tied to the word
@@ -334,7 +308,7 @@ below the design width, in its own `<page>.responsive.css`:
   own width. The purchase bar has a form for every width (it used to run off
   the screen between 640 and 900px and was missing on phones), holds only
   for keyboard focus, and the page keeps keyboard scrolling clear of it.
-  The changelog dialog scrolls inside itself; related plugins are Home's list rows.
+  The changelog dialog scrolls inside itself; related plugins are list rows.
 - **All Access.** The two plans stay side by side down to 701px with their
   rows aligned (subgrid), then stack. On a phone the comparison is each
   question over its two answers, each under its own column heading, where
@@ -446,7 +420,11 @@ should come back identical.
   docs.yaycommerce.com. There is no privacy page to link to. The checkout and
   contact forms check what is typed but send it nowhere: there is no server
   behind this build.
-- **The December 2026 changes.** Home, Shop, All Access and YayPricing were
+- **The Home of December 30, 2026.** A white page with colour only inside
+  large panels, in the manner of the YayBoost page. The categories and the
+  plugin cards became one list, without prices and ratings, and the blog
+  section left the page; the header still links to the blog.
+- **The December 2026 changes.** The earlier Home, Shop, All Access and YayPricing were
   rendered in Chromium at 1440 and 390px. The full run of the checks had 14
   failures of 241, most of them from the fonts of the machine; what the rest
   showed was corrected afterwards. Run `node tests/run.mjs` once more before

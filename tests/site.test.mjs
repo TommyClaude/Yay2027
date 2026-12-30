@@ -743,19 +743,11 @@ await check('forced colours: the menu button is drawn, buttons have an edge, and
   expect(ring === 'solid', `a focused button's outline is "${ring}"; forced colours drop the shadow ring, so the outline is the only one left`);
 });
 
-await check('Home tells screen readers what the ratings, stars and icon row mean', async () => {
+await check('Home says what its pictures show, and names every link by the words on it', async () => {
   const h = await open(browser, 'index');
   const r = await h.page.evaluate(() => {
     const out = [];
-    for (const meta of document.querySelectorAll('.plugin-grid .plugin-card__meta')) {
-      const said = (meta.querySelector('.visually-hidden') || {}).textContent || '';
-      if (!/^Rated \d\.\d out of 5 from [\d,]+ ratings on wordpress\.org\.$/.test(said)) out.push(`a plugin card says "${said}"`);
-      for (const el of meta.querySelectorAll('strong, .plugin-card__count')) if (el.getAttribute('aria-hidden') !== 'true') out.push(`"${el.textContent}" is read as well as the sentence`);
-    }
-    for (const stars of document.querySelectorAll('.tstm-card .stars')) if (stars.getAttribute('role') !== 'img' || !/out of 5 stars/.test(stars.getAttribute('aria-label') || '')) out.push('a row of stars has no label');
-    const row = document.querySelector('.aa-card__icons');
-    const names = [...row.querySelectorAll('[data-name]')].map((t) => t.dataset.name);
-    if (row.getAttribute('role') !== 'img' || !names.every((n) => (row.getAttribute('aria-label') || '').includes(n))) out.push('the price card icon row is not one labelled image');
+    for (const img of document.querySelectorAll('.hero img, .panel__media img, .tile-card__media img, .home-why img')) if ((img.getAttribute('alt') || '').length < 20) out.push(`${img.getAttribute('src')} has no description`);
     for (const a of document.querySelectorAll('a[aria-label]')) {
       const seen = a.textContent.replace(/[→↗]/g, '').replace(/\s+/g, ' ').trim();
       if (seen && !a.getAttribute('aria-label').includes(seen)) out.push(`"${seen}" is named "${a.getAttribute('aria-label')}", which does not contain what it shows`);
@@ -764,7 +756,7 @@ await check('Home tells screen readers what the ratings, stars and icon row mean
     return out;
   });
   await close(h);
-  expect(r.length === 0, r.slice(0, 4).join(' ; '));
+  expect(r.length === 0, r.join(' ; '));
 });
 
 await check('the footer signup field shows the same focus colour as every other field', async () => {
@@ -802,7 +794,7 @@ await check('text links with an arrow still underline on hover, as every text li
   // underline, so these have to stay plain text with their arrow.
   const h = await open(browser, 'index');
   const plain = [];
-  for (const sel of ['.band-featured .section-head__link', '.section-head__link[aria-label="Visit the blog"]']) {
+  for (const sel of ['.home-head a']) {
     const link = h.page.locator(sel).first();
     await link.scrollIntoViewIfNeeded();
     await link.hover();
@@ -891,51 +883,6 @@ await check('in-page links point at something that exists', async () => {
   expect(broken.length === 0, `no target for ${[...new Set(broken)].join(', ')}`);
 });
 
-await check('phone: the hero badge is one line, and one centred guarantee sits under the buttons', async () => {
-  for (const width of [360, 393, 430]) {
-    const h = await open(browser, 'index', { width, height: 852 });
-    const r = await h.page.evaluate(() => {
-      const badge = document.querySelector('.hero__badge').getBoundingClientRect();
-      const items = [...document.querySelectorAll('.trust-row .trust-item')].filter((el) => el.getBoundingClientRect().width > 0);
-      const b = items[0].getBoundingClientRect();
-      return { badgeH: badge.height, badgeRight: badge.right, n: items.length, centre: (b.left + b.right) / 2, vw: document.documentElement.clientWidth };
-    });
-    await close(h);
-    expect(r.badgeH < 40, `${width}px: badge is ${Math.round(r.badgeH)}px tall - it wrapped`);
-    expect(r.badgeRight <= r.vw - 15, `${width}px: badge runs into the gutter`);
-    expect(r.n === 1, `${width}px: ${r.n} guarantee items showing`);
-    expect(Math.abs(r.centre - r.vw / 2) < 2, `${width}px: guarantee is off centre by ${Math.round(Math.abs(r.centre - r.vw / 2))}px`);
-  }
-});
-
-await check('phone: nothing in the storefront illustration covers anything else', async () => {
-  for (const width of [320, 360, 393, 430, 540]) {
-    const h = await open(browser, 'index', { width, height: 852 });
-    const hits = await h.page.evaluate(() => {
-      const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
-      const tags = [...document.querySelectorAll('.mock__tag, .mock__stat')].filter(vis);
-      // The things a label must not sit on: text and controls inside the window.
-      const content = [...document.querySelectorAll('.mock__title, .mock__price-was, .mock__price-now, .mock__currency, .mock__swatch, .mock__swatch-label, .mock__table span, .mock__table strong, .mock__cart, .mock__toast span:not(.tick), .mock__sale, .mock__url')].filter(vis);
-      const out = [];
-      const overlap = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
-      for (const t of tags) for (const c of content) {
-        // Measure the text itself, not the full-width box that holds it, except
-        // where the box clips its text (the address pill): there the box is what shows.
-        const range = document.createRange(); range.selectNodeContents(c);
-        const clips = getComputedStyle(c).overflowX !== 'visible';
-        const rects = !clips && c.childNodes.length && c.textContent.trim() ? [...range.getClientRects()] : [c.getBoundingClientRect()];
-        if (rects.some((r) => overlap(t.getBoundingClientRect(), r))) out.push(`${t.textContent.trim().slice(0, 12)} over ${c.className.split(' ')[0] || c.tagName}`);
-      }
-      for (let i = 0; i < tags.length; i++) for (let j = i + 1; j < tags.length; j++) if (overlap(tags[i].getBoundingClientRect(), tags[j].getBoundingClientRect())) out.push(`${tags[i].textContent.trim().slice(0, 12)} over ${tags[j].textContent.trim().slice(0, 12)}`);
-      const vw = document.documentElement.clientWidth;
-      for (const t of tags) { const r = t.getBoundingClientRect(); if (r.left < 0 || r.right > vw) out.push(`${t.textContent.trim().slice(0, 12)} runs off screen`); }
-      return [...new Set(out)];
-    });
-    await close(h);
-    expect(hits.length === 0, `${width}px: ${hits.join('; ')}`);
-  }
-});
-
 await check('footer: the language picker and the social icons share a row at every width, the icons stay big enough to tap, and nothing in the bottom block wraps inside itself', async () => {
   for (const width of [320, 330, 340, 344, 351, 352, 360, 375, 393, 430, 600, 667, 768, 1024]) {
     const h = await open(browser, 'index', { width, height: 852 });
@@ -976,56 +923,19 @@ await check('phone: footer link groups sit two-up and the signup spans the row',
   expect(r.signupWidth > r.vw - 40, 'signup block does not span the row');
 });
 
-await check('the hero illustration reads as one described image, not as loose words', async () => {
-  const h = await open(browser, 'index');
-  const r = await h.page.evaluate(() => {
-    const m = document.querySelector('.mock');
-    return {
-      role: m.getAttribute('role'),
-      label: m.getAttribute('aria-label') || '',
-      loose: [...m.children].filter((c) => c.getAttribute('aria-hidden') !== 'true').map((c) => c.className),
-      focusable: m.querySelectorAll('a[href], button, input, select, textarea, [tabindex]').length,
-    };
-  });
-  await close(h);
-  expect(r.role === 'img', `role is ${r.role}`);
-  expect(['YayCurrency', 'YaySwatches', 'YayPricing', 'YayBoost'].every((n) => r.label.includes(n)), 'the description does not name all four plugins');
-  expect(r.loose.length === 0, `inside the image and not hidden from assistive tech: ${r.loose.join(', ')}`);
-  expect(r.focusable === 0, `${r.focusable} focusable elements inside the drawing`);
-});
-
-await check('between phone and desktop the storefront illustration never clips or wraps its contents', async () => {
+await check('Home lists all ten plugins, and no name or line in that list wraps or leaves its column', async () => {
   const bad = [];
-  for (const width of [480, 540, 620, 700, 768, 861, 900, 960, 1024, 1100, 1180, 1240]) {
+  for (const width of [320, 360, 393, 621, 768, 861, 1024, 1025, 1100, 1180, 1280, 1440]) {
     const h = await open(browser, 'index', { width, height: 900 });
     const r = await h.page.evaluate(() => {
-      const win = document.querySelector('.mock__window').getBoundingClientRect();
       const out = [];
-      for (const el of document.querySelectorAll('.mock__window *')) {
-        const b = el.getBoundingClientRect();
-        if (b.width > 0 && (b.right > win.right + 0.5 || b.left < win.left - 0.5)) out.push(el.className.split(' ')[0]);
+      const rows = [...document.querySelectorAll('.plugin-row')];
+      if (rows.length !== 10) out.push(`${rows.length} plugins`);
+      for (const row of rows) {
+        const col = row.closest('.goal-col').getBoundingClientRect();
+        if (row.getBoundingClientRect().height > 50) out.push(`"${row.querySelector('strong').textContent}" wraps`);
+        if (row.scrollWidth > col.width + 1) out.push(`"${row.querySelector('strong').textContent}" leaves its column`);
       }
-      const lines = (sel) => { const el = document.querySelector(sel); return Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)); };
-      if (lines('.mock__title') > 1) out.push('title wraps');
-      if (document.querySelector('.mock__toast').getBoundingClientRect().height > 40) out.push('toast wraps');
-      const vw = document.documentElement.clientWidth;
-      for (const t of document.querySelectorAll('.mock__tag, .mock__stat')) { const b = t.getBoundingClientRect(); if (b.width && (b.left < 0 || b.right > vw)) out.push(`${t.textContent.trim().slice(0, 11)} off screen`); }
-      return [...new Set(out)];
-    });
-    await close(h);
-    if (r.length) bad.push(`${width}px: ${r.join(', ')}`);
-  }
-  expect(bad.length === 0, bad.join(' ; '));
-});
-
-await check('between phone and desktop the hero rows wrap as whole items, never mid-phrase', async () => {
-  const bad = [];
-  for (const width of [861, 900, 960, 1024, 1100]) {
-    const h = await open(browser, 'index', { width, height: 900 });
-    const r = await h.page.evaluate(() => {
-      const out = [];
-      if (document.querySelector('.hero__badge').getBoundingClientRect().height > 40) out.push('badge wraps');
-      for (const el of document.querySelectorAll('.trust-row .trust-item')) if (el.getBoundingClientRect().height > 24) out.push(`"${el.textContent.trim()}" breaks`);
       const copy = document.querySelector('.hero__copy').getBoundingClientRect();
       for (const el of document.querySelectorAll('.hero__actions .btn')) if (el.getBoundingClientRect().right > copy.right + 0.5) out.push('button leaves its column');
       return out;
@@ -1055,18 +965,9 @@ const wrapSweep = () => {
     return tops.size;
   };
   for (const el of document.querySelectorAll('.site-nav > .nav-link, .has-mega > .nav-link')) if (el.getBoundingClientRect().width && tall(el, 50)) out.push(`nav "${el.textContent.trim()}" wraps`);
-  for (const card of document.querySelectorAll('.tstm-card')) {
-    const badge = card.querySelector('.badge'), star = card.querySelector('.stars svg:last-child');
-    if (tall(badge, 26)) out.push('testimonial badge wraps');
-    if (tall(card.querySelector('.tstm-card__role'), 24)) out.push('testimonial place wraps');
-    const b = badge.getBoundingClientRect(), s = star.getBoundingClientRect();
-    if (Math.min(b.right, s.right) - Math.max(b.left, s.left) > 0 && Math.min(b.bottom, s.bottom) - Math.max(b.top, s.top) > 0) out.push('testimonial badge covers a star');
-  }
   for (const el of document.querySelectorAll('.site-footer__bottom > span')) if (tall(el, 26)) out.push(`footer "${el.textContent.trim().slice(0, 14)}" wraps`);
   const btns = [...document.querySelectorAll('.hero__actions .btn')].map((el) => el.getBoundingClientRect());
   if (window.innerWidth > 620 && Math.abs(btns[0].top - btns[1].top) > 2) out.push('hero buttons on two rows');
-  const items = [...document.querySelectorAll('.trust-row .trust-item')].filter((el) => el.getBoundingClientRect().width);
-  if (window.innerWidth > 620 && new Set(items.map((el) => Math.round(el.getBoundingClientRect().top))).size > 1) out.push('hero guarantees on two rows');
   const h1 = document.querySelector('.h-hero'); const range = document.createRange(); range.selectNodeContents(h1);
   const rects = [...range.getClientRects()]; const lastTop = Math.max(...rects.map((q) => q.top));
   const lastWidth = rects.filter((q) => Math.abs(q.top - lastTop) < 4).reduce((w, q) => w + q.width, 0);
@@ -1097,22 +998,15 @@ await check('the same sweep with scrollbars that take up width, as on Windows', 
   expect(problems.length === 0, problems.join(' ; '));
 });
 
-await check('a 1280px window that loses width to a scrollbar still shows the hero drawing and the footer as designed', async () => {
+await check('a 1280px window that loses width to a scrollbar still shows the footer as designed', async () => {
   // Windows at 150% scaling, or a Mac with a mouse: the window counts as 1280px
   // for media queries while the page is laid out 15 to 17px narrower.
   const measure = (page) => page.evaluate(() => {
-    const lead = document.querySelector('.mock__toast-lead');
     const blurb = document.querySelector('.site-footer__blurb');
     const range = document.createRange(); range.selectNodeContents(blurb);
-    const stat = document.querySelector('.mock__stat').getBoundingClientRect();
-    const tick = document.querySelector('.mock__toast .tick').getBoundingClientRect();
     return {
       layout: document.documentElement.clientWidth,
-      lead: getComputedStyle(lead).display !== 'none',
-      boost: getComputedStyle(document.querySelector('.mock__tag--boost')).bottom,
-      tracks: getComputedStyle(document.querySelector('.mock__table-row')).gridTemplateColumns.split(' ').map((v) => Math.round(parseFloat(v))).join(' '),
       blurbLines: new Set([...range.getClientRects()].map((q) => Math.round(q.top))).size,
-      cardToTick: tick.left - stat.right,
     };
   });
   const plain = await open(browser, 'index', { width: 1280 });
@@ -1125,11 +1019,6 @@ await check('a 1280px window that loses width to a scrollbar still shows the her
     const r = await measure(h.page);
     await close(h);
     expect(r.layout < 1280, `${bar}px scrollbar: the page is laid out ${r.layout}px wide, so the scrollbar is not taking width`);
-    expect(r.lead, `${bar}px scrollbar: the toast lost its first half`);
-    expect(r.boost === designed.boost, `${bar}px scrollbar: the last label sits ${r.boost} from the bottom, ${designed.boost} as designed`);
-    const even = r.tracks.split(' ').map(Number);
-    expect(Math.max(...even) - Math.min(...even) <= 1, `${bar}px scrollbar: the discount table's columns are ${r.tracks}, not equal as designed`);
-    expect(r.cardToTick > 8, `${bar}px scrollbar: the result card is ${Math.round(r.cardToTick)}px from the toast's tick`);
     expect(r.blurbLines === designed.blurbLines, `${bar}px scrollbar: the footer blurb is on ${r.blurbLines} lines, ${designed.blurbLines} as designed`);
   }
   await windows.close();
@@ -1137,7 +1026,7 @@ await check('a 1280px window that loses width to a scrollbar still shows the her
 
 await check('tablet: no card is left alone beside an empty slot', async () => {
   const h = await open(browser, 'index', { width: 768, height: 1024 });
-  const r = await h.page.evaluate(() => ['.tstm-grid', '.blog-grid'].filter((sel) => {
+  const r = await h.page.evaluate(() => ['.quotes-row', '.goal-cols'].filter((sel) => {
     const grid = document.querySelector(sel);
     const rows = {};
     for (const c of grid.children) { const b = c.getBoundingClientRect(); (rows[Math.round(b.top)] ||= []).push(b); }
@@ -1150,10 +1039,10 @@ await check('tablet: no card is left alone beside an empty slot', async () => {
 
 await check('reduced motion: the animated plugin icon is replaced by its still frame', async () => {
   const moving = await open(browser, 'index');
-  const a = await moving.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-card .plugin-yaymail')).backgroundImage);
+  const a = await moving.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-row .plugin-yaymail')).backgroundImage);
   await close(moving);
   const still = await open(browser, 'index', { reducedMotion: 'reduce' });
-  const b = await still.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-card .plugin-yaymail')).backgroundImage);
+  const b = await still.page.evaluate(() => getComputedStyle(document.querySelector('.plugin-row .plugin-yaymail')).backgroundImage);
   await close(still);
   expect(/yaymail\.gif/.test(a), `default icon is ${a}`);
   expect(/yaymail-still\.png/.test(b), `with reduced motion the icon is still ${b}`);
@@ -1165,7 +1054,7 @@ await check('images below the first screen load lazily and have their space rese
     src: img.getAttribute('src'), lazy: img.loading === 'lazy', sized: img.hasAttribute('width') && img.hasAttribute('height'),
   })));
   await close(h);
-  expect(r.length >= 7, `only ${r.length} images found`);
+  expect(r.length >= 9, `only ${r.length} images found`);
   expect(r.every((i) => i.sized), `no reserved size: ${r.filter((i) => !i.sized).map((i) => i.src).join(', ')}`);
   expect(r.every((i) => i.lazy), `not lazy: ${r.filter((i) => !i.lazy).map((i) => i.src).join(', ')}`);
 });

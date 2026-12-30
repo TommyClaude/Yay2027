@@ -134,8 +134,8 @@
 
   .strip__text { padding: 26px 22px 0; }
 
-  .panel h4,
-  .strip h4 { font-size: 21px; }
+  .panel :is(h3, h4),
+  .strip :is(h3, h4) { font-size: 21px; }
 
   .panel p,
   .strip p { margin-top: 8px; font-size: 15px; }
@@ -150,9 +150,8 @@
   .tile-card__text,
   .tiles--3 .tile-card__text { padding: 20px 22px 24px; }
 
-  .tile-card h4,
-  .tiles--3 .tile-card h4,
-  .tiles--3 .tile-card h3 { font-size: 18.5px; }
+  .tile-card :is(h3, h4),
+  .tiles--3 .tile-card :is(h3, h4) { font-size: 18.5px; }
 
   .tiles--wide .tile-card__media { height: auto; }
   .tiles--wide .tile-card__media img { height: auto; }

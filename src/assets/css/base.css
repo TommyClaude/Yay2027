@@ -197,9 +197,7 @@ a.account-chip:hover,
 a.account-nav__item:hover,
 a.card:hover,
 a.plugin-card:hover,
-a.cat-card:hover,
 a.shop-card:hover,
-a.blog-card:hover,
 a.gs-card:hover,
 a.docs-card__head:hover,
 a.answer:hover,
@@ -231,19 +229,6 @@ a:has(> span):hover { text-decoration: none; }
   color: var(--ink);
 }
 
-.h-section {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -.012em;
-  color: var(--ink);
-}
-
-.h-band {
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -.012em;
-}
-
 .lede {
   font-size: 18px;
   line-height: 1.6;
@@ -270,25 +255,7 @@ a:has(> span):hover { text-decoration: none; }
 .wrap { padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2)); }
 
 .wrap--edge { padding-inline: max(var(--gutter-edge), calc((100% - var(--page)) / 2)); }
-
-.section { padding-block: 96px; }
 .section--tight { padding-block: 80px; }
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 28px;
-}
-
-.section-head__link { font-size: 14px; font-weight: 500; }
-
-/* A section that opens with just its eyebrow and heading. */
-.section-intro { margin-bottom: 28px; }
-.section-intro--roomy { margin-bottom: 32px; }
-.section-intro .eyebrow { margin-bottom: 10px; }
-
-.section--surface { background: var(--surface-2); }
 
 .grid { display: grid; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }

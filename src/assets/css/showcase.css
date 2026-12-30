@@ -87,10 +87,9 @@
 .stage--surface .stage__head p { color: #646970; }
 
 /* What every feature has: a name and a sentence. */
-.panel h4,
-.tile-card h4,
-.tile-card h3,
-.strip h4,
+.panel :is(h3, h4),
+.tile-card :is(h3, h4),
+.strip :is(h3, h4),
 .spot h4 {
   font-weight: 600;
   letter-spacing: -.012em;
@@ -142,7 +141,7 @@
 
 .panel__text { padding: 40px 24px 40px 56px; }
 
-.panel h4 { font-size: 28px; line-height: 1.2; }
+.panel :is(h3, h4) { font-size: 28px; line-height: 1.2; }
 .panel p { margin-top: 12px; font-size: 16.5px; }
 
 .panel--flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -175,11 +174,10 @@
 }
 
 .tile-card__text { padding: 28px 32px 34px; }
-.tile-card h4 { font-size: 21px; line-height: 1.3; }
+.tile-card :is(h3, h4) { font-size: 21px; line-height: 1.3; }
 .tile-card p { margin-top: 8px; font-size: 15px; }
 .tiles--3 .tile-card__text { padding: 24px 26px 30px; }
-.tiles--3 .tile-card h4,
-.tiles--3 .tile-card h3 { font-size: 18.5px; line-height: 1.3; }
+.tiles--3 .tile-card :is(h3, h4) { font-size: 18.5px; line-height: 1.3; }
 
 /* Two cards of different width end on one line: the narrow picture is
    cropped to the height of the wide one. */
@@ -208,7 +206,7 @@
 }
 
 .strip__text { padding: 32px 56px; }
-.strip h4 { font-size: 24px; line-height: 1.25; }
+.strip :is(h3, h4) { font-size: 24px; line-height: 1.25; }
 .strip p { margin-top: 10px; font-size: 16px; }
 
 /* Spot ------------------------------------------------------------------- */

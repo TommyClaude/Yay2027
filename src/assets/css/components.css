@@ -110,20 +110,6 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
 .btn--md { height: 40px; padding: 0 16px; font-weight: 600; }
 .btn--lg { height: 48px; padding: 0 24px; font-size: 15px; font-weight: 600; }
 .btn--xl { height: 50px; padding: 0 28px; font-size: 15px; font-weight: 600; }
-.btn--block { width: 100%; }
-
-/* A text link that behaves like a quiet secondary action ---------------- */
-.link-quiet {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
-.link-quiet:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 /* =========================================================================
    Badges & chips
@@ -165,15 +151,6 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
   letter-spacing: .04em;
 }
 
-.chip-save {
-  padding: 3px 9px;
-  border-radius: var(--r-pill);
-  background: var(--success);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-}
-
 .chip-card {
   padding: 3px 8px;
   border-radius: var(--r-badge);
@@ -184,21 +161,6 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
 .chip-card--best { background: var(--success-badge-bg); color: var(--success-badge-ink); }
 .chip-card--top { background: var(--accent-soft); color: var(--accent); }
 .chip-card--new { background: var(--accent); color: #fff; }
-
-/* Outline pill used on the dark All Access band ------------------------- */
-.pill-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--r-pill);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
 
 /* =========================================================================
    Cards
@@ -233,11 +195,9 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
   box-shadow: var(--sh-soft);
 }
 
-a.card,
-a.panel { color: inherit; display: block; }
+a.card { color: inherit; display: block; }
 
-a.card:hover,
-a.panel:hover {
+a.card:hover {
   box-shadow: var(--sh-card-hover);
   color: inherit;
 }
@@ -294,85 +254,6 @@ a.panel:hover {
 .plugin-card__count { color: var(--ink-3); }
 .plugin-card__price { margin-left: auto; font-weight: 600; white-space: nowrap; }
 .plugin-card__price span { font-weight: 400; color: var(--ink-2); }
-
-/* Category card ---------------------------------------------------------- */
-.cat-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  box-shadow: var(--sh-soft);
-  color: inherit;
-  transition: box-shadow .15s ease;
-}
-
-.cat-card:hover {
-  box-shadow: var(--sh-card-hover);
-  color: inherit;
-}
-
-.cat-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-card);
-  background: var(--accent-soft);
-}
-
-.cat-card__body { flex: 1; }
-.cat-card__name { display: block; font-size: 15px; font-weight: 600; }
-.cat-card__count { display: block; font-size: 13px; color: var(--ink-2); }
-
-/* Blog card -------------------------------------------------------------- */
-.blog-card {
-  display: block;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-card);
-  color: inherit;
-  transition: box-shadow .15s ease;
-}
-
-.blog-card:hover {
-  box-shadow: var(--sh-blog-hover);
-  color: inherit;
-}
-
-.blog-card__img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--surface-3) center / cover no-repeat;
-  border-bottom: 1px solid var(--line-3);
-}
-
-.blog-card__body { padding: 20px 24px 22px; }
-
-.blog-card__cat {
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--accent);
-}
-
-.blog-card__title {
-  margin-bottom: 14px;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
 
 /* =========================================================================
    Form controls
@@ -529,20 +410,6 @@ a.panel:hover {
 }
 
 .tick--lg { width: 19px; height: 19px; }
-
-.trust-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
 
 .check-list {
   display: flex;

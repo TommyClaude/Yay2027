@@ -1,0 +1,91 @@
+/* ===========================================================================
+   Home - below the design width. Same steps as every other page.
+   ======================================================================== */
+
+@media (max-width: 1180px) {
+  .hero { gap: 44px; }
+  .hero .h-hero { font-size: clamp(38px, 4.4vw, 50px); }
+  .home-why { gap: 48px; }
+  .quotes-row { gap: 40px; }
+}
+
+@media (max-width: 1024px) {
+  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+  .home-section { padding-block: 60px; }
+
+  .home-head h2,
+  .home-access h2,
+  .home-why h2 { font-size: 30px; }
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .home-why { grid-template-columns: minmax(0, 1fr); }
+
+  .hero { gap: 40px; padding-block: 40px 48px; }
+  .hero__lede { max-width: 560px; }
+  .home-section { padding-block: 48px; }
+  .home-head { margin-bottom: 32px; }
+  .home-work .panel__text { padding-block: 36px 12px; }
+  .home-work .tile-card__text { padding: 4px 32px 36px; }
+  .home-work .tile-card h3 { font-size: 21px; }
+
+  /* Words first, then the picture, in every panel. */
+  .home-access .panel__media { order: 1; }
+
+  .quotes-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+
+@media (max-width: 620px) {
+  .hero { gap: 32px; padding-block: 32px 36px; }
+  .hero .h-hero { font-size: 34px; }
+  .hero__lede { margin-top: 14px; font-size: 16.5px; }
+  .hero__actions { flex-direction: column; margin-top: 24px; }
+  .hero__proof { margin-top: 20px; font-size: 14.5px; }
+
+  .hero__visual,
+  .home-why img { border-radius: 20px; }
+
+  .home-section { padding-block: 40px; }
+
+  .home-head h2,
+  .home-access h2,
+  .home-why h2 { font-size: 26px; }
+
+  .home-head { display: block; margin-bottom: 26px; }
+  .home-head a { display: block; margin-top: 8px; }
+
+  .goal-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .goal-col h3 { margin-bottom: 18px; }
+  .goal-col ul { gap: 18px; }
+
+  .home-work .panel__text { padding-block: 28px 8px; }
+  .home-work .tile-card__text { padding: 4px 22px 28px; }
+  .home-work .tile-card p { margin-top: 8px; font-size: 15px; }
+  .more { margin-top: 14px; }
+  .home-access .btn { width: 100%; }
+  .home-access__price { margin: 16px 0 20px; }
+
+  .home-why { gap: 32px; }
+  .home-why ul { gap: 26px 24px; margin-top: 26px; }
+  .home-why li { font-size: 15px; }
+  .home-why li strong { font-size: 24px; }
+
+  .quotes-row blockquote { font-size: 17px; }
+  .quotes-row figcaption { margin-top: 18px; }
+}
+
+/* Text links that stand alone get a thumb-sized hit area without moving: a
+   pseudo-element over the space around the words, so the link's own box and
+   its focus ring stay the size of the words. */
+@media (pointer: coarse) {
+  .home-head a,
+  .goal-col h3 a { position: relative; }
+
+  .home-head a::after,
+  .goal-col h3 a::after {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+  }
+}
