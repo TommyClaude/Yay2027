@@ -259,6 +259,12 @@
   color: var(--accent);
 }
 
+/* An icon that stands for a note in the picture wears that note's colors. */
+.spot__icon--blush { background: #ffe4e0; box-shadow: none; color: #d6352a; }
+.spot__icon--sky { background: #e8ecfd; box-shadow: none; }
+.spot__icon--mint { background: #dff5e8; box-shadow: none; color: #167a45; }
+.spot__icon--butter { background: #fff0c2; box-shadow: none; color: #8a4b00; }
+
 .spot h4 { font-size: 17px; line-height: 1.35; }
 
 .spot__facts p {
