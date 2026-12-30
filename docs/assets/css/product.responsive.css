@@ -216,7 +216,7 @@
   .breadcrumb a,
   .buybox__score a,
   .buybox__demo a,
-  .buybox__specs a,
+  .buybox__specs :is(a, button),
   .changelog__more,
   .related__all,
   .related__more a { position: relative; }
@@ -240,7 +240,7 @@
 
   /* The two links of the spec list are 27px apart: each takes its half of
      the gap between them and the free space on its other side. */
-  .buybox__specs a::after {
+  .buybox__specs :is(a, button)::after {
     content: "";
     position: absolute;
     inset: -15px -8px -4.5px;

@@ -612,6 +612,8 @@
 
 .modal--log { width: min(600px, calc(100% - 48px)); }
 .modal--log .modal__body { padding: 26px 28px 30px; }
+/* Tags of one width, so that the sentences beside them start on one line. */
+.modal--log .tag { min-width: 68px; text-align: center; }
 
 @media (forced-colors: active) {
   .tile-card,

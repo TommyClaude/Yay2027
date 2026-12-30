@@ -125,7 +125,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">1.1.0</span> · <a href="https://wordpress.org/plugins/yaycheckout/#developers" target="_blank" rel="noopener" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">1.1.0</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Last updated</dt><dd>December 15, 2026</dd></div>
       <div><dt>Requires</dt><dd><span class="keep-together">WordPress 6.6+</span> · <span class="keep-together">PHP 7.4+</span></dd></div>
       <div><dt>Documentation</dt><dd><a href="docs.html">Read the docs</a></dd></div>
@@ -629,7 +629,8 @@
 </div>
 
 <!-- Changelog - opened by "See what's new" beside the version, or by the
-     address #changelog. Without script that link goes to the full one. -->
+     address #changelog. The whole changelog is here: a visitor
+     need not leave the page for it. -->
 <dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
   <div class="modal__head">
     <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yaycheckout.png" alt="" width="28" height="28">What's new in YayCheckout</h2>
@@ -640,21 +641,53 @@
           <div>
             <div class="changelog__ver"><strong>1.1.0</strong><span>December 15, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>Pro: layout rules by cart subtotal, quantity and country, with a priority for each layout.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: address suggestions from Google, and import from other checkout plugins.</span></li>
-              <li><span class="tag tag--new">New</span><span>A one-time offer block for YayBoost, review blocks for YayReviews Pro, and extra fields in order emails.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>More wallet buttons, and a Place order button that refreshes with the cart.</span></li>
-              <li><span class="tag tag--fixed">Fixed</span><span>Unstyled editor panels after an update, and a loading spinner that could hang.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: layout rules can check the cart subtotal, the quantity and the billing or shipping country. A Priority sheet decides which layout wins when several match.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: address suggestions at checkout. Shoppers type a street and pick a match from Google. Uses your own Google Maps API key.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: import fields and checkouts from ThemeHigh Checkout Field Editor, Flexible Checkout Fields, Acowebs, CheckoutWC or FunnelKit into a draft layout. Custom fields keep their order meta keys.</span></li>
+              <li><span class="tag tag--new">New</span><span>A “Show in emails” switch on extra fields prints the shopper's answer in WooCommerce order emails and YayMail emails.</span></li>
+              <li><span class="tag tag--new">New</span><span>Product rating, product reviews and store reviews blocks from YayReviews Pro.</span></li>
+              <li><span class="tag tag--new">New</span><span>Support for YayBoost 1.4, with a one-time offer block and a free shipping bar that prints only once.</span></li>
+              <li><span class="tag tag--new">New</span><span>A developer API with documented functions and hooks that stay stable across 1.x.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Apple Pay, Google Pay and Link buttons from gateways such as FunnelKit Stripe appear in the Express Pay block. Wallet payments go through even when extra fields are required.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>YayBoost order bumps have a new card design, made for phones first.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The Place order button refreshes with the cart, so plugins that show or hide it by quantity work without a reload.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Notices from other plugins no longer appear on the YayCheckout page.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The Pro thank-you page follows WooCommerce's order checks and runs the hook that tracking plugins rely on.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The layout editor no longer shows unstyled panels after a plugin update.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Block style values can no longer add extra inline style rules.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The WooCommerce Hook block no longer causes an error outside the storefront checkout.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>No payment method is selected when WooCommerce 11.4 has no default gateway.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The loading spinner no longer hangs on pages that use the checkout shortcode.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Radio options stay next to their buttons.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Long dialog titles no longer overlap the close button.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>YayBoost order bumps no longer break the card grid.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Pro license activation and updates use the correct product ID.</span></li>
             </ul>
           </div>
           <div>
             <div class="changelog__ver"><strong>1.0.0</strong><span>November 6, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>First release: checkout layouts built from blocks, templates, a design panel and a setup wizard.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: checkouts in steps, layouts by role and device, a thank-you page, and export and import.</span></li>
+              <li><span class="tag tag--new">New</span><span>Checkout layouts built in the block editor replace WooCommerce's checkout form. Turn the layout off and WooCommerce's own checkout is back.</span></li>
+              <li><span class="tag tag--new">New</span><span>A setup wizard asks for a template and creates your first layout.</span></li>
+              <li><span class="tag tag--new">New</span><span>Billing, shipping, email, order note, create account, different address, login reminder and terms blocks, each following WooCommerce's own settings.</span></li>
+              <li><span class="tag tag--new">New</span><span>Extra fields: text, select, radio, checkbox, date and time. Answers are saved with the order and shown on the order pages.</span></li>
+              <li><span class="tag tag--new">New</span><span>An order summary that updates with the cart, with a coupon form, savings note and shipping methods.</span></li>
+              <li><span class="tag tag--new">New</span><span>Payment methods, express buttons and the Place order button come from WooCommerce's classic checkout, so compatible gateways keep working.</span></li>
+              <li><span class="tag tag--new">New</span><span>WooCommerce Hook blocks print what other plugins add to the checkout, where you place them.</span></li>
+              <li><span class="tag tag--new">New</span><span>Order bump, frequently bought together and free shipping bar blocks from YayBoost.</span></li>
+              <li><span class="tag tag--new">New</span><span>Show or hide any block on conditions set in its Visibility panel.</span></li>
+              <li><span class="tag tag--new">New</span><span>Starter templates, including Classic two-column, Split express, Editorial fashion, Upsell &amp; cross-sell and Live receipt.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: Multi-step wizard, Accordion one-page, Minimal steps, Soft steps and Material stepper templates.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: checkouts in steps, with a progress bar, next and back buttons and links to any step.</span></li>
+              <li><span class="tag tag--new">New</span><span>One design panel for colors, typography, inputs, buttons and notices, with Google Fonts installed on your site.</span></li>
+              <li><span class="tag tag--new">New</span><span>Preview links to check a layout before shoppers see it.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: several active layouts, assigned by role, login status, device, or the products and categories in the cart.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: a thank-you page built from blocks, with order and customer details, an Order again button and a Save as PDF button.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pro: export and import layouts, with a review of what an imported layout needs before it is saved.</span></li>
+              <li><span class="tag tag--new">New</span><span>A Compatibility screen lists the checkout plugins and gateways tested with YayCheckout.</span></li>
+              <li><span class="tag tag--new">New</span><span>A “Delete all data on uninstall” setting removes layouts and settings when the plugin is deleted.</span></li>
             </ul>
           </div>
-        <a href="https://wordpress.org/plugins/yaycheckout/#developers" class="changelog__more" target="_blank" rel="noopener">Full changelog →</a>
       </div>
   </div>
 </dialog>

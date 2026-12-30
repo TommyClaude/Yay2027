@@ -85,6 +85,16 @@ await check('Free against Pro: what Free leaves out says so in words, has no tic
   }
 });
 
+await check('the changelog is all on the page: a button opens it and nothing in it leads away', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const r = await h.page.evaluate(() => ({ opener: document.querySelector('[data-changelog-open]').tagName, links: document.querySelectorAll('[data-changelog] a').length, entries: [...document.querySelectorAll('.changelog ul')].map((ul) => ul.children.length).join() }));
+  const pages = h.context.pages().length;
+  await h.page.click('[data-changelog-open]');
+  const after = h.context.pages().length;
+  await close(h);
+  expect(r.opener === 'BUTTON' && r.links === 0 && r.entries === '21,19' && after === pages, JSON.stringify({ ...r, pages, after }));
+});
+
 await check('no word of the table runs out of its cell on small phones', async () => {
   for (const width of [320, 355, 390]) {
     const h = await open(browser, PAGE, { width });
