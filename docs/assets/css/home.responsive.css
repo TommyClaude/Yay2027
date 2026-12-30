@@ -18,6 +18,22 @@
   .home-why { gap: 48px; }
 }
 
+/* The heading of the All Access section needs 398px to stay on one line. */
+@media (max-width: 1327px) {
+  .access { gap: 48px; padding: 64px 56px; }
+  .access h2 { font-size: 38px; line-height: 1.14; }
+  .access h2 .keep-together { display: block; }
+}
+
+/* The smaller price keeps its badge beside it. */
+@media (max-width: 1100px) {
+  .access { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 40px; padding: 48px 40px; }
+  .access h2 { font-size: 36px; }
+  .access__price { margin-top: 20px; font-size: 16px; }
+  .access__price strong { font-size: 62px; }
+  .access__price em { margin-left: 0; padding-inline: 9px; font-size: 15px; line-height: 30px; }
+}
+
 @media (max-width: 1024px) {
   /* The two buttons need 348px to stay on one row beside the picture. */
   .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -54,10 +70,20 @@
   .home-section { padding-block: 48px; }
   .home-head { margin-bottom: 32px; }
 
-  .access { --card-w: 360px; --card-h: 240px; --tile: 76px; --pitch: 108px; }
-  .access h2 { font-size: 40px; }
-  .access__card { padding: 26px; }
-  .access__price strong { font-size: 78px; }
+  /* The card on top, as wide as the panel; the words in two columns under it. */
+  .access { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 40px; }
+  .access__card { height: calc(300 * var(--u)); }
+
+  .access__words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .access__list { grid-area: 1 / 2 / 3 / 3; margin: 8px 0 0; }
+  .access__was { margin-top: 14px; }
+  .access .btn { grid-area: 3 / 2; align-self: end; }
 }
 
 @media (max-width: 620px) {
@@ -82,59 +108,14 @@
   .goal-col h3 { margin-bottom: 18px; }
   .goal-col ul { gap: 18px; }
 
-  /* The icons fall instead: four columns, two to a row of the page. The card
-     and the columns share both edges. */
-  .access {
-    --card-w: 100%;
-    --card-h: 190px;
-    --tile: clamp(47px, 14.4vw, 56px);
-    --pitch: 74px;
-    --from: translateY(calc(var(--pitch) * -3));
-    --step: calc((100% - var(--tile)) / 3);
-    padding: 34px clamp(22px, 7.2vw, 30px) 40px;
-    border-radius: 20px;
-  }
+  .access { gap: 36px; padding: 26px 26px 34px; border-radius: 20px; }
+  .access__card { height: calc(332 * var(--u)); }
+  .access__words { display: block; }
 
-  .access h2 { font-size: 36px; }
-  .access__lede { font-size: 16px; }
-  .access__stage { margin: 0; padding-block: 118px; }
-
-  .access__card { padding: 20px; border-radius: 16px; background-size: 256px auto, auto, auto; }
-  .access__top { font-size: 12px; }
-  .access__top img { width: 100px; }
-  .access__name { font-size: 17px; }
-  .access__price { gap: 8px; font-size: 14px; }
-  .access__price strong { margin: 8px 0 -3px -3px; font-size: 62px; }
-
-  /* The white edges of the outer icons line up with the card; the belt is wider
-     on both sides, for the shadows. */
-  .access__belt {
-    inset: 0 -10px;
-    -webkit-mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
-    mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
-  }
-
-  .access__half { inset: 0 14px; clip-path: inset(50% -14px 0); }
-  .access__half--pale { clip-path: inset(0 -14px 50%); }
-
-  .access__row,
-  .access__row + .access__row {
-    top: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: repeat(2, var(--tile));
-    grid-auto-rows: var(--tile);
-    justify-content: space-between;
-    row-gap: calc(var(--pitch) - var(--tile));
-    width: calc(var(--step) * 2 + var(--tile));
-    animation-duration: 10s;
-  }
-
-  .access__row + .access__row { top: calc(var(--pitch) / -2); left: var(--step); }
-
-  /* On one line from 360px up; the badge moves below on anything narrower. */
-  .access__save { margin: 0 0 20px; font-size: clamp(13.8px, 3.85vw, 16px); }
-  .access__save strong { margin-left: 3px; }
+  /* On one line from 375px up; the badge moves below on anything narrower. */
+  .access__price strong { font-size: clamp(56px, 15.9vw, 62px); }
+  .access__list { gap: 8px; margin: 22px 0 28px; }
+  .access__list li { gap: 12px; font-size: 16px; }
   .access .btn { width: 100%; }
 
   .home-why { gap: 32px; }

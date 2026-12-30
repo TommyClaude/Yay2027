@@ -429,14 +429,17 @@ should come back identical.
   large panels, in the manner of the YayBoost page. The categories and the
   plugin cards became one list, without prices and ratings, and the blog
   section left the page; the header still links to the blog.
-- **The All Access section of Home.** The twelve icons run behind the card:
-  pale on the way in, in full color on the way out. The page lists them once
-  and `home.js` repeats them and adds the pale half, so a new plugin is one
-  `<span>` there, one icon more in `features/home/access-pale.webp` (one
-  picture, in the order of the list) and the six in `home.css` (`--from`, the
-  `6n` rules). Hovering stops the rows and names the icon; on a phone a tap
-  does. The rows stand still for anyone who asks for less motion. The prices
-  ($748 separately, 60% less) are added up from Shop: change both together.
+- **The All Access section of Home.** The card is HTML: everything on it is
+  measured in `--u`, a 580th of its width (`cqi`), and under 480px of card the
+  icons go from one row of twelve to two of six. The icons are one picture,
+  `features/home/access-icons.webp`, six by two, in the order of the list on
+  the page: a new plugin is one `<li>`, one icon in the picture and the
+  `background-position` rules in `home.css`. Names show under the pointer, and
+  on a tap through `home.js`. The band of light rests four of its six seconds
+  and is gone for anyone who asks for less motion. The prices ($748
+  separately, 60% less) are added up from Shop: change both together. An
+  earlier version, icons running behind a blue card, is in commit 65f9345; it
+  is meant for the All Access page.
 - **The December 2026 changes.** The earlier Home, Shop, All Access and YayPricing were
   rendered in Chromium at 1440 and 390px. The full run of the checks had 14
   failures of 241, most of them from the fonts of the machine; what the rest

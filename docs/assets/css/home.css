@@ -149,175 +149,114 @@
 /* The icons run behind the card, pale on the way in and in full color on the
    way out: one license switches every plugin on. */
 .access {
-  --card-w: 424px;
-  --card-h: 276px;
-  --tile: 92px;
-  --pitch: 128px;            /* from one icon to the next */
-  --from: translateX(calc(var(--pitch) * -6));  /* six icons, then it repeats */
-  padding: 56px 40px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 580fr) minmax(0, 412fr);
+  gap: 64px;
+  align-items: center;
+  padding: 80px 72px;
   border-radius: 24px;
   background: linear-gradient(#eef1fe, #e6ebfd);
-  text-align: center;
-}
-
-.access h2 {
-  font-size: 52px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.027em;
-}
-
-.access__lede {
-  margin-top: 12px;
-  text-wrap: balance;
-  font-size: 19px;
-  line-height: 1.45;
-  color: #50575e;
-}
-
-.access__stage {
-  position: relative;
-  margin: 46px -40px 0;
 }
 
 /* ---- the card ---- */
 
+.access__stage { position: relative; container-type: inline-size; }
+
+/* Everything on the card is measured in --u, a 580th of its width, so the card
+   keeps its proportions at every size. */
 .access__card {
+  --u: calc(100cqi / 580);
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: var(--card-w);
-  height: var(--card-h);
-  margin-inline: auto;
-  padding: 30px;
-  border-radius: 24px;
+  height: calc(380 * var(--u));
+  padding: calc(34 * var(--u));
+  border-radius: calc(26 * var(--u));
   background:
-    url("../img/features/home/access-rings.svg") right bottom no-repeat,
-    radial-gradient(95% 95% at 10% 0, rgba(255, 255, 255, .2), transparent),
-    linear-gradient(135deg, #3549c6, #1f2f94 52%, #121b5c);
+    radial-gradient(80% 122% at 12% 0, rgba(255, 255, 255, .55), transparent),
+    url("../img/features/home/access-rings.svg") right top / 85.9% auto no-repeat,
+    linear-gradient(135deg, #ffe27a, #ffc928 45%, #ffae00);
   box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, .17),
-    0 3px 8px rgba(28, 42, 122, .2),
-    0 24px 48px rgba(63, 82, 184, .34);
-  color: #fff;
-  text-align: left;
+    inset 0 0 0 1.5px rgba(255, 255, 255, .6),
+    0 3px 8px rgba(138, 90, 0, .2),
+    0 26px 52px rgba(74, 92, 192, .3);
+  color: #141e66;
 }
 
 .access__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: calc(16.5 * var(--u));
+  font-weight: 600;
   letter-spacing: .03em;
-  color: #aab6ee;
+  color: #6b4b00;
 }
 
-.access__top img { width: 146px; height: auto; }
+.access__top img { width: calc(168 * var(--u)); height: auto; }
 
 .access__name {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -.012em;
-}
-
-.access__price {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-size: 19px;
-  line-height: 1;
-  color: #c3cdf8;
-}
-
-/* A line box the height of the digits, so the price ends on the padding. */
-.access__price strong {
-  margin: 10px 0 -5px -4px;
-  font-size: 92px;
+  margin: auto 0 calc(12 * var(--u)) calc(-4 * var(--u));
+  font-size: calc(72 * var(--u));
   font-weight: 700;
-  line-height: .86;
-  letter-spacing: -.038em;
-  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -.036em;
+}
+
+/* A band of light crosses the card, then rests: once in six seconds. */
+.access__shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.access__shine::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: 0;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .42), transparent);
+  transform: translateX(-200%) rotate(18deg);
+  animation: access-shine 6s ease-in-out infinite;
+}
+
+@keyframes access-shine {
+  0%, 62% { transform: translateX(-200%) rotate(18deg); }
+  90%, 100% { transform: translateX(500%) rotate(18deg); }
 }
 
 /* ---- the icons ---- */
 
-.access__belt {
-  position: absolute;
-  inset: -24px 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+.access__icons {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(9.2 * var(--u));
 }
 
-.access__half {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 0 0 50%);
-}
-
-.access__half--pale { clip-path: inset(0 50% 0 0); }
-
-.access__row {
-  position: absolute;
-  top: calc(50% - var(--tile) - 18px);
-  left: 0;
-  display: flex;
-  gap: calc(var(--pitch) - var(--tile));
-  animation: access-run 24s linear infinite;
-}
-
-.access__row + .access__row {
-  top: calc(50% + 18px);
-  left: calc(var(--pitch) / -2);
-}
-
-@keyframes access-run {
-  from { transform: var(--from); }
-  to { transform: translate(0); }
-}
-
-/* An icon can be read, and its name with it, once nothing moves. */
-.access__stage.is-paused .access__row,
-.access:focus-within .access__row { animation-play-state: paused; }
-
-@media (hover: hover) {
-  .access__belt:hover .access__row { animation-play-state: paused; }
-}
-
-.access__tile {
-  flex: none;
-  width: var(--tile);
-  height: var(--tile);
+.access__icons li {
+  position: relative;
+  aspect-ratio: 1;
   border-radius: 24%;
-  background: #fff6d9 center / cover no-repeat;
-  box-shadow: 0 0 0 4px #fff, 0 9px 20px rgba(122, 90, 16, .15);
+  background: #1a2680 url("../img/features/home/access-icons.webp") 0 0 / 600% 200%;
 }
 
-/* YayMail's resting frame: one movement at a time. */
-.access__tile.plugin-yaymail[class] { background-image: url("../img/plugins/yaymail-still.png"); }
+/* Six by two in the picture. */
+.access__icons li:nth-child(6n + 2) { background-position-x: 20%; }
+.access__icons li:nth-child(6n + 3) { background-position-x: 40%; }
+.access__icons li:nth-child(6n + 4) { background-position-x: 60%; }
+.access__icons li:nth-child(6n + 5) { background-position-x: 80%; }
+.access__icons li:nth-child(6n + 6) { background-position-x: 100%; }
+.access__icons li:nth-child(n + 7) { background-position-y: 100%; }
 
-/* The pale icons are one picture, six by two, in the order of the page. */
-.access__half--pale .access__tile[class] {
-  background: url("../img/features/home/access-pale.webp") 0 0 / 600% 200% no-repeat;
-  box-shadow: 0 0 0 3px #fff;
-}
-
-.access__half--pale .access__tile:nth-child(6n + 2)[class] { background-position-x: 20%; }
-.access__half--pale .access__tile:nth-child(6n + 3)[class] { background-position-x: 40%; }
-.access__half--pale .access__tile:nth-child(6n + 4)[class] { background-position-x: 60%; }
-.access__half--pale .access__tile:nth-child(6n + 5)[class] { background-position-x: 80%; }
-.access__half--pale .access__tile:nth-child(6n + 6)[class] { background-position-x: 100%; }
-.access__half--pale .access__row + .access__row .access__tile[class] { background-position-y: 100%; }
-
-/* The name of the icon under the pointer or the finger. home.js moves it: it
-   stands outside the belt, which would cut it off. */
+/* The name of the icon, always there for a screen reader. */
 .access__tip {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: calc(100% + 10px);
+  left: 50%;
   z-index: 1;
   padding: 7px 12px;
   border-radius: 7px;
@@ -328,52 +267,89 @@
   line-height: 1.3;
   white-space: nowrap;
   pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity .12s;
 }
 
-.access__tip::after {
+.access__tip::before {
   content: "";
   position: absolute;
-  top: 100%;
-  left: calc(50% + var(--arrow, 0px));
-  transform: translateX(-50%);
-  border: 6px solid transparent;
-  border-top-color: var(--ink);
-  border-bottom: 0;
-}
-
-.access__tip.is-under::after {
-  top: auto;
   bottom: 100%;
-  border-bottom: 6px solid var(--ink);
+  left: 50%;
+  border: 6px solid transparent;
   border-top: 0;
+  border-bottom-color: var(--ink);
+  transform: translateX(-50%);
 }
 
-/* ---- under the card ---- */
+.access__icons .is-named .access__tip { opacity: 1; }
 
-.access__save {
-  margin: 44px 0 26px;
-  font-size: 17.5px;
-  line-height: 32px;
+@media (hover: hover) {
+  .access__icons li:hover .access__tip { opacity: 1; }
+}
+
+/* A small card has its icons in two rows, on a scale of 480. */
+@container (max-width: 480px) {
+  .access__card { --u: calc(100cqi / 480); height: calc(332 * var(--u)); }
+  .access__name { margin-bottom: calc(10 * var(--u)); }
+  .access__icons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(14 * var(--u)); }
+}
+
+/* ---- beside the card ---- */
+
+.access h2 {
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+}
+
+.access__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 32px;
+  font-size: 19px;
+  line-height: 1;
   color: #50575e;
 }
 
-.access__save .strike { margin-right: 4px; font-weight: 500; color: inherit; }
+/* A line box in which the digits stand in the middle, level with the badge. */
+.access__price strong {
+  margin-left: -3px;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.034em;
+  color: var(--ink);
+}
 
-.access__save strong {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 0 .7em;
+.access__price em {
+  align-self: center;
+  margin-left: 14px;
+  padding: 0 11px;
   border-radius: 8px;
   background: var(--accent);
   color: #fff;
-  font-size: .92em;
+  font-size: 16.5px;
+  font-style: normal;
   font-weight: 600;
+  line-height: 32px;
 }
+
+.access__was { margin-top: 16px; font-size: 16.5px; line-height: 1.5; color: #50575e; }
+.access__was .strike { margin-right: 4px; font-size: 19px; font-weight: 600; color: inherit; }
+
+.access__list { display: grid; gap: 10px; margin: 28px 0 30px; }
+.access__list li { display: flex; align-items: center; gap: 14px; font-size: 16.5px; line-height: 24px; }
+.access__list .tick { width: 20px; height: 20px; background: #fff; }
 
 .access .btn { height: 52px; padding-inline: 30px; font-size: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .access__row { animation: none; }
+  .access__shine { display: none; }
 }
 
 /* =========================================================================

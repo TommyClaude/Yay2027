@@ -105,7 +105,7 @@ await check('plugin icons and payment marks are served by the site itself, and e
     for (const [, src] of html.matchAll(/src="(assets\/img\/[^"]+)"/g)) if (!existsSync(path.join(SITE, src))) bad.push(`${name}: ${src} is missing`);
     const h = await open(browser, name);
     const empty = await h.page.evaluate(() => [...document.querySelectorAll('[class*="plugin-yay"]')]
-      .filter((el) => [...el.classList].some((c) => /^plugin-yay/.test(c)) && !(el.closest('.access__half--pale') ? /access-pale/ : /assets\/img\/plugins\//).test(getComputedStyle(el).backgroundImage))
+      .filter((el) => [...el.classList].some((c) => /^plugin-yay/.test(c)) && !/assets\/img\/plugins\//.test(getComputedStyle(el).backgroundImage))
       .map((el) => el.className));
     await close(h);
     if (empty.length) bad.push(`${name}: ${empty.length} icon boxes paint no icon, e.g. "${empty[0]}"`);
