@@ -90,8 +90,10 @@ correct:
   wrong under the field (tied to it, and not by colour alone), move focus to
   the first such field, and clear the message as it is corrected. Card
   number, expiry and CVC format themselves and ask for the number pad;
-  fields carry `autocomplete`. Neither form has a server behind it: Pay
-  leads to the thank-you page and Contact shows its confirmation.
+  fields carry `autocomplete`. In the preview neither
+  form has a server behind it: Pay leads to the thank-you page and Contact
+  shows its confirmation. On the live site Contact posts to the address in
+  `src/site.json` and says so when the message did not get through.
 - **The address restores the view.** Shop and Docs write their filter and
   query to it; My account gives every view and every order an address and
   makes each move a history entry; `#changelog` opens a product page's changelog. A
