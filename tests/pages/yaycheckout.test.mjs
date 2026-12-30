@@ -95,6 +95,13 @@ await check('the changelog is all on the page: a button opens it and nothing in 
   expect(r.opener === 'BUTTON' && r.links === 0 && r.entries === '21,19' && after === pages, JSON.stringify({ ...r, pages, after }));
 });
 
+await check('no link leads to the free plugin', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const links = await h.page.evaluate(() => [...document.querySelectorAll('main a[href*="wordpress.org/plugins"]')].map((a) => a.href));
+  await close(h);
+  expect(links.length === 0, links.join());
+});
+
 await check('no word of the table runs out of its cell on small phones', async () => {
   for (const width of [320, 355, 390]) {
     const h = await open(browser, PAGE, { width });
