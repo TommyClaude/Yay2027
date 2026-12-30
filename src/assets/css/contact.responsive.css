@@ -158,7 +158,7 @@
 
   .statement__panel {
     padding: 28px 20px;
-    border-radius: 20px;
+    border-radius: 12px;
   }
 
   .statement__grid { gap: 28px; }

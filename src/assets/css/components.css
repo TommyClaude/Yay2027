@@ -443,7 +443,7 @@ a.card:hover {
 }
 
 .ptile--28 { width: 28px; height: 28px; }
-.ptile--44 { width: 44px; height: 44px; border-radius: 12px; }
+.ptile--44 { width: 44px; height: 44px; border-radius: 8px; }
 
 /* Which plugin an icon box shows: a tile here, or any page's own icon box.
    The icons are served by the site itself, so a page never waits on another
@@ -697,7 +697,7 @@ a.card:hover {
   left: 50%;
   z-index: 1;
   padding: 7px 12px;
-  border-radius: 7px;
+  border-radius: 6px;
   background: var(--ink);
   color: #fff;
   font-size: 14px;

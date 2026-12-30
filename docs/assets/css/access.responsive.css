@@ -44,7 +44,7 @@
 }
 
 @media (max-width: 620px) {
-  .access { gap: 36px; padding: 26px 26px 34px; border-radius: 20px; }
+  .access { gap: 36px; padding: 26px 26px 34px; border-radius: 12px; }
   .access .license { --tall: 332; }
   .access__words { display: block; }
 

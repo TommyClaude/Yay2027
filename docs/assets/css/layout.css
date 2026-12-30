@@ -559,7 +559,7 @@
 
 .site-footer {
   padding-block: 64px 0;
-  background: var(--surface-2);
+  background: var(--sand);
   border-top: 1px solid var(--line);
   color: #616161;
   font-family: var(--font);

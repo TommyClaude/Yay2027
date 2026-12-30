@@ -31,7 +31,7 @@
 .jump a {
   padding: 10px 18px;
   border-radius: var(--r-pill);
-  background: var(--surface-2);
+  background: var(--sand);
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -55,7 +55,7 @@
 .stage--surface {
   margin-block: 48px;
   padding-block: 112px;
-  background: var(--surface-2);
+  background: var(--sand);
 }
 
 .stage__head {
@@ -132,7 +132,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: center;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 12px;
 }
 
 .panel--butter { background: #fff3c6; }
@@ -187,7 +187,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: var(--sh-card);
 }
 
@@ -213,7 +213,7 @@
   align-items: center;
   overflow: hidden;
   background: #e5f5ec;
-  border-radius: 20px;
+  border-radius: 12px;
 }
 
 .strip--blush { background: #ffece6; }
@@ -237,7 +237,7 @@
   align-items: center;
 }
 
-.spot__media img { border-radius: 20px; }
+.spot__media img { border-radius: 12px; }
 
 .spot__facts {
   display: grid;
@@ -255,7 +255,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--sh-card);
   color: var(--accent);
@@ -285,7 +285,7 @@
 .goals {
   margin-top: 48px;
   padding-block: 112px;
-  background: #fffaea;
+  background: var(--sand);
 }
 
 .goals__head {
@@ -316,7 +316,7 @@
   align-items: center;
   padding: 30px 28px;
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: var(--sh-card);
 }
 
@@ -325,7 +325,7 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: 10px;
   color: var(--ink);
 }
 
@@ -390,7 +390,7 @@
 
 .versus {
   padding-block: 112px;
-  background: var(--surface-2);
+  background: var(--sand);
 }
 
 .versus__head {
@@ -414,7 +414,7 @@
   border-collapse: separate;
   border-spacing: 0;
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: var(--sh-card);
   font-size: 15px;
   line-height: 1.5;
@@ -471,7 +471,7 @@
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 11px;
+  border-radius: 8px;
 }
 
 .versus__icon--butter { background: #fff3c6; }
@@ -503,7 +503,7 @@
 .versus td:last-child {
   position: relative;
   width: 41%;
-  background: #f4f6ff;
+  background: #fff;
   border-inline: 2px solid var(--accent);
   border-bottom-color: #e0e6fc;
   color: var(--ink);
@@ -521,19 +521,19 @@
   inset-inline: -2px;
   height: 18px;
   border: 2px solid var(--accent);
-  background: #f4f6ff;
+  background: #fff;
 }
 
 .versus thead th:last-child::before {
   bottom: 100%;
   border-bottom: none;
-  border-radius: 18px 18px 0 0;
+  border-radius: 12px 12px 0 0;
 }
 
 .versus tbody tr:last-child td:last-child::after {
   top: 100%;
   border-top: none;
-  border-radius: 0 0 18px 18px;
+  border-radius: 0 0 12px 12px;
 }
 
 .versus tbody tr:last-child > * { border-bottom: none; }
@@ -609,20 +609,6 @@
 @media (min-width: 861px) {
   .panel--sun .panel__text { padding-right: 0; }
 }
-
-/* What the buyer risks, beside the button it speaks for. */
-.panel--sun .closing__actions:has(.closing__promise) { align-items: center; gap: 14px 22px; }
-
-.closing__promise {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #fff;
-}
-
-.closing__promise svg { flex: none; color: var(--brand); }
 
 .closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
 .closing__free:hover { background: #fff; color: var(--accent); text-decoration: none; }

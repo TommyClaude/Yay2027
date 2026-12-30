@@ -59,7 +59,7 @@
   padding: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--sh-soft);
 }
 
@@ -103,7 +103,7 @@
 .panel-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--sh-soft);
 }
 
@@ -156,7 +156,7 @@
   margin-bottom: 44px;
   padding: 22px 0;
   background: var(--sand);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 /* Three figures on one panel, with a line between them. */
@@ -206,7 +206,7 @@
   padding: 22px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--sh-soft);
 }
 
@@ -261,7 +261,7 @@
   overflow: hidden;   /* the card's shadow ends with the panel */
   padding: 32px 36px;
   background: var(--sand);
-  border-radius: 14px;
+  border-radius: 10px;
 }
 
 .upsell .license { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6), 0 14px 28px -12px rgba(120, 80, 0, .35); }
@@ -378,7 +378,7 @@
   margin-bottom: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--sh-soft);
 }
 
@@ -604,7 +604,7 @@
   padding: 24px 26px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--sh-soft);
 }
 

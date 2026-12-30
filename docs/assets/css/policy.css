@@ -52,8 +52,8 @@
 /* The text ---------------------------------------------------------------- */
 .policy__short {
   padding: 28px 32px 30px;
-  background: #e8ecfd;
-  border-radius: 20px;
+  background: var(--sand);
+  border-radius: 12px;
 }
 
 .policy__short h2 { font-size: 20px; }

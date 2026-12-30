@@ -87,7 +87,7 @@ body.is-confirmation { overflow-x: clip; }
   margin-bottom: 16px;
   background: var(--surface);
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: 0 2px 6px rgba(70, 55, 25, .06), 0 24px 56px -16px rgba(70, 55, 25, .2);
   max-width: 760px;
   margin: 0 auto 88px;
@@ -292,7 +292,7 @@ body.is-confirmation { overflow-x: clip; }
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: var(--sh-soft);
 }
 
@@ -341,7 +341,7 @@ body.is-confirmation { overflow-x: clip; }
   padding: 28px 32px;
   background: var(--sand);
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: none;
 }
 

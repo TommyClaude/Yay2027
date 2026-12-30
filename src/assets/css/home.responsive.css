@@ -63,7 +63,7 @@
   /* Stars and words stay on one line down to 320px. */
   .hero__proof { margin-top: 20px; font-size: clamp(12.5px, 3.95vw, 14.5px); }
 
-  .home-why img { border-radius: 20px; }
+  .home-why img { border-radius: 12px; }
 
   .home-section { padding-block: 40px; }
 
