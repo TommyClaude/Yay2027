@@ -553,13 +553,13 @@
 
 /* Light falls on the picture; the figure of the logo leaps behind its card,
    and the round head of that figure is the sun drawn in the picture. The
-   ground under the words stays at the accent or darker. */
+   words stand on the darker end of the ground. */
 .closing .panel {
   --light: 44% 95% at 80% 42%;
   background:
     url("../img/shapes/figure-closing.svg") right -150px top -96px / auto 1040px no-repeat,
-    radial-gradient(var(--light), #6f8aff, transparent),
-    linear-gradient(100deg, #2f4ddb, var(--accent) 50%);
+    radial-gradient(var(--light), #6f8aff, rgba(111, 138, 255, 0)),
+    linear-gradient(105deg, #2c49d6, #4362ec);
   box-shadow: 0 32px 56px -32px rgba(47, 77, 219, .6);
 }
 

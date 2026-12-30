@@ -337,7 +337,7 @@
   padding-block: 96px;
   background:
     url("../img/shapes/figure-band.svg") calc(50% + 330px) -190px / auto 1040px no-repeat,
-    linear-gradient(100deg, #eef1fe, var(--tint) 55%, #dce3fd);
+    linear-gradient(100deg, #f0f3fe, #dbe2fd);
   color: var(--ink);
 }
 
