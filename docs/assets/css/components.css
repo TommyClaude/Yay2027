@@ -392,7 +392,12 @@ a.card:hover {
   gap: 2px;
 }
 
-.stars svg { color: var(--warning); }
+.stars svg { display: block; color: var(--warning); }
+
+/* The last star of a 4.8: a grey one under four fifths of a yellow one. */
+.stars__part { position: relative; }
+.stars__part svg:first-child { color: var(--line); }
+.stars__part svg:last-child { position: absolute; inset: 0; clip-path: inset(0 20% 0 0); }
 
 /* =========================================================================
    Green check bullet - circle + thick rounded tick

@@ -206,6 +206,9 @@
   .closing .panel__text p { margin-top: 10px; }
   .closing__actions { margin-top: 22px; }
   .closing__actions .btn { width: 100%; }
+
+  /* The card fills the width: the circle shows in the space under it. */
+  .panel--sun .panel__media::before { left: -10%; width: 75%; }
   .modal--log { width: calc(100% - 24px); }
   .modal--log .modal__body { padding: 20px 18px 24px; }
   .basics__head { margin-bottom: 24px; }

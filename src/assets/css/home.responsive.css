@@ -33,10 +33,11 @@
   .home-why h2 { font-size: 30px; }
 }
 
-/* Three across at their narrowest: two of the three titles take two lines, so
-   all three keep room for two and the sentences start on one line. */
-@media (min-width: 861px) and (max-width: 1000px) {
-  .home-work .tile-card h3 { min-height: 2.6em; }
+/* Three across at their narrowest: smaller titles in more room, so each keeps
+   to one line and the three sentences start together. */
+@media (min-width: 861px) and (max-width: 1024px) {
+  .home-work .tile-card__text { padding-inline: 16px; }
+  .home-work .tile-card h3 { font-size: 16px; }
 }
 
 @media (max-width: 860px) {
@@ -61,7 +62,6 @@
   .hero__actions { flex-direction: column; margin-top: 24px; }
   .hero__proof { margin-top: 20px; font-size: 14.5px; }
 
-  .hero__visual,
   .home-why img { border-radius: 20px; }
 
   .home-section { padding-block: 40px; }
@@ -77,8 +77,6 @@
   .goal-col h3 { margin-bottom: 18px; }
   .goal-col ul { gap: 18px; }
 
-  .more { margin-top: 14px; }
-  .tile-card .more { padding-top: 14px; }
   .home-access .btn { width: 100%; }
   .home-access__price { margin: 16px 0 20px; }
 

@@ -139,6 +139,24 @@
 .panel--sky { background: #e8ecfd; }
 .panel--blue { background: var(--accent); }
 
+/* A yellow circle behind the picture. It starts at the picture's own edge, so
+   it never reaches the words or the buttons. */
+.panel--sun .panel__media { position: relative; }
+
+.panel--sun .panel__media::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 54%;
+  aspect-ratio: 1;
+  background: var(--brand);
+  border-radius: 50%;
+  transform: translateY(38%);
+}
+
+.panel--sun img { position: relative; }
+
 .panel__text { padding: 40px 24px 40px 56px; }
 
 .panel :is(h3, h4) { font-size: 28px; line-height: 1.2; }
