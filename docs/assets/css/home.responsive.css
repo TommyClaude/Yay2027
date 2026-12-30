@@ -66,7 +66,7 @@
   .hero__lede { margin-top: 14px; font-size: 16.5px; }
   .hero__actions { flex-direction: column; margin-top: 24px; }
   /* Stars and words stay on one line down to 320px. */
-  .hero__proof { margin-top: 20px; font-size: clamp(13px, 4vw, 14.5px); }
+  .hero__proof { margin-top: 20px; font-size: clamp(12.5px, 3.95vw, 14.5px); }
 
   .home-why img { border-radius: 20px; }
 
@@ -87,7 +87,7 @@
   .access {
     --card-w: 100%;
     --card-h: 190px;
-    --tile: 56px;
+    --tile: clamp(47px, 14.4vw, 56px);
     --pitch: 74px;
     --from: translateY(calc(var(--pitch) * -3));
     --step: calc((100% - var(--tile)) / 3);
@@ -106,15 +106,16 @@
   .access__price { gap: 8px; font-size: 14px; }
   .access__price strong { margin: 8px 0 -3px -3px; font-size: 62px; }
 
-  /* Ten pixels wider than the card on both sides, for the white edges. */
+  /* The white edges of the outer icons line up with the card; the belt is wider
+     on both sides, for the shadows. */
   .access__belt {
     inset: 0 -10px;
     -webkit-mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
     mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
   }
 
-  .access__half { inset: 0 10px; clip-path: inset(50% -10px 0); }
-  .access__half--pale { clip-path: inset(0 -10px 50%); }
+  .access__half { inset: 0 14px; clip-path: inset(50% -14px 0); }
+  .access__half--pale { clip-path: inset(0 -14px 50%); }
 
   .access__row,
   .access__row + .access__row {

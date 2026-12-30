@@ -110,6 +110,33 @@ await check('touch: a tap names the icon and stops the rows, a tap elsewhere let
   expect(!gone.shown && c.top > b.top, 'the rows do not run on');
 });
 
+// Every icon that can be reached, with the rows at rest: its name keeps clear
+// of the sentence above and of the card, stays in the section, and its arrow
+// stays on the name.
+for (const width of [1440, 768, 390, 320]) {
+  await check(`${width}px: no name covers the card's words or the sentence, or loses its arrow`, async () => {
+    const h = await open(browser, 'index', { width, reducedMotion: 'reduce' });
+    await show(h);
+    const r = await h.page.evaluate(() => {
+      const out = [];
+      const tip = document.querySelector('.access__tip'), box = (sel) => document.querySelector(sel).getBoundingClientRect();
+      const hit = (a, b) => a.left < b.right - .5 && a.right > b.left + .5 && a.top < b.bottom - .5 && a.bottom > b.top + .5;
+      for (const tile of document.querySelectorAll('.access__tile')) {
+        const r = tile.getBoundingClientRect();
+        if (!document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).includes(tile) || hit(box('.access__card'), { left: r.left + r.width / 2, right: r.left + r.width / 2 + 1, top: r.top + r.height / 2, bottom: r.top + r.height / 2 + 1 })) continue;
+        tile.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+        const t = tip.getBoundingClientRect(), s = box('.access');
+        for (const sel of ['.access__lede', '.access__price', '.access__name', '.access__top img']) if (hit(t, box(sel))) out.push(`${tile.dataset.name} covers ${sel}`);
+        if (t.left < s.left || t.right > s.right) out.push(`${tile.dataset.name} leaves the section`);
+        if (Math.abs(parseFloat(tip.style.getPropertyValue('--arrow'))) > t.width / 2 - 13) out.push(`${tile.dataset.name}: the arrow is off the name`);
+      }
+      return [...new Set(out)];
+    });
+    await close(h);
+    expect(r.length === 0, r.slice(0, 5).join(' ; '));
+  });
+}
+
 await check('reduced motion: the rows stand still, on both layouts', async () => {
   for (const width of [1440, 390]) {
     const h = await open(browser, 'index', { width, reducedMotion: 'reduce' });

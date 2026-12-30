@@ -341,6 +341,13 @@
   border-bottom: 0;
 }
 
+.access__tip.is-under::after {
+  top: auto;
+  bottom: 100%;
+  border-bottom: 6px solid var(--ink);
+  border-top: 0;
+}
+
 /* ---- under the card ---- */
 
 .access__save {
