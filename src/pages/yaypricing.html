@@ -2,7 +2,7 @@
 {
   "title": "YayPricing - dynamic pricing and discounts for WooCommerce",
   "desc": "Quantity discounts, buy X get Y, bundles, cart discounts, free gifts and scheduled sales for WooCommerce, set by rule and applied for you.",
-  "css": ["product", "showcase", "quotes"],
+  "css": ["product", "showcase", "included", "quotes"],
   "js": ["product"],
   "nav": "plugins",
   "search": true
@@ -129,7 +129,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">3.6.3</span> · <a href="#changelog" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">3.6.3</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Last updated</dt><dd>November 27, 2026</dd></div>
       <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaypricing" target="_blank" rel="noopener">Read the docs</a></dd></div>
       <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
@@ -299,74 +299,67 @@
   </div>
 </section>
 
-<section class="versus wrap--edge">
-  <div class="versus__head">
-    <h2>What you get with Pro</h2>
-    <p>The free version runs real discounts. Pro decides who gets them, and shows what they earn.</p>
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayPricing</h2>
+    <p>Every plan includes every feature. Pick yours by the number of sites you run.</p>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col"><span class="versus__label">Feature</span></th>
-        <th scope="col">
-          <span class="versus__plan">Free</span>
-          <span class="versus__price">$0</span>
-        </th>
-        <th scope="col">
-          <span class="versus__plan">Pro</span>
-          <span class="versus__price">From $99<small>/yr</small></span>
-          <a href="checkout.html" data-product="yaypricing" class="btn btn--md btn--primary">Get YayPricing Pro</a>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="tag" size="20"></span>Discount rules</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Bulk, tiered, bundle, BOGO and buy&nbsp;X&nbsp;get&nbsp;Y</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>All of them, plus product fees and collections</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="user" size="20"></span>Rules by customer</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>User roles</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Roles, past orders and other conditions, on products and carts</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="cart" size="20"></span>Cart discounts</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One condition for each rule</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Several conditions combined</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="layers" size="20"></span>Quantity table</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One table layout</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Table, blocks, dropdown and tooltip</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="clock" size="20"></span>Scheduled sales</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Start and end dates</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus a countdown timer</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="bell" size="20"></span>Upsell notices</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><icon name="close" size="12"><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Suggest the nearest discount</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="close" size="20"></span>Coupon exclusions</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><icon name="close" size="12"><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Choose coupons that never combine</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="receipt" size="20"></span>Reports</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><icon name="close" size="12"><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Results for each promotion</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="help" size="20"></span>Support</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Forum on wordpress.org</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Priority live chat</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="tag" size="22"></span>
+        <h3>Discount rules</h3>
+        <p>Bulk, tiered, bundle, BOGO, buy&nbsp;X&nbsp;get&nbsp;Y and product fees.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="user" size="22"></span>
+        <h3>Rules by customer</h3>
+        <p>By role, past orders and other conditions.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="cart" size="22"></span>
+        <h3>Cart discounts</h3>
+        <p>Combine several conditions in one rule.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="layers" size="22"></span>
+        <h3>Quantity table</h3>
+        <p>Shown as a table, blocks, a dropdown or a tooltip.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="clock" size="22"></span>
+        <h3>Scheduled sales</h3>
+        <p>Start and end dates, with a countdown timer.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="bell" size="22"></span>
+        <h3>Upsell notices</h3>
+        <p>Tell shoppers how close the next discount is.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="close" size="22"></span>
+        <h3>Coupon exclusions</h3>
+        <p>Choose coupons that never combine.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="receipt" size="22"></span>
+        <h3>Reports</h3>
+        <p>Results for each promotion.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="help" size="22"></span>
+        <h3>Support</h3>
+        <p>Priority live chat.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $99<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yaypricing" class="btn btn--lg btn--primary">Get YayPricing</a>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================
@@ -584,16 +577,16 @@
             <ul>
               <li><span class="tag tag--new">New</span><span>A simulator to test rules without saving them.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for shoppers who have left a review.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a YayMail shortcode for the amount an order saved.</span></li>
+              <li><span class="tag tag--new">New</span><span>A YayMail shortcode for the amount an order saved.</span></li>
             </ul>
           </div>
           <div>
             <div class="changelog__ver"><strong>3.6.2</strong><span>October 30, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>Pro: sorting, limit and column options for the on-sale products shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Sorting, limit and column options for the on-sale products shortcode.</span></li>
               <li><span class="tag tag--new">New</span><span>Each rule can set which price its discount is worked out from.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a usage limit for each customer.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: new layouts for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A usage limit for each customer.</span></li>
+              <li><span class="tag tag--new">New</span><span>New layouts for the quantity table.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for how much a customer has spent in total.</span></li>
               <li><span class="tag tag--new">New</span><span>A setting for the order statuses that give a use back.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Processing, on-hold and completed orders count toward usage limits.</span></li>
@@ -720,8 +713,8 @@
             <ul>
               <li><span class="tag tag--new">New</span><span>Reorder the columns of the quantity table.</span></li>
               <li><span class="tag tag--new">New</span><span>The quantity table highlights the row that matches.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a shortcode for the quantity table.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a combined condition for items bought in a set period.</span></li>
+              <li><span class="tag tag--new">New</span><span>A shortcode for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A combined condition for items bought in a set period.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for shipping methods.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for shipping classes.</span></li>
               <li><span class="tag tag--new">New</span><span>Filter products by shipping class.</span></li>
@@ -822,7 +815,7 @@
               <li><span class="tag tag--new">New</span><span>Caching for the on-sale shortcode.</span></li>
               <li><span class="tag tag--new">New</span><span>Import tiered pricing ranges.</span></li>
               <li><span class="tag tag--new">New</span><span>Applied rules are listed in the order details.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a custom fee based on the shipping total.</span></li>
+              <li><span class="tag tag--new">New</span><span>A custom fee based on the shipping total.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Works better with YITH Product Bundles.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Works better with Role and Customer Based Pricing.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>How tiered pricing is shown.</span></li>
@@ -891,7 +884,7 @@
             <div class="changelog__ver"><strong>2.4.8</strong><span>September 27, 2023</span></div>
             <ul>
               <li><span class="tag tag--new">New</span><span>A condition for the current currency in YayCurrency.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: an offer reminder shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>An offer reminder shortcode.</span></li>
               <li><span class="tag tag--new">New</span><span>Works with WooCommerce Google Product Feed.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The use count of a copied rule now starts at 0.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Product prices with and without tax.</span></li>
@@ -1021,8 +1014,7 @@
               <li><span class="tag tag--new">New</span><span>Exclude all product pricing rules.</span></li>
               <li><span class="tag tag--new">New</span><span>Turn a product pricing rule off when the product is on sale.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for the total weight of the cart.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>Pro: offer reminders appear only where they apply, one at a time.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>Upgrade links in the free version.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Offer reminders appear only where they apply, one at a time.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>A style conflict with FileBird and CatFolders.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Sale amounts and price ranges of variable products.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>An error when checking the category of a variation.</span></li>
@@ -1036,7 +1028,6 @@
               <li><span class="tag tag--new">New</span><span>Works with CURCY.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Checks when you save.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>A better design.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>The design of locked features.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>The design of countdowns and offer reminders.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Removed conditions for excluding rules.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The sale tag amount with a maximum value.</span></li>
@@ -1048,7 +1039,6 @@
             <ul>
               <li><span class="tag tag--new">New</span><span>Show the discounted price.</span></li>
               <li><span class="tag tag--new">New</span><span>A minimum PHP version.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>The free version keeps shipping fees only, without custom fees.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Reports moved to the WooCommerce Analytics menu.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Report design.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>The date and time picker for schedules.</span></li>
@@ -1057,7 +1047,6 @@
               <li><span class="tag tag--fixed">Fixed</span><span>The match type of checkout fee conditions.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Expired WooCommerce coupons at checkout.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The time zone of schedules.</span></li>
-              <li><span class="tag tag--fixed">Fixed</span><span>Product pricing conditions in the free version.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The currency symbol in rule names.</span></li>
             </ul>
           </div>

@@ -2,7 +2,7 @@
 {
   "title": "YayBoost - sales booster for WooCommerce",
   "desc": "Free shipping bar, frequently bought together, order bumps, exit popups, social proof and next-order coupons for WooCommerce, in one plugin.",
-  "css": ["product", "showcase"],
+  "css": ["product", "showcase", "included"],
   "js": ["product"],
   "nav": "plugins",
   "search": true
@@ -124,7 +124,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">1.4.1</span> · <a href="#changelog" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">1.4.1</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Last updated</dt><dd>December 14, 2026</dd></div>
       <div><dt>Requires</dt><dd><span class="keep-together">WordPress 5.8+</span> · <span class="keep-together">PHP 7.4+</span></dd></div>
       <div><dt>Documentation</dt><dd><a href="docs.html">Read the docs</a></dd></div>
@@ -398,74 +398,67 @@
   </div>
 </section>
 
-<section class="versus wrap--edge">
-  <div class="versus__head">
-    <h2>What you get with Pro</h2>
-    <p>The free version covers the basics. Pro gives each booster more room.</p>
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayBoost</h2>
+    <p>Every plan includes every booster. Pick yours by the number of sites you run.</p>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col"><span class="versus__label">Booster</span></th>
-        <th scope="col">
-          <span class="versus__plan">Free</span>
-          <span class="versus__price">$0</span>
-        </th>
-        <th scope="col">
-          <span class="versus__plan">Pro</span>
-          <span class="versus__price">From $99<small>/yr</small></span>
-          <a href="checkout.html" data-product="yayboost" class="btn btn--md btn--primary">Get YayBoost Pro</a>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="truck" size="20"></span>Free shipping bar</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simple text styles</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Progress bar or full detail, plus the mini cart</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="layers" size="20"></span>Frequently bought together</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Up to 3 products</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>You set how many</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="plus" size="20"></span>Order bump</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One offer, percentage off</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Several offers: percentage, fixed amount, fixed price or free</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="flame" size="20"></span>Low stock</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>On product pages</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Shop and category pages too, with a progress bar</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="eye" size="20"></span>Live visitor count</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simulated numbers</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Real visitors</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="bag" size="20"></span>Purchase count</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>On product pages</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Shop and category pages too</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="bell" size="20"></span>Recent purchases</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simulated purchases</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Real orders from your store</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="log-out" size="20"></span>Exit popup</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>A popup with a discount</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus coupon expiry, your own code prefix and location rules</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="tag" size="20"></span>Next order coupon</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Percentage off</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Percentage, fixed amount or free shipping, for <span class="versus__keep">first-time</span> or returning customers</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="truck" size="22"></span>
+        <h3>Free shipping bar</h3>
+        <p>A progress bar on the page and in the mini cart.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="layers" size="22"></span>
+        <h3>Frequently bought together</h3>
+        <p>Suggest as many products as you like.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="plus" size="22"></span>
+        <h3>Order bump</h3>
+        <p>Percentage off, fixed amount, fixed price or free.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="flame" size="22"></span>
+        <h3>Low stock</h3>
+        <p>On product, shop and category pages, with a progress bar.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="eye" size="22"></span>
+        <h3>Live visitor count</h3>
+        <p>Real visitors on the product page.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="bag" size="22"></span>
+        <h3>Purchase count</h3>
+        <p>On product, shop and category pages.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="bell" size="22"></span>
+        <h3>Recent purchases</h3>
+        <p>Real orders from your store.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="log-out" size="22"></span>
+        <h3>Exit popup</h3>
+        <p>Set the coupon’s expiry, its code prefix and the locations.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="tag" size="22"></span>
+        <h3>Next order coupon</h3>
+        <p>For <span class="keep-together">first-time</span> or returning customers.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $99<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================
@@ -504,7 +497,7 @@
             <span>Do the visitor counts and purchase notifications use real data?</span>
             <icon name="chevron-down" size="20" color="#757575">
           </button>
-          <p class="faq__a">They can. Pro counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
+          <p class="faq__a">They can. YayBoost counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false">
@@ -683,8 +676,8 @@
           <div>
             <div class="changelog__ver"><strong>1.2.0</strong><span>May 29, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>Pro: card and badge styles for the purchase count.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: exit popup limits by IP address and location.</span></li>
+              <li><span class="tag tag--new">New</span><span>Card and badge styles for the purchase count.</span></li>
+              <li><span class="tag tag--new">New</span><span>Exit popup limits by IP address and location.</span></li>
               <li><span class="tag tag--new">New</span><span>Rich content for boosters.</span></li>
               <li><span class="tag tag--new">New</span><span>Indicator text for the live visitor count.</span></li>
               <li><span class="tag tag--new">New</span><span>Ready-made presets for the purchase count.</span></li>

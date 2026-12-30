@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/product.css">
 <link rel="stylesheet" href="assets/css/showcase.css">
+<link rel="stylesheet" href="assets/css/included.css">
 <link rel="stylesheet" href="assets/css/quotes.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 <link rel="stylesheet" href="assets/css/product.responsive.css">
@@ -273,7 +274,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">3.6.3</span> · <a href="#changelog" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">3.6.3</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Last updated</dt><dd>November 27, 2026</dd></div>
       <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaypricing" target="_blank" rel="noopener">Read the docs</a></dd></div>
       <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
@@ -443,74 +444,67 @@
   </div>
 </section>
 
-<section class="versus wrap--edge">
-  <div class="versus__head">
-    <h2>What you get with Pro</h2>
-    <p>The free version runs real discounts. Pro decides who gets them, and shows what they earn.</p>
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayPricing</h2>
+    <p>Every plan includes every feature. Pick yours by the number of sites you run.</p>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col"><span class="versus__label">Feature</span></th>
-        <th scope="col">
-          <span class="versus__plan">Free</span>
-          <span class="versus__price">$0</span>
-        </th>
-        <th scope="col">
-          <span class="versus__plan">Pro</span>
-          <span class="versus__price">From $99<small>/yr</small></span>
-          <a href="checkout.html" data-product="yaypricing" class="btn btn--md btn--primary">Get YayPricing Pro</a>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><svg width="20" height="20" viewBox="-2.5 -1.75 28.25 28.25" fill="none" stroke="currentColor" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span>Discount rules</span></th>
-        <td data-label="Free"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Bulk, tiered, bundle, BOGO and buy&nbsp;X&nbsp;get&nbsp;Y</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>All of them, plus product fees and collections</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>Rules by customer</span></th>
-        <td data-label="Free"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>User roles</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Roles, past orders and other conditions, on products and carts</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><svg width="20" height="20" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span>Cart discounts</span></th>
-        <td data-label="Free"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>One condition for each rule</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Several conditions combined</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 8.500 4.500-8.500 4.500L3.500 8z"/><path d="m3.500 12 8.500 4.500 8.500-4.500"/><path d="m3.500 16 8.500 4.500 8.500-4.500"/></svg></span>Quantity table</span></th>
-        <td data-label="Free"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>One table layout</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Table, blocks, dropdown and tooltip</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Scheduled sales</span></th>
-        <td data-label="Free"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Start and end dates</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Plus a countdown timer</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><svg width="20" height="20" viewBox="-6.25 -6 36.5 36.5" fill="none" stroke="currentColor" stroke-width="2.74" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span>Upsell notices</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><svg width="12" height="12" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Suggest the nearest discount</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><svg width="20" height="20" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="currentColor" stroke-width="1.84" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg></span>Coupon exclusions</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><svg width="12" height="12" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Choose coupons that never combine</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span>Reports</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><svg width="12" height="12" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Results for each promotion</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><svg width="20" height="20" viewBox="-4.25 -4.25 32.75 32.75" fill="none" stroke="currentColor" stroke-width="2.46" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></span>Support</span></th>
-        <td data-label="Free"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Forum on wordpress.org</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg><span>Priority live chat</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><svg width="22" height="22" viewBox="-2.5 -1.75 28.25 28.25" fill="none" stroke="currentColor" stroke-width="1.93" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span>
+        <h3>Discount rules</h3>
+        <p>Bulk, tiered, bundle, BOGO, buy&nbsp;X&nbsp;get&nbsp;Y and product fees.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+        <h3>Rules by customer</h3>
+        <p>By role, past orders and other conditions.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span>
+        <h3>Cart discounts</h3>
+        <p>Combine several conditions in one rule.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 8.500 4.500-8.500 4.500L3.500 8z"/><path d="m3.500 12 8.500 4.500 8.500-4.500"/><path d="m3.500 16 8.500 4.500 8.500-4.500"/></svg></span>
+        <h3>Quantity table</h3>
+        <p>Shown as a table, blocks, a dropdown or a tooltip.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>Scheduled sales</h3>
+        <p>Start and end dates, with a countdown timer.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><svg width="22" height="22" viewBox="-6.25 -6 36.5 36.5" fill="none" stroke="currentColor" stroke-width="2.49" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span>
+        <h3>Upsell notices</h3>
+        <p>Tell shoppers how close the next discount is.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><svg width="22" height="22" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg></span>
+        <h3>Coupon exclusions</h3>
+        <p>Choose coupons that never combine.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span>
+        <h3>Reports</h3>
+        <p>Results for each promotion.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><svg width="22" height="22" viewBox="-4.25 -4.25 32.75 32.75" fill="none" stroke="currentColor" stroke-width="2.23" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></span>
+        <h3>Support</h3>
+        <p>Priority live chat.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $99<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yaypricing" class="btn btn--lg btn--primary">Get YayPricing</a>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================
@@ -728,16 +722,16 @@
             <ul>
               <li><span class="tag tag--new">New</span><span>A simulator to test rules without saving them.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for shoppers who have left a review.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a YayMail shortcode for the amount an order saved.</span></li>
+              <li><span class="tag tag--new">New</span><span>A YayMail shortcode for the amount an order saved.</span></li>
             </ul>
           </div>
           <div>
             <div class="changelog__ver"><strong>3.6.2</strong><span>October 30, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>Pro: sorting, limit and column options for the on-sale products shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Sorting, limit and column options for the on-sale products shortcode.</span></li>
               <li><span class="tag tag--new">New</span><span>Each rule can set which price its discount is worked out from.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a usage limit for each customer.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: new layouts for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A usage limit for each customer.</span></li>
+              <li><span class="tag tag--new">New</span><span>New layouts for the quantity table.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for how much a customer has spent in total.</span></li>
               <li><span class="tag tag--new">New</span><span>A setting for the order statuses that give a use back.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Processing, on-hold and completed orders count toward usage limits.</span></li>
@@ -864,8 +858,8 @@
             <ul>
               <li><span class="tag tag--new">New</span><span>Reorder the columns of the quantity table.</span></li>
               <li><span class="tag tag--new">New</span><span>The quantity table highlights the row that matches.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a shortcode for the quantity table.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a combined condition for items bought in a set period.</span></li>
+              <li><span class="tag tag--new">New</span><span>A shortcode for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A combined condition for items bought in a set period.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for shipping methods.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for shipping classes.</span></li>
               <li><span class="tag tag--new">New</span><span>Filter products by shipping class.</span></li>
@@ -966,7 +960,7 @@
               <li><span class="tag tag--new">New</span><span>Caching for the on-sale shortcode.</span></li>
               <li><span class="tag tag--new">New</span><span>Import tiered pricing ranges.</span></li>
               <li><span class="tag tag--new">New</span><span>Applied rules are listed in the order details.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: a custom fee based on the shipping total.</span></li>
+              <li><span class="tag tag--new">New</span><span>A custom fee based on the shipping total.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Works better with YITH Product Bundles.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Works better with Role and Customer Based Pricing.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>How tiered pricing is shown.</span></li>
@@ -1035,7 +1029,7 @@
             <div class="changelog__ver"><strong>2.4.8</strong><span>September 27, 2023</span></div>
             <ul>
               <li><span class="tag tag--new">New</span><span>A condition for the current currency in YayCurrency.</span></li>
-              <li><span class="tag tag--new">New</span><span>Pro: an offer reminder shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>An offer reminder shortcode.</span></li>
               <li><span class="tag tag--new">New</span><span>Works with WooCommerce Google Product Feed.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The use count of a copied rule now starts at 0.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Product prices with and without tax.</span></li>
@@ -1165,8 +1159,7 @@
               <li><span class="tag tag--new">New</span><span>Exclude all product pricing rules.</span></li>
               <li><span class="tag tag--new">New</span><span>Turn a product pricing rule off when the product is on sale.</span></li>
               <li><span class="tag tag--new">New</span><span>A condition for the total weight of the cart.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>Pro: offer reminders appear only where they apply, one at a time.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>Upgrade links in the free version.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Offer reminders appear only where they apply, one at a time.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>A style conflict with FileBird and CatFolders.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Sale amounts and price ranges of variable products.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>An error when checking the category of a variation.</span></li>
@@ -1180,7 +1173,6 @@
               <li><span class="tag tag--new">New</span><span>Works with CURCY.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Checks when you save.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>A better design.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>The design of locked features.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>The design of countdowns and offer reminders.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Removed conditions for excluding rules.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The sale tag amount with a maximum value.</span></li>
@@ -1192,7 +1184,6 @@
             <ul>
               <li><span class="tag tag--new">New</span><span>Show the discounted price.</span></li>
               <li><span class="tag tag--new">New</span><span>A minimum PHP version.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>The free version keeps shipping fees only, without custom fees.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Reports moved to the WooCommerce Analytics menu.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Report design.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>The date and time picker for schedules.</span></li>
@@ -1201,7 +1192,6 @@
               <li><span class="tag tag--fixed">Fixed</span><span>The match type of checkout fee conditions.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Expired WooCommerce coupons at checkout.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The time zone of schedules.</span></li>
-              <li><span class="tag tag--fixed">Fixed</span><span>Product pricing conditions in the free version.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>The currency symbol in rule names.</span></li>
             </ul>
           </div>

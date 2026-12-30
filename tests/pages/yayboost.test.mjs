@@ -75,8 +75,8 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
 await check('the changelog keeps visitors on the page: every release is listed, nothing in it or its link leads away, and its last line can be reached', async () => {
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
-    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.getAttribute('href'), a.target].join(); });
-    expect(link === '#changelog,', `the link goes to "${link}"`);
+    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.tagName, a.closest('a') ? 'in a link' : ''].join(); });
+    expect(link === 'BUTTON,', `"See what's new" is ${link}`);
     const tabs = [];
     h.context.on('page', () => tabs.push(1));
     const before = h.page.url();
@@ -97,11 +97,20 @@ await check('the changelog keeps visitors on the page: every release is listed, 
   }
 });
 
-await check('no link or button leads to the free version', async () => {
+await check('the page says nothing of a free version and links to none, and a paid plan is chosen on arrival', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const out = await h.page.evaluate(() => [...document.querySelectorAll('main a[href*="wordpress.org"], dialog a[href*="wordpress.org"]')].map((a) => a.textContent.trim()));
+  const found = await h.page.evaluate(() => {
+    const parts = [...document.querySelectorAll('main, dialog, .sticky-buy')];
+    const words = parts.map((el) => el.textContent.replace(/\s+/g, ' ')).join(' ') + document.title + document.querySelector('meta[name="description"]').content;
+    return {
+      out: parts.flatMap((el) => [...el.querySelectorAll('a[href*="wordpress.org"]')].map((a) => a.href)),
+      words: words.match(/.{0,30}(free (version|plugin|edition|plan)|for free|try it free|\$0(?![.\d])|Yay\w+ Pro\b|with Pro\b|\bPro (adds|counts|gives)|\bPro:|\blite version).{0,20}/gi) || [],
+      price: document.querySelector('[data-cta-label]').textContent,
+    };
+  });
   await close(h);
-  expect(out.length === 0, out.join(' ; '));
+  expect(!found.out.length && !found.words.length, [...found.out, ...found.words].join(' ; '));
+  expect(/\$99/.test(found.price), `the button says "${found.price}"`);
 });
 
 await check('nothing of YayPricing is left but its related card, and the site links here', async () => {
