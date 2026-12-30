@@ -6,8 +6,7 @@
    FAQ accordion is shared, so it lives in site.js.
 
    The page is complete before this file runs: the dialog and the bar are
-   closed. Where script does not run at all, the changelog link goes to the
-   full changelog.
+   closed. The changelog dialog needs script to open.
    ======================================================================== */
 
 (function () {
@@ -184,9 +183,9 @@
      Changelog dialog
 
      "See what's new" beside the version
-     opens it, and so does the address #changelog. The link itself goes to
-     the full changelog, for a browser without <dialog> and for a click that
-     asks for a new tab.
+     opens it, and so does the address #changelog. The link itself is that
+     address, never an outside one, so a click that asks for a new tab opens
+     the page with its changelog.
      -------------------------------------------------------------------- */
 
   var changelog = document.querySelector("[data-changelog]");

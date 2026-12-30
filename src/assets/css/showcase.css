@@ -422,6 +422,8 @@
 }
 
 .versus thead th { padding-block: 32px 28px; vertical-align: bottom; }
+/* Only Pro has a button, so the two plans line up from the top. */
+.versus thead th + th { vertical-align: top; }
 .versus tbody th { width: 31%; font-weight: 600; }
 .versus td { width: 28%; color: #646970; }
 
