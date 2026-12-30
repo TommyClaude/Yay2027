@@ -429,6 +429,16 @@
 .buybox__specs dt { color: var(--ink-2); }
 .buybox__specs dd { margin: 0; }
 
+/* "See what's new" opens a dialog, so it is a button; it looks like the links around it. */
+.buybox__new button {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+
 /* =========================================================================
    Sticky purchase bar - appears once the buy box scrolls away
    ====================================================================== */
@@ -825,7 +835,8 @@
    a one-off.
    ====================================================================== */
 
-.no-js .billing { display: none; }
+.no-js .billing,
+.no-js .buybox__new { display: none; }
 
 .no-js .tier { cursor: default; }
 .no-js .tier__once { display: inline; }

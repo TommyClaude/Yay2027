@@ -2,11 +2,10 @@
 {
   "title": "YayBoost - sales booster for WooCommerce",
   "desc": "Free shipping bar, frequently bought together, order bumps, exit popups, social proof and next-order coupons for WooCommerce, in one plugin.",
-  "css": ["product", "showcase"],
+  "css": ["product", "showcase", "included"],
   "js": ["product"],
   "nav": "plugins",
-  "search": true,
-  "free": false
+  "search": true
 }
 @-->
 
@@ -129,7 +128,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">1.4.1</span> · <a href="https://docs.yaycommerce.com/yayboost/other-links/changelog" target="_blank" rel="noopener" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">1.4.1</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Last updated</dt><dd>December 14, 2026</dd></div>
       <div><dt>Requires</dt><dd><span class="keep-together">WordPress 5.8+</span> · <span class="keep-together">PHP 7.4+</span></dd></div>
       <div><dt>Documentation</dt><dd><a href="docs.html">Read the docs</a></dd></div>
@@ -205,19 +204,19 @@
     <div class="spot__media"><img src="assets/img/features/yayboost/social-proof.webp" alt="A hoodie with notes around it: only 6 left in stock, 30 people viewing, 11 sold this week, and who bought it 12 minutes ago" width="1400" height="940" loading="lazy" decoding="async"></div>
     <ul class="spot__facts">
       <li>
-        <span class="spot__icon"><icon name="flame" size="22"></span>
+        <span class="spot__icon spot__icon--blush"><icon name="flame" size="22"></span>
         <div><h4>Low stock</h4><p>Say how many are left once stock runs low.</p></div>
       </li>
       <li>
-        <span class="spot__icon"><icon name="eye" size="22"></span>
+        <span class="spot__icon spot__icon--sky"><icon name="eye" size="22"></span>
         <div><h4>Live visitor count</h4><p>Show how many people are looking.</p></div>
       </li>
       <li>
-        <span class="spot__icon"><icon name="bag" size="22"></span>
+        <span class="spot__icon spot__icon--mint"><icon name="bag" size="22"></span>
         <div><h4>Purchase count</h4><p>Show how many customers have bought it.</p></div>
       </li>
       <li>
-        <span class="spot__icon"><icon name="bell" size="22" glyph="33"></span>
+        <span class="spot__icon spot__icon--butter"><icon name="bell" size="22" glyph="33"></span>
         <div><h4>Recent purchases</h4><p>Small notifications of the latest orders.</p></div>
       </li>
     </ul>
@@ -403,77 +402,67 @@
   </div>
 </section>
 
-<section class="versus wrap--edge">
-  <div class="versus__head">
-    <h2>What you get with Pro</h2>
-    <p>The free version covers the basics. Pro gives each booster more room.</p>
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayBoost</h2>
+    <p>Every plan includes every booster. Pick yours by the number of sites you run.</p>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col"><span class="versus__label">Booster</span></th>
-        <th scope="col">
-          <span class="versus__plan">Free</span>
-          <span class="versus__price">$0</span>
-          <!--free-->
-          <a href="https://wordpress.org/plugins/yayboost-sales-booster-for-woocommerce/" class="btn btn--md btn--neutral" target="_blank" rel="noopener">Try the free version ↗</a>
-          <!--/free-->
-        </th>
-        <th scope="col">
-          <span class="versus__plan">Pro</span>
-          <span class="versus__price">From $99<small>/yr</small></span>
-          <a href="checkout.html" data-product="yayboost" class="btn btn--md btn--primary">Get YayBoost Pro</a>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="truck" size="20"></span>Free shipping bar</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simple text styles</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Progress bar or full detail, plus the mini cart</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="layers" size="20"></span>Frequently bought together</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Up to 3 products</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>You set how many</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="plus" size="20"></span>Order bump</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One offer, percentage off</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Several offers: percentage, fixed amount, fixed price or free</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="flame" size="20"></span>Low stock</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>On product pages</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Shop and category pages too, with a progress bar</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="eye" size="20"></span>Live visitor count</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simulated numbers</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Real visitors</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="bag" size="20"></span>Purchase count</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>On product pages</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Shop and category pages too</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="bell" size="20"></span>Recent purchases</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Simulated purchases</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Real orders from your store</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="log-out" size="20"></span>Exit popup</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>A popup with a discount</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus coupon expiry, your own code prefix and location rules</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="tag" size="20"></span>Next order coupon</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Percentage off</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Percentage, fixed amount or free shipping, for <span class="versus__keep">first-time</span> or returning customers</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="truck" size="22"></span>
+        <h3>Free shipping bar</h3>
+        <p>A progress bar on the page and in the mini cart.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="layers" size="22"></span>
+        <h3>Frequently bought together</h3>
+        <p>Suggest as many products as you like.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="plus" size="22"></span>
+        <h3>Order bump</h3>
+        <p>Percentage off, fixed amount, fixed price or free.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="flame" size="22"></span>
+        <h3>Low stock</h3>
+        <p>On product, shop and category pages, with a progress bar.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="eye" size="22"></span>
+        <h3>Live visitor count</h3>
+        <p>Real visitors on the product page.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="bag" size="22"></span>
+        <h3>Purchase count</h3>
+        <p>On product, shop and category pages.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="bell" size="22"></span>
+        <h3>Recent purchases</h3>
+        <p>Real orders from your store.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="log-out" size="22"></span>
+        <h3>Exit popup</h3>
+        <p>Set the coupon’s expiry, its code prefix and the locations.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="tag" size="22"></span>
+        <h3>Next order coupon</h3>
+        <p>For <span class="keep-together">first-time</span> or returning customers.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $99<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================
@@ -512,7 +501,7 @@
             <span>Do the visitor counts and purchase notifications use real data?</span>
             <icon name="chevron-down" size="20" color="#757575">
           </button>
-          <p class="faq__a">They can. Pro counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
+          <p class="faq__a">They can. YayBoost counts the visitors who are on the product page and shows recent orders from your store. There is also a simulated mode, and you choose which one to use.</p>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false">
@@ -592,12 +581,13 @@
   <div class="panel panel--blue panel--sun">
     <div class="panel__text">
       <h2>Get more from every order</h2>
-      <p>Try it for 30 days, or get your money back.</p>
+      <p>Turn on a booster in one click. No code needed.</p>
       <div class="closing__actions">
         <a href="checkout.html" data-product="yayboost" class="btn btn--lg btn--primary">Get YayBoost</a>
         <!--free-->
         <a href="https://wordpress.org/plugins/yayboost-sales-booster-for-woocommerce/" class="btn btn--lg closing__free" target="_blank" rel="noopener">Try it free ↗</a>
         <!--/free-->
+        <span class="closing__promise"><icon name="check-bold" size="12">30-day money-back guarantee</span>
       </div>
     </div>
     <div class="panel__media">
@@ -646,7 +636,7 @@
 </div>
 
 <!-- Changelog - opened by "See what's new" beside the version, or by the
-     address #changelog. Without script that link goes to the full one. -->
+     address #changelog. Every release is listed, so nobody has to leave. -->
 <dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
   <div class="modal__head">
     <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yayboost.png" alt="" width="28" height="28">What's new in YayBoost</h2>
@@ -657,7 +647,8 @@
           <div>
             <div class="changelog__ver"><strong>1.4.1</strong><span>December 14, 2026</span></div>
             <ul>
-              <li><span class="tag tag--improved">Improved</span><span>New look for several popups, widgets and settings.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>New look for the one-time offer, sale countdown, next order coupon, exit popup, low stock and purchase count.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>New look for the dashboard, the features page and the settings of the other boosters.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Storefront widgets display correctly across more themes.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
             </ul>
@@ -665,20 +656,60 @@
           <div>
             <div class="changelog__ver"><strong>1.4.0</strong><span>November 9, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>One-time offers, product labels, a promotion wheel and a social share box.</span></li>
-              <li><span class="tag tag--new">New</span><span>Recently added to cart popup and advanced product ordering.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>Redesigned order bumps and better YayCurrency integration.</span></li>
+              <li><span class="tag tag--new">New</span><span>One-time offers: extra services as a checkout fee, shown once per customer.</span></li>
+              <li><span class="tag tag--new">New</span><span>Product labels, such as -20% or New, on product images.</span></li>
+              <li><span class="tag tag--new">New</span><span>Promotion wheel, a spin-to-win popup.</span></li>
+              <li><span class="tag tag--new">New</span><span>Popup that says when someone adds a product to their cart.</span></li>
+              <li><span class="tag tag--new">New</span><span>More ways to sort products on shop and category pages.</span></li>
+              <li><span class="tag tag--new">New</span><span>Social share box on the thank-you page, with share analytics.</span></li>
+              <li><span class="tag tag--new">New</span><span>Suggested sets of boosters on the dashboard, switched on in one click.</span></li>
+              <li><span class="tag tag--new">New</span><span>A “How it works” guide for every booster.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Redesigned order bumps: list, editor and storefront card.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Refreshed admin and storefront design.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Better YayCurrency integration.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Free shipping bar progress with YayCurrency.</span></li>
             </ul>
           </div>
           <div>
             <div class="changelog__ver"><strong>1.3.0</strong><span>August 1, 2026</span></div>
             <ul>
               <li><span class="tag tag--new">New</span><span>Promotion popup with a visual block builder.</span></li>
-              <li><span class="tag tag--new">New</span><span>Sale countdown timer and recently viewed products.</span></li>
-              <li><span class="tag tag--new">New</span><span>Stock scarcity block.</span></li>
+              <li><span class="tag tag--new">New</span><span>Sale countdown timer.</span></li>
+              <li><span class="tag tag--new">New</span><span>Recently viewed products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Stock scarcity block for the WordPress editor.</span></li>
+              <li><span class="tag tag--new">New</span><span>Message when a shopper unlocks free shipping.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Tested up to WordPress 7.0 and WooCommerce 10.9.4.</span></li>
             </ul>
           </div>
-        <a href="https://docs.yaycommerce.com/yayboost/other-links/changelog" class="changelog__more" target="_blank" rel="noopener">Full changelog →</a>
-      </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.0</strong><span>May 29, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Card and badge styles for the purchase count.</span></li>
+              <li><span class="tag tag--new">New</span><span>Exit popup limits by IP address and location.</span></li>
+              <li><span class="tag tag--new">New</span><span>Rich content for boosters.</span></li>
+              <li><span class="tag tag--new">New</span><span>Indicator text for the live visitor count.</span></li>
+              <li><span class="tag tag--new">New</span><span>Ready-made presets for the purchase count.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Shoppers can pick a variation in an order bump.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Impressions are tracked in more places.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.0</strong><span>April 17, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Recent purchase notifications.</span></li>
+              <li><span class="tag tag--new">New</span><span>Order bumps.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>New admin logo.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Updated YayCommerce admin menu.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A bug in frequently bought together.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Analytics on the admin dashboard.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.0</strong><span>January 26, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>First release.</span></li>
+            </ul>
+          </div>
+    </div>
   </div>
 </dialog>

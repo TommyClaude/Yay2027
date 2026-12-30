@@ -34,9 +34,9 @@
               cart); without it the header is a new visitor's: Log in and an
               empty cart
      bodyClass extra class on <body>
-     free     on a product page, false leaves out the links to the free
-              version on wordpress.org: whatever the page puts between
-              <!--free--> and <!--/free-->. The Free against Pro table stays
+     free     on a product page, true shows the links to the free version on
+              wordpress.org: whatever the page puts between <!--free--> and
+              <!--/free-->. Without it they are left out, as on every page now
 
    The bar at the top is the year-round offer (partials/promo.html). While
    src/sale.json says "active": true it is the sale instead, with a clock to
@@ -86,8 +86,8 @@ function parseFrontMatter(source) {
   return [meta, source.slice(match[0].length)];
 }
 
-/* The links to a plugin's free version, which each product page can switch off
-   ("free": false) so that its buttons all lead to Pro. */
+/* The links to a plugin's free version are left out, so that every button leads
+   to Pro, unless a product page asks for them ("free": true). */
 function freeLinks(content, show, where) {
   const count = (tag) => content.split(tag).length - 1;
   if (count("<!--free-->") !== count("<!--/free-->")) throw new Error(`${where}: a <!--free--> without its <!--/free-->`);
@@ -390,7 +390,7 @@ async function build() {
       styles,
       scripts,
       header,
-      content: freeLinks(content, meta.free !== false, `src/pages/${file}`).trim(),
+      content: freeLinks(content, meta.free === true, `src/pages/${file}`).trim(),
       footer: meta.footer === false ? "" : footers[meta.footer || "default"],
     });
 

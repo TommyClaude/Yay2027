@@ -2,11 +2,10 @@
 {
   "title": "YayPricing - dynamic pricing and discounts for WooCommerce",
   "desc": "Quantity discounts, buy X get Y, bundles, cart discounts, free gifts and scheduled sales for WooCommerce, set by rule and applied for you.",
-  "css": ["product", "showcase", "quotes"],
+  "css": ["product", "showcase", "included", "quotes"],
   "js": ["product"],
   "nav": "plugins",
-  "search": true,
-  "free": false
+  "search": true
 }
 @-->
 
@@ -134,7 +133,7 @@
     <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
 
     <dl class="buybox__specs">
-      <div><dt>Version</dt><dd><span class="mono">3.6.3</span> · <a href="https://docs.yaycommerce.com/yaypricing/other-links/changelog" target="_blank" rel="noopener" data-changelog-open>See what's new</a></dd></div>
+      <div><dt>Version</dt><dd><span class="mono">3.6.3</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
       <div><dt>Last updated</dt><dd>November 27, 2026</dd></div>
       <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaypricing" target="_blank" rel="noopener">Read the docs</a></dd></div>
       <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
@@ -304,77 +303,67 @@
   </div>
 </section>
 
-<section class="versus wrap--edge">
-  <div class="versus__head">
-    <h2>What you get with Pro</h2>
-    <p>The free version runs real discounts. Pro decides who gets them, and shows what they earn.</p>
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayPricing</h2>
+    <p>Every plan includes every feature. Pick yours by the number of sites you run.</p>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col"><span class="versus__label">Feature</span></th>
-        <th scope="col">
-          <span class="versus__plan">Free</span>
-          <span class="versus__price">$0</span>
-          <!--free-->
-          <a href="https://wordpress.org/plugins/yaypricing/" class="btn btn--md btn--neutral" target="_blank" rel="noopener">Try the free version ↗</a>
-          <!--/free-->
-        </th>
-        <th scope="col">
-          <span class="versus__plan">Pro</span>
-          <span class="versus__price">From $99<small>/yr</small></span>
-          <a href="checkout.html" data-product="yaypricing" class="btn btn--md btn--primary">Get YayPricing Pro</a>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="tag" size="20"></span>Discount rules</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Bulk, tiered, bundle, BOGO and buy&nbsp;X&nbsp;get&nbsp;Y</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>All of them, plus product fees and collections</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="user" size="20"></span>Rules by customer</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>User roles</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Roles, past orders and other conditions, on products and carts</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="cart" size="20"></span>Cart discounts</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One condition for each rule</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Several conditions combined</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="layers" size="20"></span>Quantity table</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One table layout</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Table, blocks, dropdown and tooltip</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="clock" size="20"></span>Scheduled sales</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Start and end dates</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Plus a countdown timer</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="bell" size="20"></span>Upsell notices</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><icon name="close" size="12"><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Suggest the nearest discount</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="close" size="20"></span>Coupon exclusions</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><icon name="close" size="12"><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Choose coupons that never combine</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="receipt" size="20"></span>Reports</span></th>
-        <td data-label="Free"><span class="versus__what versus__what--no"><icon name="close" size="12"><span>Not included</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Results for each promotion</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="help" size="20"></span>Support</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Forum on wordpress.org</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Priority live chat</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="tag" size="22"></span>
+        <h3>Discount rules</h3>
+        <p>Bulk, tiered, bundle, BOGO, buy&nbsp;X&nbsp;get&nbsp;Y and product fees.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="user" size="22"></span>
+        <h3>Rules by customer</h3>
+        <p>By role, past orders and other conditions.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="cart" size="22"></span>
+        <h3>Cart discounts</h3>
+        <p>Combine several conditions in one rule.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="layers" size="22"></span>
+        <h3>Quantity table</h3>
+        <p>Shown as a table, blocks, a dropdown or a tooltip.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="clock" size="22"></span>
+        <h3>Scheduled sales</h3>
+        <p>Start and end dates, with a countdown timer.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="bell" size="22"></span>
+        <h3>Upsell notices</h3>
+        <p>Tell shoppers how close the next discount is.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="close" size="22"></span>
+        <h3>Coupon exclusions</h3>
+        <p>Choose coupons that never combine.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="receipt" size="22"></span>
+        <h3>Reports</h3>
+        <p>Results for each promotion.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="help" size="22"></span>
+        <h3>Support</h3>
+        <p>Priority live chat.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $99<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yaypricing" class="btn btn--lg btn--primary">Get YayPricing</a>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================
@@ -383,7 +372,7 @@
 <section id="reviews" class="quotes wrap--edge">
   <div class="quotes__head">
     <h2>What store owners say</h2>
-    <p>5.0 out of 5 from 72 ratings on <a href="https://wordpress.org/support/plugin/yaypricing/reviews/" target="_blank" rel="noopener">wordpress.org</a></p>
+    <p>5.0 out of 5 from 72 ratings on wordpress.org</p>
   </div>
   <div class="quotes__grid">
     <figure class="quote">
@@ -528,12 +517,13 @@
   <div class="panel panel--blue panel--sun">
     <div class="panel__text">
       <h2>Give shoppers a better price</h2>
-      <p>Try it for 30 days, or get your money back.</p>
+      <p>Set a rule once. It runs by itself.</p>
       <div class="closing__actions">
         <a href="checkout.html" data-product="yaypricing" class="btn btn--lg btn--primary">Get YayPricing</a>
         <!--free-->
         <a href="https://wordpress.org/plugins/yaypricing/" class="btn btn--lg closing__free" target="_blank" rel="noopener">Try it free ↗</a>
         <!--/free-->
+        <span class="closing__promise"><icon name="check-bold" size="12">30-day money-back guarantee</span>
       </div>
     </div>
     <div class="panel__media">
@@ -582,7 +572,7 @@
 </div>
 
 <!-- Changelog - opened by "See what's new" beside the version, or by the
-     address #changelog. Without script that link goes to the full one. -->
+     address #changelog. Every release is listed, so nobody has to leave. -->
 <dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
   <div class="modal__head">
     <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yaypricing.png" alt="" width="28" height="28">What's new in YayPricing</h2>
@@ -601,20 +591,588 @@
           <div>
             <div class="changelog__ver"><strong>3.6.2</strong><span>October 30, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>New layouts for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>Sorting, limit and column options for the on-sale products shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Each rule can set which price its discount is worked out from.</span></li>
               <li><span class="tag tag--new">New</span><span>A usage limit for each customer.</span></li>
-              <li><span class="tag tag--improved">Improved</span><span>Reports, the admin screens and category matching.</span></li>
+              <li><span class="tag tag--new">New</span><span>New layouts for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for how much a customer has spent in total.</span></li>
+              <li><span class="tag tag--new">New</span><span>A setting for the order statuses that give a use back.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Processing, on-hold and completed orders count toward usage limits.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A better report page.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A better admin design.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Category matching includes parent categories.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Missing translations added.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
             </ul>
           </div>
           <div>
             <div class="changelog__ver"><strong>3.6.0</strong><span>September 23, 2026</span></div>
             <ul>
-              <li><span class="tag tag--new">New</span><span>Translations for countdown labels, rule names and offers.</span></li>
+              <li><span class="tag tag--new">New</span><span>Translations for countdown labels, rule names, tooltips and offers, with WPML, Polylang and Loco Translate.</span></li>
+              <li><span class="tag tag--new">New</span><span>Cap a discount at a set number of matching units.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A clearer design throughout YayPricing.</span></li>
               <li><span class="tag tag--improved">Improved</span><span>Free gifts are shown more clearly in the cart.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Better price formatting and a fallback for the tax location.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Less memory used when reading variations.</span></li>
               <li><span class="tag tag--fixed">Fixed</span><span>Variations missing in category and tag filters.</span></li>
             </ul>
           </div>
-        <a href="https://docs.yaycommerce.com/yaypricing/other-links/changelog" class="changelog__more" target="_blank" rel="noopener">Full changelog →</a>
-      </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.7.2</strong><span>July 28, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Developers can turn the two-line price layout on or off with a filter.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.7</strong><span>July 25, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Works with YayWholesale.</span></li>
+              <li><span class="tag tag--new">New</span><span>Product bundles: price by the highest item, or per item.</span></li>
+              <li><span class="tag tag--new">New</span><span>Product bundles: free as a type of price.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for the billing email.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Item sorting and discounts in product bundles.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The on-sale products shortcode.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The two-line price of variable products.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Several checkout fee issues.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Usage limit tracking.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The cart subtotal condition.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Several cart discount issues.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with Iconic Attribute Swatches.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The admin page sometimes failing to load.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.6</strong><span>April 24, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>How product attributes are read.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Filtering products by stock quantity.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Cleaning and escaping of data.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.5</strong><span>April 21, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Countdown text can be translated with WPML and Polylang.</span></li>
+              <li><span class="tag tag--new">New</span><span>User role conditions in the wholesale integration.</span></li>
+              <li><span class="tag tag--new">New</span><span>One color setting for the free badge, the change button and the free items window.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Maximum and minimum price adjustments for each item.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Sale badges shown twice in WooCommerce blocks.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Product filters that compare attributes.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The free products window in Firefox.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.4</strong><span>December 24, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Works with Fly Cart.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with APF Pro.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with WooCommerce Payment Currency.</span></li>
+              <li><span class="tag tag--new">New</span><span>Pages for the on-sale products shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Leave out-of-stock products out of the on-sale products shortcode.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Sale badge logic.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Cart checks.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Compatibility with the Astra theme.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The shipping method check.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Names of cart discounts.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Sale badges in some themes.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The variation selection script.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Sale badges overlapping on variations.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Attributes with special characters.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An access control security issue.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.3</strong><span>June 17, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Spanish translation.</span></li>
+              <li><span class="tag tag--new">New</span><span>Translations for the countdown text.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter products by their price in the cart.</span></li>
+              <li><span class="tag tag--new">New</span><span>A setting for the sale badge text.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for categories bought before.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter by product price within a list you choose.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce 9.9 and later.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Buy X Get Y adds published products only.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Storefront design.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The discount table shown twice.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>“View more” in the customer search.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Videos missing from offer descriptions.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The saved amount shows only when it is above zero.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Recurring schedules with a time zone.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The offer reminder showing for negative discounts.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The condition for when an account was created.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Other small bug fixes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.2.2</strong><span>March 22, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Hooks to show the quantity table in more themes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.2.1</strong><span>March 9, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A critical error on the add to cart button when choosing a variation.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.2</strong><span>March 7, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Reorder the columns of the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>The quantity table highlights the row that matches.</span></li>
+              <li><span class="tag tag--new">New</span><span>A shortcode for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A combined condition for items bought in a set period.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for shipping methods.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for shipping classes.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter products by shipping class.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter products that have a subscription.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Quantity table hooks follow WooCommerce.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The on-sale products cache is cleared when you save.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The quantity table shows once a matching variation is selected.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The product stock filter.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The “Not in list” comparison.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The type of price when you change the type of rule.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Filter choices turning into IDs after a reload.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5.1</strong><span>December 30, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Buy X Get Y with a discounted item.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.5</strong><span>December 27, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Filter products by attribute.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter products that are on sale in WooCommerce.</span></li>
+              <li><span class="tag tag--new">New</span><span>A hook for the offer description.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with Iconic Attribute Swatches.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with CartFlows order bumps.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with Google Tag Manager.</span></li>
+              <li><span class="tag tag--new">New</span><span>Follows the “individual use only” setting of WooCommerce coupons.</span></li>
+              <li><span class="tag tag--new">New</span><span>Choose the items a bundle discount applies to.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for the billing region.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for when an account was created.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter the products a shopper can pick as a free gift.</span></li>
+              <li><span class="tag tag--new">New</span><span>A countdown shortcode for a single rule.</span></li>
+              <li><span class="tag tag--new">New</span><span>An offer description shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>A custom sale tag shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>A filter for the items in a bundle discount.</span></li>
+              <li><span class="tag tag--new">New</span><span>Split a bundle discount into several bundles.</span></li>
+              <li><span class="tag tag--new">New</span><span>Product collections.</span></li>
+              <li><span class="tag tag--new">New</span><span>A shortcode generator.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Coupon exclusion can cover all coupons.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with cart coupons that exclude sale items.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with product coupons that exclude sale items.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The LiteSpeed cache follows the start and end of a rule.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A new shortcode for matching products. The old one still works for now.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A new shortcode for on-sale products. The old one still works for now.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A new shortcode for all on-sale products. The old one still works for now.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The price of free items with Role Based Pricing.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.4</strong><span>November 1, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A shortcode for all on-sale products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Apply a rule to the first matching products only.</span></li>
+              <li><span class="tag tag--new">New</span><span>Apply a discount only to products without one.</span></li>
+              <li><span class="tag tag--new">New</span><span>A block that shows the amount saved.</span></li>
+              <li><span class="tag tag--new">New</span><span>Random free items for a set period.</span></li>
+              <li><span class="tag tag--new">New</span><span>A setting for tax in checkout fees.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with WooCommerce Composite Products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with WPClever Product Bundles.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Admin layout.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Links in the admin editor.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Text being selected while you sort rules.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The Elementor cart opening by itself.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.3</strong><span>September 15, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Product fee rules.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>WPML no longer needs products, categories and tags set up for each language.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Removed the discount for orders made by hand in the admin.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The cart when a quantity is set to 0.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Rule status and countdown with a recurring schedule.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Sale tags and discounted prices with formulas.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.2</strong><span>September 9, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Formulas for product bundles and simple adjustments.</span></li>
+              <li><span class="tag tag--new">New</span><span>Discounts for orders made by hand in the admin.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for earlier orders within a number of days.</span></li>
+              <li><span class="tag tag--new">New</span><span>A setting to apply the shipping discount to the shipping package.</span></li>
+              <li><span class="tag tag--new">New</span><span>Bulk pricing can count all products together.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The quantity table follows the conditions for each user.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works better with Nexi Checkout.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works better with Advanced Product Fields.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Discounted prices missing on the product page.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A warning with recurring schedules.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Time zones in rule schedules.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.1</strong><span>August 29, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Caching for the on-sale shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Import tiered pricing ranges.</span></li>
+              <li><span class="tag tag--new">New</span><span>Applied rules are listed in the order details.</span></li>
+              <li><span class="tag tag--new">New</span><span>A custom fee based on the shipping total.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works better with YITH Product Bundles.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works better with Role and Customer Based Pricing.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>How tiered pricing is shown.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works better with TM extra product options.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A fatal error when checking cart coupons.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>3.0</strong><span>July 16, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Shoppers can change their free product in Buy X Get Y.</span></li>
+              <li><span class="tag tag--new">New</span><span>Tiered pricing: discounts for the items within a range.</span></li>
+              <li><span class="tag tag--new">New</span><span>Recurring schedules that run or skip rules at set times.</span></li>
+              <li><span class="tag tag--new">New</span><span>A shipping region condition for product pricing.</span></li>
+              <li><span class="tag tag--new">New</span><span>Import bulk pricing ranges.</span></li>
+              <li><span class="tag tag--new">New</span><span>Bundle discounts.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter products by custom taxonomy.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Discounted prices load faster in the store.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Rules pause when a WooCommerce coupon turns sale prices off.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with user groups from B2B Market.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with custom taxonomies from ACF.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with custom product add-ons from Acowebs.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.3</strong><span>March 22, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A warning in the Other Plugins menu.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.2</strong><span>February 20, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Updated the WooCommerce version it is tested with.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.1</strong><span>February 20, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Works with LiteSpeed Cache.</span></li>
+              <li><span class="tag tag--new">New</span><span>Show how much a product saves.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with YITH Product Add-Ons.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Translations.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The offer description comes before the add to cart form.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A warning when reading the customer's name.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5</strong><span>January 22, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Parent tags missing from the product tag search.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Missing labels for earlier choices in conditions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.9</strong><span>October 3, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Translations.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The sale badge no longer has a fixed style.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A translation warning from WordPress.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Product discounts when prices include tax.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Product and category names lost from filters after a reload.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.8</strong><span>September 27, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A condition for the current currency in YayCurrency.</span></li>
+              <li><span class="tag tag--new">New</span><span>An offer reminder shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with WooCommerce Google Product Feed.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The use count of a copied rule now starts at 0.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Product prices with and without tax.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Shipping fees with and without tax.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Works with the new version of CURCY.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.7</strong><span>August 25, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A condition for coupon codes in product pricing rules.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Clearer words and a tooltip for purchase history conditions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.6</strong><span>August 23, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A CSS class for discounted prices.</span></li>
+              <li><span class="tag tag--new">New</span><span>Filter products by attribute.</span></li>
+              <li><span class="tag tag--new">New</span><span>A hook for the text of the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A hook for the price text in the cart.</span></li>
+              <li><span class="tag tag--new">New</span><span>A global cart variable for developers.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for applied coupons.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for products bought before.</span></li>
+              <li><span class="tag tag--new">New</span><span>A filter for the sale tag text.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Refunded orders no longer count in the order history.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works better with CURCY.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The quantity table when a variation is selected.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A fatal error from missing code.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The use count of a copied rule.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.5</strong><span>July 18, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A condition for the number of orders since the last discount.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for subscription switches in the cart.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The cart refreshes when the payment method changes.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The countdown now hides when it is turned off.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>How discounted prices are shown.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with YayCurrency.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Checkout with subscriptions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.4</strong><span>June 30, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Bulk pricing can count by variation.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Search results show parent categories.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Settings in right-to-left languages.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The end-of-sale countdown not showing.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A wrong cart discount.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.3</strong><span>June 15, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Works with WooCommerce high-performance order storage.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.2</strong><span>June 9, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Hide the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A filter for the action text of the offer reminder.</span></li>
+              <li><span class="tag tag--new">New</span><span>New texts to translate.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The order in which cart fees are shown.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Removed old coupon and fee functions.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A cart item warning.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with WooCommerce Points and Rewards.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with the latest YayCurrency.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>How the “free” text is shown.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Checkout with both a cart discount and a checkout fee.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A small bug with Buy X Get Y items.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.1</strong><span>June 5, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>How BOGO and Buy X Get Y items are discounted.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4</strong><span>June 4, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Choose how Buy X Get Y counts quantity.</span></li>
+              <li><span class="tag tag--new">New</span><span>Buy X Get Y can give the cheapest or the most expensive item.</span></li>
+              <li><span class="tag tag--new">New</span><span>Sale tags and prices can show the discount range, the current tier or the next one.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.3.1</strong><span>May 17, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A YayCommerce menu.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.3</strong><span>May 11, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Show the offer description only when its condition matches.</span></li>
+              <li><span class="tag tag--new">New</span><span>A tooltip in the comparison table.</span></li>
+              <li><span class="tag tag--new">New</span><span>An on-sale products shortcode.</span></li>
+              <li><span class="tag tag--new">New</span><span>Conditions for tags and categories in the cart.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with Aelia Currency Switcher.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Minimum and maximum discounts apply to the whole cart.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>“At least” and “at most” replace “equal” and “not equal”.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Export design.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Removed fixed and percentage fees from product pricing rules.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A fatal error when turning the plugin off with a discounted item in the cart.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security check when calling the REST API.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A wrong tooltip for flat prices.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2</strong><span>April 20, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Combined conditions.</span></li>
+              <li><span class="tag tag--new">New</span><span>Conditions for products, categories and dates of past orders.</span></li>
+              <li><span class="tag tag--new">New</span><span>A “contain all” comparison for cart items.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with the sticky add to cart of the Astra theme.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Removed the WooCommerce sale badge from products YayPricing discounts.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1</strong><span>April 12, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Exclude all product pricing rules.</span></li>
+              <li><span class="tag tag--new">New</span><span>Turn a product pricing rule off when the product is on sale.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for the total weight of the cart.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Offer reminders appear only where they apply, one at a time.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A style conflict with FileBird and CatFolders.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Sale amounts and price ranges of variable products.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error when checking the category of a variation.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error when saving empty Buy X Get Y conditions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0</strong><span>April 7, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Tooltip pictures and help texts.</span></li>
+              <li><span class="tag tag--new">New</span><span>Works with CURCY.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Checks when you save.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A better design.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The design of countdowns and offer reminders.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Removed conditions for excluding rules.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The sale tag amount with a maximum value.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The discounted price shortcode for bulk pricing.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.9</strong><span>March 30, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Show the discounted price.</span></li>
+              <li><span class="tag tag--new">New</span><span>A minimum PHP version.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Reports moved to the WooCommerce Analytics menu.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Report design.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The date and time picker for schedules.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Spelling.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A better design.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The match type of checkout fee conditions.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Expired WooCommerce coupons at checkout.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The time zone of schedules.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The currency symbol in rule names.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.8</strong><span>March 29, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Fixed prices and checkout in other currencies with YayCurrency.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Drag and drop.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.7</strong><span>March 28, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Works with Custom Post Type UI.</span></li>
+              <li><span class="tag tag--new">New</span><span>The media library in the text editor.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The cart tooltip missing on free items.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Sale tags showing up to 100%.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Colors of offer descriptions, countdowns and reminders.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An add to cart error with bulk pricing.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.6</strong><span>March 21, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The save button is off when nothing has changed.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Removed the “No apply rule” option.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A better design.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A wrong amount on the sale tag.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Checkout fees being added with free shipping.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with YayCurrency.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5</strong><span>March 17, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A color picker for the quantity table.</span></li>
+              <li><span class="tag tag--new">New</span><span>A badge with the number of uses.</span></li>
+              <li><span class="tag tag--new">New</span><span>A badge with the number of running rules.</span></li>
+              <li><span class="tag tag--new">New</span><span>A list of variables.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A better design.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The quantity table.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Rules missing from order details.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The report date.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The cart subtotal condition.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with PHP versions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.4.1</strong><span>November 21, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error when saving product filters.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.4</strong><span>September 21, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Schedules for fees.</span></li>
+              <li><span class="tag tag--new">New</span><span>Shortcode tags.</span></li>
+              <li><span class="tag tag--new">New</span><span>A filter for all products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Sale tags on product and shop pages.</span></li>
+              <li><span class="tag tag--new">New</span><span>Use the name of a cart discount as its coupon code.</span></li>
+              <li><span class="tag tag--new">New</span><span>Rule status.</span></li>
+              <li><span class="tag tag--new">New</span><span>A maximum discount.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A new name for the description shortcode.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>CKEditor as the text editor.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Design and words.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Changes asked for by WooCommerce.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A clearer name for the option that uses an ID as the code.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Maximum uses.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Adding the product pricing shortcode.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Tooltips for BOGO and Buy X Get Y.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Rules now apply to child categories.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3</strong><span>July 29, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Filter products by custom taxonomy.</span></li>
+              <li><span class="tag tag--new">New</span><span>Fees.</span></li>
+              <li><span class="tag tag--new">New</span><span>Conditions for the shipping total and the number of orders.</span></li>
+              <li><span class="tag tag--new">New</span><span>A limit on how often a rule can apply.</span></li>
+              <li><span class="tag tag--new">New</span><span>A condition for shipping regions.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The tooltip icon and its style.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Admin design.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Several products in BOGO and Buy X Get Y filters.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Products out of stock.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The quantity table showing when turned off.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The order of the first, smallest and highest price rules.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2</strong><span>June 28, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Offer descriptions can show the discount and the discounted price.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Edit the text of offer reminders and countdowns.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Offer descriptions and quantity tables shown to the wrong roles.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Design issues.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A fatal error when uploading a newer version.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1</strong><span>June 2, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Banner and text for BOGO and Buy X Get Y rules.</span></li>
+              <li><span class="tag tag--new">New</span><span>A design for the quantity table.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The offer description on the product page.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bug fixes.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0</strong><span>February 28, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>First release.</span></li>
+            </ul>
+          </div>
+    </div>
   </div>
 </dialog>

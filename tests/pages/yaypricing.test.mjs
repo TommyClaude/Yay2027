@@ -290,7 +290,7 @@ await check('phone: every button is at least 44px tall, every link that stands a
     });
     if (face.length) bad.push(`${width}px: the purchase button does not answer at ${face.slice(0, 3).join(' ; ')}`);
     await h.page.evaluate(() => document.querySelector('[data-changelog-open]').click());
-    bad.push(...(await h.page.evaluate(reach, { selector: '.modal__close, .changelog__more', min: 44 })).map((s) => `${width}px: ${s}`));
+    bad.push(...(await h.page.evaluate(reach, { selector: '.modal__close', min: 44 })).map((s) => `${width}px: ${s}`));
     await h.page.evaluate(() => document.querySelector('[data-changelog-close]').click());
     await showBar(h.page);
     const bar = await h.page.evaluate(() => document.querySelector('.sticky-buy .btn').getBoundingClientRect().height);
@@ -490,6 +490,47 @@ await check('"See what\'s new" opens the changelog; Escape and the close button 
   const linked = await open(browser, PAGE, { width: 1440, hash: '#changelog' });
   expect(await isOpen(linked.page), '#changelog does not open the changelog');
   await close(linked);
+});
+
+await check('the changelog keeps visitors on the page: every release is listed, nothing in it or its link leads away, and its last line can be reached', async () => {
+  for (const width of [390, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.tagName, a.closest('a') ? 'in a link' : ''].join(); });
+    expect(link === 'BUTTON,', `"See what's new" is ${link}`);
+    const tabs = [];
+    h.context.on('page', () => tabs.push(1));
+    const before = h.page.url();
+    await h.page.click('[data-changelog-open]');
+    await h.page.waitForTimeout(300);
+    expect(!tabs.length && h.page.url() === before, 'the click leaves the page');
+    const log = await h.page.evaluate(() => {
+      const box = document.querySelector('[data-changelog]');
+      const last = box.querySelector('.changelog > :last-child li:last-child');
+      last.scrollIntoView({ block: 'end' });
+      const r = last.getBoundingClientRect(), d = box.getBoundingClientRect(), c = box.querySelector('.modal__close').getBoundingClientRect();
+      return { links: box.querySelectorAll('a').length, versions: [...box.querySelectorAll('.changelog__ver strong')].map((v) => v.textContent).join(), seen: r.bottom <= Math.min(d.bottom, innerHeight) + 1, close: c.top >= 0 && c.bottom <= innerHeight };
+    });
+    await close(h);
+    expect(log.links === 0, `${log.links} links in the changelog`);
+    expect(log.versions === '3.6.3,3.6.2,3.6.0,3.5.7.2,3.5.7,3.5.6,3.5.5,3.5.4,3.5.3,3.5.2.2,3.5.2.1,3.5.2,3.5.1,3.5,3.4,3.3,3.2,3.1,3.0,2.5.3,2.5.2,2.5.1,2.5,2.4.9,2.4.8,2.4.7,2.4.6,2.4.5,2.4.4,2.4.3,2.4.2,2.4.1,2.4,2.3.1,2.3,2.2,2.1,2.0,1.9,1.8,1.7,1.6,1.5,1.4.1,1.4,1.3,1.2,1.1,1.0', log.versions);
+    expect(log.seen && log.close, `${width}px: the last line or the close button is out of reach`);
+  }
+});
+
+await check('the page says nothing of a free version and links to none, and a paid plan is chosen on arrival', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const found = await h.page.evaluate(() => {
+    const parts = [...document.querySelectorAll('main, dialog, .sticky-buy')];
+    const words = parts.map((el) => el.textContent.replace(/\s+/g, ' ')).join(' ') + document.title + document.querySelector('meta[name="description"]').content;
+    return {
+      out: parts.flatMap((el) => [...el.querySelectorAll('a[href*="wordpress.org"]')].map((a) => a.href)),
+      words: words.match(/.{0,30}(free (version|plugin|edition|plan)|for free|try it free|\$0(?![.\d])|Yay\w+ Pro\b|with Pro\b|\bPro (adds|counts|gives)|\bPro:|\blite version).{0,20}/gi) || [],
+      price: document.querySelector('[data-cta-label]').textContent,
+    };
+  });
+  await close(h);
+  expect(!found.out.length && !found.words.length, [...found.out, ...found.words].join(' ; '));
+  expect(/\$99/.test(found.price), `the button says "${found.price}"`);
 });
 
 await check('every picture is served by the site, loads, says what it shows and keeps its proportions', async () => {

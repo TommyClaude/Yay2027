@@ -49,21 +49,17 @@ await check('every picture is served by the site, loads, says what it shows and 
   }
 });
 
-await check('no button or link leads to the free version, and the Free against Pro table keeps both columns side by side in line', async () => {
-  for (const width of [390, 768, 1440]) {
+await check('no button or link leads to the free version, no table compares it, and the last panel has one button', async () => {
+  for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
-    const seen = await h.page.evaluate(() => {
-      const top = (el) => Math.round(el.getBoundingClientRect().top);
-      const plans = [...document.querySelectorAll('.versus__plan')], prices = [...document.querySelectorAll('.versus__price')];
-      return {
-        free: [...document.querySelectorAll('main a')].filter((a) => /wordpress\.org\/plugins\/[\w-]+\/$/.test(a.href) && /\bfree\b/i.test(a.textContent)).length,
-        plans: plans.map((el) => el.textContent), level: [plans, prices].every(([a, b]) => Math.abs(top(a) - top(b)) <= (innerWidth <= 620 ? 4 : 1)),
-        closing: document.querySelectorAll('.closing__actions a').length,
-      };
-    });
+    const seen = await h.page.evaluate(() => ({
+      free: [...document.querySelectorAll('main a')].filter((a) => /wordpress\.org\/plugins\/[\w-]+\/$/.test(a.href) && /\bfree\b/i.test(a.textContent)).length,
+      tables: document.querySelectorAll('.versus').length,
+      closing: document.querySelectorAll('.closing__actions a').length,
+    }));
     await close(h);
     expect(seen.free === 0, `${width}px: ${seen.free} links to the free version`);
-    expect(seen.plans.join() === 'Free,Pro' && seen.level, `${width}px: the plans are ${seen.plans.join()}, level: ${seen.level}`);
+    expect(seen.tables === 0, `${width}px: the Free against Pro table is back`);
     expect(seen.closing === 1, `${width}px: ${seen.closing} buttons at the end`);
   }
 });
@@ -89,6 +85,47 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
   const linked = await open(browser, PAGE, { width: 1440, hash: '#changelog' });
   expect(await isOpen(linked.page), '#changelog does not open the changelog');
   await close(linked);
+});
+
+await check('the changelog keeps visitors on the page: every release is listed, nothing in it or its link leads away, and its last line can be reached', async () => {
+  for (const width of [390, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    const link = await h.page.evaluate(() => { const a = document.querySelector('[data-changelog-open]'); return [a.tagName, a.closest('a') ? 'in a link' : ''].join(); });
+    expect(link === 'BUTTON,', `"See what's new" is ${link}`);
+    const tabs = [];
+    h.context.on('page', () => tabs.push(1));
+    const before = h.page.url();
+    await h.page.click('[data-changelog-open]');
+    await h.page.waitForTimeout(300);
+    expect(!tabs.length && h.page.url() === before, 'the click leaves the page');
+    const log = await h.page.evaluate(() => {
+      const box = document.querySelector('[data-changelog]');
+      const last = box.querySelector('.changelog > :last-child li:last-child');
+      last.scrollIntoView({ block: 'end' });
+      const r = last.getBoundingClientRect(), d = box.getBoundingClientRect(), c = box.querySelector('.modal__close').getBoundingClientRect();
+      return { links: box.querySelectorAll('a').length, versions: [...box.querySelectorAll('.changelog__ver strong')].map((v) => v.textContent).join(), seen: r.bottom <= Math.min(d.bottom, innerHeight) + 1, close: c.top >= 0 && c.bottom <= innerHeight };
+    });
+    await close(h);
+    expect(log.links === 0, `${log.links} links in the changelog`);
+    expect(log.versions === '1.4.1,1.4.0,1.3.0,1.2.0,1.1.0,1.0.0', log.versions);
+    expect(log.seen && log.close, `${width}px: the last line or the close button is out of reach`);
+  }
+});
+
+await check('the page says nothing of a free version and links to none, and a paid plan is chosen on arrival', async () => {
+  const h = await open(browser, PAGE, { width: 1440 });
+  const found = await h.page.evaluate(() => {
+    const parts = [...document.querySelectorAll('main, dialog, .sticky-buy')];
+    const words = parts.map((el) => el.textContent.replace(/\s+/g, ' ')).join(' ') + document.title + document.querySelector('meta[name="description"]').content;
+    return {
+      out: parts.flatMap((el) => [...el.querySelectorAll('a[href*="wordpress.org"]')].map((a) => a.href)),
+      words: words.match(/.{0,30}(free (version|plugin|edition|plan)|for free|try it free|\$0(?![.\d])|Yay\w+ Pro\b|with Pro\b|\bPro (adds|counts|gives)|\bPro:|\blite version).{0,20}/gi) || [],
+      price: document.querySelector('[data-cta-label]').textContent,
+    };
+  });
+  await close(h);
+  expect(!found.out.length && !found.words.length, [...found.out, ...found.words].join(' ; '));
+  expect(/\$99/.test(found.price), `the button says "${found.price}"`);
 });
 
 await check('nothing of YayPricing is left but its related card, and the site links here', async () => {

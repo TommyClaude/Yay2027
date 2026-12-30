@@ -259,6 +259,12 @@
   color: var(--accent);
 }
 
+/* An icon that stands for a note in the picture wears that note's colors. */
+.spot__icon--blush { background: #ffe4e0; box-shadow: none; color: #d6352a; }
+.spot__icon--sky { background: #e8ecfd; box-shadow: none; }
+.spot__icon--mint { background: #dff5e8; box-shadow: none; color: #167a45; }
+.spot__icon--butter { background: #fff0c2; box-shadow: none; color: #8a4b00; }
+
 .spot h4 { font-size: 17px; line-height: 1.35; }
 
 .spot__facts p {
@@ -600,6 +606,20 @@
 @media (min-width: 861px) {
   .panel--sun .panel__text { padding-right: 0; }
 }
+
+/* What the buyer risks, beside the button it speaks for. */
+.panel--sun .closing__actions:has(.closing__promise) { align-items: center; gap: 14px 22px; }
+
+.closing__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.closing__promise svg { flex: none; color: var(--brand); }
 
 .closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
 .closing__free:hover { background: #fff; color: var(--accent); text-decoration: none; }
