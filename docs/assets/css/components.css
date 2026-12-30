@@ -168,8 +168,8 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
 .chip-save {
   padding: 3px 9px;
   border-radius: var(--r-pill);
-  background: var(--success);
-  color: #fff;
+  background: var(--success-badge-bg);
+  color: var(--success-badge-ink);
   font-size: 11px;
   font-weight: 600;
 }
@@ -177,27 +177,10 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
 .chip-card {
   padding: 3px 8px;
   border-radius: var(--r-badge);
+  background: var(--tint);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 600;
-}
-
-.chip-card--best { background: var(--success-badge-bg); color: var(--success-badge-ink); }
-.chip-card--top { background: var(--accent-soft); color: var(--accent); }
-.chip-card--new { background: var(--accent); color: #fff; }
-
-/* Outline pill used on the All Access band ------------------------- */
-.pill-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--r-pill);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .05em;
 }
 
 /* =========================================================================
@@ -314,16 +297,7 @@ a.panel:hover {
   color: inherit;
 }
 
-.cat-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-card);
-  background: var(--accent-soft);
-}
+.cat-card__icon { flex-shrink: 0; color: var(--accent); }
 
 .cat-card__body { flex: 1; }
 .cat-card__name { display: block; font-size: 15px; font-weight: 600; }

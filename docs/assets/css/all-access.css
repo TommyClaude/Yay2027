@@ -8,12 +8,7 @@
 
 .aa-hero {
   padding-block: 112px 96px;
-  background:
-    url("../img/shapes/figure-light.svg") right -157px top 26px / auto 640px no-repeat,
-    radial-gradient(700px 420px at 50% 0, #fff, transparent),
-    linear-gradient(var(--tint), var(--surface-2));
-  /* The elevated style fades a band's rule to the band's own grey. */
-  border-bottom: 1px solid var(--surface-2);
+  background: linear-gradient(var(--tint), #fff);
   text-align: center;
 }
 
@@ -125,7 +120,7 @@
 
 .included__price s {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 
@@ -139,19 +134,18 @@
 }
 
 .included__future {
-  /* The one lifted row of the list: a white box with a dashed edge, across
+  /* The odd one out: a white box with a dashed edge, across
      both columns so that it is not left beside an empty slot. */
   grid-column: 1 / -1;
   border-style: dashed;
   border-color: var(--ink-3);
-  box-shadow: var(--sh-soft);
 }
 
 .included__future .included__icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-soft);
+  background: var(--tint);
 }
 
 /* =========================================================================
@@ -333,7 +327,7 @@
 
 .aa-quote {
   padding-block: 96px;
-  background: #fffaea;
+  background: var(--surface-2);
   text-align: center;
 }
 

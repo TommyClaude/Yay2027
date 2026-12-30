@@ -23,7 +23,7 @@
   --accent-hover: #2145e6;
   --accent-active: #183ad6;
   --accent-soft: rgba(56, 88, 233, .08);
-  --tint: #e6ebfe;             /* ground of the offer band and of icons */
+  --tint: #eaeffe;             /* the one coloured ground: hero light and offer band */
 
   /* --- Ink -------------------------------------------------------------- */
   --ink: #1e1e1e;
@@ -284,10 +284,10 @@ a:has(> span):hover { text-decoration: none; }
 
 .section-head__link { font-size: 14px; font-weight: 500; }
 
-/* A section that opens with just its eyebrow and heading. */
+/* A section that opens with just its heading. */
 .section-intro { margin-bottom: 28px; }
 .section-intro--roomy { margin-bottom: 32px; }
-.section-intro .eyebrow { margin-bottom: 10px; }
+.section-intro p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
 
 .section--surface { background: var(--surface-2); }
 

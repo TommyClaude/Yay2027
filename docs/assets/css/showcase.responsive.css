@@ -93,13 +93,6 @@
   .questions h2,
   .closing h2 { font-size: 27px; }
   .closing .panel__text { padding-block: 36px 12px; }
-
-  /* The picture is under the words now, and its light and figure with it. */
-  .closing .panel {
-    --light: 90% 40% at 50% 80%;
-    background-position: left calc(50% + 70px) bottom -190px, 0 0, 0 0;
-    background-size: auto 720px, auto, auto;
-  }
   .basics__head { margin-bottom: 32px; }
   .versus__head { margin-bottom: 46px; }
 
@@ -107,7 +100,6 @@
   .versus td { padding: 14px 14px; font-size: 14px; }
   .versus thead th { padding-block: 24px 20px; }
   .versus__name { gap: 10px; }
-  .versus__icon { width: 34px; height: 34px; border-radius: 9px; }
   .versus__what { gap: 9px; }
   .versus__price { font-size: 23px; }
   .versus thead .btn { padding-inline: 8px; font-size: 12.5px; }
@@ -265,7 +257,6 @@
   .versus__price small { font-size: 13px; }
 
   .versus tbody th { grid-column: 1 / -1; width: auto; margin-bottom: 10px; font-size: 15px; }
-  .versus__icon { width: 30px; height: 30px; border-radius: 8px; }
   .versus td { font-size: 13.5px; }
   .versus__what { gap: 8px; }
   .versus__what svg { margin-top: 0; }

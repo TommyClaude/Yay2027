@@ -45,17 +45,10 @@
 
 /* The proof badge stays on one line. The full sentence is 392px wide, so
    "Trusted by" goes while the column still has a little room to spare, and
-   both numbers stay. The short form is 304px and is not forced onto its
-   line: where it cannot fit (a reader's wider letter spacing, a much wider
-   font) it wraps inside the badge instead of running off the screen. The
-   radius is half the height of one line, so one line is still a full pill
-   and two lines are a soft box. */
+   both numbers stay. The short form is not forced onto its line: where it
+   cannot fit (a reader's wider letter spacing, a much wider font) it wraps
+   instead of running off the screen. */
 @container hero-copy (max-width: 430px) {
-  .hero__badge {
-    padding: 5px 12px 5px 8px;
-    border-radius: 17px;
-  }
-
   .hero__badge-text { font-size: 12.5px; }
   .hero__badge-more { display: none; }
 }
@@ -70,12 +63,6 @@
 /* On the few 320px screens left it is set a size smaller to stay on its
    line. */
 @container hero-copy (max-width: 310px) {
-  .hero__badge {
-    gap: 6px;
-    padding: 5px 10px 5px 7px;
-    border-radius: 16px;
-  }
-
   .hero__badge-text { font-size: 11.5px; }
 }
 
@@ -84,39 +71,26 @@
 
    Above 480px it is the drawing from the design. Below that it is the same
    drawing made smaller: photo beside details, each plugin label hanging off
-   the right edge next to what it does, the result card off the bottom left.
+   the right edge next to what it does.
    Row heights are fixed here so the labels can be placed against them.
    ====================================================================== */
 
-/* Narrower than it was drawn, but not yet the small version: the result
-   card would cover the start of the toast, so the toast keeps only its
-   second half, and the last label drops clear of the text.
+/* Narrower than it was drawn, but not yet the small version.
 
    The drawing's own column is 538.6px. The step starts a little below that,
    not right at it: a 1280px window with a scrollbar that takes up width
    (Windows, or a Mac with a mouse) lays the page out 15 to 17px narrower
    while still counting as 1280px wide, and must show the drawing as
-   designed. At 527px the card is still 14px clear of the toast. */
+   designed. */
 @container hero-visual (max-width: 527px) {
-  .mock__toast-lead { display: none; }
-
   /* "Discount" is wider than a third of a narrow table, and each row is its
      own grid: both rows take the same uneven tracks so the columns line up. */
   .mock__table-head,
   .mock__table-row { grid-template-columns: 1.5fr 1fr 1fr; }
 }
 
-/* The toast keeps its first half only where the result card leaves it
-   comfortable room. */
-@media (max-width: 1180px) {
-
-  @container hero-visual (max-width: 560px) {
-    .mock__toast-lead { display: none; }
-  }
-}
-
 @container hero-visual (max-width: 479px) {
-  .mock { padding: 0 14px 28px 0; }
+  .mock { padding: 0 14px 0 0; }
 
   /* The address bar gives way to the first label, and shows a shorter
      address rather than a cut-off one. */
@@ -192,23 +166,12 @@
 
   /* Labels. Measured from the top of the window: 35px of chrome, 14px of
      padding, then title 20, gap 4, price 24, gap 10, swatches 22. */
-  .mock__tag {
-    right: 0;
-    line-height: 15px;
-  }
+  .mock__tag { line-height: 15px; }
 
   .mock__tag--currency { top: 23px; }
   .mock__tag--swatches { top: 107px; }
-  .mock__tag--pricing { bottom: 71px; }
-  .mock__tag--boost { bottom: 14px; }
-
-  .mock__stat {
-    left: -8px;
-    padding: 8px 12px;
-  }
-
-  .mock__stat-value { font-size: 17px; }
-  .mock__stat-label { max-width: 96px; font-size: 11.5px; line-height: 15px; }
+  .mock__tag--pricing { bottom: 43px; }
+  .mock__tag--boost { bottom: 7px; }
 }
 
 /* The swatch name is the first thing its label would cover. */
@@ -222,19 +185,13 @@
   .mock__url-page { display: none; }
 }
 
-/* 320px screens: no room for the result card beside the nudge, or for the
-   old price beside the new one. */
+/* 320px screens: no room for the old price beside the new one. */
 @container hero-visual (max-width: 307px) {
-  .mock { padding-bottom: 16px; }
-  .mock__stat,
   .mock__price-was { display: none; }
   .mock__title { font-size: 14px; }
 
   .mock__table span,
   .mock__table strong { padding-inline: 6px; }
-
-  .mock__tag--pricing { bottom: 59px; }
-  .mock__tag--boost { bottom: 2px; }
 }
 
 /* A browser without container queries (Safari before 16, 2022) cannot pick
@@ -253,11 +210,6 @@
   /* The proof badge picks its short form by its column as well. Such a
      browser gets it on phones, by screen width. */
   @media (max-width: 620px) {
-    .hero__badge {
-      padding: 5px 12px 5px 8px;
-      border-radius: 17px;
-    }
-
     .hero__badge-text { font-size: 12.5px; }
     .hero__badge-more { display: none; }
   }
@@ -374,11 +326,6 @@
    1180 - tighten the frame
    ====================================================================== */
 
-@media (max-width: 1279px) {
-  /* The sun stays whole inside the narrower gutter. */
-  .aa-card::before { right: -22px; }
-}
-
 @media (max-width: 1180px) {
   :root {
     --gutter: 40px;
@@ -398,16 +345,9 @@
     .cat-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  /* Home, the bento: a stat never touches its icon, a label that has to
-     wrap does it in even lines, and the copy is anchored to the top so the
-     titles of two cards in a row share a line however their text wraps. */
-  .why-card__top {
-    gap: 14px;
-    margin-bottom: 0;
-  }
-
-  .why-card__stat { min-width: 0; }
-  .why-card__stat span { text-wrap: balance; }
+  /* Home, the bento: the copy is anchored to the top so the titles of two
+     cards in a row share a line however their text wraps. */
+  .why-card__stat { margin-bottom: 0; }
 
   /* Grid and flex children default to min-width: auto, so a wide child (a
      thumbnail strip, a two-column mock) stops its track from shrinking and
@@ -470,10 +410,6 @@
 /* Home, 861-980: the bento's cards are at their narrowest beside the photo. */
 @media (min-width: 861px) and (max-width: 980px) {
   .why-card { padding: 22px; }
-
-  /* A stat label that takes two lines in one card of a row would drop that
-     card's title below its neighbour's: every label reserves two lines. */
-  .why-card__stat span { min-height: 2.8em; }
 }
 
 /* Home, 861-960: the All Access band still has two columns, but its copy
@@ -965,16 +901,11 @@
     grid-template-columns: 1fr;
     gap: 44px;
     padding-block: 56px 64px;
-    /* The storefront is under the words now, and the figure with it. */
-    background-position: 0 100%, left calc(50% + 60px) bottom -180px, 50% 100%;
-    background-size: 100% 110px, auto 680px, auto;
   }
 
   /* Under the copy the illustration keeps its drawn size rather than
-     stretching to the column, and its result card hangs 8px into the
-     gutter, not 20: the gutter is 24px or less from here down. */
+     stretching to the column. */
   .hero__visual { max-width: 590px; }
-  .mock__stat { left: -8px; }
 
   .band-categories { padding-block: 64px 0; }
   .band-featured { padding-block: 56px 64px; }
@@ -985,17 +916,9 @@
     grid-template-columns: 1fr;
     gap: 36px;
     padding-block: 64px;
-    background-position: left calc(50% + 200px) bottom -260px, 0 0;
   }
 
   .aa-card { max-width: 420px; }
-
-  .aa-card::before {
-    top: -24px;
-    right: -26px;
-    width: 96px;
-    height: 96px;
-  }
 
   .tstm-grid,
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1406,8 +1329,6 @@
   .hero {
     gap: 36px;
     padding-block: 40px 48px;
-    background-position: 0 100%, left calc(50% + 36px) bottom -96px, 50% 100%;
-    background-size: 100% 80px, auto 512px, auto;
   }
 
   .band-categories { padding-block: 48px 4px; }
@@ -1437,14 +1358,12 @@
   .why-card__body,
   .tstm-card__quote,
   .aa-band__copy p,
-  .aa-band__checks li,
-  .aa-card__list li { text-wrap: pretty; }
+  .aa-band__checks li { text-wrap: pretty; }
 
   .aa-band { padding-block: 48px; }
   .aa-band__checks { grid-template-columns: 1fr; }
   .aa-card { max-width: none; }
 
-  .aa-card::before { right: -12px; }
 
   /* Ten icons in a row: on a narrow card they shrink together rather than
      squeezing the last one or running out of the card. */
@@ -1456,10 +1375,6 @@
     height: auto;
     aspect-ratio: 1;
   }
-
-  /* When a line of the list wraps, its tick stays with the first line. */
-  .aa-card__list li { align-items: flex-start; }
-  .aa-card__list .tick { margin-top: 1px; }
 
   /* The photograph is 4:3; shown at its own shape nobody is cropped out. */
   .why-photo { aspect-ratio: 4 / 3; }
@@ -1486,15 +1401,6 @@
    just, and not at all in a slightly wider font. Here they take a form that
    cannot wrap badly.
    ====================================================================== */
-
-@media (max-width: 360px) {
-  /* The storefront is lower here: the sun keeps clear of the words above it
-     and of the first call-out. */
-  .hero {
-    background-position: 0 100%, left 50% bottom -70px, 50% 100%;
-    background-size: 100% 80px, auto 476px, auto;
-  }
-}
 
 @media (max-width: 380px) {
   /* Promo bar: the whole bar is still the link; the arrow is what there is
