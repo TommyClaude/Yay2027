@@ -4,12 +4,16 @@
 
 @media (max-width: 1180px) {
   .hero { gap: 44px; }
-  .hero .h-hero { font-size: clamp(38px, 4.4vw, 50px); }
   .home-why { gap: 48px; }
   .quotes-row { gap: 40px; }
 }
 
 @media (max-width: 1024px) {
+  /* The two buttons need 348px to stay on one row beside the picture. */
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__actions { gap: 10px; }
+  .hero__actions .btn { padding-inline: 14px; }
+
   .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
   .home-section { padding-block: 60px; }
 
@@ -23,7 +27,9 @@
   .home-why { grid-template-columns: minmax(0, 1fr); }
 
   .hero { gap: 40px; padding-block: 40px 48px; }
+  .hero .h-hero { font-size: 40px; }
   .hero__lede { max-width: 560px; }
+  .hero__actions .btn { padding-inline: 24px; }
   .home-section { padding-block: 48px; }
   .home-head { margin-bottom: 32px; }
   .home-work .panel__text { padding-block: 36px 12px; }
@@ -63,6 +69,7 @@
   .home-work .tile-card__text { padding: 4px 22px 28px; }
   .home-work .tile-card p { margin-top: 8px; font-size: 15px; }
   .more { margin-top: 14px; }
+  .tile-card .more { padding-top: 14px; }
   .home-access .btn { width: 100%; }
   .home-access__price { margin: 16px 0 20px; }
 
@@ -72,7 +79,7 @@
   .home-why li strong { font-size: 24px; }
 
   .quotes-row blockquote { font-size: 17px; }
-  .quotes-row figcaption { margin-top: 18px; }
+  .quotes-row figcaption { padding-top: 18px; }
 }
 
 /* Text links that stand alone get a thumb-sized hit area without moving: a

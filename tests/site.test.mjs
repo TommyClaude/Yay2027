@@ -572,7 +572,7 @@ await check('with JavaScript off, Home shows its content, every nav link has a d
   const h = await open(browser, 'index', { js: false });
   const info = await h.page.evaluate(() => ({
     h1: (document.querySelector('h1') || {}).offsetHeight || 0,
-    cards: document.querySelectorAll('.plugin-card').length,
+    cards: document.querySelectorAll('.plugin-row').length,
     navLinks: [...document.querySelectorAll('.site-nav > .nav-link, .has-mega > .nav-link')].map((a) => a.getAttribute('href')),
   }));
   await h.page.hover('.has-mega > .nav-link'); await h.page.waitForTimeout(100);
@@ -583,7 +583,7 @@ await check('with JavaScript off, Home shows its content, every nav link has a d
   const accountOpens = await own.page.locator('.account-menu').isVisible();
   await close(own);
   expect(megaOpens, 'desktop: the Plugins menu cannot be opened without JavaScript');
-  expect(info.h1 > 0 && info.cards === 6, 'content missing without JavaScript');
+  expect(info.h1 > 0 && info.cards === 10, 'content missing without JavaScript');
   const dead = info.navLinks.filter((href) => !href || href === '#');
   expect(info.navLinks.length === 5 && dead.length === 0, `${dead.length} of ${info.navLinks.length} nav links go nowhere`);
   expect(accountOpens, 'desktop: the account menu cannot be opened without JavaScript');
