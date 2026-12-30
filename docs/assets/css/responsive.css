@@ -177,6 +177,9 @@
 /* The swatch name is the first thing its label would cover. */
 @container hero-visual (max-width: 344px) {
   .mock__swatch-label { display: none; }
+
+  .mock__table span,
+  .mock__table strong { padding-inline: 4px; }
 }
 
 /* The narrowest address bar holds the domain and nothing after it, rather
@@ -189,9 +192,7 @@
 @container hero-visual (max-width: 307px) {
   .mock__price-was { display: none; }
   .mock__title { font-size: 14px; }
-
-  .mock__table span,
-  .mock__table strong { padding-inline: 6px; }
+  .mock__swatches { gap: 4px; }
 }
 
 /* A browser without container queries (Safari before 16, 2022) cannot pick
@@ -302,12 +303,16 @@
      than one pixel earlier. */
   .is-home { --gutter: clamp(var(--gutter-edge), calc((100vw - 1152px) / 2), 64px); }
 
-  /* Category cards: a little less padding keeps the names on one line (all
-     but the longest, which wraps in the design too). */
-  .cat-card {
-    gap: 12px;
-    padding-inline: 16px;
-  }
+}
+
+@media (max-width: 1199px) {
+  /* Home: four category cards across need 267px each to keep their names on
+     one line. Narrower than that they go two-up. */
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Home, the bento: the copy is anchored to the top so the titles of two
+     cards in a row share a line however their text wraps. */
+  .why-card__stat { margin-bottom: 0; }
 }
 
 /* Footer: the signup column never drops under 250px, so its field always
@@ -338,16 +343,6 @@
 
   .site-header { gap: 22px; }
   .site-header__actions { gap: 10px; }
-
-  /* Home: four category cards across need 250px each to keep their names on
-     one line. Under 1150px they go two-up. */
-  @media (max-width: 1150px) {
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  /* Home, the bento: the copy is anchored to the top so the titles of two
-     cards in a row share a line however their text wraps. */
-  .why-card__stat { margin-bottom: 0; }
 
   /* Grid and flex children default to min-width: auto, so a wide child (a
      thumbnail strip, a two-column mock) stops its track from shrinking and
@@ -918,8 +913,6 @@
     padding-block: 64px;
   }
 
-  .aa-card { max-width: 420px; }
-
   .tstm-grid,
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1362,7 +1355,6 @@
 
   .aa-band { padding-block: 48px; }
   .aa-band__checks { grid-template-columns: 1fr; }
-  .aa-card { max-width: none; }
 
 
   /* Ten icons in a row: on a narrow card they shrink together rather than
@@ -1391,7 +1383,6 @@
   /* Four rows in a list need less air between them than four tiles, and
      pad like every other card on a phone. */
   .cat-grid { gap: 10px; }
-  .cat-card { padding-inline: 16px; }
 }
 
 /* =========================================================================
