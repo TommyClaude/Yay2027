@@ -1,7 +1,7 @@
 /* ===========================================================================
    YayCommerce - Shop filtering
 
-   All ten cards ship in the HTML, so the catalogue is complete without
+   All twelve cards ship in the HTML, so the catalogue is complete without
    JavaScript and readable by crawlers. This layer hides the ones that don't
    match and moves the rest into their sorted order, so nothing is rebuilt
    and the cards keep their markup.
@@ -30,9 +30,8 @@
 
   /* Sorting -------------------------------------------------------------
      Ties fall back to the order the design lists the plugins in
-     (data-featured), which is what its own sort did: "most popular" and
-     "top rated" never reach it for the ten plugins there are, a price sort
-     does ($49 twice). */
+     (data-featured), which is what its own sort did: the plugins without installs or a
+     rating yet, and those of the same price ($49 and $59), reach it. */
 
   function num(card, key) { return parseFloat(card.dataset[key]) || 0; }
   function featured(a, b) { return num(a, "featured") - num(b, "featured"); }
@@ -88,7 +87,7 @@
 
     // The cards are moved in the document rather than reordered with CSS
     // `order`, so the Tab key and a screen reader meet them in the order
-    // they are seen. (All ten are sorted; the hidden ones take no part.)
+    // they are seen. (All twelve are sorted; the hidden ones take no part.)
     var sorted = cards.slice().sort(COMPARATORS[state.sort]);
     var arranged = sorted.every(function (card, index) { return grid.children[index] === card; });
     if (!arranged) {

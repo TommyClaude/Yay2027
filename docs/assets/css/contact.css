@@ -287,7 +287,7 @@
 
 .stat-card__icons {
   display: grid;
-  grid-template-columns: repeat(5, 26px);
+  grid-template-columns: repeat(6, 26px);
   gap: 5px;
 }
 

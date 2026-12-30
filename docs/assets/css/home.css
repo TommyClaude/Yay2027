@@ -55,6 +55,8 @@
   border-radius: 28px;
 }
 
+.hero picture { display: block; }
+
 .hero img,
 .home-work img,
 .home-access img {
@@ -236,14 +238,22 @@ a:hover > * > .more { text-decoration: underline; }
 .quotes-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px;
+  gap: 20px;
 }
 
 /* The names stand on one line however long the quotes are. */
-.quotes-row figure { display: flex; flex-direction: column; }
+.quotes-row .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 26px;
+  border-radius: 18px;
+  box-shadow: var(--sh-soft);
+}
 
 .quotes-row blockquote {
-  font-size: 18px;
+  margin-top: 16px;
+  font-size: 16px;
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -251,13 +261,14 @@ a:hover > * > .more { text-decoration: underline; }
 .quotes-row figcaption {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: auto;
-  padding-top: 26px;
-  font-size: 15px;
-  line-height: 1.45;
+  padding-top: 24px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.quotes-row img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-.quotes-row strong { display: block; font-weight: 600; }
+.quotes-row img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.quotes-row strong { display: block; font-size: 14.5px; font-weight: 600; }
 .quotes-row strong + span { color: #646970; }
+.quotes-row .badge { flex: none; margin-left: auto; white-space: nowrap; }

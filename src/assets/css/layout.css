@@ -387,8 +387,8 @@
 
 .mega__bundle-icons {
   display: grid;
-  grid-template-columns: repeat(5, 32px);
-  gap: 6px;
+  grid-template-columns: repeat(6, 32px);
+  gap: 4px;
   margin-bottom: 12px;
 }
 

@@ -255,17 +255,17 @@
   text-wrap: pretty;
 }
 
+/* One row where there is room for it, two where there is not. */
 .shop-aa__icons {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 38px));
   gap: 8px;
   margin-bottom: 24px;
 }
 
 .shop-aa__icons .ptile {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
+  aspect-ratio: 1;
+  border-radius: 24%;
   background-color: #fff;
   box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .2);
 }
@@ -371,7 +371,7 @@
    Without script, and in forced colours
    ====================================================================== */
 
-/* Search, sort and the tabs only work with script. Without it all ten
+/* Search, sort and the tabs only work with script. Without it all twelve
    plugins are simply listed, and controls that do nothing are left out. */
 .no-js .shop-controls,
 .no-js .shop-tabs { display: none; }

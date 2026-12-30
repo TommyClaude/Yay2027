@@ -14,9 +14,9 @@
   /* Wherever the headline takes two lines, they are two even ones. */
   .contact-hero h1 { text-wrap: balance; }
 
-  /* The plugin icons are five fixed 26px squares; in a card narrower than
+  /* The plugin icons are six fixed 26px squares; in a card narrower than
      the design's they shrink with it instead of poking out of its edge. */
-  .stat-card__icons { grid-template-columns: repeat(5, minmax(0, 26px)); }
+  .stat-card__icons { grid-template-columns: repeat(6, minmax(0, 26px)); }
 
   .stat-card__icons .ptile {
     width: auto;
@@ -95,8 +95,8 @@
 
   .statement__lede { max-width: 560px; }
 
-  /* The cards are wide again: the nine icons take one row, not five and four. */
-  .stat-card__icons { grid-template-columns: repeat(9, minmax(0, 26px)); }
+  /* The cards are wide again: the eleven icons take one row, not six and five. */
+  .stat-card__icons { grid-template-columns: repeat(11, minmax(0, 26px)); }
 }
 
 /* =========================================================================
@@ -196,7 +196,7 @@
   .statement .btn { width: 100%; }
 
   /* Two numbers side by side, then the rating and the plugins each on a
-     full row, where the stars and the nine icons have a line to themselves. */
+     full row, where the stars and the eleven icons have a line to themselves. */
   .statement__stats { gap: 10px; }
 
   .stat-card { padding-block: 16px; }

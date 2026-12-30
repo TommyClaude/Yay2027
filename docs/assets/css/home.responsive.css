@@ -2,10 +2,19 @@
    Home - below the design width. Same steps as every other page.
    ======================================================================== */
 
+/* Photo, name and badge need the full card of the design width to stand in a
+   row. In a narrower card the badge moves up, opposite the stars. */
+@media (min-width: 1025px) and (max-width: 1279px), (max-width: 480px) {
+  .quotes-row .badge {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+  }
+}
+
 @media (max-width: 1180px) {
   .hero { gap: 44px; }
   .home-why { gap: 48px; }
-  .quotes-row { gap: 40px; }
 }
 
 @media (max-width: 1024px) {
@@ -15,6 +24,7 @@
   .hero__actions .btn { padding-inline: 14px; }
 
   .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+  .quotes-row { grid-template-columns: minmax(0, 1fr); }
   .home-section { padding-block: 60px; }
 
   .home-head h2,
@@ -38,8 +48,6 @@
 
   /* Words first, then the picture, in every panel. */
   .home-access .panel__media { order: 1; }
-
-  .quotes-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 
 @media (max-width: 620px) {
@@ -78,8 +86,10 @@
   .home-why li { font-size: 15px; }
   .home-why li strong { font-size: 24px; }
 
-  .quotes-row blockquote { font-size: 17px; }
-  .quotes-row figcaption { padding-top: 18px; }
+  .quotes-row { gap: 14px; }
+  .quotes-row .card { padding: 24px 22px 22px; }
+  .quotes-row .badge { top: 22px; right: 22px; }
+  .quotes-row figcaption { padding-top: 20px; }
 }
 
 /* Text links that stand alone get a thumb-sized hit area without moving: a

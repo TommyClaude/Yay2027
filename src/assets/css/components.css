@@ -455,6 +455,8 @@ a.card:hover {
 .plugin-yayreviews[class] { background-image: url("../img/plugins/yayreviews.png"); }
 .plugin-yayboost[class] { background-image: url("../img/plugins/yayboost.png"); }
 .plugin-yay-wholesale-b2b[class] { background-image: url("../img/plugins/yay-wholesale-b2b.png"); }
+.plugin-yaymatik[class] { background-image: url("../img/plugins/yaymatik.png"); }
+.plugin-yaycheckout[class] { background-image: url("../img/plugins/yaycheckout.png"); }
 
 /* YayMail's icon is an animation. Anyone who asks their device for less
    motion gets its resting frame instead. */

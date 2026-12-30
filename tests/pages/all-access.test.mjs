@@ -139,7 +139,7 @@ await check('no text is cut off by its box and no two blocks of a section overla
 
 group('The bundle');
 
-await check('the bundle is a list of eleven: two columns from 701px, one below, and the future-plugin row never sits alone beside a hole under 861px', async () => {
+await check('the bundle is a list of thirteen: two columns from 701px, one below, and the future-plugin row never sits alone beside a hole under 861px', async () => {
   const bad = [];
   await sweep(async (page, width) => {
     const m = await page.evaluate(() => {
@@ -150,7 +150,7 @@ await check('the bundle is a list of eleven: two columns from 701px, one below, 
       const g = grid.getBoundingClientRect();
       return { tag: grid.tagName, count: items.length, cols: lefts.size, lastFull: Math.abs(last.width - g.width) < 1 };
     });
-    if (m.tag !== 'UL' || m.count !== 11) bad.push(`${width}px: ${m.count} items in a ${m.tag}`);
+    if (m.tag !== 'UL' || m.count !== 13) bad.push(`${width}px: ${m.count} items in a ${m.tag}`);
     const want = width > 700 ? 2 : 1;
     if (m.cols !== want) bad.push(`${width}px: ${m.cols} columns, expected ${want}`);
     if (width <= 860 && !m.lastFull) bad.push(`${width}px: the future-plugin row does not span the list`);

@@ -58,6 +58,8 @@
     white-space: nowrap;
   }
 
+  .shop-aa__icons { grid-template-columns: repeat(6, minmax(0, 38px)); }
+
   /* The ring is drawn inside the tab, where the strip cannot clip it. */
   .shop-tab:focus-visible { outline-offset: -2px; }
 }
@@ -232,19 +234,9 @@
     line-height: 1.5;
   }
 
-  /* Nine icons in a row shrink together rather than run out of the band. */
   .shop-aa__icons {
     gap: 6px;
     margin-bottom: 16px;
-  }
-
-  .shop-aa__icons .ptile {
-    flex: 0 1 38px;
-    width: auto;
-    height: auto;
-    min-width: 0;
-    aspect-ratio: 1;
-    border-radius: 24%;
   }
 
   .shop-aa__checks { gap: 8px 20px; }
