@@ -24,7 +24,8 @@
   .hero__actions { gap: 10px; }
   .hero__actions .btn { padding-inline: 14px; }
 
-  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .goal-col:nth-child(3) { border-left: 0; }
   .quotes-row { grid-template-columns: minmax(0, 1fr); }
   .home-section { padding-block: 60px; }
 
@@ -73,7 +74,12 @@
   .home-head { display: block; margin-bottom: 26px; }
   .home-head a { display: block; margin-top: 8px; }
 
-  .goal-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  #catalog .home-head { margin-bottom: 22px; }
+
+  /* The groups under one another, the line between them now across. */
+  .goal-cols { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 0 20px; }
+  .goal-col { padding: 26px 0; }
+  .goal-col + .goal-col { border-left: 0; border-top: 1px solid var(--sand-line); }
   .goal-col h3 { margin-bottom: 18px; }
   .goal-col ul { gap: 18px; }
 

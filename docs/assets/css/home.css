@@ -79,17 +79,24 @@
 .home-head a { flex: none; font-size: 16px; font-weight: 500; }
 
 /* =========================================================================
-   Every plugin, in four columns
+   Every plugin: one quiet panel, a thin line between its four groups
    ====================================================================== */
+
+#catalog .home-head { margin-bottom: 32px; }
 
 .goal-cols {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  padding: 36px 8px;
+  border-radius: var(--r-card);
+  background: var(--sand);
 }
 
+.goal-col { padding-inline: 28px 16px; }
+.goal-col + .goal-col { border-left: 1px solid var(--sand-line); }
+
 .goal-col h3 {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
@@ -98,7 +105,7 @@
 .goal-col h3 a { color: var(--ink); }
 .goal-col h3 a:hover { color: var(--accent); }
 
-.goal-col ul { display: grid; gap: 24px; }
+.goal-col ul { display: grid; gap: 20px; }
 
 .plugin-row {
   display: flex;
