@@ -101,6 +101,7 @@
   .versus__name { gap: 10px; }
   .versus__icon { width: 34px; height: 34px; border-radius: 9px; }
   .versus__what { gap: 9px; }
+  .versus__none { padding-left: 29px; }
   .versus__price { font-size: 23px; }
   .versus thead .btn { padding-inline: 8px; font-size: 12.5px; }
 }
@@ -264,6 +265,7 @@
   .versus__icon { width: 30px; height: 30px; border-radius: 8px; }
   .versus td { font-size: 13.5px; }
   .versus__what { gap: 8px; }
+  .versus__none { padding-left: 28px; }
   .versus__what svg { margin-top: 0; }
 
   .versus thead th:last-child::before,

@@ -35,7 +35,7 @@ prints what is missing. It writes the pages even then, so you can look at them.
 
 | Key | What to put there |
 |---|---|
-| `url`, `paths` | The domain and the address of each page. The two product pages have the addresses they have today, so existing links and search results keep working. Check that `/shop/`, `/all-access/` and `/docs/` are free on the WordPress site, or change them here |
+| `url`, `paths` | The domain and the address of each page. The product pages have the addresses they have today, so existing links and search results keep working. Check that `/shop/`, `/all-access/` and `/docs/` are free on the WordPress site, or change them here |
 | `store.buy` | The EDD link of each plan. `annual` and `lifetime` each hold three links in the order of the page: single site, 5 sites, unlimited sites. All Access has one of each |
 | `store.login`, `store.cart` | Filled in with the current login and checkout pages. Check them |
 | `store.supportEmail` | The address behind "Email us" on Support |
@@ -75,7 +75,7 @@ files brings the old pages back.
   index.html index.php` on Apache, `index index.html index.php;` with
   `try_files $uri $uri/ /index.php?$args;` on nginx.
 - WordPress pages with the same address (Home, Support, Contact, YayPricing,
-  YayBoost) are hidden while the files are there. Editing them has no effect.
+  YayBoost, YayCheckout) are hidden while the files are there. Editing them has no effect.
 - Every visitor sees "Log in" and an empty cart: the pages do not know who is
   signed in.
 - File names stay the same between versions. Purge the CDN after each upload.
@@ -112,7 +112,7 @@ and the pages stay editable from the admin.
 | YayPricing | $99 | | YayExtra | $49 |
 | Yay Wholesale B2B | $69 | | YayReviews | $59 |
 
-YayPricing and YayBoost, every plan: $99, $199 and $499 a year, or $299, $499
+YayPricing, YayBoost and YayCheckout, every plan: $99, $199 and $499 a year, or $299, $499
 and $999 once (single site, 5 sites, unlimited sites).
 
 On December 30, 2026 the current site sold some of these for more: YayCurrency,

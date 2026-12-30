@@ -227,7 +227,7 @@ await check('a menu closes when focus moves on, stays open for a click on an emp
 });
 
 await check('a new visitor sees "Log in" and an empty cart; only My account shows a signed-in name', async () => {
-  for (const name of ['index', 'shop', 'yaypricing', 'yayboost', 'all-access', 'docs', 'support', 'contact']) {
+  for (const name of ['index', 'shop', 'yaypricing', 'yayboost', 'yaycheckout', 'all-access', 'docs', 'support', 'contact']) {
     const h = await open(browser, name);
     const r = await h.page.evaluate(() => ({
       login: (document.querySelector('.login-link') || { getAttribute: () => '' }).getAttribute('href'),
@@ -655,24 +655,24 @@ await check('keyboard: the first Tab stop is a skip link; using it puts the next
 
 await check('a campaign link carries its coupon: All Access passes it on, a detour through another plugin keeps it, a malformed code is dropped', async () => {
   const mid = await open(browser, 'all-access', { hash: '?coupon=SUNNY30' });
-  const links = await mid.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]')].map((a) => a.getAttribute('href')));
+  const links = await mid.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]:not([href*="yaycheckout"])')].map((a) => a.getAttribute('href')));
   await close(mid);
   expect(links.length > 0, 'no checkout links on the All Access page');
   expect(links.every((l) => /coupon=SUNNY30/.test(l)), `dropped by: ${links.filter((l) => !/coupon=/.test(l)).join(', ')}`);
   const plain = await open(browser, 'all-access');
-  const untouched = await plain.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]')].every((a) => !/coupon=/.test(a.getAttribute('href'))));
+  const untouched = await plain.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]:not([href*="yaycheckout"])')].every((a) => !/coupon=/.test(a.getAttribute('href'))));
   await close(plain);
   expect(untouched, 'checkout links gained a coupon nobody asked for');
   // The same tab goes on to look at a plugin before buying.
   const tab = await open(browser, 'all-access', { hash: '?coupon=SUNNY30' });
   await tab.page.goto(tab.page.url().replace(/all-access\.html.*$/, 'yaypricing.html'));
   await tab.page.waitForTimeout(200);
-  const later = await tab.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]')].map((a) => a.getAttribute('href')));
+  const later = await tab.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]:not([href*="yaycheckout"])')].map((a) => a.getAttribute('href')));
   await close(tab);
   expect(later.length > 0 && later.every((l) => /coupon=SUNNY30/.test(l)), `after a detour to the product page: ${later.filter((l) => !/coupon=SUNNY30/.test(l)).length} of ${later.length} checkout links lost the code`);
   for (const code of ['%3Cscript%3Ealert(1)%3C%2Fscript%3E', 'A%20B', 'x'.repeat(40)]) {
     const bad = await open(browser, 'all-access', { hash: `?coupon=${code}` });
-    const dropped = await bad.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]')].every((a) => !/coupon=/.test(a.getAttribute('href'))));
+    const dropped = await bad.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]:not([href*="yaycheckout"])')].every((a) => !/coupon=/.test(a.getAttribute('href'))));
     await close(bad);
     expect(dropped, `a malformed code (${code.slice(0, 16)}) was passed on to checkout`);
   }
@@ -681,7 +681,7 @@ await check('a campaign link carries its coupon: All Access passes it on, a deto
   await order.page.goto(order.page.url().replace(/all-access\.html.*$/, 'thank-you.html'));
   await order.page.goto(order.page.url().replace(/thank-you\.html.*$/, 'all-access.html'));
   await order.page.waitForTimeout(150);
-  const afterOrder = await order.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]')].filter((a) => /coupon=/.test(a.getAttribute('href'))).length);
+  const afterOrder = await order.page.evaluate(() => [...document.querySelectorAll('a[href*="checkout.html"]:not([href*="yaycheckout"])')].filter((a) => /coupon=/.test(a.getAttribute('href'))).length);
   await close(order);
   expect(afterOrder === 0, `after an order, ${afterOrder} checkout links still carry the code`);
 });
