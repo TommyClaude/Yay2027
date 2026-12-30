@@ -66,7 +66,7 @@ body.is-checkout main { flex: 1; }
   padding: 28px 32px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: var(--sh-soft);
 }
 
@@ -106,7 +106,7 @@ body.is-checkout main { flex: 1; }
   padding: 16px 18px;
   background: var(--sand);
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: 10px;
 }
 
 .who__avatar {
@@ -181,7 +181,7 @@ body.is-checkout main { flex: 1; }
   padding: 18px 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
   font-family: inherit;
   line-height: normal;
   cursor: pointer;
@@ -274,7 +274,7 @@ body.is-checkout main { flex: 1; }
   padding: 18px 20px;
   background: var(--sand);
   border: 0;
-  border-radius: 14px;
+  border-radius: 10px;
   font-size: 15px;
   color: var(--ink-band);
   line-height: 1.55;
@@ -307,7 +307,7 @@ body.is-checkout main { flex: 1; }
   overflow: hidden;
   background: var(--sand);
   border: 0;
-  border-radius: 24px;
+  border-radius: 14px;
   box-shadow: none;
 }
 
@@ -350,7 +350,7 @@ body.is-checkout main { flex: 1; }
   border-bottom: 0;
   margin: 0 24px;
   background: var(--surface);
-  border-radius: 16px;
+  border-radius: 10px;
   box-shadow: 0 1px 2px rgba(56, 72, 160, .06);
 }
 
@@ -358,7 +358,7 @@ body.is-checkout main { flex: 1; }
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 13px;
+  border-radius: 10px;
   background: var(--surface-3) center / cover no-repeat;
 }
 
@@ -411,7 +411,7 @@ body.is-checkout main { flex: 1; }
   text-align: center;
   margin: 0 24px 24px;
   background: var(--surface);
-  border-radius: 16px;
+  border-radius: 10px;
 }
 
 .summary__empty strong {
@@ -442,8 +442,8 @@ body.is-checkout main { flex: 1; }
 .summary__empty .btn--secondary { font-weight: 600; }
 
 /* Order bump --------------------------------------------------------------
-   A quiet white row on the panel: an offer, not the point of the page.
-   Ticked, it takes a blue edge. A <button> does not stretch like a block,
+   A white row with a dashed edge, like a coupon: an offer that is not in the
+   order yet. Ticked, the edge turns blue. A <button> does not stretch like a block,
    hence the width. */
 .bump {
   display: flex;
@@ -453,22 +453,21 @@ body.is-checkout main { flex: 1; }
   margin: 12px 24px 0;
   padding: 14px 16px;
   background: var(--surface);
-  border: 0;
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--sand-line);
+  border: 1.5px dashed var(--ink-3);
+  border-radius: 10px;
   text-align: left;
   font-family: inherit;
   cursor: pointer;
-  transition: box-shadow .15s ease;
+  transition: border-color .15s ease;
   color: var(--ink);
 }
 
 @media (hover: hover) {
-  .bump:not(.is-on):hover { box-shadow: 0 0 0 1px var(--ink-4); }
+  .bump:not(.is-on):hover { border-color: var(--ink-2); }
 }
 
 .bump.is-on {
-  box-shadow: 0 0 0 1.5px var(--accent);
+  border-color: var(--accent);
 }
 
 .bump__box {
@@ -481,7 +480,7 @@ body.is-checkout main { flex: 1; }
   margin-top: 0;
   background: var(--surface);
   border: 1.5px solid #8c8f94;
-  border-radius: 7px;
+  border-radius: 6px;
   /* The tick's colour is set here, on the box, and not on the icon: a
      forced-colours mode repaints a box's colour but leaves an icon's own
      alone, and a tick that stayed white would vanish with the blue. */
@@ -504,7 +503,6 @@ body.is-checkout main { flex: 1; }
    the box is ticked or not: there an empty box has to be empty. */
 @media (forced-colors: active) {
   .bump:not(.is-on) .bump__box svg { visibility: hidden; }
-  .bump { border: 1px solid ButtonText; }
   .bump.is-on { border-color: Highlight; }
 }
 
@@ -719,7 +717,7 @@ body.is-checkout main { flex: 1; }
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: none;
 }
 
@@ -811,7 +809,7 @@ body.is-checkout main { flex: 1; }
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: var(--sh-soft);
 }
 

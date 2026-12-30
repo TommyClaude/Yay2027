@@ -316,7 +316,7 @@
   .checkout__steps,
   .summary { gap: 14px; }
 
-  .step { padding: 20px 16px; border-radius: 18px; }
+  .step { padding: 20px 16px; border-radius: 12px; }
   .step__head { margin-bottom: 16px; }
   .who { padding: 14px; }
   .field-row { gap: 12px; }
@@ -336,7 +336,7 @@
   .payfields > :first-child { grid-column: 1 / -1; }
 
   /* Order summary: 16px inside the panel, for its words and its rows. */
-  .summary__card { padding-inline: 0; border-radius: 20px; }
+  .summary__card { padding-inline: 0; border-radius: 12px; }
 
   .summary__head { padding: 20px 16px 14px; }
 
@@ -360,7 +360,7 @@
   .pay { padding: 0 16px 20px; }
 
   .guarantee,
-  .proof { padding-block: 20px; border-radius: 18px; }
+  .proof { padding-block: 20px; border-radius: 12px; }
 
   .guarantee__head { gap: 14px; }
 
@@ -388,7 +388,7 @@
   .secure-mark__more { display: none; }
 
   .summary__line { gap: 10px; padding: 14px 12px; }
-  .summary__icon { width: 38px; height: 38px; border-radius: 11px; }
+  .summary__icon { width: 38px; height: 38px; border-radius: 8px; }
   .summary__name { font-size: 15px; }
 }
 
