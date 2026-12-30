@@ -491,9 +491,6 @@
 
 .versus__what .versus__keep { white-space: nowrap; }
 
-/* What a plan leaves out: words only, in line with the words beside a tick. */
-.versus__none { padding-left: 32px; }
-
 .versus th:last-child,
 .versus td:last-child {
   position: relative;

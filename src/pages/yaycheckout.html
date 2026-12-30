@@ -2,7 +2,7 @@
 {
   "title": "YayCheckout - checkout page builder for WooCommerce",
   "desc": "Build your WooCommerce checkout from blocks and ready-made templates. Set your colors and fields, split it into steps, and show each group of shoppers its own checkout.",
-  "css": ["product", "showcase"],
+  "css": ["product", "showcase", "included"],
   "js": ["product"],
   "nav": "plugins",
   "search": true
@@ -382,74 +382,67 @@
   </div>
 </section>
 
-<section class="versus wrap--edge">
-  <div class="versus__head">
-    <h2>What you get with Pro</h2>
-    <p>The free version runs one checkout at a time. Pro adds steps, rules and a thank-you page.</p>
+<section class="included wrap--edge">
+  <div class="included__head">
+    <h2>Everything in YayCheckout</h2>
+    <p>Every plan includes every feature. Pick yours by the number of sites you run.</p>
   </div>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col"><span class="versus__label">Feature</span></th>
-        <th scope="col">
-          <span class="versus__plan">Free</span>
-          <span class="versus__price">$0</span>
-        </th>
-        <th scope="col">
-          <span class="versus__plan">Pro</span>
-          <span class="versus__price">From $99<small>/yr</small></span>
-          <a href="checkout.html" data-product="yaycheckout" class="btn btn--md btn--primary">Get YayCheckout Pro</a>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="file" size="20"></span>Templates</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Five</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Ten</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="layers" size="20"></span>Checkout style</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One page</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>One page, or <span class="versus__keep">multi-step</span> with a progress bar</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="user" size="20"></span>Active layouts</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>One</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Several, with rules and priority</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="eye" size="20"></span>Show or hide blocks</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>By cart subtotal, coupon or login</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>By cart subtotal, coupon or login</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="plus" size="20"></span>Extra fields</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Text, choice, date and time</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Text, choice, date and time</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--sky"><icon name="search" size="20"></span>Address suggestions</span></th>
-        <td data-label="Free"><span class="versus__what versus__none">Not included</span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>From Google, with your own API key</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--mint"><icon name="bag" size="20"></span>Thank-you page</span></th>
-        <td data-label="Free"><span class="versus__what"><icon name="check-bold" size="12"><span>Standard</span></span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Built from blocks</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--blush"><icon name="download" size="20"></span>Import from other plugins</span></th>
-        <td data-label="Free"><span class="versus__what versus__none">Not included</span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Fields and checkouts from five plugins</span></span></td>
-      </tr>
-      <tr>
-        <th scope="row"><span class="versus__name"><span class="versus__icon versus__icon--butter"><icon name="redo" size="20" glyph="28"></span>Export and import</span></th>
-        <td data-label="Free"><span class="versus__what versus__none">Not included</span></td>
-        <td data-label="Pro"><span class="versus__what"><icon name="check-bold" size="12"><span>Move layouts between sites</span></span></td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="included__card">
+    <ul class="included__list">
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="file" size="22"></span>
+        <h3>Ten templates</h3>
+        <p>One page or step by step.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="layers" size="22"></span>
+        <h3>Checkouts in steps</h3>
+        <p>With a progress bar and next and back buttons.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="user" size="22"></span>
+        <h3>Layout rules</h3>
+        <p>Several checkouts at once, in the order you set.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="eye" size="22"></span>
+        <h3>Show or hide blocks</h3>
+        <p>By cart subtotal, coupon or login.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="plus" size="22"></span>
+        <h3>Extra fields</h3>
+        <p>Text, choice, date and time.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--sky"><icon name="search" size="22"></span>
+        <h3>Address suggestions</h3>
+        <p>From Google, with your own API key.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--blush"><icon name="bag" size="22"></span>
+        <h3>Thank-you page</h3>
+        <p>Built from blocks, like the checkout.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--mint"><icon name="download" size="22"></span>
+        <h3>Import from other plugins</h3>
+        <p>Fields and checkouts from five checkout plugins.</p>
+      </li>
+      <li>
+        <span class="included__icon included__icon--butter"><icon name="redo" size="22"></span>
+        <h3>Export and import</h3>
+        <p>Move layouts between your sites.</p>
+      </li>
+    </ul>
+    <div class="included__foot">
+      <div>
+        <span class="included__price">From $99<small>/yr</small></span>
+        <span class="included__note">30-day money-back guarantee</span>
+      </div>
+      <a href="checkout.html" data-product="yaycheckout" class="btn btn--lg btn--primary">Get YayCheckout</a>
+    </div>
+  </div>
 </section>
 
 <!-- ====================================================================

@@ -72,19 +72,6 @@ await check('"See what\'s new" opens the changelog, Escape and the close button 
   await close(linked);
 });
 
-await check('Free against Pro: what Free leaves out says so in words, has no tick and is easy to read', async () => {
-  for (const width of [390, 768, 1440]) {
-    const h = await open(browser, PAGE, { width });
-    const cells = await h.page.evaluate(() => [...document.querySelectorAll('.versus__none')].map((el) => {
-      const box = el.getBoundingClientRect();
-      return { row: el.closest('tr').querySelector('th').textContent.trim(), column: el.closest('td').dataset.label, text: el.textContent.trim(), tick: !!el.querySelector('svg'), lines: Math.round(box.height / parseFloat(getComputedStyle(el).lineHeight)), color: getComputedStyle(el).color };
-    }));
-    await close(h);
-    expect(cells.map((c) => c.row).join() === 'Address suggestions,Import from other plugins,Export and import', `${width}px: ${cells.map((c) => c.row)}`);
-    for (const c of cells) expect(c.column === 'Free' && c.text === 'Not included' && !c.tick && c.lines === 1 && c.color === 'rgb(100, 105, 112)', `${width}px: ${JSON.stringify(c)}`);
-  }
-});
-
 await check('the changelog is all on the page: a button opens it and nothing in it leads away', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
   const r = await h.page.evaluate(() => ({ opener: document.querySelector('[data-changelog-open]').tagName, links: document.querySelectorAll('[data-changelog] a').length, entries: [...document.querySelectorAll('.changelog ul')].map((ul) => ul.children.length).join() }));
@@ -95,20 +82,20 @@ await check('the changelog is all on the page: a button opens it and nothing in 
   expect(r.opener === 'BUTTON' && r.links === 0 && r.entries === '21,19' && after === pages, JSON.stringify({ ...r, pages, after }));
 });
 
-await check('no link leads to the free plugin', async () => {
+await check('the page says nothing of a free version and links to none, and a paid plan is chosen on arrival', async () => {
   const h = await open(browser, PAGE, { width: 1440 });
-  const links = await h.page.evaluate(() => [...document.querySelectorAll('main a[href*="wordpress.org/plugins"]')].map((a) => a.href));
+  const found = await h.page.evaluate(() => {
+    const parts = [...document.querySelectorAll('main, dialog, .sticky-buy')];
+    const words = parts.map((el) => el.textContent.replace(/\s+/g, ' ')).join(' ') + document.title + document.querySelector('meta[name="description"]').content;
+    return {
+      out: parts.flatMap((el) => [...el.querySelectorAll('a[href*="wordpress.org"]')].map((a) => a.href)),
+      words: words.match(/.{0,30}(free (version|plugin|edition|plan)|for free|try it free|\$0(?![.\d])|Yay\w+ Pro\b|with Pro\b|\bPro (adds|counts|gives)|\bPro:|\blite version).{0,20}/gi) || [],
+      price: document.querySelector('[data-cta-label]').textContent,
+    };
+  });
   await close(h);
-  expect(links.length === 0, links.join());
-});
-
-await check('no word of the table runs out of its cell on small phones', async () => {
-  for (const width of [320, 355, 390]) {
-    const h = await open(browser, PAGE, { width });
-    const out = await h.page.evaluate(() => [...document.querySelectorAll('.versus__what, .versus__none')].filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent.trim()));
-    await close(h);
-    expect(out.length === 0, `${width}px: ${out}`);
-  }
+  expect(!found.out.length && !found.words.length, [...found.out, ...found.words].join(' ; '));
+  expect(/\$99/.test(found.price), `the button says "${found.price}"`);
 });
 
 await check('nothing of the YayBoost page is left behind, and the site links here', async () => {
