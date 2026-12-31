@@ -131,7 +131,7 @@ await check('no text is cut off by its box and no two blocks of a section overla
 
 group('The bundle');
 
-await check('fourteen plugins, four, three or two across, the sum in the places left, and their prices add up to the $1,066 shown', async () => {
+await check('fourteen plugins, four, three or two across, the sum in the places left, and their prices add up to the $1,106 shown', async () => {
   const bad = [];
   await sweep(async (page, width) => {
     const m = await page.evaluate(() => {

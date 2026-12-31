@@ -232,7 +232,7 @@ await check('a menu closes when focus moves on, stays open for a click on an emp
 });
 
 await check('a new visitor sees "Log in" and an empty cart; only My account shows a signed-in name', async () => {
-  for (const name of ['index', 'shop', 'yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'all-access', 'docs', 'support', 'contact']) {
+  for (const name of ['index', 'shop', 'yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'all-access', 'docs', 'support', 'contact']) {
     const h = await open(browser, name);
     const r = await h.page.evaluate(() => ({
       login: (document.querySelector('.login-link') || { getAttribute: () => '' }).getAttribute('href'),
