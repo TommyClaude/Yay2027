@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- "no-js" stays only where script does not run; the styles then lay the nav out instead of hiding it in a drawer. -->
+<script>document.documentElement.className = "js";</script>
+<title>YayExtra - extra product options for WooCommerce</title>
+<meta name="description" content="Text fields, swatches, file uploads and dates on WooCommerce products, each with its own price and shown only when it matters.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/product.css">
+<link rel="stylesheet" href="assets/css/showcase.css">
+<link rel="stylesheet" href="assets/css/blocks.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/product.responsive.css">
+<link rel="stylesheet" href="assets/css/showcase.responsive.css">
+</head>
+<body class="">
+<a href="#main" class="skip-link">Skip to content</a>
+<!-- ====================================================================
+     Offer bar - what holds all year. A sale takes its place while one runs
+     (src/sale.json).
+     ================================================================= -->
+<aside class="promo wrap--edge" aria-label="All Access">
+  <div class="promo__inner">
+    <span class="chip-brand chip-brand--square">All Access</span>
+    <span>All 14 plugins, one license, from <strong class="promo__price">$299/yr</strong></span>
+    <a href="all-access.html" class="promo__link"><span class="promo__link-text">See what's included </span><span class="promo__arrow" aria-hidden="true">→</span></a>
+  </div>
+</aside>
+
+<!-- ====================================================================
+     Header
+     ================================================================= -->
+<header class="site-header wrap--edge">
+  <a href="index.html" class="site-header__logo is-plain">
+    <img src="assets/img/yaycommerce-logo.png" alt="YayCommerce" width="566" height="110">
+  </a>
+
+  <!-- Dims the page behind the open drawer. It sits inside the header so it
+       covers the bar as well as the page, and stays under the panel. -->
+  <div class="drawer-scrim"></div>
+
+  <!-- Below the nav breakpoint this panel becomes the drawer; above it, it is
+       display: contents, so nav and actions stay direct children of the bar. -->
+  <div class="site-header__panel" id="site-drawer">
+  <button type="button" class="drawer-close" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="1.35 1.35 21.3 21.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg>
+  </button>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="has-mega">
+      <a href="shop.html" class="nav-link is-active" aria-expanded="false">
+        Plugins
+        <svg class="nav-link__chevron" width="16" height="16" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="currentColor" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
+      </a>
+
+      <div class="mega">
+        <div class="mega__grid">
+          <div class="mega__groups">
+            <div>
+              <div class="mega__group-title">Emails &amp; Notifications</div>
+              <a href="yaymail.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
+              <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail-addons"></span><span class="mega-row__name">YayMail Addons</span></a>
+              <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
+              <a href="https://yaycommerce.com/yaymagic-wordpress-email-builder/" class="mega-row"><span class="ptile ptile--28 plugin-yaymagic"></span><span class="mega-row__name">YayMagic</span></a>
+            </div>
+            <div>
+              <div class="mega__group-title">Marketing &amp; Sales</div>
+              <a href="yaypricing.html" class="mega-row"><span class="ptile ptile--28 plugin-yaypricing"></span><span class="mega-row__name">YayPricing</span></a>
+              <a href="yayboost.html" class="mega-row"><span class="ptile ptile--28 plugin-yayboost"></span><span class="mega-row__name">YayBoost</span></a>
+              <a href="yaymatik.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymatik"></span><span class="mega-row__name">YayMatik</span></a>
+            </div>
+            <div>
+              <div class="mega__group-title">Product Page</div>
+              <a href="yayswatches.html" class="mega-row"><span class="ptile ptile--28 plugin-yayswatches"></span><span class="mega-row__name">YaySwatches</span></a>
+              <a href="yayextra.html" class="mega-row"><span class="ptile ptile--28 plugin-yayextra"></span><span class="mega-row__name">YayExtra</span></a>
+              <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yayreviews"></span><span class="mega-row__name">YayReviews</span></a>
+            </div>
+            <div>
+              <div class="mega__group-title">Payments &amp; B2B</div>
+              <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
+              <a href="https://yaycommerce.com/yay-wholesale-b2b-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
+              <a href="yaycheckout.html" class="mega-row"><span class="ptile ptile--28 plugin-yaycheckout"></span><span class="mega-row__name">YayCheckout</span></a>
+              <a href="https://yaycommerce.com/yay-bulk-order-for-woocommerce/" class="mega-row"><span class="ptile ptile--28 plugin-yay-bulk-order"></span><span class="mega-row__name">Yay Bulk Order</span></a>
+            </div>
+          </div>
+
+          <div class="mega__bundle">
+            <div class="license-box" aria-hidden="true">
+              <div class="license">
+                <div class="license__top"><img src="assets/img/yaycommerce-logo-navy.webp" alt="" width="566" height="110" loading="lazy" decoding="async"></div>
+                <p class="license__name">All Access</p>
+                <ul class="license__icons"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+              </div>
+            </div>
+            <div class="mega__bundle-price"><strong>$299</strong><span>/year</span> <em>Save 69%</em></div>
+            <ul class="mega__bundle-list">
+              <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>All 14 plugins</li>
+              <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>Up to 25 sites</li>
+              <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>Every new plugin we ship</li>
+            </ul>
+            <a href="all-access.html" class="btn btn--primary mega__bundle-cta">View All Access</a>
+          </div>
+        </div>
+
+        <div class="mega__foot">
+          <a href="shop.html" class="mega__foot-link" aria-label="View all plugins">View all plugins →</a>
+          <span class="mega__foot-note">30-day money-back guarantee on every plugin</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="all-access.html" class="nav-link">All Access</a>
+    <a href="docs.html" class="nav-link">Docs</a>
+    <a href="https://yaycommerce.com/blog/" class="nav-link">Blog</a>
+    <a href="support.html" class="nav-link">Support</a>
+  </nav>
+
+  <div class="site-header__actions">
+    <form class="search site-header__search" action="shop.html" role="search">
+      <svg width="16" height="16" viewBox="-0.25 -0.25 24.5 24.5" fill="none" stroke="#757575" stroke-width="1.84" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="11" r="4.75"/><path d="M9.3 14.7l-4.1 4.1"/></svg>
+      <input class="input" type="search" name="q" placeholder="Search plugins" aria-label="Search plugins">
+    </form>
+    <a href="checkout.html?cart=empty" class="cart-link cart-link--inline" aria-label="Cart, empty">
+      <svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
+    </a>
+
+    <!-- Signed out, as every new visitor is. -->
+<a href="account.html" class="login-link">Log in</a>
+
+    <a href="all-access.html" class="btn btn--primary btn--md">Get All Access</a>
+  </div>
+  </div><!-- /.site-header__panel -->
+
+  <!-- Shown in the bar wherever the nav is a drawer (1024px and below): the
+       cart the drawer would bury, and the control that opens the drawer. -->
+  <div class="site-header__tools">
+    <a href="checkout.html?cart=empty" class="cart-link cart-link--bar" aria-label="Cart, empty">
+      <svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
+    </a>
+
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <svg class="breadcrumb__first" width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg>
+  <a href="shop.html">Plugins</a>
+  <svg width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg>
+  <a href="shop.html?cat=Product%20Page">Product Page</a>
+  <svg width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg>
+  <span aria-current="page">YayExtra</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yayextra/product-page.webp" alt="A hoodie with print colors, print areas and add-ons, and a total that adds the extras" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>A hoodie with print colors, print areas and add-ons, and a total that adds the extras</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/product-page.webp" alt="A hoodie with print colors, print areas and add-ons, and a total that adds the extras" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/conditional-fields.webp" alt="The name and font fields appear once Print a name is ticked" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/cart.webp" alt="The cart with every chosen option and a gift wrapping fee" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/conditional-logic.webp" alt="The rule that shows Name to print when Print a name is ticked" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/fee-rule.webp" alt="A rule that adds a gift wrapping fee of $4.50 to the cart" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Works with your theme</span></li>
+      <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>Tested up to WordPress 7.2</span></li>
+      <li><span class="tick"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span><span>WooCommerce HPOS ready</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>YayExtra adds options to your WooCommerce products: names to print, photos to upload, delivery dates, gift boxes. Shoppers choose, and the price follows.</p>
+      <p>Set up the options once and use them on one product, a category or the whole store.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox">
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yayextra.png" alt="" width="40" height="40">
+      <h1>YayExtra</h1>
+      <span class="chip-card chip-card--top">Top rated</span>
+    </div>
+    <p class="buybox__tagline">Extra product options for WooCommerce</p>
+    <div class="buybox__rating">
+      <span class="stars" role="img" aria-label="Rated 4.8 out of 5"><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg><svg width="16" height="16" viewBox="4.4 4.4 15.2 15.2" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg></span>
+      <span class="buybox__score"><strong>4.8</strong> <a href="#reviews">(25 ratings)</a></span>
+      <span class="buybox__installs"><span class="buybox__sep" aria-hidden="true"> · </span>1,000+ active installs</span>
+    </div>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one store<span class="tier__once">, or $299 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$99</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 stores<span class="tier__once">, or $499 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><strong data-tier-price>$199</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $999 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$499</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 14 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html?item=yayextra" data-product="yayextra" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Version</dt><dd><span class="mono">2.2.0</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
+      <div><dt>Last updated</dt><dd>December 29, 2026</dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yayextra" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     From "Let shoppers make it their own" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
+     ================================================================= -->
+<!-- Made by "node features/site.js yayextra" in TommyClaude/Plugin-Screenshots from features/yayextra.yml: change it there, not here. -->
+<div class="lp">
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 7.2cqw, 104px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(24px, 3.9cqw, 56px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:0;margin-bottom:0;text-transform:uppercase;font-size:12.5px;line-height:1.5;font-weight:600;font-style:normal;letter-spacing:0.07em">Extra product options for WooCommerce</p><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:10px;margin-bottom:0;font-size:clamp(28px, 2.8cqw, 34px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Let shoppers make it their own</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:16.5px;line-height:1.6">Add fields, swatches and uploads to any product, each with its own price.</p></div><div class="wp-block-buttons is-flex is-wrap is-centered" style="margin-top:32px;margin-bottom:0;--gap:10px"><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#every-choice-on-one-page">Every choice on one page</a></div><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#priced-the-way-you-work">Priced the way you work</a></div><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#more-in-every-order">More in every order</a></div><div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:999px;color:#1e1e1e;background-color:#f7f5f1;padding-top:10px;padding-right:18px;padding-bottom:10px;padding-left:18px;font-size:14px;font-weight:500;font-style:normal;box-shadow:none" href="#only-the-fields-that-matter">Only the fields that matter</a></div></div></div>
+<div id="every-choice-on-one-page" class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(32px, 5cqw, 72px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(32px, 5cqw, 72px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Every choice on one page</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Shoppers tell you what they want before they order.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#f7f5f1;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:36px;padding-right:clamp(22px, 2.6cqw, 40px);padding-bottom:36px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:44.4%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(22px, 2.2cqw, 28px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Sell products made to order</h3><p class="has-text-color" style="color:#50575e;margin-top:14px;margin-bottom:0;font-size:17px;line-height:1.6">Your options sit on the product page, right above Add to cart.</p><div class="wp-block-group is-flow" style="margin-top:24px;margin-bottom:0;--gap:12px"><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Names and messages</p></div><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Color swatches</p></div><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Buttons and checkboxes</p></div></div></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:55.6%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px" src="assets/img/features/yayextra/custom-options.webp" alt="A navy mug with a field for the name to print, four color swatches, buttons for one or both sides and a gift box checkbox"/></figure></div></div></div><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/file-upload.webp" alt="An upload field with a photo of a cat, cat.jpg, and the note JPG or PNG, up to 5 MB"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Take their photo with the order</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Shoppers upload files and images. You set the types and size.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/date-time.webp" alt="A calendar of March 2027 with the weekends grayed out, Thursday the 18th chosen, and the time 10:30 AM"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Let them pick the day and time</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Close weekends, past dates or any day you don't deliver.</p></div></div></div><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/photo-follows.webp" alt="A large photo of a coral mug, and beside it four photo swatches with the coral one chosen"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Show the option they picked</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">The product photo can change with the swatch.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/pick-several.webp" alt="Fill your gift box, choose up to 3: four photo swatches with a mug, a candle and a vase ticked"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Let them pick more than one</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Set how many swatches or buttons a shopper may choose.</p></div></div></div><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#ffece6;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center yay-words-first" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:50%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px;aspect-ratio:600/340;object-fit:cover" src="assets/img/features/yayextra/more-fields.webp" alt="Four fields: a slider for the length, a switch for a rush order, a color picker and a phone number"/></figure></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:32px;padding-right:clamp(22px, 3.8cqw, 56px);padding-bottom:32px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:50%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(20px, 1.9cqw, 24px);line-height:1.25;font-weight:600;font-style:normal;letter-spacing:-0.012em">Ask for anything else</h3><p class="has-text-color" style="color:#50575e;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">Sliders, switches, color pickers and phone fields are there, too.</p></div></div></div></div></div>
+<div id="priced-the-way-you-work" class="wp-block-group yay-page alignfull has-background is-constrained" style="background-color:#f7f5f1;margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Priced the way you work</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Decide what each extra costs, and shoppers see it add up.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#e8ecfd;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center yay-words-first" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:55.6%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px" src="assets/img/features/yayextra/live-total.webp" alt="A $20 mug with Both sides for $5 and Rush order for 10% chosen: extra subtotal $7.00, total price $27.00"/></figure></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:36px;padding-right:clamp(22px, 2.6cqw, 40px);padding-bottom:36px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:44.4%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(22px, 2.2cqw, 28px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Put a price on every choice</h3><p class="has-text-color" style="color:#50575e;margin-top:14px;margin-bottom:0;font-size:17px;line-height:1.6">The total changes with each option a shopper picks.</p><div class="wp-block-group is-flow" style="margin-top:24px;margin-bottom:0;--gap:12px"><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Fixed amount or percentage</p></div><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Extras added up</p></div><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Total price on the page</p></div></div></div></div></div><div class="wp-block-group yay-swipe yay-swipe--three is-flow" style="--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/per-letter.webp" alt="The name Maya in a text field at $1.50 per character, extra subtotal $6.00"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Charge by the letter</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Price a text field by the characters a shopper types.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/fee-rule.webp" alt="A rule: if Gift box is chosen, then Add fee of $4.50; the list also has Add discount"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Add a fee or discount by rule</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">For example, a gift box adds a wrapping fee to the cart.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/cart-choices.webp" alt="A mug in the cart for $25.00 with the name Maya, both sides for $5.00 and a link to edit the options"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Carry every choice to the cart</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Shoppers see their options there and can still edit them.</p></div></div></div></div></div></div>
+<div id="more-in-every-order" class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(32px, 5cqw, 72px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(32px, 5cqw, 72px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">More in every order</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">Offer the right extra while they choose.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);flex-basis:59.2%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px;aspect-ratio:693/400;object-fit:cover" src="assets/img/features/yayextra/linked-product.webp" alt="A $20 mug with a candle for $24.00 ticked and a vase for $20.00 as extra options, total price $44.00"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Offer another product as an option</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Shoppers tick it, and both go into the cart.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);flex-basis:40.8%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px;aspect-ratio:478/400;object-fit:cover" src="assets/img/features/yayextra/option-stock.webp" alt="The value Gift box in the editor with Manage stock switched on and a quantity of 12"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Count the stock of your extras</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Give each choice a quantity of its own.</p></div></div></div></div></div>
+<div id="only-the-fields-that-matter" class="wp-block-group yay-page alignfull has-background is-constrained" style="background-color:#f7f5f1;margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-flow" style="--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Only the fields that matter</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">A long list of options stays short for each shopper.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group has-background is-flow" style="border-radius:12px;background-color:#e8ecfd;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;--gap:0"><div class="wp-block-columns are-vertically-aligned-center" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:36px;padding-right:clamp(22px, 2.6cqw, 40px);padding-bottom:36px;padding-left:clamp(22px, 3.8cqw, 56px);flex-basis:44.4%;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(22px, 2.2cqw, 28px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.012em">Ask only when it matters</h3><p class="has-text-color" style="color:#50575e;margin-top:14px;margin-bottom:0;font-size:17px;line-height:1.6">A field appears once the shopper's choices call for it.</p><div class="wp-block-group is-flow" style="margin-top:24px;margin-bottom:0;--gap:12px"><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Show or hide any field</p></div><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">Follow options and variations</p></div><div class="wp-block-group is-flex is-top" style="--gap:10px"><div class="wp-block-icon" style="margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0"><svg class="has-text-color has-background" style="border-radius:999px;color:#ffffff;background-color:#00a32a;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;width:18px;fill:none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 12L10 15L17 8" /></svg></div><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:16px;line-height:1.5;font-weight:500;font-style:normal">One condition or several</p></div></div></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:55.6%;--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-radius:12px" src="assets/img/features/yayextra/conditional-logic.webp" alt="A rule displays Name to print when all conditions match: the size is Large and Print a name is ticked"/></figure></div></div></div><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/audience.webp" alt="An option set shown to logged-in customers, and to the user role Wholesale"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Choose who sees an option set</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Show it to everyone, to guests, or to certain user roles.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/steps.webp" alt="Options in three steps, Size, Design and Gift, with Design open and a Next button"/></figure><div class="wp-block-group is-flow" style="padding-top:28px;padding-right:32px;padding-bottom:34px;padding-left:32px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:21px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Break a long form into steps</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Lay out the options as steps, an accordion or a popup.</p></div></div></div></div></div>
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Set it up once</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">One option set can serve your whole store.</p></div><div class="wp-block-group is-flow" style="margin-top:clamp(24px, 3cqw, 44px);margin-bottom:0;--gap:28px"><div class="wp-block-group yay-swipe yay-swipe--three is-flow" style="--gap:28px"><div class="wp-block-columns yay-cards" style="--gap:28px;--gap-stacked:28px"><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/assign.webp" alt="Products for an option set: all, one by one or by conditions, which is chosen, with the category Mugs"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Add options to many products</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Choose all products, single ones, or a category or tag.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/customize.webp" alt="The Customize screen with tabs for swatches and buttons, the button color set to green and a preview"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Match it to your store</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Style the labels, swatches and buttons, or add your CSS.</p></div></div><div class="wp-block-column has-background is-flow" style="border-radius:12px;background-color:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.14);--gap:0"><figure class="wp-block-image size-full has-custom-border" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" style="border-top-left-radius:12px;border-top-right-radius:12px;border-bottom-left-radius:0px;border-bottom-right-radius:0px" src="assets/img/features/yayextra/import-export.webp" alt="Import and export of option sets with the file option-sets.json"/></figure><div class="wp-block-group is-flow" style="padding-top:24px;padding-right:26px;padding-bottom:30px;padding-left:26px;--gap:0"><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:18.5px;line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-0.012em">Reuse it on another store</h3><p class="has-text-color" style="color:#50575e;margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6">Export your option sets to a file and import them there.</p></div></div></div></div></div></div>
+<div id="reviews" class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-group is-constrained" style="--gap:0;--content:640px"><h2 class="wp-block-heading has-text-color has-text-align-center" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">What store owners say</h2><p class="has-text-color has-text-align-center" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16.5px;line-height:1.6">4.8 out of 5 from 25 ratings on wordpress.org</p></div><div class="wp-block-group yay-swipe is-grid is-auto" style="margin-top:clamp(28px, 4cqw, 52px);margin-bottom:0;--gap:24px;--least:20rem"><div class="wp-block-group yay-review has-background is-flex is-stack" style="border-radius:12px;background-color:#f3eafc;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;--gap:28px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#f0a31c;margin-top:0;margin-bottom:0;font-size:18px;line-height:1.2;letter-spacing:2px">★★★★★</p><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:14px;margin-bottom:0;font-size:18.5px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Top Notch for Product Options</h3><p class="has-text-color" style="color:#3c434a;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">“The conditional logic adds extraordinary flexibility.”</p></div><div class="wp-block-group is-flex" style="--gap:14px"><div class="wp-block-group yay-avatar has-background is-flow" style="border-radius:999px;background-color:#e6d6f7;padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;--gap:0"><p class="has-text-color has-text-align-center" style="color:#5b3a86;margin-top:0;margin-bottom:0;font-size:16px;line-height:24px;font-weight:600;font-style:normal">T</p></div><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:15px;line-height:1.45;font-weight:600;font-style:normal">tajackson</p><p class="has-text-color" style="color:#5c636b;margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45">Review on wordpress.org</p></div></div></div><div class="wp-block-group yay-review has-background is-flex is-stack" style="border-radius:12px;background-color:#eaf7f0;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;--gap:28px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#f0a31c;margin-top:0;margin-bottom:0;font-size:18px;line-height:1.2;letter-spacing:2px">★★★★★</p><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:14px;margin-bottom:0;font-size:18.5px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Best in class</h3><p class="has-text-color" style="color:#3c434a;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">“Easy to use, great functionality and looks good on the front end.”</p></div><div class="wp-block-group is-flex" style="--gap:14px"><div class="wp-block-group yay-avatar has-background is-flow" style="border-radius:999px;background-color:#d0eddd;padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;--gap:0"><p class="has-text-color has-text-align-center" style="color:#14653b;margin-top:0;margin-bottom:0;font-size:16px;line-height:24px;font-weight:600;font-style:normal">G</p></div><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:15px;line-height:1.45;font-weight:600;font-style:normal">Gooba</p><p class="has-text-color" style="color:#5c636b;margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45">Review on wordpress.org</p></div></div></div><div class="wp-block-group yay-review has-background is-flex is-stack" style="border-radius:12px;background-color:#fdeeec;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;--gap:28px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#f0a31c;margin-top:0;margin-bottom:0;font-size:18px;line-height:1.2;letter-spacing:2px">★★★★★</p><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:14px;margin-bottom:0;font-size:18.5px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Accurate, Reliable, and Perfect for Multi-Currency Websites</h3><p class="has-text-color" style="color:#3c434a;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">“YayExtra handles conversions perfectly and consistently.”</p></div><div class="wp-block-group is-flex" style="--gap:14px"><div class="wp-block-group yay-avatar has-background is-flow" style="border-radius:999px;background-color:#fad8d3;padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;--gap:0"><p class="has-text-color has-text-align-center" style="color:#9c2f26;margin-top:0;margin-bottom:0;font-size:16px;line-height:24px;font-weight:600;font-style:normal">V</p></div><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:15px;line-height:1.45;font-weight:600;font-style:normal">vaibhavb2004</p><p class="has-text-color" style="color:#5c636b;margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45">Review on wordpress.org</p></div></div></div><div class="wp-block-group yay-review has-background is-flex is-stack" style="border-radius:12px;background-color:#eaf1fd;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;--gap:28px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#f0a31c;margin-top:0;margin-bottom:0;font-size:18px;line-height:1.2;letter-spacing:2px">★★★★★</p><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:14px;margin-bottom:0;font-size:18.5px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Underrated</h3><p class="has-text-color" style="color:#3c434a;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">“Love everything about this plugin, light weight and clean css code”</p></div><div class="wp-block-group is-flex" style="--gap:14px"><div class="wp-block-group yay-avatar has-background is-flow" style="border-radius:999px;background-color:#d3e1fa;padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;--gap:0"><p class="has-text-color has-text-align-center" style="color:#1f4e9e;margin-top:0;margin-bottom:0;font-size:16px;line-height:24px;font-weight:600;font-style:normal">T</p></div><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:15px;line-height:1.45;font-weight:600;font-style:normal">theblueli</p><p class="has-text-color" style="color:#5c636b;margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45">Review on wordpress.org</p></div></div></div><div class="wp-block-group yay-review has-background is-flex is-stack" style="border-radius:12px;background-color:#f7f5f1;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;--gap:28px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#f0a31c;margin-top:0;margin-bottom:0;font-size:18px;line-height:1.2;letter-spacing:2px">★★★★★</p><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:14px;margin-bottom:0;font-size:18.5px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Best plugin to create WooCommerce extra product options</h3><p class="has-text-color" style="color:#3c434a;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">“This plugin seems the best one, easy to use.”</p></div><div class="wp-block-group is-flex" style="--gap:14px"><div class="wp-block-group yay-avatar has-background is-flow" style="border-radius:999px;background-color:#ebe6dc;padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;--gap:0"><p class="has-text-color has-text-align-center" style="color:#5f5442;margin-top:0;margin-bottom:0;font-size:16px;line-height:24px;font-weight:600;font-style:normal">P</p></div><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:15px;line-height:1.45;font-weight:600;font-style:normal">pinkgymer</p><p class="has-text-color" style="color:#5c636b;margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45">Review on wordpress.org</p></div></div></div><div class="wp-block-group yay-review has-background is-flex is-stack" style="border-radius:12px;background-color:#f3eafc;padding-top:30px;padding-right:28px;padding-bottom:30px;padding-left:28px;--gap:28px"><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#f0a31c;margin-top:0;margin-bottom:0;font-size:18px;line-height:1.2;letter-spacing:2px">★★★★★</p><h3 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:14px;margin-bottom:0;font-size:18.5px;line-height:1.35;font-weight:600;font-style:normal;letter-spacing:-0.012em">Perfect Woo Commerce for Setting Conditional Variations</h3><p class="has-text-color" style="color:#3c434a;margin-top:10px;margin-bottom:0;font-size:16px;line-height:1.6">“What I love most is the ease of use and the ability to add multiple custom fields to your liking.”</p></div><div class="wp-block-group is-flex" style="--gap:14px"><div class="wp-block-group yay-avatar has-background is-flow" style="border-radius:999px;background-color:#e6d6f7;padding-top:12px;padding-right:12px;padding-bottom:12px;padding-left:12px;--gap:0"><p class="has-text-color has-text-align-center" style="color:#5b3a86;margin-top:0;margin-bottom:0;font-size:16px;line-height:24px;font-weight:600;font-style:normal">G</p></div><div class="wp-block-group is-flow" style="--gap:0"><p class="has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:15px;line-height:1.45;font-weight:600;font-style:normal">georgeawino</p><p class="has-text-color" style="color:#5c636b;margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45">Review on wordpress.org</p></div></div></div></div></div>
+<div class="wp-block-group yay-page alignfull is-constrained" style="margin-top:0;margin-bottom:0;padding-top:clamp(56px, 8cqw, 112px);padding-right:clamp(16px, 4cqw, 24px);padding-bottom:clamp(56px, 8cqw, 112px);padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-columns" style="--gap:64px;--gap-stacked:28px"><div class="wp-block-column is-flow" style="flex-basis:34.5%;--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#1e1e1e;margin-top:0;margin-bottom:0;font-size:clamp(26px, 2.6cqw, 32px);line-height:1.2;font-weight:600;font-style:normal;letter-spacing:-0.016em">Questions before you buy?</h2><p class="has-text-color" style="color:#646970;margin-top:12px;margin-bottom:0;font-size:16px;line-height:1.6">Can't find your answer? We are on live chat 24/7.</p><div class="wp-block-buttons is-flex is-wrap" style="margin-top:24px;margin-bottom:0;--gap:12px"><div class="wp-block-button"><a class="wp-block-button__link has-border-color has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:8px;border-color:#949494;border-style:solid;border-width:1px;color:#1e1e1e;background-color:#ffffff;padding-top:10px;padding-right:16px;padding-bottom:10px;padding-left:16px;font-size:14px;font-weight:600;font-style:normal;box-shadow:none" href="support.html">Talk to support</a></div></div></div><div class="wp-block-column is-flow" style="flex-basis:65.5%;--gap:0"><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal" open><summary>What is the difference between the plans?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Only the number of sites. Every plan includes every feature.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>How is this different from WooCommerce variations?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Every variation is a version of the product that you set up, such as a size or a color. YayExtra adds options on top: text, uploads, dates, checkboxes and more, on simple and variable products.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Is there a limit on options?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">No. Add as many options and option sets as you need.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Do I have to start from scratch?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">No. There are templates for option sets, and you can duplicate an option or import a set from another store.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Where do the options appear?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">On the product page, below the short description and above Add to cart. The choices then show in the cart.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Will it work with my theme and page builder?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">It works with most modern WooCommerce themes, such as Astra, Blocksy, Brandy and Storefront, and with Elementor, Beaver Builder, Divi, WPBakery and the block editor. If something looks off, our support team helps you fix it.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Does it work with a currency switcher?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Yes. It works with YayCurrency and other currency plugins such as XCurrency.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Do coupons apply to the extras, too?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Option prices are part of the product's price before discounts, so a percentage coupon usually lowers both. Cart discounts follow WooCommerce's own rules.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>Can I sell an existing product as an option?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Yes. Link the product to an option, and it goes into the cart when a shopper picks it. WooCommerce keeps counting its stock.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>What happens when my license expires?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">The plugin keeps working and your options stay. You stop receiving updates and support until you renew.</p></details><details class="wp-block-details yay-question is-flow" style="border-bottom-color:#f0f0f0;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:18px;padding-right:0;padding-bottom:18px;padding-left:0;font-size:15px;line-height:1.5;font-weight:600;font-style:normal"><summary>How does the 30-day refund work?</summary><p class="has-text-color" style="color:#646970;margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.65;font-weight:400;font-style:normal">Run YayExtra on your live store for up to 30 days. Not a fit? Chat with us and we refund 100% - no forms, no questions asked.</p></details></div></div></div>
+</div>
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with YayExtra</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="yayswatches.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayswatches"></span></div>
+        <div class="plugin-card__name">YaySwatches</div>
+        <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
+        <div class="plugin-card__meta">
+          <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
+          <strong aria-hidden="true">5.0</strong><span class="visually-hidden">Rated 5.0 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayreviews"></span></div>
+        <div class="plugin-card__name">YayReviews</div>
+        <p class="plugin-card__tag">Advanced customer reviews with photos, reminders &amp; rewards.</p>
+        <div class="plugin-card__meta">
+          <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
+          <strong aria-hidden="true">5.0</strong><span class="visually-hidden">Rated 5.0 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaypricing.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaypricing"></span></div>
+        <div class="plugin-card__name">YayPricing</div>
+        <p class="plugin-card__tag">Dynamic pricing, BOGO deals, bulk discounts &amp; scheduled flash sales.</p>
+        <div class="plugin-card__meta">
+          <svg width="14" height="14" viewBox="4.4 4.4 15.2 15.2" fill="#f0b849" stroke="#f0b849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.75L13.89 9.89L18.39 10.34L15.06 13.39L15.96 17.8L12 15.46L8.04 17.8L8.94 13.39L5.61 10.34L10.11 9.89z"/></svg>
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(72)</span><span class="visually-hidden">Rated 5.0 out of 5 from 72 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yayboost.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayboost"></span></div>
+        <div class="plugin-card__name">YayBoost</div>
+        <p class="plugin-card__tag">18 sales boosters, from order bumps to a free shipping bar.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 14 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing, from the same tool
+     ================================================================= -->
+<!-- Made by "node features/site.js yayextra" in TommyClaude/Plugin-Screenshots from features/yayextra.yml: change it there, not here. -->
+<div class="lp">
+<div class="wp-block-group yay-page alignfull has-background is-constrained" style="background-color:#3858e9;background:radial-gradient(circle at 80% 100%, #ffc421 32cqw, #4a68ee 32.1cqw, #4a68ee 42cqw, #3858e9 42.1cqw);margin-top:0;margin-bottom:0;padding-top:44px;padding-right:clamp(16px, 4cqw, 24px);padding-bottom:44px;padding-left:clamp(16px, 4cqw, 24px);--gap:0;--content:1200px"><div class="wp-block-columns are-vertically-aligned-center yay-closing" style="--gap:0;--gap-stacked:0"><div class="wp-block-column is-vertically-aligned-center is-flow" style="padding-top:40px;padding-right:16px;padding-bottom:40px;padding-left:0;flex-basis:50%;--gap:0"><h2 class="wp-block-heading has-text-color" style="color:#ffffff;margin-top:0;margin-bottom:0;font-size:clamp(30px, 3.3cqw, 48px);line-height:1.14;font-weight:600;font-style:normal;letter-spacing:-0.024em">Give every product the options shoppers ask for</h2><p class="has-text-color" style="color:#ffffff;margin-top:16px;margin-bottom:0;font-size:17.5px;line-height:1.6">Names, photos, dates and extras, each with its own price.</p><div class="wp-block-buttons is-flex is-wrap" style="margin-top:30px;margin-bottom:0;--gap:12px"><div class="wp-block-button"><a href="checkout.html?item=yayextra" data-product="yayextra" class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" style="border-radius:8px;color:#1e1e1e;background-color:#ffc421;padding-top:15px;padding-right:28px;padding-bottom:15px;padding-left:28px;font-size:16px;font-weight:600;font-style:normal;box-shadow:none">Get YayExtra</a></div></div></div><div class="wp-block-column is-vertically-aligned-center is-flow" style="flex-basis:50%;--gap:0"><figure class="wp-block-image size-full" style="margin-top:0;margin-right:0;margin-bottom:0;margin-left:0"><img width="1400" height="940" loading="lazy" decoding="async" src="assets/img/features/yayextra/made-to-order.webp" alt="A navy mug with the name Maya printed on it, and the chosen options: name, color, gift box and a total of $24.50"/></figure></div></div></div>
+</div>
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase YayExtra" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yayextra.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">YayExtra</div>
+      <div class="sticky-buy__note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$99</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><em data-tier-price>$199</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$499</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$99/yr</span>
+    </div>
+
+    <a href="checkout.html?item=yayextra" data-product="yayextra" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>
+
+<!-- Changelog - opened by "See what's new" beside the version, or by the
+     address #changelog. Every release is listed, so nobody has to leave. -->
+<dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
+  <div class="modal__head">
+    <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yayextra.png" alt="" width="28" height="28">What's new in YayExtra</h2>
+    <button type="button" class="modal__close" aria-label="Close" data-changelog-close><svg width="20" height="20" viewBox="1.35 1.35 21.3 21.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg></button>
+  </div>
+  <div class="modal__body">
+    <div class="changelog">
+          <div>
+            <div class="changelog__ver"><strong>2.2.0</strong><span>December 29, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Seven option types: switch, range slider, color picker, phone, location picker, domain and multi-select dropdown.</span></li>
+              <li><span class="tag tag--new">New</span><span>Templates for option sets.</span></li>
+              <li><span class="tag tag--new">New</span><span>Edit options in the cart in a popup.</span></li>
+              <li><span class="tag tag--new">New</span><span>Prices per character or per unit for input fields.</span></li>
+              <li><span class="tag tag--new">New</span><span>Date rules and WordPress date formats for the date picker.</span></li>
+              <li><span class="tag tag--new">New</span><span>Select all and clear all for options with several choices.</span></li>
+              <li><span class="tag tag--new">New</span><span>Search in dropdowns.</span></li>
+              <li><span class="tag tag--new">New</span><span>Settings for the width of a field and for hiding its label.</span></li>
+              <li><span class="tag tag--new">New</span><span>A maximum file size for uploads.</span></li>
+              <li><span class="tag tag--new">New</span><span>Show option sets to all customers, logged-in customers or guests.</span></li>
+              <li><span class="tag tag--new">New</span><span>Assign option sets to products by attribute.</span></li>
+              <li><span class="tag tag--new">New</span><span>Conditional logic based on the product variation.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A message for option values that have the same name.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A message when the status of an option set changes.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A product page loads only its own option sets.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in option values.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Several issues with editing options in the cart, and with the total after an edit.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error past the selection limit, and an Add to cart button that kept loading.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Settings mixed up between options, and a Save button that stayed off.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>File upload checks and the rounding of file sizes.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A PHP warning in swatches and warnings in the time picker.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.1</strong><span>December 8, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Product pages load only their own option sets and no media library.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The mini cart after an option was edited.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with Bookings for WooCommerce.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in text option values.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.0</strong><span>September 9, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Steps and accordions, a popup, a product list and a link.</span></li>
+              <li><span class="tag tag--new">New</span><span>Images, headings, dividers, spacing, paragraphs and HTML between the options.</span></li>
+              <li><span class="tag tag--new">New</span><span>Search in the list of option types.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Option types are grouped: input, choice list, swatch and static.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.3</strong><span>May 18, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Refresh the list of assigned products.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WordPress 7.0.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The admin role, and choosing products by name.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.2</strong><span>March 23, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The text of the edit link in the cart.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.1</strong><span>March 16, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Swatch borders and the button preview.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.0</strong><span>March 13, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Styles for swatches, buttons and the subtotal.</span></li>
+              <li><span class="tag tag--new">New</span><span>Assign an option set to all products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Selection limits for buttons and checkboxes.</span></li>
+              <li><span class="tag tag--new">New</span><span>File types for uploads.</span></li>
+              <li><span class="tag tag--new">New</span><span>Stock status and links for linked products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Hooks for the total and subtotal text.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A redesigned admin.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce 10.6.1.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.6.1</strong><span>October 24, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The license menu was removed.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.6</strong><span>July 12, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Product queries.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in product queries.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.5</strong><span>June 25, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Turn off past dates in the date picker.</span></li>
+              <li><span class="tag tag--new">New</span><span>A selection limit for checkboxes.</span></li>
+              <li><span class="tag tag--new">New</span><span>Switches for tooltips.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The look of uploads and of the date and time pickers.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The mini cart.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.4</strong><span>May 21, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A maximum number of choices for swatches.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.3</strong><span>March 26, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Turn off Sundays or other days in the date picker.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Permission checks for a request in the admin.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.2</strong><span>March 7, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Scripts, and marks for required fields.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Choosing products that match all conditions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.4.0</strong><span>September 16, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce 9.3.1.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The total price of variable products.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A warning about image types.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.9</strong><span>September 1, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The order in which cart totals are calculated.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with quantity dropdowns.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.8</strong><span>August 1, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>File types are checked before an upload.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.7</strong><span>July 20, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WordPress 6.6 and WooCommerce 9.1.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.6</strong><span>April 25, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A hook for cart totals.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The extra subtotal is hidden when it is zero.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The checks of text fields.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.4</strong><span>March 15, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Quotation marks in dropdowns, buttons and swatches.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Rules based on text fields.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.1</strong><span>January 16, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The placeholder of dropdowns.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3</strong><span>November 28, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Products that no longer exist are taken off the list.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Tax on fees and discounts.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.9</strong><span>November 7, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An option set that showed twice on the product page.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.8</strong><span>October 18, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Product queries.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.7</strong><span>October 2, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with PHP 8.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.6</strong><span>September 15, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A processing issue.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.5</strong><span>August 30, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Scripts.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The matching of products.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.4</strong><span>August 11, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A text area.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The logic of rules.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.3</strong><span>August 9, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A script issue.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.2</strong><span>August 7, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A script issue.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.1</strong><span>June 22, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Conditional logic keeps the default values.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2</strong><span>June 16, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce HPOS.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.8</strong><span>June 14, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A filter for where the script loads.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.7</strong><span>June 2, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Priorities for option sets.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.6</strong><span>May 17, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The YayCommerce menu.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.5</strong><span>May 11, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Field checks.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Script issues and an option set that showed twice.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.4</strong><span>April 13, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The translation file.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.3</strong><span>March 16, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with the new YayCurrency version.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Add to cart without a page load, and variable products.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.2</strong><span>January 19, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A badge with the number of items.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The admin and its texts.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.1</strong><span>January 10, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The notice when WooCommerce is not active.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1</strong><span>September 21, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The admin.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Coding standards.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0</strong><span>August 20, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The first release.</span></li>
+            </ul>
+          </div>
+    </div>
+  </div>
+</dialog>
+</main>
+<!-- ====================================================================
+     Footer
+     ================================================================= -->
+<footer class="site-footer wrap--edge">
+  <div class="site-footer__cols">
+    <div>
+      <div class="site-footer__head">Plugins</div>
+      <div class="site-footer__links">
+        <a href="yaypricing.html" class="f-link">YayPricing</a>
+        <a href="yaymail.html" class="f-link">YayMail</a>
+        <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="f-link">YayCurrency</a>
+        <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="f-link">YaySMTP</a>
+        <a href="shop.html" class="f-link" aria-label="View all plugins">View all plugins →</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Company</div>
+      <div class="site-footer__links">
+        <a href="https://yaycommerce.com/about-us" class="f-link">About us</a>
+        <a href="https://yaycommerce.com/blog/" class="f-link">Blog</a>
+        <a href="https://yaycommerce.com/affiliate-program/" class="f-link">Affiliate program</a>
+        <a href="contact.html" class="f-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Support</div>
+      <div class="site-footer__links">
+        <a href="docs.html" class="f-link">Documentation</a>
+        <a href="support.html" class="f-link">Help center</a>
+        <a href="contact.html" class="f-link">Feature requests</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Policies</div>
+      <div class="site-footer__links">
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Refund policy</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">License terms</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Terms of service</a>
+        <a href="privacy.html" class="f-link">Privacy policy</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Get plugin updates</div>
+      <p class="site-footer__blurb">One email a month: new plugins, feature releases, and honest WooCommerce advice.</p>
+      <!-- The build gives this form its address (forms.newsletter in src/site.json). -->
+      <form class="site-footer__signup" onsubmit="return false" data-newsletter>
+        <input class="input" type="email" name="email" required autocomplete="email" placeholder="you@store.com" aria-label="Email address">
+        <button type="submit" class="btn btn--primary btn--md">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© 2026 YayCommerce Co., Ltd.</span>
+    <span class="site-footer__built"><img class="f-wplogo" src="assets/img/wordpress-logomark-mono.svg" alt="" width="16" height="16">Built for WordPress &amp; WooCommerce</span>
+
+    <div class="site-footer__social">
+      <a href="https://facebook.com/YayCommercePlugins" class="f-social" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+      <a href="https://x.com/YayCommerceHQ" class="f-social" aria-label="X"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.7H5.3L17.8 20z"/></svg></a>
+      <a href="https://youtube.com/@yaycommerce" class="f-social" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.2C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg></a>
+      <a href="https://www.instagram.com/YayCommerce/" class="f-social" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>
+      <a href="https://profiles.wordpress.org/yaycommerce/" class="f-social" aria-label="WordPress.org"><img class="f-wplogo" src="assets/img/wordpress-logomark-mono.svg" alt="" width="16" height="16"></a>
+    </div>
+  </div>
+
+  <p class="site-footer__legal">YayCommerce is an independent company, not affiliated with WooCommerce or Automattic. WordPress® and WooCommerce® are registered trademarks of their respective owners.</p>
+</footer>
+
+<script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
+<script src="assets/js/product.js" onerror="document.documentElement.className='no-js'"></script>
+</body>
+</html>
