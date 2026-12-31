@@ -899,4 +899,5 @@
 @media (max-width: 350px) {
   .promo__inner { gap: 4px 6px; font-size: 10.5px; }
   .promo__timer { padding-inline: 4px; font-size: 10.5px; letter-spacing: 0; }
+  .promo__link { margin-left: -6px; } /* as wide as the gap, or the row is too narrow for one line */
 }
