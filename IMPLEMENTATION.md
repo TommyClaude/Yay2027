@@ -418,8 +418,8 @@ should come back identical.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
-- **No product page mentions a free version.** Where a table compared Free with Pro
-  stands a card with what every plan includes (`included.css`). YayPricing and
+- **No product page mentions a free version.** The first question under
+  "Questions before you buy?" says how the plans differ. YayPricing and
   YayBoost still hold their links to wordpress.org between `<!--free-->` and
   `<!--/free-->`; the build leaves them out unless a page says `"free": true`.
 - **A sale is switched on by hand.** `src/sale.json` holds its name, offer,
