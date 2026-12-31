@@ -93,11 +93,11 @@
   /* A last panel with a picture on each side: only the second one. */
   .yay-page .yay-between > .wp-block-column:first-child:not(:last-child) { display: none; }
   .yay-page .yay-between > .wp-block-column:last-child img { aspect-ratio: 1.25; object-fit: cover; object-position: 50% 12%; }
-  /* The last panel: a button across it, and the picture without its empty left side. */
+  /* The last band: a button across it, and the picture without its empty sides. */
   .yay-page .yay-closing .wp-block-button { flex-basis: 100%; }
   .yay-page .yay-closing .wp-block-button__link { display: block; text-align: center; }
-  .yay-page .yay-closing .wp-block-column:first-child { padding: 28px 22px 8px !important; }
-  .yay-page .yay-closing img { aspect-ratio: 1.3; object-fit: cover; object-position: 100% 50%; }
+  .yay-page .yay-closing .wp-block-column:first-child { padding: 12px 0 8px !important; }
+  .yay-page .yay-closing img { aspect-ratio: 1.3; object-fit: cover; }
 }
 
 /* Three cards or more are one row that is swiped; the next one shows at the edge. Four stand two by two on a tablet. */
