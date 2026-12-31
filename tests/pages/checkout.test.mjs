@@ -238,6 +238,7 @@ await check('the cart holds what the visitor chose: plugin, sites, yearly or onc
     ['?item=yayboost&plan=2&period=annual', 'YayBoost Pro|Unlimited sites, billed yearly|$499|$499.00|$200 less than your cart.|$299 /year'],
     ['?item=yaymail', 'YayMail Pro|1 site, billed yearly|$99|$99.00|Only $200 more.|$299 /year'],
     ['?item=yaycheckout&plan=1', 'YayCheckout Pro|5 sites, billed yearly|$199|$199.00|Only $100 more.|$299 /year'],
+    ['?item=yayreviews', 'YayReviews Pro|1 site, billed yearly|$99|$99.00|Only $200 more.|$299 /year'],
     ['?item=yayswatches&plan=1', 'YaySwatches Pro|5 sites, billed yearly|$199|$199.00|Only $100 more.|$299 /year'],
     ['?item=yaymatik&plan=1', 'YayMatik Pro|5 sites, billed yearly|$139|$139.00|Only $160 more.|$299 /year'],
     ['?item=yaymatik&plan=2&period=lifetime', 'YayMatik Pro|Unlimited sites, pay once|$799|$799.00|Only $200 more.|$999 once'],
