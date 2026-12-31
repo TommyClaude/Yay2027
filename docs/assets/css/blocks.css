@@ -100,6 +100,14 @@
   .yay-page .yay-closing img { aspect-ratio: 1.3; object-fit: cover; }
 }
 
+/* The last band's yellow disc: under the picture on a phone, and no larger on a very wide window. */
+@media (max-width: 781px) {
+  .yay-page:has(.yay-closing) { background: radial-gradient(circle at 64% 100%, #ffc421 70vw, #4a68ee 70.2vw, #4a68ee 90vw, #3858e9 90.2vw) !important; }
+}
+@media (min-width: 1500px) {
+  .yay-page:has(.yay-closing) { background: radial-gradient(circle at calc(50% + 450px) 100%, #ffc421 470px, #4a68ee 471px, #4a68ee 615px, #3858e9 616px) !important; }
+}
+
 /* Three cards or more are one row that is swiped; the next one shows at the edge. Four stand two by two on a tablet. */
 @media (max-width: 781px) {
   .yay-page .yay-swipe--three.yay-swipe {
