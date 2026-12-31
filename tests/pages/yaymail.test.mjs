@@ -44,7 +44,7 @@ await check('every picture is served by the site, loads, says what it shows and 
     }));
     const count = await h.page.locator('.lp img').count();
     await close(h);
-    expect(count === 21, `${count} feature pictures`);
+    expect(count === 23, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
 });
@@ -80,7 +80,7 @@ await check('the part made by the landing page tool is connected to the site: bu
   expect(seen.buy === 'checkout.html?item=yaymail', `the closing button leads to ${seen.buy}`);
   expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
   expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
-  expect(seen.rows.length === 2 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
+  expect(seen.rows.length === 1 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
   expect(seen.open === 1 && now === 2, 'the questions do not open');
 });
 

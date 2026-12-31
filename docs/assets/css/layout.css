@@ -380,6 +380,7 @@
 }
 
 .mega__bundle .license {
+  --tall: 380;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, .6),
     0 8px 18px -6px rgba(138, 90, 0, .35);
@@ -410,8 +411,8 @@
 
 .mega__bundle-list {
   display: grid;
-  gap: 8px;
-  margin: 10px 0 18px;
+  gap: 12px;
+  margin: 14px 0 18px;
   font-size: 13.5px;
   color: var(--ink-band);
 }
