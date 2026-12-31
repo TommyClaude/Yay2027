@@ -96,7 +96,7 @@ and the pages stay editable from the admin.
 | 5 | Run `npm test`. The last full run was before the changes of December 30, 2026 | Developer |
 | 6 | Open the pages in Safari on an iPhone. They have only been seen in Chromium | Developer |
 | 7 | The privacy policy on the current site is dated November 2020 and does not mention payments. Bring it up to date | Owner |
-| 8 | Yay Bulk Order and YayMagic are in the menu of the current site and not on the new one. Keep their pages reachable, or say that they are retired | Owner |
+| 8 | Yay Bulk Order is in the menu of the current site and has no page of its own on the new one. Keep its page reachable, or say that it is retired | Owner |
 | 9 | YayMatik and YayCheckout have no page on docs.yaycommerce.com yet, so the Docs page leaves them out | Owner |
 | 10 | Four pictures load from the current site's `wp-content/uploads` (three on Support, one on Contact). They keep working as long as WordPress stays; otherwise copy them to `src/assets/img` | Developer |
 | 11 | Ask the search engines to read the three new pages (Shop, All Access, Docs): the sitemap WordPress makes does not know them | Developer |
@@ -115,8 +115,8 @@ and the pages stay editable from the admin.
 YayPricing, YayBoost, YayMail, YayCheckout and YaySwatches, every plan: $99, $199 and $499 a year, or $299, $499
 and $999 once (single site, 5 sites, unlimited sites).
 
-YayMatik, every plan: $59, $139 and $399 a year, or $199, $399 and $799 once.
-These stand on its buy box (`data-pricing`), not in `product.js`.
+YayMatik and YayMagic, every plan: $59, $139 and $399 a year, or $199, $399 and $799 once.
+These stand on their buy boxes (`data-pricing`), not in `product.js`.
 
 On December 30, 2026 the current site sold some of these for more: YayCurrency,
 YayReviews and Yay Wholesale B2B started at $99.

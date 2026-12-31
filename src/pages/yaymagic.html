@@ -1,0 +1,233 @@
+<!--@
+{
+  "title": "YayMagic - drag-and-drop email builder for WordPress",
+  "desc": "Design the emails WordPress sends by itself: new user, password reset, password changed and more, each with your logo, colors and photos.",
+  "css": ["product", "showcase", "blocks"],
+  "js": ["product"],
+  "nav": "plugins",
+  "search": true
+}
+@-->
+
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <icon name="chevron-right" size="14" color="#949494" class="breadcrumb__first">
+  <a href="shop.html">Plugins</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <a href="shop.html?cat=Emails%20%26%20Notifications">Emails &amp; Notifications</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <span aria-current="page">YayMagic</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yaymagic/before-after.webp" alt="A plain WordPress email next to the same email designed with YayMagic" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>A plain WordPress email next to the same email designed with YayMagic</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymagic/before-after.webp" alt="A plain WordPress email next to the same email designed with YayMagic" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymagic/builder.webp" alt="The email builder; a title is dragged into the email" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymagic/patterns.webp" alt="Ready-made banners; one of them is dragged into the email" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymagic/email-colors.webp" alt="The colors of the whole email in one panel" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaymagic/preview.webp" alt="The preview of the finished email" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Works without WooCommerce</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>WPML and Polylang ready</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Right-to-left languages</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>YayMagic turns the plain messages WordPress sends to your users into emails that look like your site: your logo, your colors, your photos and your words.</p>
+      <p>Drag the pieces into place, see the finished email, and switch it on when you like it.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox" data-pricing='{"annual": {"prices": ["$59", "$139", "$399"], "anchor": "$295", "save": "Save $156"}, "lifetime": {"prices": ["$199", "$399", "$799"], "anchor": "$995", "save": "Save $596"}}'>
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yaymagic.png" alt="" width="40" height="40">
+      <h1>YayMagic</h1>
+      <span class="chip-card chip-card--new">New</span>
+    </div>
+    <p class="buybox__tagline">Drag-and-drop email builder for WordPress</p>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one site<span class="tier__once">, or $199 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$59</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 sites<span class="tier__once">, or $399 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$295</span></span><strong data-tier-price>$139</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $799 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$399</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 14 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html" data-product="yaymagic" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $59</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Requires</dt><dd>WordPress 5.9+ · PHP 7.2+</dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaymagic" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     From "Make WordPress emails your own" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
+     ================================================================= -->
+<blocks name="yaymagic">
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with YayMagic</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="yaymail.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
+        <div class="plugin-card__name">YayMail</div>
+        <p class="plugin-card__tag">Drag-and-drop customizer for every WooCommerce email.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(292)</span><span class="visually-hidden">Rated 4.8 out of 5 from 292 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="https://yaycommerce.com/yaysmtp-wordpress-mail-smtp" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaysmtp"></span></div>
+        <div class="plugin-card__name">YaySMTP</div>
+        <p class="plugin-card__tag">Reliable email delivery through 15+ SMTP providers, with logs.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.9</strong><span class="visually-hidden">Rated 4.9 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $29<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaymatik.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymatik"></span></div>
+        <div class="plugin-card__name">YayMatik</div>
+        <p class="plugin-card__tag">Visual workflows that send emails and run your store.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayreviews"></span></div>
+        <div class="plugin-card__name">YayReviews</div>
+        <p class="plugin-card__tag">Advanced customer reviews with photos, reminders &amp; rewards.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="visually-hidden">Rated 5.0 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 14 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing, from the same tool
+     ================================================================= -->
+<blocks name="yaymagic.closing">
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase YayMagic" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yaymagic.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">YayMagic</div>
+      <div class="sticky-buy__note"><icon name="check-bold" size="12" color="#00a32a">30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$59</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$295</span></span><em data-tier-price>$139</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$399</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$59/yr</span>
+    </div>
+
+    <a href="checkout.html" data-product="yaymagic" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>
