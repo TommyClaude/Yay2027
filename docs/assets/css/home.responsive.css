@@ -18,13 +18,23 @@
   .home-why { gap: 48px; }
 }
 
+/* Small laptops: four cards abreast, with less room in each. */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .goal-cols { gap: 12px; }
+  .goal-col { padding-inline: 8px; }
+  .goal-col h3 { margin-inline: 8px; }
+  .goal-col .plugin-row { gap: 9px; padding-inline: 8px 4px; }
+  .goal-col .plugin-row strong { font-size: 15px; }
+  .goal-col .plugin-row strong + span { font-size: 13px; }
+}
+
 @media (max-width: 1024px) {
   /* The two buttons need 348px to stay on one row beside the picture. */
   .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__actions { gap: 10px; }
   .hero__actions .btn { padding-inline: 14px; }
 
-  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quotes-row { grid-template-columns: minmax(0, 1fr); }
   .home-section { padding-block: 60px; }
 
@@ -73,9 +83,12 @@
   .home-head { display: block; margin-bottom: 26px; }
   .home-head a { display: block; margin-top: 8px; }
 
-  .goal-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .goal-col h3 { margin-bottom: 18px; }
-  .goal-col ul { gap: 18px; }
+  #catalog .home-head { margin-bottom: 22px; }
+
+  .goal-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .goal-col { padding: 22px 8px 14px; }
+  .goal-col h3 { margin-bottom: 8px; }
+  .goal-col ul { gap: 0; }
 
   .home-why { gap: 32px; }
   .home-why ul { gap: 26px 24px; margin-top: 26px; }
