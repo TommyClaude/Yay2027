@@ -22,7 +22,7 @@
   var PLANS = { annual: [99, 199, 499], lifetime: [299, 499, 999] };
   var OWN_PLANS = { yaymatik: { annual: [59, 139, 399], lifetime: [199, 399, 799] } };
   var ACCESS = { annual: 299, lifetime: 999 };
-  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro", yaymail: "YayMail Pro", yaycheckout: "YayCheckout Pro", yaymatik: "YayMatik Pro", yayswatches: "YaySwatches Pro" };
+  var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro", yaymail: "YayMail Pro", yaycheckout: "YayCheckout Pro", yaymatik: "YayMatik Pro", yayswatches: "YaySwatches Pro", yaycurrency: "YayCurrency Pro" };
 
   /* The buy buttons say what was chosen (?item=yayboost&plan=1&period=lifetime,
      written by build.mjs and product.js). Anything unknown is the sample
