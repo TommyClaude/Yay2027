@@ -103,7 +103,7 @@ const setChoice = (page, billing, tier) => page.evaluate(({ billing, tier }) => 
 }, { billing, tier });
 
 const showBar = async (page) => {
-  await page.evaluate(() => window.scrollTo(0, document.querySelector('.showcase').getBoundingClientRect().top + window.scrollY));
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.lp').getBoundingClientRect().top + window.scrollY));
   await page.waitForFunction(() => !document.querySelector('.sticky-buy').hidden, null, { timeout: 3000 });
 };
 
@@ -129,9 +129,9 @@ const ONE_LINE = [
   '.buybox__head h1', '.buybox__head .chip-card', '.buybox__score', '.buybox__installs',
   '.billing button', '.tier__sites', '.tier__note', '.tier__flag', '.tier__price',
   '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
-  '.product-compat li', '.quote figcaption',
+  '.product-compat li',
   '.related__all', '.plugin-card__name', '.plugin-card__price',
-  '.closing .btn',
+  '.yay-closing a',
 ];
 const ROWS = ['.breadcrumb', '.buybox__head', '.billing', '.plugin-card__meta', '.buybox__pay'];
 
@@ -271,7 +271,7 @@ await check('phone: every button is at least 44px tall, every link that stands a
   const bad = [];
   for (const width of [320, 393]) {
     const h = await open(browser, PAGE, { width, height: 852 });
-    const short = await h.page.evaluate(() => [...document.querySelectorAll('.billing button, .tier, .buybox__bundle, .buybox__cta .btn, .closing .btn')]
+    const short = await h.page.evaluate(() => [...document.querySelectorAll('.billing button, .tier, .buybox__bundle, .buybox__cta .btn, .yay-closing a')]
       .filter((el) => el.getBoundingClientRect().height > 0 && el.getBoundingClientRect().height < 43.5)
       .map((el) => `${el.innerText.replace(/\s+/g, ' ').trim().slice(0, 20)} is ${Math.round(el.getBoundingClientRect().height)}px tall`));
     bad.push(...short.map((s) => `${width}px: ${s}`));
@@ -537,23 +537,47 @@ await check('every picture is served by the site, loads, says what it shows and 
   for (const width of [390, 1440]) {
     const h = await open(browser, PAGE, { width });
     await settle(h.page);
-    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .showcase img, .closing img')].flatMap((img) => {
+    const bad = await h.page.evaluate(() => [...document.querySelectorAll('.gallery img, .lp img')].flatMap((img) => {
       const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
       if (!src.startsWith('assets/')) out.push(`${src} is remote`);
       if (!img.naturalWidth) out.push(`${src} does not load`);
       if (!img.alt) out.push(`${src} has no alt`);
-      if (img.closest('.showcase') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
+      if (img.closest('.lp') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
       return out;
     }));
+    const count = await h.page.locator('.lp img').count();
     await close(h);
+    expect(count === 13, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
+});
+
+await check('the part made by the landing page tool is connected to the site: buttons, support, jump links, questions, swiped cards', async () => {
+  const h = await open(browser, PAGE, { width: 390 });
+  const seen = await h.page.evaluate(() => ({
+    buy: [...document.querySelectorAll('.lp a[data-product="yaypricing"]')].map((a) => a.getAttribute('href')).join(),
+    loose: [...document.querySelectorAll('.lp a')].filter((a) => { const to = a.getAttribute('href'); return !to || (to.startsWith('#') && !document.getElementById(to.slice(1))); }).map((a) => a.textContent),
+    support: document.querySelectorAll('.lp a[href="support.html"]').length,
+    rows: [...document.querySelectorAll('.yay-swipe')].map((row) => row.scrollWidth > row.clientWidth + 100 && new Set([...row.querySelectorAll('.wp-block-column')].map((c) => Math.round(c.getBoundingClientRect().top))).size === 1),
+    open: document.querySelectorAll('.yay-question[open]').length,
+    reviews: document.querySelectorAll('#reviews.yay-page').length === 1,
+    raw: document.querySelectorAll('blocks').length,
+  }));
+  await h.page.locator('.yay-question summary').nth(1).click();
+  const now = await h.page.locator('.yay-question[open]').count();
+  await close(h);
+  expect(seen.reviews, 'the rating leads to no reviews');
+  expect(seen.buy === 'checkout.html?item=yaypricing,checkout.html?item=yaypricing', `buy buttons lead to ${seen.buy}`);
+  expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
+  expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
+  expect(seen.rows.length === 2 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
+  expect(seen.open === 1 && now === 2, 'the questions do not open');
 });
 
 // ---------------------------------------------------------------------------
 group('Without script, in forced colours, with reduced motion');
 
-await check('with JavaScript off every answer and the one-off prices can be read, and controls that could do nothing are left out', async () => {
+await check('with JavaScript off every question (they open by themselves) and the one-off prices are there, and controls that could do nothing are left out', async () => {
   const bad = [];
   for (const width of [393, 1440]) {
     const h = await open(browser, PAGE, { width, js: false });
@@ -561,15 +585,15 @@ await check('with JavaScript off every answer and the one-off prices can be read
       const up = (el) => !!el && el.getBoundingClientRect().height > 0;
       return {
         cls: document.documentElement.className,
-        questions: document.querySelectorAll('.faq__q').length,
-        answers: [...document.querySelectorAll('.faq__a')].filter(up).length,
+        questions: document.querySelectorAll('.yay-question').length,
+        answers: [...document.querySelectorAll('.yay-question')].filter((q) => up(q.querySelector('summary'))).length,
         once: [...document.querySelectorAll('.tier__note')].map((n) => n.innerText.trim()).join(' | '),
         shown: ['.billing', '.sticky-buy', '[data-changelog]'].filter((sel) => up(document.querySelector(sel))),
       };
     });
     await close(h);
     if (r.cls !== 'no-js') bad.push(`${width}px: the page is "${r.cls}"`);
-    if (!r.questions || r.answers !== r.questions) bad.push(`${width}px: ${r.answers} of ${r.questions} answers on show`);
+    if (!r.questions || r.answers !== r.questions) bad.push(`${width}px: ${r.answers} of ${r.questions} questions on show`);
     if (r.once !== 'For one store, or $299 once | Up to 5 stores, or $499 once | For agencies, or $999 once') bad.push(`${width}px: tier notes "${r.once}"`);
     if (r.shown.length) bad.push(`${width}px: still showing ${r.shown.join(', ')}`);
   }
