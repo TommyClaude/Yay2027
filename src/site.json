@@ -13,7 +13,8 @@
     "yaymail": "/yaymail-woocommerce-email-customizer/",
     "yaycheckout": "/yaycheckout-woocommerce-checkout-page-builder/",
     "yaymatik": "/yaymatik-automation-for-woocommerce/",
-    "yayswatches": "/yayswatches-variation-swatches-for-woocommerce/"
+    "yayswatches": "/yayswatches-variation-swatches-for-woocommerce/",
+    "yaysmtp": "/yaysmtp-wordpress-mail-smtp/"
   },
   "store": {
     "login": "https://yaycommerce.com/login/",
@@ -27,6 +28,7 @@
       "yaycheckout": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yaymatik": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yayswatches": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yaysmtp": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "all-access": { "annual": [""], "lifetime": [""] }
     }
   },
