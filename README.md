@@ -15,6 +15,7 @@ fifteen pages, built as plain static HTML, CSS and JavaScript.
 | [YayCheckout](https://tommyclaude.github.io/Yay2027/yaycheckout.html) | Product page: gallery, buy box, features, FAQ; the changelog opens from the version |
 | [YayMatik](https://tommyclaude.github.io/Yay2027/yaymatik.html) | Product page: gallery, buy box, features, FAQ; the changelog opens from the version |
 | [YaySwatches](https://tommyclaude.github.io/Yay2027/yayswatches.html) | Product page: gallery, buy box, features, customer quotes, FAQ; the changelog opens from the version |
+| [Yay Wholesale B2B](https://tommyclaude.github.io/Yay2027/yaywholesale.html) | Product page: gallery, buy box, features, customer quotes, FAQ; the changelog opens from the version |
 | [All Access](https://tommyclaude.github.io/Yay2027/all-access.html) | Bundle: contents, annual vs lifetime |
 | [Checkout](https://tommyclaude.github.io/Yay2027/checkout.html) | Order bump, coupons, card / PayPal |
 | [Thank you](https://tommyclaude.github.io/Yay2027/thank-you.html) | Order, licence key, setup steps |
