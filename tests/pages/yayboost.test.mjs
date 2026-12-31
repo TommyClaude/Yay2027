@@ -77,7 +77,7 @@ await check('the part made by the landing page tool is connected to the site: bu
   await h.page.locator('.yay-question summary').nth(1).click();
   const now = await h.page.locator('.yay-question[open]').count();
   await close(h);
-  expect(seen.buy === 'checkout.html?item=yayboost,checkout.html?item=yayboost', `buy buttons lead to ${seen.buy}`);
+  expect(seen.buy === 'checkout.html?item=yayboost', `the closing button leads to ${seen.buy}`);
   expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
   expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
   expect(seen.rows.length === 3 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
@@ -129,6 +129,29 @@ await check('the changelog keeps visitors on the page: every release is listed, 
     expect(log.links === 0, `${log.links} links in the changelog`);
     expect(log.versions === '1.4.1,1.4.0,1.3.0,1.2.0,1.1.0,1.0.0', log.versions);
     expect(log.seen && log.close, `${width}px: the last line or the close button is out of reach`);
+  }
+});
+
+await check('one button to buy at a time: the purchase bar steps aside where the page has its own', async () => {
+  for (const width of [390, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    const seen = await h.page.evaluate(async () => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      const bar = document.querySelector('.sticky-buy');
+      const shown = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
+      const others = [...document.querySelectorAll('.buybox [data-buy], main a[data-product], a.wp-block-button__link[data-product]')].filter((el) => !el.closest('.sticky-buy'));
+      let two = 0, up = 0;
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 200) {
+        scrollTo(0, y);
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        if (!bar.hidden) up += 1;
+        if (!bar.hidden && others.some(shown)) two += 1;
+      }
+      return { two, up };
+    });
+    await close(h);
+    expect(seen.up > 5, `${width}px: the purchase bar is up at ${seen.up} places`);
+    expect(seen.two === 0, `${width}px: two buttons to buy at ${seen.two} places`);
   }
 });
 
