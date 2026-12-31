@@ -42,6 +42,9 @@
    src/sale.json says "active": true it is the sale instead, with a clock to
    the "ends" date given there (ISO, with its time zone).
 
+   The part of a product page made by the landing page tool is put in with
+   <blocks name="..."> (see placeBlocks below).
+
    Icons are single files in src/icons, placed with <icon name="..." size="18">
    and written out as inline <svg> (see "Icons" below).
 
@@ -94,6 +97,19 @@ function freeLinks(content, show, where) {
   return show
     ? content.replace(/^ *<!--\/?free-->\n/gm, "")
     : content.replace(/^ *<!--free-->\n[\s\S]*?<!--\/free-->\n\n?/gm, "");
+}
+
+/* <blocks name="yayboost"> is src/blocks/yayboost.html: the part of a product
+   page that the landing page tool makes (Plugin-Screenshots, features/site.js),
+   from the same blocks that go into the WordPress editor. */
+async function placeBlocks(content, where) {
+  for (const [tag, name] of content.matchAll(/<blocks name="([\w.-]+)">/g)) {
+    const file = path.join(SRC, "blocks", `${name}.html`);
+    if (!existsSync(file)) throw new Error(`${where}: there is no src/blocks/${name}.html. Plugin-Screenshots makes it: node features/site.js`);
+    const blocks = (await readFile(file, "utf8")).trim();
+    content = content.replace(tag, () => blocks);
+  }
+  return content;
 }
 
 /* The bar above the header: the sale while one is on, the year-round offer
@@ -341,7 +357,8 @@ async function build() {
     const name = file.slice(0, -5);
     if (LIVE && !site.paths[name]) throw new Error(`src/site.json: paths has no "${name}"`);
     const source = await readFile(path.join(SRC, "pages", file), "utf8");
-    const [meta, content] = parseFrontMatter(source);
+    const [meta, body] = parseFrontMatter(source);
+    const content = await placeBlocks(body, `src/pages/${file}`);
 
     const navVars = Object.fromEntries(
       NAV_KEYS.map((key) => [

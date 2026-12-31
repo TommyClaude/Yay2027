@@ -137,6 +137,20 @@
 .home-work .tile-card {
   border: 1px solid var(--line);
   box-shadow: var(--sh-soft);
+  transition: background var(--fade), box-shadow var(--fade);
+}
+
+/* Under a mouse the card warms a little, its shadow softens outward and the picture
+   comes a touch closer inside its frame. The card itself stays put. */
+.home-work .tile-card__media { overflow: hidden; }
+.home-work .tile-card__media img { transition: transform .2s ease-out; }
+
+@media (hover: hover) {
+  .home-work .tile-card:hover { background: var(--hover-tint); box-shadow: var(--sh-lift); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-work .tile-card:hover img { transform: scale(1.02); }
 }
 
 .tile-card__plugin {

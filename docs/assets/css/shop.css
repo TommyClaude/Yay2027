@@ -107,12 +107,12 @@
   border-radius: var(--r-card);
   box-shadow: var(--sh-soft);
   color: inherit;
-  transition: box-shadow .15s ease;
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .shop-card:hover {
-  border-color: #d5d5d5;
-  box-shadow: var(--sh-card-hover);
+  background: var(--hover-tint);
+  box-shadow: var(--sh-lift);
   color: inherit;
 }
 

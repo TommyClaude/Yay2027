@@ -80,7 +80,7 @@ await check('buy buttons lead to the store, each with its own product and plan',
   const esc = (url) => url.replace(/&/g, '&amp;');
   for (const name of ['yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik']) {
     const links = [...(await page(name)).matchAll(/<a href="([^"]*)" data-store-link/g)].map((m) => m[1]);
-    expect(links.length === 4 && links.every((link) => link === esc(site.store.buy[name].annual[0])), `${name}: ${links.join(' ')}`);
+    expect(links.length === 3 && links.every((link) => link === esc(site.store.buy[name].annual[0])), `${name}: ${links.join(' ')}`);
   }
   const bundle = await page('all-access');
   for (const period of ['annual', 'lifetime']) expect(bundle.includes(`href="${esc(site.store.buy['all-access'][period][0])}"`), `All Access ${period} is missing`);

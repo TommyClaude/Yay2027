@@ -90,5 +90,21 @@ await check('reduced motion: no band of light', async () => {
   expect(n === 0, `${n} still move`);
 });
 
+group('Home: the three picture cards');
+
+await check('under the pointer the whole card changes softly and stays where it is', async () => {
+  const h = await open(browser, 'index', { width: 1440 });
+  const card = h.page.locator('.home-work .tile-card').first();
+  await card.scrollIntoViewIfNeeded();
+  await h.page.mouse.move(1, 1); await h.page.waitForTimeout(700);
+  const look = () => card.evaluate((c) => ({ shadow: getComputedStyle(c).boxShadow, fill: getComputedStyle(c).backgroundColor, box: JSON.stringify(c.getBoundingClientRect()), media: JSON.stringify(c.querySelector('.tile-card__media').getBoundingClientRect()) }));
+  const before = await look();
+  await card.hover(); await h.page.waitForTimeout(700);
+  const after = await look();
+  await close(h);
+  expect(before.shadow !== after.shadow && before.fill !== after.fill, 'the card does not react');
+  expect(before.box === after.box && before.media === after.media, 'the card or its picture frame moved');
+});
+
 await browser.close();
 process.exit(report());
