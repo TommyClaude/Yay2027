@@ -163,7 +163,7 @@
 
 /* A filtered view can end on any number of cards: the tile takes the places
    they leave in the last row, or a row of its own. The script writes how many
-   cards that row holds. */
+   cards that row holds, three across (data-rest) and two (data-odd). */
 @media (min-width: 861px) {
   .shop-grid[data-rest="0"] > .ask { grid-column: 1 / -1; }
   .shop-grid[data-rest="1"] > .ask { grid-column: span 2; }

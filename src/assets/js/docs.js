@@ -60,6 +60,7 @@
     if (grid) {
       grid.hidden = count === 0;
       grid.setAttribute("data-rest", count % 3);
+      grid.toggleAttribute("data-odd", count % 2 === 1);
     }
     if (tally) {
       tally.hidden = !q || count === 0;

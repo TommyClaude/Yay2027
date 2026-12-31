@@ -75,7 +75,8 @@
     gap: 16px;
   }
 
-  .shop-grid > .ask { grid-column: 1 / -1; }
+  /* Two across, the tile has a row of its own, or the place beside an odd card. */
+  .shop-grid:not([data-odd]) > .ask { grid-column: 1 / -1; }
 
   .shop-results .access { margin-top: 40px; }
 }
