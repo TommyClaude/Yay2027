@@ -1,0 +1,369 @@
+<!--@
+{
+  "title": "Yay Wholesale B2B - wholesale prices for WooCommerce",
+  "desc": "Sell retail and wholesale from one WooCommerce store: prices for each role, an application form, minimum orders and access rules.",
+  "css": ["product", "showcase", "blocks"],
+  "js": ["product"],
+  "nav": "plugins",
+  "search": true
+}
+@-->
+
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <icon name="chevron-right" size="14" color="#949494" class="breadcrumb__first">
+  <a href="shop.html">Plugins</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <a href="shop.html?cat=Payments%20%26%20B2B">Payments &amp; B2B</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <span aria-current="page">Yay Wholesale B2B</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yaywholesale/retail-wholesale.webp" alt="The same hoodie as a retail customer and as a wholesale customer see it" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>The same hoodie as a retail customer and as a wholesale customer see it</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaywholesale/retail-wholesale.webp" alt="The same hoodie as a retail customer and as a wholesale customer see it" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaywholesale/shop.webp" alt="The shop page for a wholesale customer, with both prices on every product" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaywholesale/roles.webp" alt="Five wholesale roles, each with its own discount and minimum order amount" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaywholesale/form.webp" alt="The form a business fills in to apply for a wholesale account" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaywholesale/dashboard.webp" alt="The dashboard with wholesalers, wholesale orders, revenue, top customers and top products" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>No second store</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Tested up to WordPress 7.2</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Works with YayPricing and YayMail</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>Yay Wholesale B2B lets you sell to shoppers and to businesses from one WooCommerce store. Businesses apply on your site, you approve them, and they see their own prices when they log in.</p>
+      <p>Give every group of customers its own discount, minimum order, products, and payment and shipping methods.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox">
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yay-wholesale-b2b.png" alt="" width="40" height="40">
+      <h1>Yay Wholesale B2B</h1>
+      <span class="chip-card chip-card--new">New</span>
+    </div>
+    <p class="buybox__tagline">Wholesale prices and B2B customers for WooCommerce</p>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one store<span class="tier__once">, or $299 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$99</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 stores<span class="tier__once">, or $499 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><strong data-tier-price>$199</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $999 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$499</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 14 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html" data-product="yaywholesale" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Version</dt><dd><span class="mono">1.2.6</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
+      <div><dt>Last updated</dt><dd>December 10, 2026</dd></div>
+      <div><dt>Requires</dt><dd>WordPress 6.5+ · PHP 7.4+</dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yay-wholesale-b2b" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     From "Sell wholesale from the store you have" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
+     ================================================================= -->
+<blocks name="yaywholesale">
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with Yay Wholesale B2B</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="yaypricing.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaypricing"></span></div>
+        <div class="plugin-card__name">YayPricing</div>
+        <p class="plugin-card__tag">Dynamic pricing, BOGO deals, bulk discounts &amp; scheduled flash sales.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(72)</span><span class="visually-hidden">Rated 5.0 out of 5 from 72 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="https://yaycommerce.com/yaycurrency-woocommerce-multi-currency-switcher/" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaycurrency"></span></div>
+        <div class="plugin-card__name">YayCurrency</div>
+        <p class="plugin-card__tag">Multi-currency switcher&nbsp;- show local prices, win global buyers.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(116)</span><span class="visually-hidden">Rated 4.8 out of 5 from 116 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $49<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaymail.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
+        <div class="plugin-card__name">YayMail</div>
+        <p class="plugin-card__tag">Design pro WooCommerce emails&nbsp;- premade patterns &amp; 80+ integrations.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.8</strong><span class="plugin-card__count" aria-hidden="true">(292)</span><span class="visually-hidden">Rated 4.8 out of 5 from 292 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaymatik.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymatik"></span></div>
+        <div class="plugin-card__name">YayMatik</div>
+        <p class="plugin-card__tag">Visual workflows that send emails and run your store.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 14 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing, from the same tool
+     ================================================================= -->
+<blocks name="yaywholesale.closing">
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase Yay Wholesale B2B" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yay-wholesale-b2b.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">Yay Wholesale B2B</div>
+      <div class="sticky-buy__note"><icon name="check-bold" size="12" color="#00a32a">30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$99</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><em data-tier-price>$199</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$499</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$99/yr</span>
+    </div>
+
+    <a href="checkout.html" data-product="yaywholesale" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>
+
+<!-- Changelog - opened by "See what's new" beside the version, or by the
+     address #changelog. Every release is listed, so nobody has to leave. -->
+<dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
+  <div class="modal__head">
+    <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yay-wholesale-b2b.png" alt="" width="28" height="28">What's new in Yay Wholesale B2B</h2>
+    <button type="button" class="modal__close" aria-label="Close" data-changelog-close><icon name="close" size="20" glyph="23"></button>
+  </div>
+  <div class="modal__body">
+    <div class="changelog">
+          <div>
+            <div class="changelog__ver"><strong>1.2.6</strong><span>December 10, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>An extension for YayMatik.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Checked with WooCommerce 11.3 and 11.4 beta.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Usernames of new wholesalers follow the rules of WordPress.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.5</strong><span>November 23, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A role name needs at least one letter.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The Wholesale Requirement block shows in the editor for every admin.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.4</strong><span>October 23, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce 11.2.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Shop managers can manage wholesalers again.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Changing a role checks the permission for each user.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.3</strong><span>October 6, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Language files.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An issue when upgrading.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.2</strong><span>September 17, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Prices on the shop page work together with YayPricing.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.1</strong><span>August 22, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Import and export of product prices.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The requirement bar hides when no minimum is set.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.0</strong><span>August 12, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Guest access: no restriction, hidden prices or a hidden shop.</span></li>
+              <li><span class="tag tag--new">New</span><span>Promotion rules that move customers to another role by their order value.</span></li>
+              <li><span class="tag tag--new">New</span><span>Shop layouts of their own for retailers and wholesalers.</span></li>
+              <li><span class="tag tag--new">New</span><span>Payment and shipping methods on the edit page of a role.</span></li>
+              <li><span class="tag tag--new">New</span><span>Lists, radio buttons, checkboxes and file uploads in the registration form.</span></li>
+              <li><span class="tag tag--new">New</span><span>Registration fields linked to the billing details of WooCommerce.</span></li>
+              <li><span class="tag tag--new">New</span><span>Separate price display for retailers and wholesalers.</span></li>
+              <li><span class="tag tag--new">New</span><span>A setup wizard.</span></li>
+              <li><span class="tag tag--new">New</span><span>A switch for the requirement bar.</span></li>
+              <li><span class="tag tag--new">New</span><span>Discount and access rules in the product and category lists.</span></li>
+              <li><span class="tag tag--new">New</span><span>Registration details on the user and profile pages.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Product discounts with tiered pricing and a quick change between percentage and amount.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Access to products in parent categories.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Orders are recalculated only when their items change.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Notification emails use the wholesale order template first.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The look of the settings.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.1</strong><span>July 25, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Updating and deleting roles.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.0</strong><span>June 3, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Prices and discounts for single products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Discounts for categories.</span></li>
+              <li><span class="tag tag--new">New</span><span>Payment methods for each role.</span></li>
+              <li><span class="tag tag--new">New</span><span>Shipping methods for each role.</span></li>
+              <li><span class="tag tag--new">New</span><span>Shop prices with or without tax for wholesalers.</span></li>
+              <li><span class="tag tag--new">New</span><span>Checkout rules for wholesalers.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The registration fields.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The progress bar shows only the conditions you set.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.6</strong><span>March 24, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The registration fields and form.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.5</strong><span>March 17, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The requirements progress bar.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Admin notices.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.4</strong><span>March 13, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The logo in the dashboard, and the screens for plugins and licenses.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.3</strong><span>February 25, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The look of the admin screens.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.2</strong><span>January 29, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A limit on how often the wholesale form can be sent.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Permission checks.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0.0</strong><span>January 12, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The first release.</span></li>
+            </ul>
+          </div>
+    </div>
+  </div>
+</dialog>
