@@ -18,13 +18,14 @@
   .home-why { gap: 48px; }
 }
 
-/* Small laptops: four groups abreast, with less room around each. */
+/* Small laptops: four cards abreast, with less room in each. */
 @media (min-width: 1025px) and (max-width: 1180px) {
-  .goal-cols { padding-inline: 4px; }
-  .goal-col { padding-inline: 18px 8px; }
-  .goal-col .plugin-row { gap: 10px; }
+  .goal-cols { gap: 12px; }
+  .goal-col { padding-inline: 8px; }
+  .goal-col h3 { margin-inline: 8px; }
+  .goal-col .plugin-row { gap: 9px; padding-inline: 8px 4px; }
   .goal-col .plugin-row strong { font-size: 15px; }
-  .goal-col .plugin-row strong + span { font-size: 13.5px; }
+  .goal-col .plugin-row strong + span { font-size: 13px; }
 }
 
 @media (max-width: 1024px) {
@@ -33,8 +34,7 @@
   .hero__actions { gap: 10px; }
   .hero__actions .btn { padding-inline: 14px; }
 
-  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
-  .goal-col:nth-child(3) { border-left: 0; }
+  .goal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quotes-row { grid-template-columns: minmax(0, 1fr); }
   .home-section { padding-block: 60px; }
 
@@ -85,12 +85,10 @@
 
   #catalog .home-head { margin-bottom: 22px; }
 
-  /* The groups under one another, the line between them now across. */
-  .goal-cols { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 0 20px; }
-  .goal-col { padding: 26px 0; }
-  .goal-col + .goal-col { border-left: 0; border-top: 1px solid var(--sand-line); }
-  .goal-col h3 { margin-bottom: 18px; }
-  .goal-col ul { gap: 18px; }
+  .goal-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .goal-col { padding: 22px 8px 14px; }
+  .goal-col h3 { margin-bottom: 8px; }
+  .goal-col ul { gap: 0; }
 
   .home-why { gap: 32px; }
   .home-why ul { gap: 26px 24px; margin-top: 26px; }

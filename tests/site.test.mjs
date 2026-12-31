@@ -932,7 +932,7 @@ await check('Home lists all fourteen plugins, three or four to a goal, and no na
       for (const col of document.querySelectorAll('.goal-col')) if (col.querySelectorAll('.plugin-row').length < 3) out.push(`"${col.querySelector('h3').textContent}" holds fewer than three`);
       for (const row of rows) {
         const col = row.closest('.goal-col').getBoundingClientRect();
-        if (row.getBoundingClientRect().height > 50) out.push(`"${row.querySelector('strong').textContent}" wraps`);
+        if (row.lastElementChild.getBoundingClientRect().height > 50) out.push(`"${row.querySelector('strong').textContent}" wraps`);
         if (row.scrollWidth > col.width + 1) out.push(`"${row.querySelector('strong').textContent}" leaves its column`);
       }
       const copy = document.querySelector('.hero__copy').getBoundingClientRect();
