@@ -57,6 +57,20 @@
 .yay-page .yay-question > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 0; border: solid #757575; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .yay-page .yay-question[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 
+/* The initials of a customer: a disc, however wide the letters are. */
+.yay-page .yay-avatar { flex: none; box-sizing: border-box; width: 48px; height: 48px; padding-inline: 0 !important; }
+
+/* Five reviews leave no gap: two and a wide one, or three over two wider ones. */
+@media (min-width: 782px) {
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .yay-page .yay-swipe > .yay-review:nth-child(5):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) > .yay-review { grid-column: span 2; }
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) > .yay-review:nth-child(n + 4) { grid-column: span 3; }
+}
+
 /* A tablet held upright: cards keep standing beside each other. */
 @media (min-width: 600px) and (max-width: 781px) {
   .yay-page .wp-block-columns.wp-block-columns.yay-cards { flex-wrap: nowrap !important; gap: 20px; }
@@ -121,5 +135,6 @@
   }
   .yay-page .yay-swipe::-webkit-scrollbar { display: none; }
   .yay-page .yay-swipe > .yay-cards { display: contents !important; }
+  .yay-page .yay-swipe > .yay-review { flex: 0 0 min(82%, 330px); scroll-snap-align: start; }
   .yay-page .yay-swipe > .wp-block-columns.wp-block-columns.yay-cards > .wp-block-column { flex: 0 0 min(82%, 330px) !important; scroll-snap-align: start; }
 }
