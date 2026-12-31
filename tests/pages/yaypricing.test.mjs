@@ -547,7 +547,7 @@ await check('every picture is served by the site, loads, says what it shows and 
     }));
     const count = await h.page.locator('.lp img').count();
     await close(h);
-    expect(count === 16, `${count} feature pictures`);
+    expect(count === 19, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
 });
