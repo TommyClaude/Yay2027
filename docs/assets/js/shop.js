@@ -103,6 +103,7 @@
 
     grid.hidden = visible.length === 0;
     grid.setAttribute("data-rest", visible.length % 3);
+    grid.toggleAttribute("data-odd", visible.length % 2 === 1);
 
     if (empty) {
       empty.hidden = visible.length !== 0;

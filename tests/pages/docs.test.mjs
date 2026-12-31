@@ -197,6 +197,24 @@ await check('on a phone the search field has 16px text and a placeholder that fi
   }
 });
 
+await check('a search never leaves a hole at the end of the cards: the last tile fills the row, three, two and one across', async () => {
+  for (const width of [390, 768, 1000, 1440]) {
+    const h = await open(browser, PAGE, { width });
+    for (const query of ['', 'license', 'cart', 'email', 'pricing']) {
+      await h.page.fill(FIELD, query);
+      const got = await h.page.evaluate(() => {
+        const box = (el) => el.getBoundingClientRect();
+        const grid = box(document.querySelector('.docs-grid')), ask = box(document.querySelector('.docs-grid > .ask'));
+        const last = box([...document.querySelectorAll('.docs-card')].filter((c) => box(c).width > 0).pop());
+        const beside = Math.abs(ask.top - last.top) < 1;
+        return Math.abs(ask.right - grid.right) < 1 && (beside ? ask.left - last.right < 24 : Math.abs(ask.left - grid.left) < 1 && Math.abs(last.right - grid.right) < 1);
+      });
+      expect(got, `${width}px, "${query}": the last row has a hole`);
+    }
+    await close(h);
+  }
+});
+
 await check('from 661px up the search field shows the whole of the design\'s placeholder, also at a touched field\'s 16px', async () => {
   for (const width of [661, 700, 1024, 1280]) {
     const h = await open(browser, PAGE, { width });
