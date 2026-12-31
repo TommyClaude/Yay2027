@@ -109,16 +109,13 @@ and the pages stay editable from the admin.
 | YaySMTP | $29 | | YayCheckout | $99 |
 | YayCurrency | $99 | | YaySwatches | $99 |
 | YayPricing | $99 | | YayExtra | $99 |
-| Yay Wholesale B2B | $69 | | YayReviews | $99 |
+| Yay Wholesale B2B | $99 | | YayReviews | $99 |
 
-YayPricing, YayBoost, YayMail, YayCheckout, YaySwatches, YayExtra, YayCurrency and YayReviews, every plan: $99,
-$199 and $499 a year, or $299, $499 and $999 once (single site, 5 sites, unlimited sites).
+YayPricing, YayBoost, YayMail, YayCheckout, YaySwatches, YayExtra, YayCurrency, YayReviews and Yay Wholesale B2B,
+every plan: $99, $199 and $499 a year, or $299, $499 and $999 once (single site, 5 sites, unlimited sites).
 
 YayMatik, YayMagic and Yay Bulk Order, every plan: $59, $139 and $399 a year, or $199, $399 and $799 once.
 These stand on their buy boxes (`data-pricing`), not in `product.js`.
-
-On December 30, 2026 the current site sold Yay Wholesale B2B
-for more, from $99.
 
 A price is typed where it is shown. After a change, search `src/` for the old
 figure: the Shop, the product page and its script (`PRICING` in `product.js`), the
