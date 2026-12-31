@@ -131,7 +131,7 @@ await check('no text is cut off by its box and no two blocks of a section overla
 
 group('The bundle');
 
-await check('fourteen plugins, four, three or two across, the sum in the places left, and their prices add up to the $966 shown', async () => {
+await check('fourteen plugins, four, three or two across, the sum in the places left, and their prices add up to the $1,066 shown', async () => {
   const bad = [];
   await sweep(async (page, width) => {
     const m = await page.evaluate(() => {
@@ -141,10 +141,13 @@ await check('fourteen plugins, four, three or two across, the sum in the places 
         hole: (() => { const g = document.querySelector('.bundle__grid').getBoundingClientRect(), s = document.querySelector('.bundle__sum').getBoundingClientRect(), l = items[items.length - 1].getBoundingClientRect(); return Math.abs(s.right - g.right) > 1 || (innerWidth > 700 ? Math.abs(s.top - l.top) > 1 : Math.abs(s.left - g.left) > 1); })(),
         cols: new Set(items.map((i) => Math.round(i.getBoundingClientRect().left))).size,
         sum: items.reduce((n, i) => n + Number(i.querySelector('.bundle__price').textContent.match(/\d+/)[0]), 0),
-        shown: [document.querySelector('.bundle__sum .strike').textContent, document.querySelector('.aa-hero__save .strike').textContent].map((t) => Number(t.match(/\d+/)[0])),
+        shown: [document.querySelector('.bundle__sum .strike').textContent, document.querySelector('.aa-hero__save .strike').textContent].map((t) => Number(t.replace(/,/g, '').match(/\d+/)[0])),
+        saved: Number(document.querySelector('.bundle__save dd').textContent.match(/\d+/)[0]),
+        percent: Number(document.querySelector('.aa-hero__save strong').textContent.match(/\d+/)[0]),
       };
     });
     if (m.count !== 14 || m.shown.some((n) => n !== m.sum)) bad.push(`${width}px: ${m.count} plugins, $${m.sum} against ${m.shown}`);
+    if (m.saved !== m.sum - 299 || m.percent !== Math.round((1 - 299 / m.sum) * 100)) bad.push(`${width}px: saves $${m.saved} and ${m.percent}% of $${m.sum}`);
     if (m.hole) bad.push(`${width}px: the sum does not end the grid`);
     const want = width > 1024 ? 4 : width > 700 ? 3 : 2;
     if (m.cols !== want) bad.push(`${width}px: ${m.cols} across, expected ${want}`);

@@ -30,6 +30,7 @@
 .lp .wp-block-column { flex: 1 1 0; min-width: 0; }
 .lp .wp-block-column[style*="flex-basis"] { flex-grow: 0; flex-shrink: 1; }
 .lp .are-vertically-aligned-center > .wp-block-column { align-self: center; }
+.lp .are-vertically-aligned-center > .wp-block-column.is-vertically-aligned-bottom { align-self: flex-end; }
 
 .lp .wp-block-button__width { flex-basis: 100%; }
 .lp .wp-block-button__width .wp-block-button__link { display: block; }

@@ -1,0 +1,553 @@
+<!--@
+{
+  "title": "YayExtra - extra product options for WooCommerce",
+  "desc": "Text fields, swatches, file uploads and dates on WooCommerce products, each with its own price and shown only when it matters.",
+  "css": ["product", "showcase", "blocks"],
+  "js": ["product"],
+  "nav": "plugins",
+  "search": true
+}
+@-->
+
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <icon name="chevron-right" size="14" color="#949494" class="breadcrumb__first">
+  <a href="shop.html">Plugins</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <a href="shop.html?cat=Product%20Page">Product Page</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <span aria-current="page">YayExtra</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yayextra/product-page.webp" alt="A hoodie with print colors, print areas and add-ons, and a total that adds the extras" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>A hoodie with print colors, print areas and add-ons, and a total that adds the extras</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/product-page.webp" alt="A hoodie with print colors, print areas and add-ons, and a total that adds the extras" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/conditional-fields.webp" alt="The name and font fields appear once Print a name is ticked" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/cart.webp" alt="The cart with every chosen option and a gift wrapping fee" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/conditional-logic.webp" alt="The rule that shows Name to print when Print a name is ticked" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yayextra/fee-rule.webp" alt="A rule that adds a gift wrapping fee of $4.50 to the cart" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Works with your theme</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Tested up to WordPress 7.2</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>WooCommerce HPOS ready</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>YayExtra adds options to your WooCommerce products: names to print, photos to upload, delivery dates, gift boxes. Shoppers choose, and the price follows.</p>
+      <p>Set up the options once and use them on one product, a category or the whole store.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox">
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yayextra.png" alt="" width="40" height="40">
+      <h1>YayExtra</h1>
+      <span class="chip-card chip-card--top">Top rated</span>
+    </div>
+    <p class="buybox__tagline">Extra product options for WooCommerce</p>
+    <div class="buybox__rating">
+      <span class="stars" role="img" aria-label="Rated 4.8 out of 5"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"></span>
+      <span class="buybox__score"><strong>4.8</strong> <a href="#reviews">(25 ratings)</a></span>
+      <span class="buybox__installs"><span class="buybox__sep" aria-hidden="true"> · </span>1,000+ active installs</span>
+    </div>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one store<span class="tier__once">, or $299 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$99</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 stores<span class="tier__once">, or $499 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><strong data-tier-price>$199</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $999 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$499</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 14 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html" data-product="yayextra" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $99</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Version</dt><dd><span class="mono">2.2.0</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
+      <div><dt>Last updated</dt><dd>December 29, 2026</dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yayextra" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     From "Let shoppers make it their own" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
+     ================================================================= -->
+<blocks name="yayextra">
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with YayExtra</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="yayswatches.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayswatches"></span></div>
+        <div class="plugin-card__name">YaySwatches</div>
+        <p class="plugin-card__tag">Color, image &amp; button swatches for product variations.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="visually-hidden">Rated 5.0 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="https://yaycommerce.com/yayreviews-advanced-customer-reviews-for-woocommerce/" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayreviews"></span></div>
+        <div class="plugin-card__name">YayReviews</div>
+        <p class="plugin-card__tag">Advanced customer reviews with photos, reminders &amp; rewards.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="visually-hidden">Rated 5.0 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaypricing.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaypricing"></span></div>
+        <div class="plugin-card__name">YayPricing</div>
+        <p class="plugin-card__tag">Dynamic pricing, BOGO deals, bulk discounts &amp; scheduled flash sales.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="plugin-card__count" aria-hidden="true">(72)</span><span class="visually-hidden">Rated 5.0 out of 5 from 72 ratings on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yayboost.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayboost"></span></div>
+        <div class="plugin-card__name">YayBoost</div>
+        <p class="plugin-card__tag">18 sales boosters, from order bumps to a free shipping bar.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 14 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing, from the same tool
+     ================================================================= -->
+<blocks name="yayextra.closing">
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase YayExtra" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yayextra.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">YayExtra</div>
+      <div class="sticky-buy__note"><icon name="check-bold" size="12" color="#00a32a">30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$99</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$495</span></span><em data-tier-price>$199</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$499</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$99/yr</span>
+    </div>
+
+    <a href="checkout.html" data-product="yayextra" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>
+
+<!-- Changelog - opened by "See what's new" beside the version, or by the
+     address #changelog. Every release is listed, so nobody has to leave. -->
+<dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
+  <div class="modal__head">
+    <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yayextra.png" alt="" width="28" height="28">What's new in YayExtra</h2>
+    <button type="button" class="modal__close" aria-label="Close" data-changelog-close><icon name="close" size="20" glyph="23"></button>
+  </div>
+  <div class="modal__body">
+    <div class="changelog">
+          <div>
+            <div class="changelog__ver"><strong>2.2.0</strong><span>December 29, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Seven option types: switch, range slider, color picker, phone, location picker, domain and multi-select dropdown.</span></li>
+              <li><span class="tag tag--new">New</span><span>Templates for option sets.</span></li>
+              <li><span class="tag tag--new">New</span><span>Edit options in the cart in a popup.</span></li>
+              <li><span class="tag tag--new">New</span><span>Prices per character or per unit for input fields.</span></li>
+              <li><span class="tag tag--new">New</span><span>Date rules and WordPress date formats for the date picker.</span></li>
+              <li><span class="tag tag--new">New</span><span>Select all and clear all for options with several choices.</span></li>
+              <li><span class="tag tag--new">New</span><span>Search in dropdowns.</span></li>
+              <li><span class="tag tag--new">New</span><span>Settings for the width of a field and for hiding its label.</span></li>
+              <li><span class="tag tag--new">New</span><span>A maximum file size for uploads.</span></li>
+              <li><span class="tag tag--new">New</span><span>Show option sets to all customers, logged-in customers or guests.</span></li>
+              <li><span class="tag tag--new">New</span><span>Assign option sets to products by attribute.</span></li>
+              <li><span class="tag tag--new">New</span><span>Conditional logic based on the product variation.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A message for option values that have the same name.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A message when the status of an option set changes.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A product page loads only its own option sets.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in option values.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Several issues with editing options in the cart, and with the total after an edit.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error past the selection limit, and an Add to cart button that kept loading.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Settings mixed up between options, and a Save button that stayed off.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>File upload checks and the rounding of file sizes.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A PHP warning in swatches and warnings in the time picker.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.1</strong><span>December 8, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Product pages load only their own option sets and no media library.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The mini cart after an option was edited.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with Bookings for WooCommerce.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in text option values.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.0</strong><span>September 9, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Steps and accordions, a popup, a product list and a link.</span></li>
+              <li><span class="tag tag--new">New</span><span>Images, headings, dividers, spacing, paragraphs and HTML between the options.</span></li>
+              <li><span class="tag tag--new">New</span><span>Search in the list of option types.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Option types are grouped: input, choice list, swatch and static.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.3</strong><span>May 18, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Refresh the list of assigned products.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WordPress 7.0.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The admin role, and choosing products by name.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.2</strong><span>March 23, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The text of the edit link in the cart.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.1</strong><span>March 16, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Swatch borders and the button preview.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.0</strong><span>March 13, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Styles for swatches, buttons and the subtotal.</span></li>
+              <li><span class="tag tag--new">New</span><span>Assign an option set to all products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Selection limits for buttons and checkboxes.</span></li>
+              <li><span class="tag tag--new">New</span><span>File types for uploads.</span></li>
+              <li><span class="tag tag--new">New</span><span>Stock status and links for linked products.</span></li>
+              <li><span class="tag tag--new">New</span><span>Hooks for the total and subtotal text.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>A redesigned admin.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce 10.6.1.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.6.1</strong><span>October 24, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The license menu was removed.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.6</strong><span>July 12, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Product queries.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in product queries.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.5</strong><span>June 25, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Turn off past dates in the date picker.</span></li>
+              <li><span class="tag tag--new">New</span><span>A selection limit for checkboxes.</span></li>
+              <li><span class="tag tag--new">New</span><span>Switches for tooltips.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The look of uploads and of the date and time pickers.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The mini cart.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.4</strong><span>May 21, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A maximum number of choices for swatches.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.3</strong><span>March 26, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Turn off Sundays or other days in the date picker.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Permission checks for a request in the admin.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.5.2</strong><span>March 7, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Scripts, and marks for required fields.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Choosing products that match all conditions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.4.0</strong><span>September 16, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce 9.3.1.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The total price of variable products.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A warning about image types.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.9</strong><span>September 1, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The order in which cart totals are calculated.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Works with quantity dropdowns.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.8</strong><span>August 1, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>File types are checked before an upload.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.7</strong><span>July 20, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WordPress 6.6 and WooCommerce 9.1.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.6</strong><span>April 25, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A hook for cart totals.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The extra subtotal is hidden when it is zero.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The checks of text fields.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.4</strong><span>March 15, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Quotation marks in dropdowns, buttons and swatches.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Rules based on text fields.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3.1</strong><span>January 16, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The placeholder of dropdowns.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.3</strong><span>November 28, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Products that no longer exist are taken off the list.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Tax on fees and discounts.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.9</strong><span>November 7, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An option set that showed twice on the product page.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.8</strong><span>October 18, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Product queries.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.7</strong><span>October 2, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with PHP 8.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.6</strong><span>September 15, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A processing issue.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.5</strong><span>August 30, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Scripts.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The matching of products.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.4</strong><span>August 11, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A text area.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The logic of rules.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.3</strong><span>August 9, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A script issue.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.2</strong><span>August 7, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A script issue.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2.1</strong><span>June 22, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Conditional logic keeps the default values.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.2</strong><span>June 16, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with WooCommerce HPOS.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.8</strong><span>June 14, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A filter for where the script loads.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.7</strong><span>June 2, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Priorities for option sets.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.6</strong><span>May 17, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The YayCommerce menu.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.5</strong><span>May 11, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Field checks.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Script issues and an option set that showed twice.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.4</strong><span>April 13, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The translation file.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.3</strong><span>March 16, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Works with the new YayCurrency version.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Add to cart without a page load, and variable products.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.2</strong><span>January 19, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A badge with the number of items.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The admin and its texts.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1.1</strong><span>January 10, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The notice when WooCommerce is not active.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.1</strong><span>September 21, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The admin.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Coding standards.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>1.0</strong><span>August 20, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The first release.</span></li>
+            </ul>
+          </div>
+    </div>
+  </div>
+</dialog>

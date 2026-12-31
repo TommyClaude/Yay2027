@@ -14,7 +14,10 @@
     "yaycheckout": "/yaycheckout-woocommerce-checkout-page-builder/",
     "yaymatik": "/yaymatik-automation-for-woocommerce/",
     "yayswatches": "/yayswatches-variation-swatches-for-woocommerce/",
-    "yay-bulk-order": "/yay-bulk-order-for-woocommerce/"
+    "yaymagic": "/yaymagic-wordpress-email-builder/",
+    "yay-bulk-order": "/yay-bulk-order-for-woocommerce/",
+    "yayextra": "/yayextra-woocommerce-extra-product-options/",
+    "yaycurrency": "/yaycurrency-woocommerce-multi-currency-switcher/"
   },
   "store": {
     "login": "https://yaycommerce.com/login/",
@@ -28,7 +31,10 @@
       "yaycheckout": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yaymatik": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yayswatches": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yaymagic": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yay-bulk-order": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yayextra": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yaycurrency": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "all-access": { "annual": [""], "lifetime": [""] }
     }
   },
