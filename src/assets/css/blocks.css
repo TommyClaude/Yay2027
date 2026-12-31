@@ -60,6 +60,17 @@
 /* The initials of a customer: a disc, however wide the letters are. */
 .yay-page .yay-avatar { flex: none; box-sizing: border-box; width: 48px; height: 48px; padding-inline: 0 !important; }
 
+/* Five reviews leave no gap: two and a wide one, or three over two wider ones. */
+@media (min-width: 782px) {
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .yay-page .yay-swipe > .yay-review:nth-child(5):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) > .yay-review { grid-column: span 2; }
+  .yay-page .yay-swipe:has(> .yay-review:nth-child(5):last-child) > .yay-review:nth-child(n + 4) { grid-column: span 3; }
+}
+
 /* A tablet held upright: cards keep standing beside each other. */
 @media (min-width: 600px) and (max-width: 781px) {
   .yay-page .wp-block-columns.wp-block-columns.yay-cards { flex-wrap: nowrap !important; gap: 20px; }
@@ -94,6 +105,7 @@
   .yay-page .yay-swipe--three.yay-swipe {
     display: flex !important;
     flex-direction: row !important;
+    width: auto !important; /* the site's own width would end the row before the screen's edge */
     gap: 12px !important;
     margin-inline: clamp(-24px, -4vw, -16px) !important;
     margin-bottom: -26px !important;
@@ -112,6 +124,7 @@
   .yay-page .yay-swipe {
     display: flex !important;
     flex-direction: row !important;
+    width: auto !important; /* the site's own width would end the row before the screen's edge */
     gap: 12px !important;
     margin-inline: clamp(-24px, -4vw, -16px) !important;
     margin-bottom: -26px !important;

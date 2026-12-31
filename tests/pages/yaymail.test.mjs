@@ -70,7 +70,7 @@ await check('the part made by the landing page tool is connected to the site: bu
     buy: [...document.querySelectorAll('.lp a[data-product="yaymail"]')].map((a) => a.getAttribute('href')).join(),
     loose: [...document.querySelectorAll('.lp a')].filter((a) => { const to = a.getAttribute('href'); return !to || (to.startsWith('#') && !document.getElementById(to.slice(1))); }).map((a) => a.textContent),
     support: document.querySelectorAll('.lp a[href="support.html"]').length,
-    rows: [...document.querySelectorAll('.yay-swipe')].map((row) => row.scrollWidth > row.clientWidth + 100 && new Set([...row.querySelectorAll('.wp-block-column')].map((c) => Math.round(c.getBoundingClientRect().top))).size === 1),
+    rows: [...document.querySelectorAll('.yay-swipe')].map((row) => row.scrollWidth > row.clientWidth + 100 && new Set([...row.querySelectorAll('.wp-block-column, .yay-review')].map((c) => Math.round(c.getBoundingClientRect().top))).size === 1),
     open: document.querySelectorAll('.yay-question[open]').length,
     raw: document.querySelectorAll('blocks').length,
   }));
@@ -80,7 +80,7 @@ await check('the part made by the landing page tool is connected to the site: bu
   expect(seen.buy === 'checkout.html?item=yaymail', `the closing button leads to ${seen.buy}`);
   expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
   expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
-  expect(seen.rows.length === 1 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
+  expect(seen.rows.length === 2 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
   expect(seen.open === 1 && now === 2, 'the questions do not open');
 });
 
