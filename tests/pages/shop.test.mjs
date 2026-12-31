@@ -228,15 +228,13 @@ await check('"Not sure which one?" ends the grid without a hole in every categor
     const level = Math.abs(ask.top - last.top) < 1;
     return { ends: Math.abs(ask.right - grid.right) < 1, joined: level ? ask.left - last.right < 24 && Math.abs(ask.height - last.height) < 1 : ask.top >= last.bottom && Math.abs(ask.left - grid.left) < 1 && Math.abs(last.right - grid.right) < 1, link: document.querySelector('.ask a').getAttribute('href') };
   });
-  for (const width of [390, 768, 1024, 1440]) {
+  for (const width of [390, 640, 768, 860, 1024, 1440]) {
     const h = await open(browser, PAGE, { width });
     await h.page.selectOption('[data-shop-sort]', 'priceAsc');
     for (const cat of ['All', 'Marketing & Sales', 'Emails & Notifications', 'Product Page', 'Payments & B2B']) {
       await tab(h.page, cat).click();
       const got = await place(h.page);
-      // Two across, three cards leave one place beside the third.
-      const odd = width === 768 && ['Marketing & Sales', 'Product Page'].includes(cat);
-      expect(got.ends && got.link === 'support.html' && (got.joined || odd), `${width}px ${cat}: ${JSON.stringify(got)}`);
+      expect(got.ends && got.link === 'support.html' && got.joined, `${width}px ${cat}: ${JSON.stringify(got)}`);
     }
     await close(h);
   }
@@ -364,7 +362,7 @@ await check('on a phone the fields and tabs are thumb-sized, the fields take 16p
     expect(m.search.height >= 44 && m.sort.height >= 44, `${width}px: fields are ${m.search.height}px and ${m.sort.height}px tall`);
     expect(m.tab.height >= 44, `${width}px: a tab is ${m.tab.height}px tall`);
     expect(m.searchText >= 16 && m.sortText >= 16, `${width}px: field text is ${m.searchText}px / ${m.sortText}px (Safari zooms under 16)`);
-    expect(m.gutter === 16 && m.cardPad === 16, `${width}px: gutter ${m.gutter}px, card padding ${m.cardPad}px`);
+    expect(m.gutter === 16 && m.cardPad === (width <= 340 ? 14 : 16), `${width}px: gutter ${m.gutter}px, card padding ${m.cardPad}px`);
     expect(m.searchFull === m.wide - 32, `${width}px: the search field is ${m.searchFull}px of ${m.wide - 32}px`);
     expect(m.iconBesideName, `${width}px: the icon is not beside the name`);
     expect(m.cardHeight <= 170, `${width}px: a card is ${m.cardHeight}px tall`);

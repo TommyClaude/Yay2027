@@ -140,6 +140,9 @@ await check('the Plugins menu opens on hover, lists fourteen plugins, and closes
   expect(await mega.isVisible(), 'menu did not open on hover');
   expect((await h.page.locator('.mega .mega-row').count()) === 14, 'expected 14 plugin rows');
   const box = await mega.boundingBox();
+  // The list of the All Access side ends just above its button: no hole between them.
+  const gap = await h.page.evaluate(() => document.querySelector('.mega__bundle-cta').getBoundingClientRect().top - document.querySelector('.mega__bundle-list').getBoundingClientRect().bottom);
+  expect(gap >= 16 && gap <= 28, `${Math.round(gap)}px between the All Access list and its button`);
   expect(box.x >= 0 && box.x + box.width <= 1440, 'menu is cut off by the viewport');
   await h.page.mouse.move(700, 800);
   await h.page.waitForTimeout(450);
@@ -691,8 +694,9 @@ await check('a campaign link carries its coupon: All Access passes it on, a deto
 await check('phone: at every width from 320 to 620px the promo bar is one line, during a sale with its countdown, and all of it is the link', async () => {
   const h = await open(browser, 'index', { width: 320, height: 852 });
   const bad = [];
-  for (const sale of [false, true]) {
-    if (sale) await h.page.goto(await saleBuild(3 * 86400000), { waitUntil: 'load' });
+  // The last days, and a sale of more than nine days: its clock is one figure longer.
+  for (const sale of [0, 3, 12]) {
+    if (sale) await h.page.goto(await saleBuild(sale * 86400000), { waitUntil: 'load' });
     for (let width = 320; width <= 620; width += width < 440 ? 1 : 10) {
       await h.page.setViewportSize({ width, height: 852 });
       const r = await h.page.evaluate(() => {
@@ -701,7 +705,7 @@ await check('phone: at every width from 320 to 620px the promo bar is one line, 
         const hit = document.elementFromPoint(40, bar.top + bar.height / 2);
         return { h: bar.height, timer: timer ? timer.getBoundingClientRect().width : 0, hit: hit && hit.closest('a') ? hit.closest('a').className : (hit ? hit.className : '') };
       });
-      if (r.h > 40) bad.push(`${width}px: the bar is ${Math.round(r.h)}px tall, so it wrapped`);
+      if (r.h > 40) bad.push(`${width}px, ${sale ? `${sale} days left` : 'no sale'}: the bar is ${Math.round(r.h)}px tall, so it wrapped`);
       if (sale && !(r.timer > 0)) bad.push(`${width}px: the countdown is hidden`);
       if (!/promo__link/.test(r.hit)) bad.push(`${width}px: tapping the offer text does not follow the link (hit ${r.hit || 'nothing'})`);
     }
