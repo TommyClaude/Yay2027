@@ -148,12 +148,12 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   color: inherit;
-  transition: border-color .15s, box-shadow .15s;
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .answer:hover {
-  border-color: var(--ink-4);
-  box-shadow: var(--sh-card-hover);
+  background: var(--hover-tint);
+  box-shadow: var(--sh-lift);
   color: inherit;
 }
 

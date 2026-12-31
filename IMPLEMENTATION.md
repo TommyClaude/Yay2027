@@ -49,11 +49,11 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 |---|---|---|
 | Home | `index.html` | Hero, all fourteen plugins by goal, three plugins at work, All Access, why stores stay, customers |
 | Shop | `shop.html` | Search, category tabs and sort over the 14 cards in the HTML; the view lives in the address (`?cat=`, `q=`, `sort=`) |
-| Product | `yaypricing.html` | Gallery, buy box, purchase bar; the features are laid out by `showcase.css` (panels, cards) and `included.css` (what every plan includes), the customer quotes by `quotes.css`; the changelog is a dialog (`#changelog`) |
+| Product | `yaypricing.html` | Gallery, buy box, purchase bar; from the opening to the closing panel the blocks of the landing page tool (`<blocks name="yaypricing">`, as on YayBoost: change them there); the changelog is a dialog (`#changelog`) |
 | Product | `yayboost.html` | From the opening to the closing panel it is made of the blocks of the landing page tool (`<blocks name="yayboost">`, files in `src/blocks/` written by `features/site.js` of Plugin-Screenshots: change them there), the same ones that are pasted into the WordPress editor. The same pattern with the plugin's own facts: 18 features, goals to start from, feature pictures from `Plugin-Screenshots`, no reviews or case study until there are real ones |
 | Product | `yaymail.html` | Made of the blocks of the landing page tool like `yayboost.html` (`<blocks name="yaymail">`). The same pattern: 20 feature pictures from `Plugin-Screenshots`, the emails it covers in place of goals. Conditional logic and other plugins' emails are paid addons and only named in the FAQ |
 | Product | `yaycheckout.html` | The same pattern: features in four stages, the ten templates by kind; no ratings or install counts until there are real ones |
-| Product | `yaymatik.html` | The same pattern: 19 features, the plugin's own templates by goal, screenshots of the real plugin (1.0.0, on a demo store). Its prices stand on the buy box (`data-pricing`), because they differ from the ones in `product.js` |
+| Product | `yaymatik.html` | Made of blocks like YayBoost (`<blocks name="yaymatik">`): 19 features, the plugin's own templates by goal, screenshots of the real plugin (1.0.0, on a demo store). Its prices stand on the buy box (`data-pricing`), because they differ from the ones in `product.js` |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through. The cart holds the plan named in the address (`?item=yayboost&plan=1&period=lifetime`) |
 | Thank you | `thank-you.html` | The order checkout has just taken (or a sample), licence key with Copy, three setup steps |
@@ -177,8 +177,11 @@ rather than styling:
 1. **Static cards don't react to hover.** The prototype's catch-all selectors
    gave a hover shadow to any bordered box, including ones that aren't
    clickable; the design conversation repeatedly asked for the opposite. Only
-   links lift here. For the same reason the text links with an
-   arrow hover like text links.
+   cards that are links react, and softly: over .15s the whole card takes a
+   faint warm tint (`--hover-tint`) and a slightly wider shadow (`--sh-lift`).
+   No blue, no heavy shadow, and the card does not move. On Home's three picture cards the picture also grows by 2% inside
+   its frame, unless the visitor asks for reduced motion. For the same reason
+   the text links with an arrow hover like text links.
 2. **The header shadow is on every page.** The prototype had it everywhere
    except Home, which was an oversight in a shared component.
 3. **The header is Home's on every page.** The prototypes were drawn at
@@ -415,8 +418,8 @@ should come back identical.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
-- **No product page mentions a free version.** Where a table compared Free with Pro
-  stands a card with what every plan includes (`included.css`). YayPricing and
+- **No product page mentions a free version.** The first question under
+  "Questions before you buy?" says how the plans differ. YayPricing and
   YayBoost still hold their links to wordpress.org between `<!--free-->` and
   `<!--/free-->`; the build leaves them out unless a page says `"free": true`.
 - **A sale is switched on by hand.** `src/sale.json` holds its name, offer,
