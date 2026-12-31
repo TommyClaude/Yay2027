@@ -15,7 +15,6 @@
   .basics,
   .versus,
   .questions,
-  .closing { padding-block: 88px; }
 
   .questions { gap: 44px; }
   .closing h2 { font-size: 30px; }
@@ -82,16 +81,18 @@
   .basics,
   .versus,
   .questions,
-  .closing { padding-block: 64px; }
+  .closing {
+    padding-block: 40px;
+    background: radial-gradient(circle at 64% 100%, var(--brand) 70vw, #4a68ee 70.2vw, #4a68ee 90vw, var(--accent) 90.2vw);
+  }
+
+  .closing .panel { grid-template-columns: minmax(0, 1fr); }
 
   .questions { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .questions h2,
   .closing h2 { font-size: 27px; }
   .closing .panel--sun h2 { font-size: 40px; }
-  .closing .panel__text { padding-block: 36px 12px; }
-
-  /* The picture runs the width of the panel: the circle starts outside it. */
-  .panel--sun .panel__media::before { left: -10%; width: 60%; }
+  .closing .panel__text { padding: 16px 0 12px; }
   .basics__head { margin-bottom: 32px; }
   .versus__head { margin-bottom: 46px; }
 
@@ -201,21 +202,16 @@
   .basics,
   .versus,
   .questions,
-  .closing { padding-block: 48px; }
 
   .questions { gap: 18px; }
   .questions h2,
   .closing h2 { font-size: 24px; }
   .questions__head p { margin: 8px 0 18px; font-size: 15px; }
-  .closing .panel__text { padding: 28px 22px 8px; }
   .closing .panel__text p { margin-top: 10px; }
   .closing .panel--sun h2 { font-size: clamp(27px, 8.6vw, 36px); }
   .closing .panel--sun p { margin-top: 12px; font-size: 16px; }
   .closing__actions { margin-top: 22px; }
   .closing__actions .btn { width: 100%; }
-
-  /* The card fills the width: the circle shows in the space under it. */
-  .panel--sun .panel__media::before { width: 75%; }
   .modal--log { width: calc(100% - 24px); }
   .modal--log .modal__body { padding: 20px 18px 24px; }
   .basics__head { margin-bottom: 24px; }

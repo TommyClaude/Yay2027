@@ -139,24 +139,6 @@
 .panel--sky { background: #e8ecfd; }
 .panel--blue { background: var(--accent); }
 
-/* A yellow circle behind the picture. It starts at the picture's own edge, so
-   it never reaches the words or the buttons. */
-.panel--sun .panel__media { position: relative; }
-
-.panel--sun .panel__media::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 54%;
-  aspect-ratio: 1;
-  background: var(--brand);
-  border-radius: 50%;
-  transform: translateY(38%);
-}
-
-.panel--sun img { position: relative; }
-
 .panel__text { padding: 40px 24px 40px 56px; }
 
 .panel :is(h3, h4) { font-size: 28px; line-height: 1.2; }
@@ -571,13 +553,26 @@
 .questions .faq__a { text-wrap: pretty; }
 
 /* =========================================================================
-   Closing: the last panel, with the order all of it leads to. The one strong
-   block of a page, so its words are white and its pictures have no ground of
-   their own.
+   Closing: the last words of Home and All Access, a blue band from edge to edge
+   with a large yellow disc and a lighter ring that run out of it. The product
+   pages end in the same band, made by the landing page tool (blocks.css): change
+   both together. Its pictures have no ground of their own.
    ====================================================================== */
 
-.closing { padding-block: 112px; }
-.closing .panel__text { padding-block: 48px; }
+.closing {
+  padding-block: 44px;
+  background: radial-gradient(circle at 80% 100%, var(--brand) 32vw, #4a68ee 32.1vw, #4a68ee 42vw, var(--accent) 42.1vw);
+}
+
+.closing .panel {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.closing .panel__text { padding: 40px 16px 40px 0; }
 .closing h2 { font-size: 38px; color: #fff; }
 .closing .panel__text p { margin-top: 16px; color: #fff; }
 
@@ -597,8 +592,8 @@
 /* On Home these are the last words of the page: as large as those of the All
    Access section, and in step with the price on the card beside them. */
 .closing .panel--sun h2 {
-  font-size: clamp(34px, 4vw, 52px);   /* two lines at every width */
-  line-height: 1.13;
+  font-size: clamp(30px, 3.3vw, 48px);   /* as on the product pages */
+  line-height: 1.14;
   letter-spacing: -.024em;
 }
 
@@ -606,8 +601,8 @@
 .panel--sun .closing__actions { gap: 12px; }
 .panel--sun .closing__actions .btn { height: 52px; padding-inline: 28px; font-size: 16px; }
 
-@media (min-width: 861px) {
-  .panel--sun .panel__text { padding-right: 0; }
+@media (min-width: 1500px) {
+  .closing { background: radial-gradient(circle at calc(50% + 450px) 100%, var(--brand) 470px, #4a68ee 471px, #4a68ee 615px, var(--accent) 616px); }
 }
 
 .closing__free { color: #fff; box-shadow: inset 0 0 0 1px #fff; }
