@@ -239,12 +239,21 @@
      Sticky purchase bar
 
      Appears once the buy box has scrolled past, hides again near the footer
-     so it never covers it.
+     so it never covers it, and steps aside while another button that buys
+     the plugin is on screen: two at once compete.
      -------------------------------------------------------------------- */
 
   var bar = document.querySelector(".sticky-buy");
   var buybox = document.querySelector(".buybox");
   var footer = document.querySelector(".site-footer");
+  var ownButtons = [].filter.call(document.querySelectorAll("a[data-product]"), function (link) {
+    return !link.closest(".sticky-buy, .buybox, dialog");
+  });
+
+  function onScreen(el) {
+    var box = el.getBoundingClientRect();
+    return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+  }
 
   function keyboardIsOn(el) {
     var active = document.activeElement;
@@ -256,7 +265,7 @@
     var sync = function () {
       var passed = buybox.getBoundingClientRect().bottom < 0;
       var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
-      var show = passed && !nearFooter;
+      var show = passed && !nearFooter && !ownButtons.some(onScreen);
       /* It does not go from under a keyboard that is on one of its buttons.
          (A button the pointer pressed keeps focus too, and must not keep
          the bar up over the footer.) */

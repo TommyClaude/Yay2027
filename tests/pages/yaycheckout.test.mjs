@@ -62,7 +62,7 @@ await check('the part made by the landing page tool is connected to the site: bu
   await h.page.locator('.yay-question summary').nth(1).click();
   const now = await h.page.locator('.yay-question[open]').count();
   await close(h);
-  expect(seen.buy === 'checkout.html?item=yaycheckout,checkout.html?item=yaycheckout', `buy buttons lead to ${seen.buy}`);
+  expect(seen.buy === 'checkout.html?item=yaycheckout', `the closing button leads to ${seen.buy}`);
   expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
   expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
   expect(seen.rows.length === 2 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
