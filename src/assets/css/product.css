@@ -70,6 +70,7 @@
   border: 2px solid var(--line-2);
   border-radius: var(--r-tile);
   cursor: pointer;
+  transition: border-color var(--fade);
 }
 
 .gallery__thumb:hover { border-color: var(--accent); }
@@ -307,7 +308,7 @@
   border-radius: var(--r-inline);
   color: var(--ink);
   font-size: 12.5px;
-  transition: border-color .12s, background .12s;
+  transition: border-color var(--fade), background var(--fade);
 }
 
 .buybox__bundle:hover {

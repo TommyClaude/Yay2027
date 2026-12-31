@@ -27,7 +27,7 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background .1s, box-shadow .1s, color .1s;
+  transition: background .15s ease-out, box-shadow .15s ease-out, color .15s ease-out;
 }
 
 /* The ring is a shadow so it can be two-tone. The outline is invisible
@@ -195,10 +195,10 @@ a.btn--tertiary:hover { color: var(--accent-hover); }
   box-shadow: var(--sh-soft);
 }
 
-a.card { color: inherit; display: block; }
+a.card { color: inherit; display: block; transition: box-shadow var(--fade); }
 
 a.card:hover {
-  box-shadow: var(--sh-card-hover);
+  box-shadow: var(--sh-lift);
   color: inherit;
 }
 
@@ -212,11 +212,12 @@ a.card:hover {
   border-radius: var(--r-card);
   box-shadow: var(--sh-soft);
   color: inherit;
-  transition: box-shadow .15s ease;
+  transition: background var(--fade), box-shadow var(--fade);
 }
 
 .plugin-card:hover {
-  box-shadow: var(--sh-card-hover);
+  background: var(--hover-tint);
+  box-shadow: var(--sh-lift);
   color: inherit;
 }
 
