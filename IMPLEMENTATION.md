@@ -55,6 +55,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Product | `yaycheckout.html` | Made of the landing page tool's blocks like `yayboost.html` (`<blocks name="yaycheckout">`). The same pattern: features in four stages, the ten templates by kind; no ratings or install counts until there are real ones |
 | Product | `yaymatik.html` | Made of blocks like YayBoost (`<blocks name="yaymatik">`): 23 features, the plugin's own templates by goal, screenshots of the real plugin (1.0.0, on a demo store). Its prices stand on the buy box (`data-pricing`), because they differ from the ones in `product.js` |
 | Product | `yaymagic.html` | Made of blocks like YayBoost (`<blocks name="yaymagic">`): 19 features. Prices on the buy box (`data-pricing`), as on YayMatik. No version and no changelog: the releases of the paid edition are not published |
+| Product | `yay-bulk-order.html` | Made of blocks like YayBoost (`<blocks name="yay-bulk-order">`): 20 features, screenshots of the real plugin (1.0.3, on a demo store). Prices on the buy box (`data-pricing`), as on YayMatik |
 | All Access | `all-access.html` | The license, bundle contents, annual vs lifetime, FAQ |
 | Checkout | `checkout.html` | One form in three numbered cards, order bump, coupons, PayPal / card; checked before it goes through. The cart holds the plan named in the address (`?item=yayboost&plan=1&period=lifetime`) |
 | Thank you | `thank-you.html` | The order checkout has just taken (or a sample), licence key with Copy, three setup steps |
