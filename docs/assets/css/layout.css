@@ -359,6 +359,19 @@
   color: var(--ink);
 }
 
+/* A plugin whose page is on this website has a green dot; the others still lead to yaycommerce.com. It comes by
+   itself with the link. Only for the time the pages are being made: remove this rule before the launch. */
+.mega-row:not([href^="http"]) .mega-row__name::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  vertical-align: 1px;
+}
+
 /* The license card, and what it costs ------------------------------------ */
 .mega__bundle {
   display: flex;
