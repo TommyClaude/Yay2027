@@ -79,17 +79,26 @@
 .home-head a { flex: none; font-size: 16px; font-weight: 500; }
 
 /* =========================================================================
-   Every plugin, in four columns
+   Every plugin: four quiet cards, one to a goal
    ====================================================================== */
+
+#catalog .home-head { margin-bottom: 32px; }
 
 .goal-cols {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  gap: 16px;
+}
+
+/* The rows reach 12px past the words, so the fill under the pointer has air. */
+.goal-col {
+  padding: 28px 12px 22px;
+  border-radius: var(--r-card);
+  background: var(--sand);
 }
 
 .goal-col h3 {
-  margin-bottom: 24px;
+  margin: 0 12px 14px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
@@ -98,14 +107,20 @@
 .goal-col h3 a { color: var(--ink); }
 .goal-col h3 a:hover { color: var(--accent); }
 
-.goal-col ul { display: grid; gap: 24px; }
+.goal-col ul { display: grid; gap: 4px; }
 
 .plugin-row {
   display: flex;
   align-items: center;
   gap: 14px;
+  padding: 8px 12px;
+  border-radius: var(--r-card);
   line-height: 1.45;
+  transition: background var(--fade);
 }
+
+/* One flat, pale fill behind the whole plugin; no shadow, no blue name. */
+.plugin-row:hover { background: var(--hover-tint); }
 
 .plugin-row .ptile { flex: none; }
 
@@ -117,7 +132,6 @@
 }
 
 .plugin-row strong + span { font-size: 14.5px; color: #646970; }
-.plugin-row:hover strong { color: var(--accent); }
 
 /* =========================================================================
    What the plugins do in a store
