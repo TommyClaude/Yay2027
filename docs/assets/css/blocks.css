@@ -76,6 +76,9 @@
 }
 
 @media (max-width: 599px) {
+  /* A last panel with a picture on each side: only the second one. */
+  .yay-page .yay-between > .wp-block-column:first-child:not(:last-child) { display: none; }
+  .yay-page .yay-between > .wp-block-column:last-child img { aspect-ratio: 1.25; object-fit: cover; object-position: 50% 12%; }
   /* The last panel: a button across it, and the picture without its empty left side. */
   .yay-page .yay-closing .wp-block-button { flex-basis: 100%; }
   .yay-page .yay-closing .wp-block-button__link { display: block; text-align: center; }
