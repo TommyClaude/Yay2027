@@ -38,13 +38,15 @@ await check('every picture is served by the site, loads, says what it shows and 
       const src = img.getAttribute('src'), box = img.getBoundingClientRect(), out = [];
       if (!src.startsWith('assets/')) out.push(`${src} is remote`);
       if (!img.naturalWidth) out.push(`${src} does not load`);
+      // The customers' photos and the mark of the live chat stand beside their words: square or nearly, and silent.
+      if (/\/(face-[a-z]+|chat-smile)\.webp$/.test(src)) return Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) > 0.02 ? [...out, `${src} is stretched`] : out;
       if (!img.alt) out.push(`${src} has no alt`);
       if (img.closest('.lp') && getComputedStyle(img).objectFit !== 'cover' && Math.abs(box.width / box.height - 1400 / 940) > 0.02) out.push(`${src} is stretched`);
       return out;
     }));
     const count = await h.page.locator('.lp img').count();
     await close(h);
-    expect(count === 23, `${count} feature pictures`);
+    expect(count === 30, `${count} feature pictures`);
     expect(bad.length === 0, `${width}px: ${bad.join(' ; ')}`);
   }
 });
@@ -80,7 +82,7 @@ await check('the part made by the landing page tool is connected to the site: bu
   expect(seen.buy === 'checkout.html?item=yaymail', `the closing button leads to ${seen.buy}`);
   expect(!seen.loose.length, `links to nowhere: ${seen.loose.join(', ')}`);
   expect(seen.support === 1 && seen.raw === 0, 'the support link or the blocks are missing');
-  expect(seen.rows.length === 2 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
+  expect(seen.rows.length === 3 && seen.rows.every(Boolean), `swiped rows: ${seen.rows}`);
   expect(seen.open === 1 && now === 2, 'the questions do not open');
 });
 
