@@ -49,7 +49,7 @@
     var plan = known ? Number(query.get("plan")) : 1;
     if (!SITES[plan]) plan = 0;
     if (!known) { id = "yaypricing"; period = "annual"; }
-    return { id: id, name: PLUGINS[id], period: period, sites: SITES[plan], price: (OWN_PLANS[id] || PLANS)[period][plan] };
+    return { id: id, name: PLUGINS[id], period: period, sites: plan === 1 && OWN_PLANS[id] && OWN_PLANS[id].sites ? OWN_PLANS[id].sites + " sites" : SITES[plan], price: (OWN_PLANS[id] || PLANS)[period][plan] };
   }
 
   var ITEM = chosen();

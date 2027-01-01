@@ -21,6 +21,9 @@
      cat       one of CATEGORIES
      text      the sentence on the card
      annual, lifetime   prices for 1 site, 5 sites and unlimited sites
+     sites     optional: 3 where the middle plan is for 3 sites, not 5
+     buy       optional, for the live site: the store's address of each plan,
+               { "annual": [3 links], "lifetime": [3 links] }
      ourPrice  the page on yaycommerce.com could not be read for its price,
                so this one is a stand-in: check it before launch
      live      the last part of its address on yaycommerce.com
@@ -74,7 +77,7 @@ function tabs(addons) {
 }
 
 function prices(addons) {
-  const list = Object.fromEntries(addons.map((a) => [pageOf(a), { name: titleOf(a), annual: a.annual, lifetime: a.lifetime }]));
+  const list = Object.fromEntries(addons.map((a) => [pageOf(a), { name: titleOf(a), annual: a.annual, lifetime: a.lifetime, ...(a.sites && { sites: a.sites }) }]));
   return `<script type="application/json" data-addon-prices>${JSON.stringify(list).replace(/</g, "\\u003c")}</script>`;
 }
 
@@ -84,11 +87,12 @@ function prices(addons) {
    shows), compat, intro, needs, docs and related (ids of three addons).
    --------------------------------------------------------------------- */
 
-const SITES = [["Single site", "For one store"], ["5 sites", "Up to 5 stores"], ["Unlimited sites", "For agencies"]];
+const middle = (addon) => addon.sites || 5;
+const sitesOf = (addon) => [["Single site", "For one store"], [`${middle(addon)} sites`, `Up to ${middle(addon)} stores`], ["Unlimited sites", "For agencies"]];
 
 function top(addon, say) {
   const title = esc(titleOf(addon));
-  const five = (list) => ({ prices: list.map(usd), anchor: usd(list[0] * 5), save: `Save ${usd(list[0] * 5 - list[1])}` });
+  const five = (list) => ({ prices: list.map(usd), anchor: usd(list[0] * middle(addon)), save: `Save ${usd(list[0] * middle(addon) - list[1])}` });
   const pricing = JSON.stringify({ annual: five(addon.annual), lifetime: five(addon.lifetime) });
   const slide = (n) => `assets/img/addons/${addon.id}-${n}.webp`;
   const tick = '<span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span>';
@@ -145,7 +149,7 @@ ${say.intro.map((text) => `      <p>${esc(text)}</p>`).join("\n")}
     <!-- The "once" prices are for a page where script does not run and nothing
          can switch to them. -->
     <div class="tiers" role="group" aria-label="License tier">
-${SITES.map(([sites, note], i) => `      <button type="button" class="tier${i ? "" : " is-active"}" aria-pressed="${!i}">
+${sitesOf(addon).map(([sites, note], i) => `      <button type="button" class="tier${i ? "" : " is-active"}" aria-pressed="${!i}">
         <span class="tier__dot" aria-hidden="true"><span></span></span>
         <span class="tier__body">
           <span class="tier__sites">${sites}</span>
@@ -176,14 +180,14 @@ ${SITES.map(([sites, note], i) => `      <button type="button" class="tier${i ? 
 
     <dl class="buybox__specs">
       <div><dt>Works with</dt><dd><a href="yaymail.html">YayMail</a>${say.needs ? ` and ${esc(say.needs)}` : ""}</dd></div>
-      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaymail/addons/${say.docs}" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaymail/addons${say.docs ? `/${say.docs}` : ""}" target="_blank" rel="noopener">Read the docs</a></dd></div>
       <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
     </dl>
   </div>
 </section>`;
 }
 
-const strike = (addon) => `<span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>${usd(addon.annual[0] * 5)}</span></span>`;
+const strike = (addon) => `<span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>${usd(addon.annual[0] * middle(addon))}</span></span>`;
 
 function related(addons, hasPage, say) {
   const card = (href, icon, name, text, kind, price) => `      <a href="${href}" class="plugin-card">
@@ -225,7 +229,7 @@ function stickyBar(addon) {
     </div>
 
     <div class="sticky-buy__tiers" role="group" aria-label="License tier">
-${SITES.map(([sites], i) => `        <button type="button" class="sticky-buy__tier${i ? "" : " is-active"}" aria-pressed="${!i}">
+${sitesOf(addon).map(([sites], i) => `        <button type="button" class="sticky-buy__tier${i ? "" : " is-active"}" aria-pressed="${!i}">
           <span>${sites}</span>${i === 1 ? strike(addon) : ""}<em data-tier-price>${usd(addon.annual[i])}</em>
         </button>`).join("\n")}
     </div>
@@ -241,6 +245,18 @@ ${SITES.map(([sites], i) => `        <button type="button" class="sticky-buy__ti
 }
 
 /* ------------------------------------------------------------------------ */
+
+/* The live site: each addon page has the address it has on yaycommerce.com, and
+   its buy buttons lead to the links under "buy" in addons.json. Until those are
+   filled in, the live build names them as missing. */
+export function connectAddons(site, addons, pages) {
+  const empty = () => ({ annual: ["", "", ""], lifetime: ["", "", ""] });
+  for (const addon of addons) {
+    if (!pages.includes(pageOf(addon))) continue;
+    site.paths[pageOf(addon)] = `/yaymail-addons/${addon.live}/`;
+    site.store.buy[pageOf(addon)] = addon.buy || empty();
+  }
+}
 
 export function placeAddons(content, meta, addons, pages, where) {
   const hasPage = (addon) => pages.includes(pageOf(addon));

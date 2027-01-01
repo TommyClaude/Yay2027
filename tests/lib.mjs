@@ -4,6 +4,7 @@
 // Playwright. They never touch the network: every remote request is answered
 // locally, so a run is deterministic and works offline.
 
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,11 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = process.env.SITE_DIR || path.join(ROOT, 'docs');
 
-export const PAGES = ['index', 'shop', 'yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'yay-bulk-order', 'yaywholesale', 'yaysmtp', 'yaymail-addons', 'yaymail-addon-woocommerce-subscriptions', 'yaymail-addon-dokan', 'yaymail-addon-conditional-logic', 'all-access', 'checkout', 'thank-you', 'account', 'docs', 'support', 'contact', 'privacy'];
+/** The pages of YayMail's addons: all of them, one from each file src/pages/yaymail-addon-*.html. */
+export const ADDON_PAGES = readdirSync(path.join(ROOT, 'src/pages')).filter((f) => f.startsWith('yaymail-addon-')).map((f) => f.slice(0, -5)).sort();
+
+// One addon page stands for all here: they are made by the same code, and tests/pages/yaymail-addons-*.test.mjs opens each.
+export const PAGES = ['index', 'shop', 'yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'yay-bulk-order', 'yaywholesale', 'yaysmtp', 'yaymail-addons', 'yaymail-addon-dokan', 'all-access', 'checkout', 'thank-you', 'account', 'docs', 'support', 'contact', 'privacy'];
 
 // Playwright comes from the project (npm install), or from an install
 // elsewhere named by PLAYWRIGHT_PATH (the path of its index.js).

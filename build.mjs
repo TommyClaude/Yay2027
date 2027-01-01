@@ -60,7 +60,7 @@ import { readFile, writeFile, readdir, mkdir, cp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { placeAddons } from "./src/addons.mjs";
+import { connectAddons, placeAddons } from "./src/addons.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(root, "src");
@@ -358,6 +358,7 @@ async function build() {
   const files = (await readdir(path.join(SRC, "pages")))
     .filter((f) => f.endsWith(".html"))
     .filter((f) => !LIVE || !SAMPLE_PAGES.includes(f.slice(0, -5)));
+  connectAddons(site, addons, files.map((f) => f.slice(0, -5)));
 
   for (const file of files) {
     const name = file.slice(0, -5);

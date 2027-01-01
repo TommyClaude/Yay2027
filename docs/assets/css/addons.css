@@ -35,6 +35,12 @@
 }
 
 .addon-lock ~ .buybox__specs dt { white-space: nowrap; }
+.addon-lock ~ .buybox__specs div { gap: 16px; }
+.addon-lock ~ .buybox__specs dd { text-align: right; text-wrap: balance; }
+
+/* The names of some plugins are longer than a phone is wide. */
+.breadcrumb--addon ~ .product-hero .product-compat li { white-space: normal; line-height: 1.4; }
+.breadcrumb--addon ~ .product-hero .product-compat .tick { flex: none; }
 
 /* =========================================================================
    The list: head

@@ -35,12 +35,12 @@
     Object.keys(own).forEach(function (period) { Object.assign(PRICING[period], own[period]); });
   }
 
-  var TIERS = ["Single site", "5 sites", "Unlimited sites"];
-
   var state = { billing: "annual", tier: 0 };
 
   var billingButtons = document.querySelectorAll("[data-billing]");
   var tierGroups = [document.querySelectorAll(".tier"), document.querySelectorAll(".sticky-buy__tier")];
+  /* "Single site", "5 sites" (3 for a few addons), "Unlimited sites". */
+  var TIERS = Array.prototype.map.call(tierGroups[0], function (tier) { return tier.querySelector(".tier__sites").textContent; });
   var priceStatus = document.querySelector("[data-price-status]");
   var buyLinks = document.querySelectorAll("[data-buy]");
 

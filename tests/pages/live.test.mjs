@@ -8,11 +8,12 @@
 // small runner instead of tests/lib.mjs, which asks for Playwright.
 
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { connectAddons } from '../../src/addons.mjs';
 
 let passed = 0, total = 0;
 const expect = (cond, message) => { if (!cond) throw new Error(message); };
@@ -55,6 +56,13 @@ Object.assign(site.forms, { contact: 'https://forms.test/contact', newsletter: '
 site.tagManager = 'GTM-TEST';
 await writeFile(file, JSON.stringify(site));
 
+// The addons keep their store links beside their prices, in src/addons.json; the build adds them to the site's own.
+const addons = JSON.parse(await readFile(path.join(work, 'src/addons.json'), 'utf8'));
+for (const addon of addons) { id += 1; addon.buy = { annual: [1, 2, 3].map((n) => buy(id, n)), lifetime: [4, 5, 6].map((n) => buy(id, n)) }; }
+await writeFile(path.join(work, 'src/addons.json'), JSON.stringify(addons));
+const addonPages = readdirSync(path.join(root, 'src/pages')).filter((f) => f.startsWith('yaymail-addon-')).map((f) => f.slice(0, -5));
+connectAddons(site, addons, addonPages);
+
 await check('filled in, it builds every page but the sample checkout, thank-you page and account', async () => {
   const run = build();
   expect(run.status === 0, run.stderr);
@@ -78,7 +86,7 @@ await check('every link to the site itself leads to a page or a file that is the
 
 await check('buy buttons lead to the store, each with its own product and plan', async () => {
   const esc = (url) => url.replace(/&/g, '&amp;');
-  for (const name of ['yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'yay-bulk-order', 'yaywholesale', 'yaysmtp', 'yaymail-addon-woocommerce-subscriptions', 'yaymail-addon-dokan', 'yaymail-addon-conditional-logic']) {
+  for (const name of ['yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'yay-bulk-order', 'yaywholesale', 'yaysmtp', ...addonPages]) {
     const links = [...(await page(name)).matchAll(/<a href="([^"]*)" data-store-link/g)].map((m) => m[1]);
     expect(links.length === 3 && links.every((link) => link === esc(site.store.buy[name].annual[0])), `${name}: ${links.join(' ')}`);
   }

@@ -21,10 +21,7 @@
     "yayreviews": "/yayreviews-advanced-customer-reviews-for-woocommerce/",
     "yaywholesale": "/yay-wholesale-b2b-for-woocommerce/",
     "yaysmtp": "/yaysmtp-wordpress-mail-smtp/",
-    "yaymail-addons": "/yaymail-addons/",
-    "yaymail-addon-woocommerce-subscriptions": "/yaymail-addons/yaymail-premium-addon-for-woocommerce-subscriptions/",
-    "yaymail-addon-dokan": "/yaymail-addons/yaymail-premium-addon-for-dokan/",
-    "yaymail-addon-conditional-logic": "/yaymail-addons/conditional-logic-addon-for-yaymail/"
+    "yaymail-addons": "/yaymail-addons/"
   },
   "store": {
     "login": "https://yaycommerce.com/login/",
@@ -45,9 +42,6 @@
       "yayreviews": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yaywholesale": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yaysmtp": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
-      "yaymail-addon-woocommerce-subscriptions": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
-      "yaymail-addon-dokan": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
-      "yaymail-addon-conditional-logic": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "all-access": { "annual": [""], "lifetime": [""] }
     }
   },

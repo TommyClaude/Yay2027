@@ -23,9 +23,7 @@ fifteen pages, built as plain static HTML, CSS and JavaScript.
 | [Yay Wholesale B2B](https://tommyclaude.github.io/Yay2027/yaywholesale.html) | Product page: gallery, buy box, features, customer quotes, FAQ; the changelog opens from the version |
 | [YaySMTP](https://tommyclaude.github.io/Yay2027/yaysmtp.html) | Product page: gallery, buy box, features, customer quotes, FAQ; the changelog opens from the version |
 | [YayMail Addons](https://tommyclaude.github.io/Yay2027/yaymail-addons.html) | List of 85 addons: search, categories, how it works, FAQ, All Access |
-| [Addon for WooCommerce Subscriptions](https://tommyclaude.github.io/Yay2027/yaymail-addon-woocommerce-subscriptions.html) | Addon page: gallery, buy box, features, FAQ |
-| [Addon for Dokan](https://tommyclaude.github.io/Yay2027/yaymail-addon-dokan.html) | Addon page: gallery, buy box, features, FAQ |
-| [Conditional Logic](https://tommyclaude.github.io/Yay2027/yaymail-addon-conditional-logic.html) | Addon page: gallery, buy box, features, FAQ |
+| [Addon for WooCommerce Subscriptions](https://tommyclaude.github.io/Yay2027/yaymail-addon-woocommerce-subscriptions.html) and 84 more | One page per addon (`yaymail-addon-<id>.html`): gallery, buy box, features, FAQ. All are linked from the list |
 | [All Access](https://tommyclaude.github.io/Yay2027/all-access.html) | Bundle: contents, annual vs lifetime |
 | [Checkout](https://tommyclaude.github.io/Yay2027/checkout.html) | Order bump, coupons, card / PayPal |
 | [Thank you](https://tommyclaude.github.io/Yay2027/thank-you.html) | Order, licence key, setup steps |
