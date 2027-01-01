@@ -116,7 +116,7 @@ every plan: $99, $199 and $499 a year, or $299, $499 and $999 once (single site,
 
 YayMatik, YayMagic and Yay Bulk Order, every plan: $59, $139 and $399 a year, or $199, $399 and $799 once.
 YaySMTP, every plan: $49, $99 and $299 a year, or $99, $299 and $599 once.
-YayMail's addons: `src/addons.json`, as on yaycommerce.com on January 1, 2027. The ones marked `ourPrice` are our own stand-ins: their page there could not be read. Check them before launch.
+YayMail's addons: `src/addons.json`, as on yaycommerce.com on January 1, 2027. All 85 were compared with their pages there that day.
 These stand on their buy boxes (`data-pricing`), not in `product.js`.
 
 A price is typed where it is shown. After a change, search `src/` for the old

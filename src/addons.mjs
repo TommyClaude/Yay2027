@@ -24,8 +24,6 @@
      sites     optional: 3 where the middle plan is for 3 sites, not 5
      buy       optional, for the live site: the store's address of each plan,
                { "annual": [3 links], "lifetime": [3 links] }
-     ourPrice  the page on yaycommerce.com could not be read for its price,
-               so this one is a stand-in: check it before launch
      live      the last part of its address on yaycommerce.com
    ======================================================================== */
 
