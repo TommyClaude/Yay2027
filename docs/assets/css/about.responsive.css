@@ -1,0 +1,68 @@
+/* ===========================================================================
+   About us - below the design width. Same steps as every other page.
+   ======================================================================== */
+
+@media (max-width: 1180px) {
+  .about-hero { gap: 44px; }
+  .founder { grid-template-columns: 340px minmax(0, 1fr); gap: 52px; }
+  .story { gap: 20px; }
+  .story h3 { font-size: 17px; }
+}
+
+@media (max-width: 1024px) {
+  .about-section { padding-block: 60px; }
+  .about-section--last { padding-bottom: 80px; }
+  .about-facts { padding-bottom: 60px; }
+  .about-head h2,
+  .founder h2 { font-size: 30px; }
+  .about-facts strong { font-size: 26px; }
+
+  /* Five across would be too narrow: the line runs down instead. */
+  .story { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 560px; }
+  .story li { display: flex; gap: 24px; padding-bottom: 36px; }
+  .story li:last-child { padding-bottom: 0; }
+
+  .story li:not(:last-child)::before {
+    top: 64px;
+    bottom: 0;
+    left: 31px;
+    width: 2px;
+    height: auto;
+  }
+
+  .story__icon { flex: none; }
+  .story strong { margin-top: 0; }
+}
+
+@media (max-width: 860px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 40px 36px; }
+  .about-hero .h-hero { font-size: 40px; }
+  .about-hero .lede { max-width: 560px; }
+  .about-section { padding-block: 48px; }
+  .about-section--last { padding-bottom: 64px; }
+  .about-facts { padding-block: 8px 48px; }
+  .about-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+  .about-head { margin-bottom: 32px; }
+  .about-story { margin-block: 12px; padding-block: 64px; }
+  .founder { grid-template-columns: 260px minmax(0, 1fr); gap: 36px; }
+}
+
+@media (max-width: 620px) {
+  .about-hero { gap: 28px; padding-block: 32px 28px; }
+  .about-hero .h-hero { font-size: 34px; }
+  .about-hero .lede { margin-top: 14px; font-size: 16.5px; }
+  .about-hero img { border-radius: 12px; }
+  .about-section { padding-block: 40px; }
+  .about-section--last { padding-bottom: 56px; }
+  .about-facts { padding-bottom: 40px; }
+  .about-facts li { font-size: 15px; }
+  .about-facts strong { font-size: 24px; }
+  .about-head { margin-bottom: 26px; }
+  .about-head h2,
+  .founder h2 { font-size: 26px; }
+  .about-head p { font-size: 16px; }
+  .about-story { padding-block: 52px; }
+  .story li { gap: 18px; padding-bottom: 30px; }
+  .founder { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .founder p { margin-top: 14px; font-size: 16px; }
+}

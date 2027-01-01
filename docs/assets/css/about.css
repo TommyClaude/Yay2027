@@ -1,0 +1,200 @@
+/* ===========================================================================
+   YayCommerce - About us
+   The team's photo, how they build, the milestones, the founder and the ways
+   to work with them. The cards and the closing come from showcase.css.
+   ======================================================================== */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  gap: 64px;
+  align-items: center;
+  padding-block: 56px 48px;
+}
+
+.about-hero .h-hero { font-size: clamp(34px, 4vw, 54px); text-wrap: balance; }
+.about-hero .lede { max-width: 480px; margin-top: 22px; color: #50575e; }
+
+.about-hero img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* In numbers --------------------------------------------------------------- */
+.about-facts { padding-block: 24px 72px; }
+
+.about-facts ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.about-facts li {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #50575e;
+  text-wrap: balance;
+}
+
+.about-facts strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  color: var(--accent);
+}
+
+/* Sections ----------------------------------------------------------------- */
+.about-section { padding-block: 72px; }
+.about-section--last { padding-bottom: 112px; }
+
+.about-head { margin-bottom: 44px; }
+
+.about-head h2,
+.founder h2 {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.about-head p {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #50575e;
+  text-wrap: pretty;
+}
+
+.about-section .tile-card {
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-soft);
+  transition: background var(--fade), box-shadow var(--fade);
+}
+
+.about-section .tile-card__media { overflow: hidden; }
+
+.about-section .tile-card img {
+  width: 100%;
+  height: auto;
+  transition: transform .2s ease-out;
+}
+
+/* The links of a row stand on one line however long the sentences are. */
+.about-ways .tile-card__text { display: flex; flex: 1; flex-direction: column; }
+
+.about-more {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .about-ways .tile-card:hover { background: var(--hover-tint); box-shadow: var(--sh-lift); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-ways .tile-card:hover img { transform: scale(1.02); }
+}
+
+/* Milestones: a line through the icons -------------------------------------- */
+.about-story {
+  margin-block: 24px;
+  padding-block: 88px;
+  background: var(--sand);
+}
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.story li { position: relative; }
+
+.story li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 64px;
+  width: calc(100% - 36px);
+  height: 2px;
+  background: var(--sand-line);
+}
+
+.story__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 11px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--sh-soft);
+}
+
+.story__icon img { width: 100%; height: 100%; object-fit: contain; }
+
+.story__icon--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 9px;
+}
+
+.story strong {
+  display: block;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.story h3 {
+  margin-top: 4px;
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+.story p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #50575e;
+  text-wrap: pretty;
+}
+
+/* Founder ------------------------------------------------------------------ */
+.founder {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 520px);
+  gap: 72px;
+  align-items: center;
+  justify-content: center;
+}
+
+.founder img { width: 100%; height: auto; border-radius: 14px; }
+
+.founder p {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #50575e;
+  text-wrap: pretty;
+}
+
+.founder__name strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}

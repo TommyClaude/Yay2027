@@ -26,7 +26,7 @@ fifteen pages, built as plain static HTML, CSS and JavaScript.
 | [Checkout](https://tommyclaude.github.io/Yay2027/checkout.html) | Order bump, coupons, card / PayPal |
 | [Thank you](https://tommyclaude.github.io/Yay2027/thank-you.html) | Order, licence key, setup steps |
 | [My account](https://tommyclaude.github.io/Yay2027/account.html) | Dashboard, purchases, downloads, licences, profile |
-| [Docs](https://tommyclaude.github.io/Yay2027/docs.html) · [Support](https://tommyclaude.github.io/Yay2027/support.html) · [Contact](https://tommyclaude.github.io/Yay2027/contact.html) · [Privacy policy](https://tommyclaude.github.io/Yay2027/privacy.html) | |
+| [Docs](https://tommyclaude.github.io/Yay2027/docs.html) · [Support](https://tommyclaude.github.io/Yay2027/support.html) · [Contact](https://tommyclaude.github.io/Yay2027/contact.html) · [About us](https://tommyclaude.github.io/Yay2027/about.html) · [Privacy policy](https://tommyclaude.github.io/Yay2027/privacy.html) | |
 
 ## Working on it
 
