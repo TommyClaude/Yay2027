@@ -420,6 +420,11 @@ should come back identical.
 - **Fonts.** The site uses the system UI font, so line breaks differ slightly
   between Apple, Windows and Android devices. Layout rules that depend on a
   line fitting leave room for that.
+- **The h1 of a product page is the name and the tagline together**
+  (`.buybox__head--full`: `.buybox__name` and `.buybox__tagline` inside one h1;
+  icon and badge stay outside). The tagline carries the words people search for.
+  `title` in the page's head is "Name - WooCommerce + the same words", at most
+  about 58 characters. The tagline is `hero.tagline` in the tool.
 - **No product page mentions a free version.** The first question under
   "Questions before you buy?" says how the plans differ. YayPricing and
   YayBoost still hold their links to wordpress.org between `<!--free-->` and

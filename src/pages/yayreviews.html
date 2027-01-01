@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "YayReviews - customer reviews for WooCommerce",
-  "desc": "Ask WooCommerce customers for a review after they buy, thank them with a coupon and show their ratings, photos and videos on your product pages.",
+  "title": "YayReviews - WooCommerce product reviews with photos",
+  "desc": "Get more WooCommerce product reviews: ask customers after they buy, thank them with a coupon and show their ratings, photos and videos.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,12 +62,14 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox" data-pricing='{"annual": {"prices": ["$99", "$199", "$499"], "anchor": "$495", "save": "Save $296"}, "lifetime": {"prices": ["$299", "$499", "$999"], "anchor": "$1,495", "save": "Save $996"}}'>
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yayreviews.png" alt="" width="40" height="40">
-      <h1>YayReviews</h1>
+      <h1>
+        <span class="buybox__name">YayReviews</span>
+        <span class="buybox__tagline">Customer reviews for WooCommerce</span>
+      </h1>
       <span class="chip-card chip-card--new">New</span>
     </div>
-    <p class="buybox__tagline">Customer reviews for WooCommerce</p>
     <div class="buybox__rating">
       <span class="stars" role="img" aria-label="Rated 5.0 out of 5"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"></span>
       <span class="buybox__score"><strong>5.0</strong> <a href="#reviews">(4 ratings)</a></span>

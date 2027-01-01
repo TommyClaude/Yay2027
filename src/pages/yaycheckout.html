@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "YayCheckout - checkout page builder for WooCommerce",
-  "desc": "Build your WooCommerce checkout from blocks and ready-made templates. Set your colors and fields, split it into steps, and show each group of shoppers its own checkout.",
+  "title": "YayCheckout - WooCommerce checkout page builder &amp; fields",
+  "desc": "Customize the WooCommerce checkout page with blocks and templates: edit fields and colors, split it into steps, and fit it to each group of shoppers.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,12 +62,14 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox">
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yaycheckout.png" alt="" width="40" height="40">
-      <h1>YayCheckout</h1>
+      <h1>
+        <span class="buybox__name">YayCheckout</span>
+        <span class="buybox__tagline">Checkout page builder for WooCommerce</span>
+      </h1>
       <span class="chip-card chip-card--new">New</span>
     </div>
-    <p class="buybox__tagline">Checkout page builder for WooCommerce</p>
 
     <div class="billing" role="group" aria-label="Billing period">
       <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>

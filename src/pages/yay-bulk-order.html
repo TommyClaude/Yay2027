@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "Yay Bulk Order - bulk order tables for WooCommerce",
-  "desc": "Put your WooCommerce products in one table. Buyers set quantities, tick rows and add everything to the cart at once, then reorder from a list or a CSV.",
+  "title": "Yay Bulk Order - WooCommerce bulk order form &amp; table",
+  "desc": "A bulk order form for WooCommerce: buyers set quantities in one table, add everything to the cart at once, then reorder from a list or a CSV.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,12 +62,14 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox" data-pricing='{"annual": {"prices": ["$59", "$139", "$399"], "anchor": "$295", "save": "Save $156"}, "lifetime": {"prices": ["$199", "$399", "$799"], "anchor": "$995", "save": "Save $596"}}'>
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yay-bulk-order.png" alt="" width="40" height="40">
-      <h1>Yay Bulk Order</h1>
+      <h1>
+        <span class="buybox__name">Yay Bulk Order</span>
+        <span class="buybox__tagline">Bulk order form for WooCommerce</span>
+      </h1>
       <span class="chip-card chip-card--new">New</span>
     </div>
-    <p class="buybox__tagline">Bulk order tables for WooCommerce</p>
 
     <div class="billing" role="group" aria-label="Billing period">
       <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>

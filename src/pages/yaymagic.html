@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "YayMagic - drag-and-drop email builder for WordPress",
-  "desc": "Design the emails WordPress sends by itself: new user, password reset, password changed and more, each with your logo, colors and photos.",
+  "title": "YayMagic - WordPress email builder &amp; template customizer",
+  "desc": "Customize WordPress emails with drag and drop: new user, password reset, password changed and more, each with your logo, colors and photos.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,12 +62,14 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox" data-pricing='{"annual": {"prices": ["$59", "$139", "$399"], "anchor": "$295", "save": "Save $156"}, "lifetime": {"prices": ["$199", "$399", "$799"], "anchor": "$995", "save": "Save $596"}}'>
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yaymagic.png" alt="" width="40" height="40">
-      <h1>YayMagic</h1>
+      <h1>
+        <span class="buybox__name">YayMagic</span>
+        <span class="buybox__tagline">Drag-and-drop email builder for WordPress</span>
+      </h1>
       <span class="chip-card chip-card--new">New</span>
     </div>
-    <p class="buybox__tagline">Drag-and-drop email builder for WordPress</p>
 
     <div class="billing" role="group" aria-label="Billing period">
       <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
