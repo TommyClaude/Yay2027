@@ -26,7 +26,36 @@
   .addons-steps__list { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 440px; margin-inline: auto; }
 }
 
+/* An addon is called after its plugin, so its name can be long: in the
+   purchase bar it takes two lines beside the price, then ends in dots. */
+@media (max-width: 1279px) {
+  .sticky-buy--addon .sticky-buy__what { max-width: 150px; }
+  .sticky-buy--addon .sticky-buy__note { display: none; }
+
+  .sticky-buy--addon .sticky-buy__name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+}
+
+/* With the saving badge the bar would not fit here beside a long name. */
+@media (max-width: 1079px) {
+  .sticky-buy--addon .sticky-buy__save { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .sticky-buy--addon .sticky-buy__what { max-width: none; }
+}
+
 @media (max-width: 620px) {
+  .sticky-buy--addon .sticky-buy__name { font-size: 13.5px; }
+
+  /* The tile stands beside the name and the sentence, as the plugins' do. */
+  .plugin-grid .plugin-card .addon-tile { grid-row: 1 / span 2; }
+
   .addons-head h1 { font-size: 30px; }
   .addons-head .shop-head__lede { margin-bottom: 20px; font-size: 15.5px; }
   .addons-head .shop-controls .search { max-width: none; }

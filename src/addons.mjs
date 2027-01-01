@@ -215,7 +215,7 @@ ${[card("yaymail.html", '<span class="ptile ptile--44 plugin-yaymail"></span>', 
 
 function stickyBar(addon) {
   const title = esc(titleOf(addon));
-  return `<div class="sticky-buy" role="region" aria-label="Purchase ${title}" hidden>
+  return `<div class="sticky-buy sticky-buy--addon" role="region" aria-label="Purchase ${title}" hidden>
   <div class="sticky-buy__inner wrap--edge">
     <img src="${logoOf(addon.logo ? addon : { logo: "yaymail" })}" alt="" width="36" height="36">
     <div class="sticky-buy__what">

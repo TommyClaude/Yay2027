@@ -130,6 +130,35 @@ for (const name of pages) {
     await close(c);
   });
 
+  await check(`${name}: nothing in the purchase bar overlaps, whatever the width and the plan, and a related card's sentence has room`, async () => {
+    const h = await open(browser, name, { width: 320 });
+    await h.page.click('[data-billing="lifetime"]');
+    await h.page.locator('.tier').nth(1).click();
+    const bad = [];
+    for (let width = 320; width <= 1440; width += 20) {
+      await h.page.setViewportSize({ width, height: 900 });
+      bad.push(...await h.page.evaluate((w) => {
+        const bar = document.querySelector('.sticky-buy');
+        bar.hidden = false;
+        // The words themselves, not their boxes: a name that does not wrap runs out of its box.
+        const spans = [...bar.querySelector('.sticky-buy__inner').children].filter((e) => e.offsetWidth).map((e) => {
+          const range = document.createRange();
+          range.selectNodeContents(e);
+          const box = e.getBoundingClientRect(), text = range.getBoundingClientRect();
+          return { name: e.className || e.tagName, left: box.left, right: Math.max(box.right, text.right) };
+        });
+        const out = spans.slice(1).flatMap((e, i) => (spans[i].right > e.left + 1 ? [`${w}px: ${spans[i].name} runs into ${e.name}`] : []));
+        for (const card of document.querySelectorAll('.related .plugin-card')) {
+          const tag = card.querySelector('.plugin-card__tag');
+          if (tag.clientWidth < card.clientWidth * 0.5) out.push(`${w}px: "${tag.textContent}" is squeezed`);
+        }
+        return out;
+      }, width));
+    }
+    expect(bad.length === 0, bad.slice(0, 4).join(' ; '));
+    await close(h);
+  });
+
   await check(`${name}: never two buy buttons at once, one open question, no link that leads nowhere`, async () => {
     const h = await open(browser, name);
     const found = await h.page.evaluate(async () => {
