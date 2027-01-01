@@ -313,7 +313,7 @@
 
   .product-hero { padding-block: 14px 44px; }
 
-  /* All five screenshots stay in view: a strip that scrolls sideways hides
+  /* All screenshots stay in view: a strip that scrolls sideways hides
      the last two behind a gesture nobody is told about. */
   .gallery__caption { margin-top: 10px; }
 
@@ -321,6 +321,9 @@
     gap: 8px;
     margin-top: 10px;
   }
+
+  /* Two rows: the space above and below each must not reach into the next. */
+  .gallery__thumbs:has(> :nth-child(6)) { row-gap: 14px; }
 
   /* Small as buttons go, so each takes the space above and below it too.
      That space is outside the button, which therefore cannot clip: the

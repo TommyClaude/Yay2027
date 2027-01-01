@@ -62,6 +62,11 @@
   margin-top: 12px;
 }
 
+.gallery__thumbs:has(> :nth-child(6)) {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .gallery__thumb {
   flex: 1;
   padding: 0;
