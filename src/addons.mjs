@@ -81,7 +81,7 @@ function prices(addons) {
 
 /* ------------------------------------------------------------------------
    An addon's page. What only this addon has to say is in the front matter of
-   its page, under "addon": tagline, slides (what each of the three pictures
+   its page, under "addon": tagline, slides (what each of the six pictures
    shows), compat, intro, needs, docs and related (ids of three addons).
    --------------------------------------------------------------------- */
 
