@@ -1,0 +1,655 @@
+<!--@
+{
+  "title": "YaySMTP - email delivery and logs for WordPress",
+  "desc": "Send WordPress emails through Gmail, Amazon SES, Brevo or any SMTP server, with a log of every email, reports and a backup mailer.",
+  "css": ["product", "showcase", "blocks"],
+  "js": ["product"],
+  "nav": "plugins",
+  "search": true
+}
+@-->
+
+<nav class="breadcrumb wrap--edge" aria-label="Breadcrumb">
+  <a href="index.html" class="breadcrumb__first">Home</a>
+  <icon name="chevron-right" size="14" color="#949494" class="breadcrumb__first">
+  <a href="shop.html">Plugins</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <a href="shop.html?cat=Emails%20%26%20Notifications">Emails &amp; Notifications</a>
+  <icon name="chevron-right" size="14" color="#949494">
+  <span aria-current="page">YaySMTP</span>
+</nav>
+
+<!-- ====================================================================
+     Hero - screenshots next to the buy box, the way app stores do it
+     ================================================================= -->
+<section class="product-hero wrap--edge">
+  <div class="product-hero__main">
+    <div class="gallery gallery--shots">
+      <div class="gallery__frame">
+        <img src="assets/img/screenshots/yaysmtp/log.webp" alt="The email log with the status, recipient and time of every email" decoding="async" data-gallery-main>
+      </div>
+      <p class="gallery__caption" aria-live="polite" data-gallery-caption>The email log with the status, recipient and time of every email</p>
+      <div class="gallery__thumbs" role="group" aria-label="Screenshots">
+      <button type="button" class="gallery__thumb is-active" aria-current="true" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaysmtp/log.webp" alt="The email log with the status, recipient and time of every email" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaysmtp/reports.webp" alt="A chart of sent, failed, opened and clicked emails over 30 days" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaysmtp/mailers.webp" alt="The list of mailers, from SendGrid, Brevo and Amazon SES to Gmail and any SMTP server" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaysmtp/backup.webp" alt="The backup mailer, used when the main one fails" decoding="async">
+      </button>
+      <button type="button" class="gallery__thumb" data-gallery-thumb>
+        <img src="assets/img/screenshots/yaysmtp/email.webp" alt="A logged email with its sender, recipient, mailer and message" decoding="async">
+      </button>
+      </div>
+    </div>
+
+    <ul class="product-compat">
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Works with WooCommerce</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Tested up to WordPress 7.2</span></li>
+      <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Multisite ready</span></li>
+    </ul>
+
+    <div class="product-intro">
+      <p>YaySMTP sends your WordPress emails through a mail service such as Gmail, Amazon SES or Brevo, instead of your host's own mail server.</p>
+      <p>Every email lands in a log, so you can see what was sent, what failed and why, and send it again.</p>
+    </div>
+  </div>
+
+  <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
+  <div class="buybox" data-pricing='{"annual": {"prices": ["$49", "$99", "$299"], "anchor": "$245", "save": "Save $146"}, "lifetime": {"prices": ["$99", "$299", "$599"], "anchor": "$495", "save": "Save $196"}}'>
+    <div class="buybox__head">
+      <img src="assets/img/plugins/yaysmtp.png" alt="" width="40" height="40">
+      <h1>YaySMTP</h1>
+      <span class="chip-card chip-card--top">Top rated</span>
+    </div>
+    <p class="buybox__tagline">Email delivery and logs for WordPress</p>
+    <div class="buybox__rating">
+      <span class="stars" role="img" aria-label="Rated 4.9 out of 5"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"></span>
+      <span class="buybox__score"><strong>4.9</strong> <a href="#reviews">(45 ratings)</a></span>
+      <span class="buybox__installs"><span class="buybox__sep" aria-hidden="true"> · </span>10,000+ active installs</span>
+    </div>
+
+    <div class="billing" role="group" aria-label="Billing period">
+      <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      <button type="button" data-billing="lifetime" aria-pressed="false">Lifetime <small>· pay once</small></button>
+    </div>
+
+    <!-- The "once" prices are for a page where script does not run and nothing
+         can switch to them. -->
+    <div class="tiers" role="group" aria-label="License tier">
+      <button type="button" class="tier is-active" aria-pressed="true">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Single site</span>
+          <span class="tier__note">For one site<span class="tier__once">, or $99 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$49</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">5 sites</span>
+          <span class="tier__note">Up to 5 sites<span class="tier__once">, or $299 once</span></span>
+        </span>
+        <span class="tier__flag">Most popular</span>
+        <span class="tier__price"><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$245</span></span><strong data-tier-price>$99</strong></span>
+      </button>
+      <button type="button" class="tier" aria-pressed="false">
+        <span class="tier__dot" aria-hidden="true"><span></span></span>
+        <span class="tier__body">
+          <span class="tier__sites">Unlimited sites</span>
+          <span class="tier__note">For agencies<span class="tier__once">, or $599 once</span></span>
+        </span>
+        <span class="tier__price"><strong data-tier-price>$299</strong></span>
+      </button>
+    </div>
+
+    <a href="all-access.html" class="buybox__bundle is-plain">
+      <span><strong>All Access</strong>&nbsp;- all 14 plugins</span>
+      <b>from $299 →</b>
+    </a>
+
+    <div class="buybox__cta">
+      <a href="checkout.html" data-product="yaysmtp" class="btn btn--primary" data-buy><span data-cta-label>Purchase&nbsp;- $49</span></a>
+      <span class="buybox__save" data-save-badge hidden></span>
+    </div>
+    <!-- What the choice now costs, for a screen reader: the button's own words change silently. -->
+    <span class="visually-hidden" role="status" data-price-status></span>
+
+    <div class="buybox__guarantee">
+      <span class="tick"><icon name="check-bold" size="10" color="#00a32a"></span>
+      <span>30-day money-back guarantee<span class="buybox__guarantee-more">&nbsp;- no questions asked</span></span>
+    </div>
+
+    <div class="buybox__pay"><img src="assets/img/pay/visa.svg" alt="Visa" width="28" height="18"><img src="assets/img/pay/mastercard.svg" alt="Mastercard" width="28" height="18"><img src="assets/img/pay/amex.svg" alt="Amex" width="28" height="18"><img src="assets/img/pay/discover.svg" alt="Discover" width="28" height="18"><img src="assets/img/pay/paypal.svg" alt="PayPal" width="28" height="18"></div>
+
+    <dl class="buybox__specs">
+      <div><dt>Version</dt><dd><span class="mono">2.8.0</span><span class="buybox__new"> · <button type="button" data-changelog-open>See what's new</button></span></dd></div>
+      <div><dt>Last updated</dt><dd>December 24, 2026</dd></div>
+      <div><dt>Documentation</dt><dd><a href="https://docs.yaycommerce.com/yaysmtp" target="_blank" rel="noopener">Read the docs</a></dd></div>
+      <div><dt>Support</dt><dd><a href="support.html">Live chat 24/7</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ====================================================================
+     From "Send emails you can count on" to the questions: the blocks of the
+     landing page tool (Plugin-Screenshots, features/). Change the words and
+     the look there and run its features/site.js; src/blocks/ is its output.
+     ================================================================= -->
+<blocks name="yaysmtp">
+
+<!-- ====================================================================
+     Related plugins
+     ================================================================= -->
+<section class="related wrap--edge">
+  <div class="related__head">
+    <h2>Pairs well with YaySMTP</h2>
+    <a href="shop.html" class="related__all">View all plugins →</a>
+  </div>
+  <!-- plugin-grid: on a phone these cards take the same list form as Home's. -->
+  <div class="related__grid plugin-grid">
+      <a href="yaymail.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymail"></span></div>
+        <div class="plugin-card__name">YayMail</div>
+        <p class="plugin-card__tag">Drag-and-drop customizer for every WooCommerce email.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">4.8</strong><span class="visually-hidden">Rated 4.8 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaymatik.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaymatik"></span></div>
+        <div class="plugin-card__name">YayMatik</div>
+        <p class="plugin-card__tag">Visual workflows that run your store: triggers, conditions &amp; actions.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $59<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yaycheckout.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yaycheckout"></span></div>
+        <div class="plugin-card__name">YayCheckout</div>
+        <p class="plugin-card__tag">Build your checkout page from ready-made templates and blocks.</p>
+        <div class="plugin-card__meta">
+          <span class="plugin-card__count">New plugin</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+      <a href="yayreviews.html" class="plugin-card">
+        <div class="plugin-card__top"><span class="ptile ptile--44 plugin-yayreviews"></span></div>
+        <div class="plugin-card__name">YayReviews</div>
+        <p class="plugin-card__tag">Advanced customer reviews with photos, reminders &amp; rewards.</p>
+        <div class="plugin-card__meta">
+          <icon name="star" size="14" color="#f0b849">
+          <strong aria-hidden="true">5.0</strong><span class="visually-hidden">Rated 5.0 out of 5 on wordpress.org.</span>
+          <span class="plugin-card__price">From $99<span>/yr</span></span>
+        </div>
+      </a>
+  </div>
+  <p class="related__more">Need more than one? <a href="all-access.html">Get all 14 plugins with All Access&nbsp;- from $299/yr →</a></p>
+</section>
+
+<!-- ====================================================================
+     Closing, from the same tool
+     ================================================================= -->
+<blocks name="yaysmtp.closing">
+
+<!-- ====================================================================
+     Sticky purchase bar
+
+     The same choice as the buy box, kept in step with it by product.js. On
+     a phone it is the product, what was chosen, the price and the button.
+     ================================================================= -->
+<div class="sticky-buy" role="region" aria-label="Purchase YaySMTP" hidden>
+  <div class="sticky-buy__inner wrap--edge">
+    <img src="assets/img/plugins/yaysmtp.png" alt="" width="36" height="36">
+    <div class="sticky-buy__what">
+      <div class="sticky-buy__name">YaySMTP</div>
+      <div class="sticky-buy__note"><icon name="check-bold" size="12" color="#00a32a">30-day money-back guarantee</div>
+      <div class="sticky-buy__choice" data-bar-choice>Single site</div>
+    </div>
+
+    <div class="sticky-buy__tiers" role="group" aria-label="License tier">
+        <button type="button" class="sticky-buy__tier is-active" aria-pressed="true">
+          <span>Single site</span><em data-tier-price>$49</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>5 sites</span><span class="strike"><span class="visually-hidden">was </span><span data-tier-anchor>$245</span></span><em data-tier-price>$99</em>
+        </button>
+        <button type="button" class="sticky-buy__tier" aria-pressed="false">
+          <span>Unlimited sites</span><em data-tier-price>$299</em>
+        </button>
+    </div>
+
+    <div class="sticky-buy__price">
+      <span class="sticky-buy__save" data-save-badge hidden></span>
+      <span data-bar-price>$49/yr</span>
+    </div>
+
+    <a href="checkout.html" data-product="yaysmtp" class="btn btn--primary" data-buy><span>Purchase</span></a>
+  </div>
+</div>
+
+<!-- Changelog - opened by "See what's new" beside the version, or by the
+     address #changelog. The releases since 2.0 are listed, so nobody has to leave. -->
+<dialog class="modal modal--log" aria-labelledby="log-heading" data-changelog>
+  <div class="modal__head">
+    <h2 class="modal__title" id="log-heading"><img src="assets/img/plugins/yaysmtp.png" alt="" width="28" height="28">What's new in YaySMTP</h2>
+    <button type="button" class="modal__close" aria-label="Close" data-changelog-close><icon name="close" size="20" glyph="23"></button>
+  </div>
+  <div class="modal__body">
+    <div class="changelog">
+          <div>
+            <div class="changelog__ver"><strong>2.8.0</strong><span>December 24, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A file for WPML to translate the From name.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Duplicate headers.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error after changing the Outlook client ID or secret.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A date picker function that was out of date.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.9</strong><span>November 1, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in the search of the email log.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.8</strong><span>October 11, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>No more conflicts with plugins that use the same Google and Microsoft libraries.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Sending through Microsoft.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue with the names of attachments.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.7</strong><span>September 14, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Resend an email from the log.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Sending through Microsoft.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Notices in the log with Amazon SES on PHP 8.4.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.6</strong><span>July 8, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Totals for all, sent and failed emails.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The description of the log when it is kept forever.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.5</strong><span>June 16, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Email reports.</span></li>
+              <li><span class="tag tag--new">New</span><span>Menu entries for the email log.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.4</strong><span>March 30, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The link to create a Brevo API key.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Labels for SendPulse.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.3</strong><span>March 5, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Sending through Outlook.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Bugs of a library.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Notices on PHP 8.2.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.2</strong><span>January 5, 2026</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Keys are masked in their fields.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The look of the email log.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Sending through Zoho.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Notices on PHP 8.4.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.1</strong><span>October 28, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Data processing and design.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The way to the license page.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A notice on PHP 8.2.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The look of the log details.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.7.0</strong><span>October 15, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>A new design.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.10</strong><span>October 14, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Loading of the chart.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.8</strong><span>August 18, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>A faster email log.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The text of the test email.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.7</strong><span>July 12, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>A faster email log.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.6</strong><span>July 3, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in the email log.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.5</strong><span>May 8, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Deleting email logs.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.4</strong><span>April 10, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue with special characters.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.3</strong><span>February 10, 2025</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The preview of WooCommerce emails.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Security issues with Brevo, SendGrid and Amazon SES.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in the content of logged emails.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.2</strong><span>December 25, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Loading of large logs.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A library issue.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A notice since WordPress 6.7.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.1</strong><span>December 24, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Error details in the email log.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Design, and support for other SMTP services.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.6.0</strong><span>October 3, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A choice of Zoho data centers.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Reply-To with Mandrill.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.9</strong><span>April 23, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Sendinblue is now called Brevo.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Attachments with Mailjet.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.8</strong><span>March 20, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A note for Gmail.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>An outdated function.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The log with Mandrill.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.7</strong><span>March 13, 2024</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Import email logs from other plugins.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>How long logs are kept, and the import of settings.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Attachments with Mailgun.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.6</strong><span>December 21, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An outdated return type with Amazon SES.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.5</strong><span>November 25, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The weekly and monthly report.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>The image that tracks opens.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.4</strong><span>October 25, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Six more Amazon SES regions.</span></li>
+              <li><span class="tag tag--new">New</span><span>A field for the license key.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.3</strong><span>October 20, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>The text of the test email.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.2</strong><span>October 18, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A notice about a return type.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5.1</strong><span>October 10, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A warning of the Google library.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.5</strong><span>September 15, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The backup mailer.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.9</strong><span>June 29, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Export the email log as CSV.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The import of settings, and sending through SendPulse.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Deleting, details and the menu on multisite networks.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.8</strong><span>June 8, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>A newer HTTP library.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Redirect links for Gmail and Zoho.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.7</strong><span>June 7, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Processing.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.6</strong><span>June 6, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue in the email log.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Texts.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.5</strong><span>May 31, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Tracking of opened emails and clicked links.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>How the log is written.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Several issues.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.4</strong><span>May 17, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The YayCommerce menu.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.3</strong><span>April 26, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>The encryption type None for other SMTP servers.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Safer passwords, and a better log.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The backup mailer is used after one failed email.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Compatibility with Contact Form 7.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.2</strong><span>April 20, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Security.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Passwords that were created wrong.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4.1</strong><span>April 12, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--improved">Improved</span><span>Texts and design.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.4</strong><span>April 11, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Mandrill as a mailer.</span></li>
+              <li><span class="tag tag--new">New</span><span>Turn off email delivery.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The log and the backup mailer.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.3</strong><span>February 6, 2023</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Bcc with Amazon SES.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.9</strong><span>October 31, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>The select fields.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.8</strong><span>October 7, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Sorting of the email log.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.7</strong><span>September 21, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A conflict with another library.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.6</strong><span>August 17, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Delete all data of the plugin.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Deleting logs.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.5</strong><span>August 11, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Coding standards and some bugs.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.4</strong><span>August 3, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error of the Amazon library on PHP 8.0.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.3</strong><span>July 27, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error of the Google library.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>A conflict with SureCart.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.2</strong><span>July 14, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Support for multisite networks.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The page of the email log.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Security and other issues.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2.1</strong><span>July 1, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>A security issue: only administrators see the log.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.2</strong><span>May 24, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>A date filter for the log, and delete all.</span></li>
+              <li><span class="tag tag--new">New</span><span>German and Japanese.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Design, log settings and small screens.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Some bugs.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.3</strong><span>May 11, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>Plain text emails through Outlook.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.2</strong><span>May 2, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>German and Japanese translations.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Plain text emails through Outlook.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1.1</strong><span>February 25, 2022</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An apostrophe in the From field.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.1</strong><span>November 29, 2021</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Weekly and monthly reports, and a summary by email.</span></li>
+              <li><span class="tag tag--new">New</span><span>The backup mailer.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>The chart and the list of top emails.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0.1</strong><span>November 1, 2021</span></div>
+            <ul>
+              <li><span class="tag tag--fixed">Fixed</span><span>An error with Outlook.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="changelog__ver"><strong>2.0</strong><span>October 23, 2021</span></div>
+            <ul>
+              <li><span class="tag tag--new">New</span><span>Import settings from other SMTP plugins.</span></li>
+              <li><span class="tag tag--improved">Improved</span><span>Texts.</span></li>
+              <li><span class="tag tag--fixed">Fixed</span><span>Small bugs.</span></li>
+            </ul>
+          </div>
+    </div>
+  </div>
+</dialog>

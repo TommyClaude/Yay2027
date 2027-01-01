@@ -19,7 +19,8 @@
     "yayextra": "/yayextra-woocommerce-extra-product-options/",
     "yaycurrency": "/yaycurrency-woocommerce-multi-currency-switcher/",
     "yayreviews": "/yayreviews-advanced-customer-reviews-for-woocommerce/",
-    "yaywholesale": "/yay-wholesale-b2b-for-woocommerce/"
+    "yaywholesale": "/yay-wholesale-b2b-for-woocommerce/",
+    "yaysmtp": "/yaysmtp-wordpress-mail-smtp/"
   },
   "store": {
     "login": "https://yaycommerce.com/login/",
@@ -39,6 +40,7 @@
       "yaycurrency": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yayreviews": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "yaywholesale": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
+      "yaysmtp": { "annual": ["", "", ""], "lifetime": ["", "", ""] },
       "all-access": { "annual": [""], "lifetime": [""] }
     }
   },

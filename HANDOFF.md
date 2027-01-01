@@ -106,7 +106,7 @@ and the pages stay editable from the admin.
 |---|---|---|---|---|
 | YayMail | $99 | | YayBoost | $99 |
 | YayMail Addons | $39 | | YayMatik | $59 |
-| YaySMTP | $29 | | YayCheckout | $99 |
+| YaySMTP | $49 | | YayCheckout | $99 |
 | YayCurrency | $99 | | YaySwatches | $99 |
 | YayPricing | $99 | | YayExtra | $99 |
 | Yay Wholesale B2B | $99 | | YayReviews | $99 |
@@ -115,6 +115,7 @@ YayPricing, YayBoost, YayMail, YayCheckout, YaySwatches, YayExtra, YayCurrency, 
 every plan: $99, $199 and $499 a year, or $299, $499 and $999 once (single site, 5 sites, unlimited sites).
 
 YayMatik, YayMagic and Yay Bulk Order, every plan: $59, $139 and $399 a year, or $199, $399 and $799 once.
+YaySMTP, every plan: $49, $99 and $299 a year, or $99, $299 and $599 once.
 These stand on their buy boxes (`data-pricing`), not in `product.js`.
 
 A price is typed where it is shown. After a change, search `src/` for the old
