@@ -63,7 +63,7 @@ card the prototype drops every fill one step (white to `#f6f7f7`, `#f6f7f7` to
 | Docs | `docs.html` | Search across plugins with hidden keywords behind the popular chips; the query lives in the address (`?q=`) |
 | Support | `support.html` | Email / live chat / Messenger. No script of its own |
 | Contact | `contact.html` | Ideas and partnerships only; product help routes to Support. The email field is checked |
-| Privacy policy | `privacy.html` | A draft for the owner to check: it carries a "Draft for review" badge until the date and the open facts are settled |
+| Policies | `refund.html`, `license.html`, `support-policy.html`, `terms.html`, `privacy.html` | One design (`policy.css`, `policy.js`): tabs between the five, a list of parts that folds on a phone. Drafts for the owner to check: each carries a "Draft for review" badge until the date and the open facts are settled |
 
 Each page was measured against its prototype word by word and box by box at
 1280, 1440 and 1920px, in its opening state and in every other state it has

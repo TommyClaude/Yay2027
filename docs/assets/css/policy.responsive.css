@@ -3,23 +3,67 @@
    ======================================================================== */
 
 @media (max-width: 1024px) {
-  .policy { grid-template-columns: 180px minmax(0, 1fr); gap: 44px 44px; }
+  .policy { grid-template-columns: 180px minmax(0, 1fr); column-gap: 48px; }
+  .policy__steps { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 860px) {
-  /* The list of parts would push the text off a phone's first screen, and the
-     headings are short enough to scan. */
+  /* The list of parts would push the text off a phone's first screen, so it
+     folds into one row (policy.js). */
   .policy { display: block; max-width: 784px; margin-inline: auto; padding-block: 44px 72px; }
-  .policy__toc { display: none; }
-  .policy__short { margin-top: 32px; }
+  .policy__tabs { margin-block: 28px 20px; }
+
+  .policy__toc {
+    position: static;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .policy__toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .policy__toc summary::-webkit-details-marker { display: none; }
+  .policy__toc[open] summary svg { transform: rotate(180deg); }
+  .policy__toc ol { padding: 0 0 8px; }
+  .policy__toc a { padding: 11px 16px; border-left: 0; font-size: 15px; }
+  .policy__toc a[aria-current] { font-weight: inherit; color: #50575e; }
+
+  /* Without the lists of a wide screen, the table and steps use the width. */
+  .policy__steps { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 620px) {
   .policy { padding-block: 32px 56px; }
   .policy__head h1 { font-size: 34px; }
   .policy__lede { font-size: 16.5px; }
+
+  /* Short names, so that all five policies are in sight. */
+  .policy__tabs { gap: 0; justify-content: space-between; margin-block: 22px 18px; }
+  .policy__tabs a { padding: 12px 2px 13px; font-size: 14.5px; }
+  .policy__tab-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .policy__tab-short { display: inline; }
+
   .policy__short { padding: 22px 22px 24px; border-radius: 10px; }
   .policy section { margin-top: 44px; }
   .policy h2 { font-size: 23px; }
   .policy section :is(p, ul) { font-size: 15.5px; }
+
+  .policy__steps { grid-template-columns: 1fr; gap: 12px; }
+  .policy__steps li { display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; padding: 18px; }
+  .policy__steps li::before { grid-row: 1 / 3; margin: 0; }
+
+  .policy__table :is(th, td) { padding: 12px; font-size: 14.5px; }
+  .policy__table thead th { font-size: 13.5px; }
+}
+
+@media (max-width: 359px) {
+  .policy__tabs a { padding-inline: 0; font-size: 13.5px; }
 }

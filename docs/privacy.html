@@ -147,16 +147,28 @@
 
 <main id="main">
 <article class="policy wrap--edge">
+  <!-- The five policies share this look: header, tabs, list of parts, "In short". -->
   <header class="policy__head">
     <!-- A draft for the owner to check. Take the badge out, and set the date,
-         on the day the policy takes effect. -->
+         on the day this page takes effect. -->
     <span class="badge badge--warning">Draft for review</span>
     <h1>Privacy policy</h1>
     <p class="policy__lede">What we collect when you visit our site, buy a plugin or ask for help, and what you can do about it.</p>
-    <p class="policy__date">Last updated: December 30, 2026</p>
+    <p class="policy__date">Last updated: January 1, 2027</p>
   </header>
 
-  <nav class="policy__toc" aria-label="On this page">
+  <nav class="policy__tabs" aria-label="Policies">
+    <a href="refund.html"><span class="policy__tab-long">Refund policy</span><span class="policy__tab-short" aria-hidden="true">Refunds</span></a>
+    <a href="license.html"><span class="policy__tab-long">License terms</span><span class="policy__tab-short" aria-hidden="true">License</span></a>
+    <a href="support-policy.html"><span class="policy__tab-long">Support policy</span><span class="policy__tab-short" aria-hidden="true">Support</span></a>
+    <a href="terms.html"><span class="policy__tab-long">Terms of service</span><span class="policy__tab-short" aria-hidden="true">Terms</span></a>
+    <a href="privacy.html" aria-current="page"><span class="policy__tab-long">Privacy policy</span><span class="policy__tab-short" aria-hidden="true">Privacy</span></a>
+  </nav>
+
+  <!-- Beside the text on a wide screen; folded by policy.js on a phone. -->
+  <details class="policy__toc" open>
+    <summary>On this page <svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="currentColor" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg></summary>
+    <nav aria-label="On this page">
     <ol>
       <li><a href="#who">Who we are</a></li>
       <li><a href="#collect">What we collect and why</a></li>
@@ -168,7 +180,8 @@
       <li><a href="#changes">Changes to this policy</a></li>
       <li><a href="#contact">Contact us</a></li>
     </ol>
-  </nav>
+    </nav>
+  </details>
 
   <div class="policy__body">
     <div class="policy__short">
@@ -269,9 +282,9 @@
         <li>delete it</li>
         <li>stop sending you marketing emails</li>
       </ul>
-      <p>We may ask you to prove who you are first, and we aim to answer within 30 days.</p>
+      <p>We may ask you to prove who you are first. We aim to answer every reasonable request in a timely manner.</p>
       <p><strong>In the European Union,</strong> data protection law (GDPR) gives you these rights. You can also complain to the data protection authority of your country.</p>
-      <p><strong>In California,</strong> privacy law (CCPA) lets you ask what we collected and shared in the past 12 months, have it deleted, and send someone to ask for you with your written permission. We will not treat you differently for using these rights.</p>
+      <p><strong>In California,</strong> privacy law (CCPA) lets you ask what we collected and shared in the past 12 months, have it deleted, and send someone to ask for you with your written permission. We work to answer such requests within 45 days. We will not treat you differently for using these rights.</p>
     </section>
 
     <section id="changes">
@@ -281,7 +294,7 @@
 
     <section id="contact">
       <h2>Contact us</h2>
-      <p>For questions about your data, or to use any of these rights, write to <a href="contact.html" data-contact-email>our team</a>.</p>
+      <p>For questions about your data, or to use any of these rights, write to <a href="contact.html" data-contact-email="support">our support team</a>.</p>
     </section>
   </div>
 </article>
@@ -321,9 +334,10 @@
     <div>
       <div class="site-footer__head">Policies</div>
       <div class="site-footer__links">
-        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Refund policy</a>
-        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">License terms</a>
-        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Terms of service</a>
+        <a href="refund.html" class="f-link">Refund policy</a>
+        <a href="license.html" class="f-link">License terms</a>
+        <a href="support-policy.html" class="f-link">Support policy</a>
+        <a href="terms.html" class="f-link">Terms of service</a>
         <a href="privacy.html" class="f-link">Privacy policy</a>
       </div>
     </div>
@@ -355,6 +369,7 @@
 </footer>
 
 <script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
+<script src="assets/js/policy.js" onerror="document.documentElement.className='no-js'"></script>
 <script src="assets/js/contact.js" onerror="document.documentElement.className='no-js'"></script>
 </body>
 </html>

@@ -13,9 +13,8 @@
 
   /* Address ------------------------------------------------------------- */
 
-  var address = ["hi", "yaycommerce.com"].join("@");
-
   document.querySelectorAll("[data-contact-email]").forEach(function (link) {
+    var address = [link.getAttribute("data-contact-email") || "hi", "yaycommerce.com"].join("@");
     link.textContent = address;
     link.setAttribute("href", ["mail", "to:", address].join(""));
   });

@@ -1,16 +1,18 @@
 /* ===========================================================================
-   YayCommerce - Policy pages
-   One column of text with a list of its parts beside it.
+   YayCommerce - Policy pages (refund, license, support, terms, privacy)
+   A heading and the five policies as tabs; under them the text, with a list
+   of its parts beside it.
    ======================================================================== */
 
 .policy {
   display: grid;
-  grid-template-columns: 220px minmax(0, 720px);
-  gap: 56px 72px;
-  padding-block: 72px 104px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 88px;
+  padding-block: 64px 104px;
 }
 
-.policy__head { grid-column: 2; }
+.policy__head,
+.policy__tabs { grid-column: 1 / -1; }
 
 .policy__head h1 {
   margin-top: 16px;
@@ -21,18 +23,41 @@
 }
 
 .policy__lede {
+  max-width: 680px;
   margin-top: 14px;
   font-size: 18px;
   line-height: 1.55;
   color: #50575e;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .policy__date {
   margin-top: 14px;
   font-size: 14px;
-  color: var(--ink-2);
+  color: #646970;
 }
+
+/* The five policies ------------------------------------------------------- */
+.policy__tabs {
+  display: flex;
+  gap: 32px;
+  margin-block: 36px 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.policy__tabs a {
+  margin-bottom: -1px;
+  padding-block: 12px 13px;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: #50575e;
+  transition: color var(--fade), border-color var(--fade);
+}
+
+.policy__tabs a:hover { color: var(--ink); border-color: var(--ink-4); }
+.policy__tabs a[aria-current] { color: var(--ink); border-color: var(--brand); font-weight: 600; }
+.policy__tab-short { display: none; }
 
 /* The parts ------------------------------------------------------------- */
 .policy__toc {
@@ -41,15 +66,26 @@
   align-self: start;
 }
 
-.policy__toc ol {
-  display: grid;
-  gap: 12px;
+.policy__toc summary { display: none; }
+
+.policy__toc ol { display: grid; }
+
+.policy__toc a {
+  display: block;
+  padding: 7px 0 7px 16px;
+  border-left: 2px solid var(--line-3);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #50575e;
+  transition: color var(--fade);
 }
 
-.policy__toc a { font-size: 14.5px; color: #50575e; }
-.policy__toc a:hover { color: var(--accent); }
+.policy__toc a:hover { color: var(--ink); }
+.policy__toc a[aria-current] { border-color: var(--brand); color: var(--ink); font-weight: 600; }
 
 /* The text ---------------------------------------------------------------- */
+.policy__body { max-width: 800px; }
+
 .policy__short {
   padding: 28px 32px 30px;
   background: var(--sand);
@@ -74,7 +110,7 @@
 .policy__short .tick { margin-top: 3px; background: #fff; }
 
 .policy section {
-  margin-top: 56px;
+  margin-top: 52px;
   scroll-margin-top: 96px;
 }
 
@@ -86,7 +122,7 @@
 }
 
 .policy h3 {
-  margin-top: 28px;
+  margin-top: 26px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
@@ -111,3 +147,71 @@
 .policy section li::marker { color: var(--ink-3); }
 .policy section strong { font-weight: 600; color: var(--ink); }
 .policy section a { text-decoration: underline; text-underline-offset: 3px; }
+
+.policy section code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--sand);
+  font-size: .9em;
+}
+
+/* Steps, numbered in a row ------------------------------------------------- */
+.policy__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  counter-reset: step;
+}
+
+.policy__steps li {
+  padding: 22px 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #50575e;
+  counter-increment: step;
+}
+
+.policy__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #fff3cf;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.policy__steps strong { display: block; margin-bottom: 4px; font-size: 16px; line-height: 1.4; }
+.policy section .policy__steps + p { margin-top: 20px; }
+
+/* The plans ---------------------------------------------------------------- */
+.policy__table {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.policy__table table { width: 100%; border-collapse: collapse; }
+
+.policy__table :is(th, td) {
+  padding: 14px 20px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #3c434a;
+}
+
+.policy__table td:nth-child(2) { white-space: nowrap; }
+.policy__table thead th { background: var(--sand); font-size: 14px; font-weight: 600; color: #50575e; }
+.policy__table tbody tr { border-top: 1px solid var(--line-3); }
+.policy__table tbody th { font-weight: 600; color: var(--ink); }
+.policy section .policy__table + p { margin-top: 16px; }
