@@ -21,6 +21,7 @@ Node 18 or newer, no packages to install.
 |---|---|---|
 | For | looking at the design | yaycommerce.com |
 | Checkout, thank-you page, account | samples with made-up orders | left out; buttons go to the real store |
+| Blog | a sample of the real posts, as the design to follow | left out; links go to `/blog/`. Posts stay in WordPress and its theme takes over the look: `src/pages/blog.html` is the list, `src/partials/post.html` an article, `blog.css` the styles of both |
 | Addresses | `shop.html` | `/shop/` |
 | Search engines | kept out (`noindex`) | let in, with canonical and share tags |
 | In git | yes | no, build it when you deploy |

@@ -154,6 +154,8 @@
 .post__body pre { margin-top: 24px; padding: 18px 20px; overflow-x: auto; border-radius: 10px; background: var(--sand); font: 14px/1.6 var(--font-mono); color: var(--ink); }
 .post__body :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--surface-3); font: .88em var(--font-mono); }
 
+.post__body a.btn { margin-top: 18px; text-decoration: none; }
+
 /* After the text --------------------------------------------------------- */
 .post__plugin {
   display: flex;
@@ -177,6 +179,14 @@
 .post__writer p { margin-top: 4px; font-size: 15px; line-height: 1.55; color: #50575e; text-wrap: pretty; }
 .post__share { display: flex; flex: none; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
 .post__share span { margin-right: 4px; }
+
+/* Comments: closed until someone wants to write one. */
+.post__reply { margin-top: 32px; border: 1px solid var(--line); border-radius: 10px; }
+.post__reply summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.post__reply summary::-webkit-details-marker { display: none; }
+.post__reply[open] summary svg { transform: rotate(180deg); }
+.post__reply form { padding: 4px 20px 22px; }
+.post__reply textarea { min-height: 120px; }
 
 .post-next { padding-block: 0 104px; }
 .post-next__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; }

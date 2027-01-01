@@ -42,6 +42,12 @@
     } catch (error) { /* file:// or a sandbox: the view still works */ }
   }
 
+  // Two across, the large first card leaves room for one more: no gap at the end.
+  function limit() {
+    var front = state.topic === "All" && !state.q.trim();
+    return state.shown + (front && matchMedia("(min-width: 621px) and (max-width: 1024px)").matches ? 1 : 0);
+  }
+
   function apply() {
     var words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var found = cards.filter(function (card) {
@@ -50,10 +56,10 @@
       return words.every(function (word) { return text.indexOf(word) !== -1; });
     });
 
-    cards.forEach(function (card) { card.hidden = found.indexOf(card) === -1 || found.indexOf(card) >= state.shown; });
+    cards.forEach(function (card) { card.hidden = found.indexOf(card) === -1 || found.indexOf(card) >= limit(); });
     grid.classList.toggle("is-front", state.topic === "All" && !words.length);
     grid.hidden = !found.length;
-    more.hidden = found.length <= state.shown;
+    more.hidden = found.length <= limit();
     empty.hidden = !!found.length;
     term.textContent = state.q.trim() || state.topic;
     if (field.value !== state.q) field.value = state.q;
@@ -85,7 +91,7 @@
   field.addEventListener("input", function () { state.q = field.value; change(); });
 
   more.addEventListener("click", function () {
-    var first = state.shown;
+    var first = limit();
     state.shown += PAGE;
     apply();
     var next = cards.filter(function (card) { return !card.hidden; })[first];
@@ -98,6 +104,8 @@
     change();
     field.focus();
   });
+
+  addEventListener("resize", apply);
 
   readAddress();
   apply();

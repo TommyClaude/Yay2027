@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- "no-js" stays only where script does not run; the styles then lay the nav out instead of hiding it in a drawer. -->
+<script>document.documentElement.className = "js";</script>
+<title>WordPress Image Optimization: Faster Pages, Sharper Photos - YayCommerce</title>
+<meta name="description" content="WordPress image optimization for stores: pick WebP or AVIF, size product photos right, lazy load safely, and pass Core Web Vitals.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/blog.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/blog.responsive.css">
+</head>
+<body class="">
+<a href="#main" class="skip-link">Skip to content</a>
+<!-- ====================================================================
+     Offer bar - what holds all year. A sale takes its place while one runs
+     (src/sale.json).
+     ================================================================= -->
+<aside class="promo wrap--edge" aria-label="All Access">
+  <div class="promo__inner">
+    <span class="chip-brand chip-brand--square">All Access</span>
+    <span>All 14 plugins, one license, from <strong class="promo__price">$299/yr</strong></span>
+    <a href="all-access.html" class="promo__link"><span class="promo__link-text">See what's included </span><span class="promo__arrow" aria-hidden="true">→</span></a>
+  </div>
+</aside>
+
+<!-- ====================================================================
+     Header
+     ================================================================= -->
+<header class="site-header wrap--edge">
+  <a href="index.html" class="site-header__logo is-plain">
+    <img src="assets/img/yaycommerce-logo.png" alt="YayCommerce" width="566" height="110">
+  </a>
+
+  <!-- Dims the page behind the open drawer. It sits inside the header so it
+       covers the bar as well as the page, and stays under the panel. -->
+  <div class="drawer-scrim"></div>
+
+  <!-- Below the nav breakpoint this panel becomes the drawer; above it, it is
+       display: contents, so nav and actions stay direct children of the bar. -->
+  <div class="site-header__panel" id="site-drawer">
+  <button type="button" class="drawer-close" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="1.35 1.35 21.3 21.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.25 6.25l11.5 11.5"/><path d="M17.75 6.25l-11.5 11.5"/></svg>
+  </button>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="has-mega">
+      <a href="shop.html" class="nav-link" aria-expanded="false">
+        Plugins
+        <svg class="nav-link__chevron" width="16" height="16" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="currentColor" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg>
+      </a>
+
+      <div class="mega">
+        <div class="mega__grid">
+          <div class="mega__groups">
+            <div>
+              <div class="mega__group-title">Emails &amp; Notifications</div>
+              <a href="yaymail.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymail"></span><span class="mega-row__name">YayMail</span></a>
+              <a href="https://yaycommerce.com/yaymail-addons/" class="mega-row"><span class="ptile ptile--28 plugin-yaymail-addons"></span><span class="mega-row__name">YayMail Addons</span></a>
+              <a href="yaysmtp.html" class="mega-row"><span class="ptile ptile--28 plugin-yaysmtp"></span><span class="mega-row__name">YaySMTP</span></a>
+              <a href="yaymagic.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymagic"></span><span class="mega-row__name">YayMagic</span></a>
+            </div>
+            <div>
+              <div class="mega__group-title">Marketing &amp; Sales</div>
+              <a href="yaypricing.html" class="mega-row"><span class="ptile ptile--28 plugin-yaypricing"></span><span class="mega-row__name">YayPricing</span></a>
+              <a href="yayboost.html" class="mega-row"><span class="ptile ptile--28 plugin-yayboost"></span><span class="mega-row__name">YayBoost</span></a>
+              <a href="yaymatik.html" class="mega-row"><span class="ptile ptile--28 plugin-yaymatik"></span><span class="mega-row__name">YayMatik</span></a>
+            </div>
+            <div>
+              <div class="mega__group-title">Product Page</div>
+              <a href="yayswatches.html" class="mega-row"><span class="ptile ptile--28 plugin-yayswatches"></span><span class="mega-row__name">YaySwatches</span></a>
+              <a href="yayextra.html" class="mega-row"><span class="ptile ptile--28 plugin-yayextra"></span><span class="mega-row__name">YayExtra</span></a>
+              <a href="yayreviews.html" class="mega-row"><span class="ptile ptile--28 plugin-yayreviews"></span><span class="mega-row__name">YayReviews</span></a>
+            </div>
+            <div>
+              <div class="mega__group-title">Payments &amp; B2B</div>
+              <a href="yaycurrency.html" class="mega-row"><span class="ptile ptile--28 plugin-yaycurrency"></span><span class="mega-row__name">YayCurrency</span></a>
+              <a href="yaywholesale.html" class="mega-row"><span class="ptile ptile--28 plugin-yay-wholesale-b2b"></span><span class="mega-row__name">Yay Wholesale B2B</span></a>
+              <a href="yaycheckout.html" class="mega-row"><span class="ptile ptile--28 plugin-yaycheckout"></span><span class="mega-row__name">YayCheckout</span></a>
+              <a href="yay-bulk-order.html" class="mega-row"><span class="ptile ptile--28 plugin-yay-bulk-order"></span><span class="mega-row__name">Yay Bulk Order</span></a>
+            </div>
+          </div>
+
+          <div class="mega__bundle">
+            <div class="license-box" aria-hidden="true">
+              <div class="license">
+                <div class="license__top"><img src="assets/img/yaycommerce-logo-navy.webp" alt="" width="566" height="110" loading="lazy" decoding="async"></div>
+                <p class="license__name">All Access</p>
+                <ul class="license__icons"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+              </div>
+            </div>
+            <div class="mega__bundle-price"><strong>$299</strong><span>/year</span> <em>Save 74%</em></div>
+            <ul class="mega__bundle-list">
+              <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>All 14 plugins</li>
+              <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>Up to 25 sites</li>
+              <li><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#00a32a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.7 4.3L19 7"/></svg>Every new plugin we ship</li>
+            </ul>
+            <a href="all-access.html" class="btn btn--primary mega__bundle-cta">View All Access</a>
+          </div>
+        </div>
+
+        <div class="mega__foot">
+          <a href="shop.html" class="mega__foot-link" aria-label="View all plugins">View all plugins →</a>
+          <span class="mega__foot-note">30-day money-back guarantee on every plugin</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="all-access.html" class="nav-link">All Access</a>
+    <a href="docs.html" class="nav-link">Docs</a>
+    <a href="blog.html" class="nav-link is-active">Blog</a>
+    <a href="support.html" class="nav-link">Support</a>
+  </nav>
+
+  <div class="site-header__actions">
+    
+    <a href="checkout.html?cart=empty" class="cart-link cart-link--inline" aria-label="Cart, empty">
+      <svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
+    </a>
+
+    <!-- Signed out, as every new visitor is. -->
+<a href="account.html" class="login-link">Log in</a>
+
+    <a href="all-access.html" class="btn btn--primary btn--md">Get All Access</a>
+  </div>
+  </div><!-- /.site-header__panel -->
+
+  <!-- Shown in the bar wherever the nav is a drawer (1024px and below): the
+       cart the drawer would bury, and the control that opens the drawer. -->
+  <div class="site-header__tools">
+    <a href="checkout.html?cart=empty" class="cart-link cart-link--bar" aria-label="Cart, empty">
+      <svg width="22" height="22" viewBox="-2 -3.25 30 30" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
+    </a>
+
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- One article. The build fills this in for each post that has its text in
+     src/posts/<slug>.html (see build.mjs). -->
+<article class="post wrap--edge">
+  <header class="post__head">
+    <nav class="post__crumbs" aria-label="Breadcrumb">
+      <a href="blog.html">Blog</a><svg width="14" height="14" viewBox="-0.75 -0.5 25 25" fill="none" stroke="#949494" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.55l5 5.45-5 5.45"/></svg><a href="blog.html?topic=WordPress">WordPress</a>
+    </nav>
+    <h1>WordPress Image Optimization: Faster Pages, Sharper Photos</h1>
+    <div class="post__by">
+      <img class="post__face" src="assets/img/blog/db4a8b7eff70f3885c431617e66e51f5076a03f235a4dfac038363c88b4b3d14.webp" alt="" width="44" height="44">
+      <div>
+        <div class="post__author">Sreehari P Raju</div>
+        <div class="post__date">Updated <time datetime="2026-12-28">Dec 28, 2026</time> · 17 min read</div>
+      </div>
+    </div>
+  </header>
+
+  <img class="post__banner" src="assets/img/blog/wordpress-image-optimization.webp" alt="" width="1200" height="628">
+
+  <div class="post__cols">
+    <aside class="post__side">
+      <nav aria-label="On this page"><p class="post__toc-title">On this page</p><ol><li><a href="#h-key-takeaways">Key Takeaways</a></li><li><a href="#h-what-is-wordpress-image-optimization">What Is WordPress Image Optimization?</a></li><li><a href="#h-why-image-optimization-matters-for-online-stores">Why Image Optimization Matters for Online Stores</a></li><li><a href="#h-what-wordpress-and-woocommerce-already-do-for-you">What WordPress and WooCommerce Already Do for You</a></li><li><a href="#h-how-to-choose-the-right-image-format">How to Choose the Right Image Format</a></li><li><a href="#h-how-to-size-product-images-correctly">How to Size Product Images Correctly</a></li><li><a href="#h-how-to-compress-images-without-losing-quality">How to Compress Images Without Losing Quality</a></li><li><a href="#h-how-to-use-lazy-loading-without-hurting-lcp">How to Use Lazy Loading Without Hurting LCP</a></li><li><a href="#h-newer-wordpress-image-features-most-guides-miss">Newer WordPress Image Features Most Guides Miss</a></li><li><a href="#h-how-to-deliver-images-faster-with-a-cdn">How to Deliver Images Faster With a CDN</a></li><li><a href="#h-image-seo-file-names-alt-text-and-structured-data">Image SEO: File Names, Alt Text, and Structured Data</a></li><li><a href="#h-image-optimization-for-ai-search-and-visual-search">Image Optimization for AI Search and Visual Search</a></li><li><a href="#h-alt-text-accessibility-and-the-law">Alt Text, Accessibility, and the Law</a></li><li><a href="#h-optimizing-review-photos-variation-images-and-galleries">Optimizing Review Photos, Variation Images, and Galleries</a></li><li><a href="#h-illustrative-example-tidewater-prints">Illustrative Example: Tidewater Prints</a></li><li><a href="#h-step-by-step-wordpress-image-optimization-checklist">Step-by-Step WordPress Image Optimization Checklist</a></li><li><a href="#h-image-optimization-mistakes-that-slow-down-wordpress-stores">Image Optimization Mistakes That Slow Down WordPress Stores</a></li><li><a href="#h-tips-to-keep-your-image-library-fast-over-time">Tips to Keep Your Image Library Fast Over Time</a></li><li><a href="#h-useful-plugins">Useful Plugins</a></li><li><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li><a href="#h-conclusion">Conclusion</a></li></ol></nav>
+    </aside>
+
+    <div class="post__main">
+      <details class="post__toc-phone">
+        <summary>On this page<svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg></summary>
+        <ol><li><a href="#h-key-takeaways">Key Takeaways</a></li><li><a href="#h-what-is-wordpress-image-optimization">What Is WordPress Image Optimization?</a></li><li><a href="#h-why-image-optimization-matters-for-online-stores">Why Image Optimization Matters for Online Stores</a></li><li><a href="#h-what-wordpress-and-woocommerce-already-do-for-you">What WordPress and WooCommerce Already Do for You</a></li><li><a href="#h-how-to-choose-the-right-image-format">How to Choose the Right Image Format</a></li><li><a href="#h-how-to-size-product-images-correctly">How to Size Product Images Correctly</a></li><li><a href="#h-how-to-compress-images-without-losing-quality">How to Compress Images Without Losing Quality</a></li><li><a href="#h-how-to-use-lazy-loading-without-hurting-lcp">How to Use Lazy Loading Without Hurting LCP</a></li><li><a href="#h-newer-wordpress-image-features-most-guides-miss">Newer WordPress Image Features Most Guides Miss</a></li><li><a href="#h-how-to-deliver-images-faster-with-a-cdn">How to Deliver Images Faster With a CDN</a></li><li><a href="#h-image-seo-file-names-alt-text-and-structured-data">Image SEO: File Names, Alt Text, and Structured Data</a></li><li><a href="#h-image-optimization-for-ai-search-and-visual-search">Image Optimization for AI Search and Visual Search</a></li><li><a href="#h-alt-text-accessibility-and-the-law">Alt Text, Accessibility, and the Law</a></li><li><a href="#h-optimizing-review-photos-variation-images-and-galleries">Optimizing Review Photos, Variation Images, and Galleries</a></li><li><a href="#h-illustrative-example-tidewater-prints">Illustrative Example: Tidewater Prints</a></li><li><a href="#h-step-by-step-wordpress-image-optimization-checklist">Step-by-Step WordPress Image Optimization Checklist</a></li><li><a href="#h-image-optimization-mistakes-that-slow-down-wordpress-stores">Image Optimization Mistakes That Slow Down WordPress Stores</a></li><li><a href="#h-tips-to-keep-your-image-library-fast-over-time">Tips to Keep Your Image Library Fast Over Time</a></li><li><a href="#h-useful-plugins">Useful Plugins</a></li><li><a href="#h-frequently-asked-questions">Frequently Asked Questions</a></li><li><a href="#h-conclusion">Conclusion</a></li></ol>
+      </details>
+
+      <div class="post__body" data-post-body>
+<p>Product photos sell. They are also the heaviest thing most store pages load. A single uncompressed hero shot from a phone or DSLR can weigh more than the rest of the page combined, and on a mobile connection that weight turns into a slow Largest Contentful Paint, a jumpy layout, and shoppers who leave before the image appears.</p>
+<p>This guide covers WordPress image optimization for eCommerce stores in 2026.</p>
+<p>You will learn what WordPress and WooCommerce already do for you, which formats to use, how to size and compress product photos, when lazy loading helps and when it hurts, and how images affect image SEO and AI search. It also covers what older guides skip: AVIF, fetchpriority, review photos, and alt text rules.</p>
+<h2 id="h-key-takeaways">Key Takeaways</h2>
+<ul>
+<li>WordPress supports WebP uploads since version 5.8 and AVIF since 6.5, so you no longer need a plugin just to use modern formats.</li>
+<li>Size images to the slot they fill. WooCommerce uses 600px wide <a href="https://yaycommerce.com/how-to-show-recently-viewed-products-in-woocommerce/">single product</a> images and 300px shop thumbnails by default.</li>
+<li>Lazy load images below the fold, but never the main product image or hero, which is usually your LCP element.</li>
+<li>Always set width and height (or an aspect ratio) so images do not cause layout shift.</li>
+<li>Write descriptive file names and alt text. They help image search, accessibility, and AI shopping answers.</li>
+<li>Audit with PageSpeed Insights before and after each change, and fix your highest-traffic templates first.</li>
+</ul>
+<h2 id="h-what-is-wordpress-image-optimization">What Is WordPress Image Optimization?</h2>
+<figure><img src="assets/img/blog/what-is-wordpress-image-optimization.webp" alt="What Is WordPress Image Optimization?" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>WordPress image optimization is the process of making images as small and fast as possible without visible quality loss.</p>
+<p>It covers choosing the right format, resizing to fit display dimensions, compressing files, serving responsive sizes, loading images in the correct order, and adding alt text and file names so that search engines and screen readers can understand them.</p>
+<p>For a store, the goal is balance: photos sharp enough to show texture and color, delivered fast enough that shoppers never wait. It also protects your <a href="https://yaycommerce.com/woocommerce-seo/">WooCommerce SEO</a> work, because slow, unlabeled images weaken both page experience and image search visibility.</p>
+<h2 id="h-why-image-optimization-matters-for-online-stores">Why Image Optimization Matters for Online Stores</h2>
+<figure><img src="assets/img/blog/why-image-optimization-matters-for-online-stores.webp" alt="Why Image Optimization Matters for Online Stores" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Store pages are image-heavy by design. A category page with 24 products loads 24 thumbnails, plus banners, badges, and swatches, and oversized files drag the page down on mobile data.</p>
+<p>Three things are at stake:</p>
+<ul>
+<li><strong>Speed and Core Web Vitals:</strong> The main product image is often the Largest Contentful Paint element. Google&#8217;s <a href="https://web.dev/articles/lcp">Largest Contentful Paint guidance</a> sets &#8220;good&#8221; at 2.5 seconds or less, and unoptimized images are a common reason stores miss it. Our guide on how to <a href="https://yaycommerce.com/how-to-improve-largest-contentful-paint-in-woocommerce-stores/">improve Largest Contentful Paint in WooCommerce stores</a> goes deeper on that metric.</li>
+<li><strong>Conversions:</strong> Shoppers judge products by their photos. Slow or blurry images lower trust and push visitors to bounce, which is why image quality sits at the heart of <a href="https://yaycommerce.com/how-to-boost-conversions-on-your-woocommerce-product-pages/">product pages that convert</a>.</li>
+<li><strong>Discovery:</strong> Google Images, Google Lens, Shopping results, and AI answers all read your images and the text around them. Optimized images give you more ways to be found.</li>
+</ul>
+<h2 id="h-what-wordpress-and-woocommerce-already-do-for-you">What WordPress and WooCommerce Already Do for You</h2>
+<figure><img src="assets/img/blog/what-wordpress-and-woocommerce-already-do-for-you.webp" alt="What WordPress and WooCommerce Already Do for You" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Before you install anything, know what core already handles. Many stores stack plugins that duplicate built-in features, slowing the site down.</p>
+<div class="post__table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Feature</th><th>Built Into</th><th>What It Does</th></tr></thead><tbody><tr><td>Multiple image sizes</td><td>WordPress core</td><td>Creates thumbnail, medium, large, and other sizes on upload</td></tr><tr><td>Responsive images (srcset)</td><td>WordPress 4.4+</td><td>Lets the browser pick the best size for each screen</td></tr><tr><td>Big image scaling</td><td>WordPress 5.3+</td><td>Scales uploads wider than 2,560px and adds &#8220;-scaled&#8221; to the file name</td></tr><tr><td>Native lazy loading</td><td>WordPress 5.5+</td><td>Adds loading=&#8221;lazy&#8221; to images that are not likely above the fold</td></tr><tr><td>WebP uploads</td><td>WordPress 5.8+</td><td>Accepts and resizes WebP files natively</td></tr><tr><td>fetchpriority=&#8221;high&#8221;</td><td>WordPress 6.3+</td><td>Marks the likely LCP image so the browser fetches it first</td></tr><tr><td>AVIF uploads</td><td>WordPress 6.5+</td><td>Accepts AVIF if your server&#8217;s image library supports it</td></tr><tr><td>Auto sizes for lazy images</td><td>WordPress 6.7+</td><td>Adds sizes=&#8221;auto&#8221; so browsers pick the right file for lazy-loaded images</td></tr><tr><td>Product image sizes</td><td>WooCommerce</td><td>Single image 600px wide, shop thumbnail 300px square, gallery thumbnail 100px square</td></tr></tbody></table></div>
+<p>Two caveats matter. AVIF support depends on your host&#8217;s Imagick or GD library, so test an upload first. And WordPress only guesses which image is above the fold, a guess page builders and sliders often get wrong.</p>
+<h2 id="h-how-to-choose-the-right-image-format">How to Choose the Right Image Format</h2>
+<figure><img src="assets/img/blog/how-to-choose-the-right-image-format.webp" alt="How to Choose the Right Image Format" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Use WebP as your default for product photos, AVIF where your host and CDN support it well, PNG only for graphics that need lossless transparency, and SVG for logos and icons.</p>
+<p>JPEG remains a safe fallback, but serving it as your main format today wastes bandwidth compared with modern formats.</p>
+<div class="post__table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Format</th><th>Best For</th><th>Avoid For</th><th>Notes</th></tr></thead><tbody><tr><td>WebP</td><td>Product photos, banners</td><td>Very large print files</td><td>Supported by all modern browsers; usually much smaller than JPEG</td></tr><tr><td>AVIF</td><td>Photos where file size matters most</td><td>Flat graphics, screenshots</td><td>Smallest files, slower to encode, can soften fine text</td></tr><tr><td>JPEG</td><td>Fallback photos</td><td>Transparency</td><td>Universal support, larger than WebP</td></tr><tr><td>PNG</td><td>Transparent cut-outs, screenshots</td><td>Photos</td><td>Lossless, often heavy</td></tr><tr><td>SVG</td><td>Logos, icons</td><td>Photos</td><td>Scales without quality loss; sanitize uploads for security</td></tr><tr><td>GIF</td><td>Rarely anything</td><td>Animations</td><td>Replace animated GIFs with short MP4 or WebM video</td></tr></tbody></table></div>
+<p>A practical rule for stores: keep high-quality originals in your archive, upload or convert to WebP for the site, and let an image CDN negotiate AVIF for browsers that accept it.</p>
+<h2 id="h-how-to-size-product-images-correctly">How to Size Product Images Correctly</h2>
+<figure><img src="assets/img/blog/how-to-size-product-images-correctly.webp" alt="How to Size Product Images Correctly" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Size each image to the largest slot it fills on screen, roughly doubled for sharp high-density displays.</p>
+<p>For most <a href="https://yaycommerce.com/best-woocommerce-themes/">WooCommerce themes</a>, that means product images around 1,200 to 1,600px wide at the source, which WordPress then turns into smaller responsive sizes. Uploading 5,000px camera originals only wastes storage and processing time.</p>
+<p>Follow these steps:</p>
+<ol>
+<li><strong>Check your theme&#8217;s slots:</strong> Inspect the product page and see how wide the main image actually renders on desktop and mobile.</li>
+<li><strong>Set WooCommerce sizes:</strong> Adjust thumbnail cropping and widths under Appearance, Customize, WooCommerce, Product Images.</li>
+<li><strong>Keep a consistent aspect ratio:</strong> A grid of 1:1 or 4:5 images looks tidy and prevents uneven rows.</li>
+<li><strong>Regenerate thumbnails:</strong> After changing sizes, regenerate existing images so old uploads match the new settings.</li>
+<li><strong>Remove unused sizes:</strong> Themes and plugins register extra sizes. Unused ones bloat your uploads folder and slow backups.</li>
+</ol>
+<p>Choosing the right dimensions also applies to your brand assets. Our guide to the <a href="https://yaycommerce.com/best-logo-size-for-wordpress-website/">best logo size for a WordPress website</a> covers header logos in detail.</p>
+<h2 id="h-how-to-compress-images-without-losing-quality">How to Compress Images Without Losing Quality</h2>
+<figure><img src="assets/img/blog/how-to-compress-images-without-losing-quality.webp" alt="How to Compress Images Without Losing Quality" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Compress product photos with lossy compression at a moderate quality level, check them at 100% zoom, and strip metadata you do not need.</p>
+<p>WordPress already compresses the sizes it generates at default quality levels of 82 for JPEG and 86 for WebP, but it does not recompress the original upload, so compress before or during upload.</p>
+<p>Lossy compression removes detail the eye barely notices and saves the most. Lossless keeps every pixel but saves less. Use lossy for product photos, and lossless or a higher quality setting for screenshots and size charts so text stays crisp.</p>
+<p>Also strip EXIF data such as camera model and GPS location. It adds weight and can leak private details about where photos were taken. Most optimization plugins and image CDNs can do this automatically.</p>
+<h2 id="h-how-to-use-lazy-loading-without-hurting-lcp">How to Use Lazy Loading Without Hurting LCP</h2>
+<figure><img src="assets/img/blog/how-to-use-lazy-loading-without-hurting-lcp.webp" alt="How to Use Lazy Loading Without Hurting LCP" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Lazy load images that sit below the fold, and load the main product image, hero banner, or first visible image eagerly with fetchpriority=&#8221;high&#8221;. Lazy loading your LCP image delays the most important pixel on the page and is one of the most common speed mistakes on WordPress stores.</p>
+<p>WordPress handles much of this automatically since versions 5.5 and 6.3, but page builders and sliders often render images outside the main loop, so core cannot tell which one is first.</p>
+<p>Open your product page, view the source, and confirm the main image has no loading=&#8221;lazy&#8221; and carries fetchpriority=&#8221;high&#8221;. If your hero is a CSS background image, preload it, because the browser cannot discover it until the CSS loads.</p>
+<p>Also set the width and height for every image to prevent layout shifts, as our guide on how to <a href="https://yaycommerce.com/how-to-fix-cumulative-layout-shift-in-wordpress-the-complete-guide-202/">fix Cumulative Layout Shift in WordPress</a> explains step by step.</p>
+<h2 id="h-newer-wordpress-image-features-most-guides-miss">Newer WordPress Image Features Most Guides Miss</h2>
+<figure><img src="assets/img/blog/newer-wordpress-image-features-most-guides-miss.webp" alt="Newer WordPress Image Features Most Guides Miss" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Older guides predate WordPress&#8217;s recent performance work. Since version 6.7, WordPress adds &#8220;auto&#8221; to the sizes attribute of lazy-loaded images, so supporting browsers pick the right file from the actual layout width instead of a guess. That quietly fixes oversized downloads on many themes.</p>
+<p>The WordPress Performance Team also maintains a free Modern Image Formats plugin. It generates AVIF sub-sizes when your server supports AVIF, falls back to WebP otherwise, and only converts new uploads, so test it on staging and plan a bulk conversion for older images. Developers can fine-tune compression per format with the wp_editor_set_quality filter.</p>
+<h2 id="h-how-to-deliver-images-faster-with-a-cdn">How to Deliver Images Faster With a CDN</h2>
+<figure><img src="assets/img/blog/how-to-deliver-images-faster-with-a-cdn.webp" alt="How to Deliver Images Faster With a CDN" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>A content delivery network serves images from servers close to each shopper and caches them at the edge. An image CDN goes further: it resizes, compresses, and converts images to WebP or AVIF on the fly based on the visitor&#8217;s browser and screen. For stores with large catalogs or international traffic, this is often the single biggest image speed win.</p>
+<p>If you are new to it, start with our walkthrough on how to <a href="https://yaycommerce.com/optimize-woocommerce-with-a-cdn/">optimize WooCommerce with a CDN</a>, and compare providers in our roundup of <a href="https://yaycommerce.com/best-cloudflare-alternatives/">Cloudflare alternatives for WordPress sites</a>. Large catalogs can also move media to cloud storage, as covered in our list of the <a href="https://yaycommerce.com/best-wordpress-offload-media-plugins/">best WordPress offload media plugins</a>.</p>
+<p>Set long cache lifetimes for images, since product photos rarely change. Our <a href="https://yaycommerce.com/best-wp-fastest-cache-settings/">WP Fastest Cache settings guide</a> shows a sensible setup.</p>
+<h2 id="h-image-seo-file-names-alt-text-and-structured-data">Image SEO: File Names, Alt Text, and Structured Data</h2>
+<figure><img src="assets/img/blog/image-seo-file-names-alt-text-and-structured-data.webp" alt="Image SEO - File Names, Alt Text, and Structured Data" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Image SEO means helping search engines understand what each image shows. Use descriptive file names, write specific alt text, place images near relevant text, and include product images in structured data and your sitemap. Google&#8217;s <a href="https://developers.google.com/search/docs/appearance/google-images">image SEO best practices</a> confirm it uses alt text, file names, and page context to understand images.</p>
+<ul>
+<li><strong>File names:</strong> &#8220;walnut-serving-board-large.webp&#8221; beats &#8220;IMG_4821.webp&#8221;. Rename before uploading.</li>
+<li><strong>Alt text:</strong> Describe the product and its key detail in plain words, such as &#8220;Large walnut serving board with juice groove.&#8221; Keep it natural and never stuff keywords.</li>
+<li><strong>Captions and context:</strong> Text around an image, such as product descriptions, helps search engines match it to queries. Our guide to <a href="https://yaycommerce.com/woocommerce-product-description-and-sales/">product descriptions that sell</a> covers that copy.</li>
+<li><strong>Structured data:</strong> Product schema with image URLs helps Google show your products in rich results and Shopping surfaces. Include several high-resolution images in the image property, and validate the markup with the Rich Results Test after theme or plugin changes.</li>
+<li><strong><a href="https://yaycommerce.com/generate-woocommerce-facebook-product-feed/">Product feeds</a>:</strong> Clean, high-quality images also matter when you <a href="https://yaycommerce.com/create-google-shopping-product-feed-woocommerce/">create a Google Shopping product feed for WooCommerce</a>. Merchant Center expects main product images without promotional text, prices, watermarks, or added logos, so keep a clean version of every main image.</li>
+</ul>
+<h2 id="h-image-optimization-for-ai-search-and-visual-search">Image Optimization for AI Search and Visual Search</h2>
+<figure><img src="assets/img/blog/image-optimization-for-ai-search-and-visual-search.webp" alt="Image Optimization for AI Search and Visual Search" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p><a href="https://yaycommerce.com/holiday-seo-strategies/">AI search</a> tools and visual search apps, such as Google Lens, increasingly match products by what they see, not just by keywords.</p>
+<p>Clear photos on plain backgrounds, multiple angles, descriptive alt text, and accurate product schema make it easier for these systems to identify and recommend your products.</p>
+<p>To stay visible:</p>
+<ul>
+<li>Show the product clearly in the first image, with no heavy text overlays.</li>
+<li>Add lifestyle images as extra gallery shots, not as the main image.</li>
+<li>Keep alt text and product titles consistent so <a href="https://yaycommerce.com/best-ai-coding-tools-and-plugins-for-wordpress/">AI tools</a> connect the image to the right product.</li>
+<li>Make sure images are crawlable and not blocked by robots.txt or hidden behind scripts.</li>
+</ul>
+<p>For the bigger picture on AI search, see how <a href="https://yaycommerce.com/chatgpt-search-engines/">ChatGPT and other AI search engines are changing SEO</a>.</p>
+<h2 id="h-alt-text-accessibility-and-the-law">Alt Text, Accessibility, and the Law</h2>
+<figure><img src="assets/img/blog/alt-text-accessibility-and-the-law.webp" alt="Alt Text, Accessibility, and the Law" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Alt text is not only an SEO tactic.</p>
+<p>Screen reader users depend on it to understand products, and accessibility laws increasingly apply to <a href="https://yaycommerce.com/ways-to-promote-your-online-store/">online stores</a>. The European Accessibility Act has applied to many eCommerce services sold in the EU since June 28, 2025, and accessible product images are part of the requirements under WCAG.</p>
+<p>Practical rules: describe what matters for a buying decision, such as color, material, and size; use empty alt text for purely decorative images; and do not start alt text with &#8220;image of.&#8221; Our guide to <a href="https://yaycommerce.com/build-a-woocommerce-store-web-accessibility-features/">building a WooCommerce store with web accessibility features</a> covers the wider checklist.</p>
+<h2 id="h-optimizing-review-photos-variation-images-and-galleries">Optimizing Review Photos, Variation Images, and Galleries</h2>
+<figure><img src="assets/img/blog/optimizing-review-photos-variation-images-and-galleries.webp" alt="Optimizing Review Photos, Variation Images, and Galleries" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Most WordPress image guides stop short here. Review photos, variation images, swatches, and zoom galleries can quietly add megabytes to product pages.</p>
+<ul>
+<li><strong>Review photos:</strong> Customers upload straight from their phones, often at several megabytes each. Make sure your setup resizes or compresses these uploads and lazy loads the review section, since it sits far below the fold. Our guide to <a href="https://yaycommerce.com/photo-video-reviews-in-woocommerce/">photo and video reviews in WooCommerce</a> covers how to collect them well.</li>
+<li><strong>Variation images:</strong> Each color or style can swap the main image. Keep variation images the same size and ratio as the main photo so the page does not jump when shoppers switch.</li>
+<li><strong>Swatches:</strong> Use small, cropped swatch images rather than full product photos scaled down in the browser. See how to <a href="https://yaycommerce.com/woocommerce-show-color-variations-on-shop-page/">show color variations on the shop page</a> for setup ideas.</li>
+<li><strong>Gallery zoom:</strong> Zoom features often load a large image. Load it only when the shopper hovers or taps, not on page load.</li>
+<li><strong>Video:</strong> Replace heavy animated GIFs with short compressed video. Our list of <a href="https://yaycommerce.com/woocommerce-plugins-to-add-video-product-gallery/">plugins to add a video product gallery</a> can help.</li>
+</ul>
+<h2 id="h-illustrative-example-tidewater-prints">Illustrative Example: Tidewater Prints</h2>
+<p><em>This example is illustrative. Tidewater Prints is a made-up business.</em></p>
+<figure><img src="assets/img/blog/tidewater-prints.webp" alt="Tidewater Prints" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Tidewater Prints sells coastal art prints on WooCommerce. Its product pages loaded slowly on mobile, and PageSpeed Insights flagged the main product image as the LCP element at about 4.8 seconds.</p>
+<p>The audit found four problems: 4,000px JPEG uploads straight from the photographer, a slider theme that lazy-loaded the first image, no width and height on gallery images, and customer review photos loading at full size.</p>
+<p>The team converted the catalog to WebP at 1,600px, disabled lazy loading on the first slide and added fetchpriority=&#8221;high&#8221;, fixed the missing dimensions, and resized review uploads.</p>
+<p>After the changes, the product page&#8217;s LCP dropped well under the 2.5-second target in their tests, layout shift disappeared, and total image weight on the product page fell by more than half. The numbers are invented, but the order of fixes reflects what usually works: format and size first, then loading order, then the extra images nobody checks.</p>
+<h2 id="h-step-by-step-wordpress-image-optimization-checklist">Step-by-Step WordPress Image Optimization Checklist</h2>
+<figure><img src="assets/img/blog/step-by-step-wordpress-image-optimization-checklist.webp" alt="Step-by-Step WordPress Image Optimization Checklist" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<p>Use this checklist to optimize images on an existing store. Start with your highest-traffic templates, usually the home page, top category pages, and best-selling product pages.</p>
+<ol>
+<li>Run PageSpeed Insights on three key pages and note LCP, CLS, and image warnings.</li>
+<li>Confirm your WordPress version supports WebP and AVIF, and test an AVIF upload on staging.</li>
+<li>Set WooCommerce image sizes and aspect ratios, then regenerate thumbnails.</li>
+<li>Bulk compress and convert existing images to WebP with one optimization plugin or an image CDN.</li>
+<li>Check that the LCP image loads eagerly with fetchpriority=&#8221;high&#8221;.</li>
+<li>Add width and height to every image, including theme and builder images.</li>
+<li>Rename new uploads and write alt text for key <a href="https://yaycommerce.com/woocommerce-upload-image-on-product-page/">product images</a>.</li>
+<li>Resize and lazy load customer review photos.</li>
+<li>Set long cache lifetimes and serve images through a CDN.</li>
+<li>Re-test and compare against your baseline, then repeat monthly for new uploads.</li>
+</ol>
+<p>For more speed metrics, see our guides to <a href="https://yaycommerce.com/how-to-improve-first-contentful-paint/">improving First Contentful Paint</a>, <a href="https://yaycommerce.com/improve-speed-index-in-wordpress-or-woocommerce/">improving Speed Index in WordPress or WooCommerce</a>, and <a href="https://yaycommerce.com/how-to-reduce-time-to-first-byte/">reducing Time to First Byte</a>.</p>
+<h2 id="h-image-optimization-mistakes-that-slow-down-wordpress-stores">Image Optimization Mistakes That Slow Down WordPress Stores</h2>
+<figure><img src="assets/img/blog/image-optimization-mistakes-that-slow-down-wordpress-stores.webp" alt="Image Optimization Mistakes That Slow Down WordPress Stores" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<ul>
+<li><strong>Lazy loading the hero image:</strong> This delays the most important image on the page and hurts LCP. Exclude the first visible image from lazy loading and give it fetchpriority=&#8221;high&#8221; instead.</li>
+<li><strong>Uploading camera originals:</strong> A 6,000px photo resized by the browser still downloads at full weight. Resize to around 1,200 to 1,600px before upload, or let WordPress and your optimizer handle it at upload time.</li>
+<li><strong>Running several optimization plugins at once:</strong> Two plugins that compress and convert the same files can conflict, double-process images, and bloat your media library. Pick one optimizer or an image CDN and remove the rest.</li>
+<li><strong>Forgetting width and height:</strong> Images without dimensions push content around as they load, which raises CLS. Most themes add them, but builders and custom HTML blocks often do not.</li>
+<li><strong>Over-compressing product photos:</strong> Aggressive settings create blotchy textures and color banding, making products look cheap. Check key products at full zoom and raise the quality for items where detail sells, such as fabric or jewelry.</li>
+<li><strong>Ignoring user-uploaded images:</strong> Review photos and <a href="https://yaycommerce.com/how-to-add-custom-fields-to-woocommerce-order-emails/">custom upload fields</a> add unoptimized images you never see in the media library. Resize them on upload and lazy load the sections that show them.</li>
+<li><strong>Stuffing alt text with keywords:</strong> Alt text like &#8220;cheap print buy print art print&#8221; helps nobody and can look spammy. Describe the image in plain language and let the page copy carry the keywords.</li>
+<li><strong>Keeping animated GIFs:</strong> GIFs are often many times heavier than an equivalent short video. Convert them to MP4 or WebM and autoplay muted where appropriate.</li>
+</ul>
+<h2 id="h-tips-to-keep-your-image-library-fast-over-time">Tips to Keep Your Image Library Fast Over Time</h2>
+<figure><img src="assets/img/blog/tips-to-keep-your-image-library-fast-over-time.webp" alt="Tips to Keep Your Image Library Fast Over Time" width="1280" height="720" loading="lazy" decoding="async"></figure>
+<ul>
+<li><strong>Set an upload standard:</strong> Write a one-page guide covering format, width, file naming, and alt text. When every team member follows it, you avoid rework and keep new products fast from day one.</li>
+<li><strong>Organize your media library:</strong> A tidy library makes it easier to find and replace heavy files. Our tutorial on <a href="https://yaycommerce.com/how-to-use-filebird-to-organize-your-wordpress-media-folders/">organizing WordPress media folders with FileBird</a> shows one approach.</li>
+<li><strong>Choose a lightweight theme:</strong> Themes that load sliders and many image sizes on every page undo your optimization work. Compare options in our list of the <a href="post-fastest-woocommerce-themes.html">fastest WooCommerce themes</a>.</li>
+<li><strong>Review plugins before installing:</strong> Some plugins load their own images and icons sitewide. Check our roundup of <a href="https://yaycommerce.com/woocommerce-performance-optimization-plugins/">WooCommerce performance optimization plugins</a> to see which tools help rather than hurt.</li>
+<li><strong>Monitor Core Web Vitals monthly:</strong> Search Console&#8217;s Core Web Vitals report shows which page groups need attention. Keep an eye on INP too, as covered in our guide to <a href="https://yaycommerce.com/improve-interaction-to-next-paint-in-woocommerce/">improving Interaction to Next Paint in WooCommerce</a>.</li>
+<li><strong>Invest in good source photos:</strong> Optimization cannot fix a poorly lit photo. If your shots need cleanup, our list of <a href="https://yaycommerce.com/top-photo-retouching-services/">photo retouching services</a> can help before you compress.</li>
+</ul>
+<h2 id="h-useful-plugins">Useful Plugins</h2>
+<ul>
+<li><a href="yayreviews.html"><strong>YayReviews</strong></a><strong>:</strong> Collects <a href="https://yaycommerce.com/get-more-and-better-product-reviews-on-your-woocommerce-store/">photo and video reviews</a> with verified buyer badges, so shoppers see real customer product images. It also supports review rich snippets, which helps your listings stand out in search when paired with well-optimized review images.</li>
+<li><a href="yayswatches.html"><strong>YaySwatches</strong></a><strong>:</strong> Replaces <a href="https://yaycommerce.com/best-variation-swatches-plugins/">variation dropdowns with color swatches</a>, image swatches, and buttons. Using small swatch images instead of loading full product photos for every option keeps variable product pages lighter and easier to browse.</li>
+<li><a href="https://yaycommerce.com/brandy-theme/"><strong>Brandy theme</strong></a><strong>:</strong> A Full Site Editing WooCommerce theme built to be fast and lightweight. A lean theme gives your optimized images a clean foundation, rather than loading heavy sliders and scripts on every page.</li>
+<li><a href="yayboost.html"><strong>YayBoost</strong></a><strong>:</strong> Adds sales widgets such as a free <a href="https://yaycommerce.com/optimize-woocommerce-shipping-cost/">shipping</a> bar and frequently bought together blocks. It loads only the scripts for features you turn on, so you can add conversion tools without undoing your speed work.</li>
+</ul>
+<h2 id="h-frequently-asked-questions">Frequently Asked Questions</h2>
+<p>Here are some related frequently asked questions and answers about WordPress image optimization.</p>
+<h3>What Is the Best Image Format for WordPress in 2026?</h3> <p>WebP is the best default for most WordPress stores because every modern browser supports it and it is much smaller than JPEG. AVIF can be smaller still, but encoding is slower, and support depends on your host, so use it through an image CDN or after testing.</p>  <h3>Does WordPress Compress Images Automatically?</h3> <p>Partly. WordPress compresses the extra sizes it generates, using a default quality of 82 for JPEG and 86 for WebP, and scales very large uploads. It does not heavily compress the original file, so an optimization plugin or image CDN is still worth using.</p>  <h3>What Size Should WooCommerce Product Images Be?</h3> <p>Upload product images at around 1,200-1,600px wide with a consistent aspect ratio. WooCommerce then creates its default sizes, including a 600px-wide single product image and a 300px-square shop thumbnail, which you can adjust in the Customizer.</p>  <h3>Should I Lazy Load All Images?</h3> <p>No. Lazy load images below the fold, but load the main product image or hero eagerly. Lazy loading the first visible image delays your Largest Contentful Paint and makes the page feel slower.</p>  <h3>Do Optimized Images Help SEO?</h3> <p>Yes. Faster images improve Core Web Vitals, and descriptive filenames, alt text, and structured data help your products appear in Google Images, Lens, and Shopping results. Image SEO also helps AI search tools understand your products.</p>  <h3>How Do I Convert Existing Images to WebP in WordPress?</h3> <p>Use an image optimization plugin with bulk conversion, or an image CDN that converts on the fly. Back up first, test on staging, and keep the originals so you can regenerate sizes later.</p>  <h3>Is AVIF Better Than WebP?</h3> <p>AVIF usually produces smaller files at similar quality, especially for photos. However, it encodes more slowly and can soften fine text or flat graphics. Many stores use WebP as the default and let a CDN serve AVIF where supported.</p>  <h3>How Many Image Optimization Plugins Should I Use?</h3> <p>Use one. Multiple optimizers can conflict, double-process images, and slow your admin. Choose one plugin or an image CDN that covers compression, conversion, and resizing.</p>  <h3>Why Is My LCP Still Slow After Compressing Images?</h3> <p>The LCP image may be lazy loaded, missing fetchpriority, served too large, or delayed by a slow server. Check the loading attributes, confirm the size matches the slot, and review Time to First Byte.</p>  <h3>What Should I Write in Product Image Alt Text?</h3> <p>Describe the product and its most important visible detail in plain words, such as material, color, or style. Keep it short, accurate, and natural, and avoid stuffing keywords or starting with &#8220;image of.&#8221;</p>  
+<h2 id="h-conclusion">Conclusion</h2>
+<p>WordPress image optimization is one of the fastest ways to make a store feel quicker and sell more. Start by using what WordPress and WooCommerce already provide: responsive sizes, native lazy loading, fetchpriority, and WebP and AVIF support. Then choose the right format, size product photos to their slots, compress without wrecking detail, and make sure your main image loads first.</p>
+<p>From there, focus on the images most guides forget, such as review photos, variation images, swatches, and gallery zoom files. Add descriptive file names and alt text so image SEO, accessibility, and AI search all work in your favor, and serve everything through a CDN with long cache lifetimes.</p>
+<p>Image optimization is not a one-time job. Re-test your key pages with PageSpeed Insights each month, maintain a consistent upload standard for your team, and your product pages will stay fast, sharp, and ready to convert.</p>
+<p>We hope you found this article helpful and enjoyed reading it. If you need to learn more WooCommerce tips and tricks, check out the <a href="blog.html">YayCommerce blog</a>. Also, feel free to check out our social media handles, such as <a href="https://www.facebook.com/YayCommercePlugins">Facebook</a>, <a href="https://x.com/yaycommercehq">X</a>, <a href="https://www.instagram.com/yaycommerce">Instagram</a>, and <a href="https://www.youtube.com/@yaycommerce">YouTube</a>, for more interesting content.</p>
+      </div>
+
+      
+
+      <div class="post__end">
+        <div class="post__writer"><img class="post__face" src="assets/img/blog/db4a8b7eff70f3885c431617e66e51f5076a03f235a4dfac038363c88b4b3d14.webp" alt="" width="56" height="56"><div><strong>Sreehari P Raju</strong><p>The name is Sreehari (Rake) and I create product-led WordPress and WooCommerce content focused on helping business owners make better tool choices and use plugins effectively. My work covers feature deep dives, real-world use cases, and step-by-step implementation guides designed to support both user education and product adoption.</p></div></div>
+        <div class="post__share" role="group" aria-label="Share this article">
+          <span>Share</span>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyaycommerce.com%2Fwordpress-image-optimization%2F" class="f-social" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+          <a href="https://x.com/intent/post?url=https%3A%2F%2Fyaycommerce.com%2Fwordpress-image-optimization%2F" class="f-social" target="_blank" rel="noopener" aria-label="Share on X"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.7H5.3L17.8 20z"/></svg></a>
+        </div>
+      </div>
+
+      <!-- WordPress draws its own comments and form here. -->
+      <details class="post__reply">
+        <summary>Leave a comment<svg width="18" height="18" viewBox="-0.75 -1 25.5 25.5" fill="none" stroke="#757575" stroke-width="1.91" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.95 11l5.05 4 5.05-4"/></svg></summary>
+        <form onsubmit="return false">
+          <div class="field">
+            <label class="field-label" for="reply-text">Comment</label>
+            <textarea class="textarea" id="reply-text" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="reply-name">Name</label>
+              <input class="input" id="reply-name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="reply-email">Email (not shown)</label>
+              <input class="input" id="reply-email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--md">Post comment</button>
+        </form>
+      </details>
+    </div>
+  </div>
+</article>
+
+<section class="post-next wrap--edge">
+  <div class="post-next__head">
+    <h2>Keep reading</h2>
+    <a href="blog.html">All articles →</a>
+  </div>
+  <div class="blog-grid">
+    <a href="post-how-to-get-high-quality-backlinks.html" class="blog-card" data-post data-cats="WordPress">
+      <span class="blog-card__pic"><img src="assets/img/blog/how-to-get-high-quality-backlinks.webp" alt="" width="1200" height="628" loading="lazy" decoding="async"></span>
+      <span class="blog-card__words">
+        <span class="blog-card__cat">WordPress</span>
+        <span class="blog-card__title" role="heading" aria-level="3">How to Get High-Quality Backlinks Without Spammy Outreach</span>
+        <span class="blog-card__text">Learn how to get high-quality backlinks for your store with digital PR, original data, linkable assets, and outreach editors welcome.</span>
+        <span class="blog-card__meta">Sreehari P Raju · <time datetime="2026-12-28">Dec 28, 2026</time></span>
+      </span>
+    </a>
+    <a href="https://yaycommerce.com/how-to-boost-organic-traffic/" class="blog-card" data-post data-cats="WordPress">
+      <span class="blog-card__pic"><img src="assets/img/blog/boost-organic-traffic-without-writing-more-posts.webp" alt="" width="1200" height="628" loading="lazy" decoding="async"></span>
+      <span class="blog-card__words">
+        <span class="blog-card__cat">WordPress</span>
+        <span class="blog-card__title" role="heading" aria-level="3">How to Boost Organic Traffic Without Writing More Posts</span>
+        <span class="blog-card__text">Boost organic traffic without new posts: refresh content, fix cannibalization, improve CTR, add internal links, and win AI answers.</span>
+        <span class="blog-card__meta">Sreehari P Raju · <time datetime="2026-12-26">Dec 26, 2026</time></span>
+      </span>
+    </a>
+    <a href="https://yaycommerce.com/add-latest-blog-posts-to-woocommerce-order-emails/" class="blog-card" data-post data-cats="WordPress|eCommerce|WooCommerce">
+      <span class="blog-card__pic"><img src="assets/img/blog/add-latest-blog-posts-to-woocommerce-order-emails.webp" alt="" width="1200" height="628" loading="lazy" decoding="async"></span>
+      <span class="blog-card__words">
+        <span class="blog-card__cat">WordPress</span>
+        <span class="blog-card__title" role="heading" aria-level="3">How to Add Latest Blog Posts to WooCommerce Order Emails (No Code)</span>
+        <span class="blog-card__text">Learn how to add latest blog posts to WooCommerce order emails with YayMail, pick the right emails, and turn every receipt into clicks.</span>
+        <span class="blog-card__meta">Vicky Hoang · <time datetime="2026-12-16">Dec 16, 2026</time></span>
+      </span>
+    </a>
+  </div>
+</section>
+</main>
+<!-- ====================================================================
+     Footer
+     ================================================================= -->
+<footer class="site-footer wrap--edge">
+  <div class="site-footer__cols">
+    <div>
+      <div class="site-footer__head">Plugins</div>
+      <div class="site-footer__links">
+        <a href="yaypricing.html" class="f-link">YayPricing</a>
+        <a href="yaymail.html" class="f-link">YayMail</a>
+        <a href="yaycurrency.html" class="f-link">YayCurrency</a>
+        <a href="yaysmtp.html" class="f-link">YaySMTP</a>
+        <a href="shop.html" class="f-link" aria-label="View all plugins">View all plugins →</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Company</div>
+      <div class="site-footer__links">
+        <a href="https://yaycommerce.com/about-us" class="f-link">About us</a>
+        <a href="blog.html" class="f-link">Blog</a>
+        <a href="https://yaycommerce.com/affiliate-program/" class="f-link">Affiliate program</a>
+        <a href="contact.html" class="f-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Support</div>
+      <div class="site-footer__links">
+        <a href="docs.html" class="f-link">Documentation</a>
+        <a href="support.html" class="f-link">Help center</a>
+        <a href="contact.html" class="f-link">Feature requests</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Policies</div>
+      <div class="site-footer__links">
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Refund policy</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">License terms</a>
+        <a href="https://yaycommerce.com/terms-and-conditions/" class="f-link">Terms of service</a>
+        <a href="privacy.html" class="f-link">Privacy policy</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__head">Get plugin updates</div>
+      <p class="site-footer__blurb">One email a month: new plugins, feature releases, and honest WooCommerce advice.</p>
+      <!-- The build gives this form its address (forms.newsletter in src/site.json). -->
+      <form class="site-footer__signup" onsubmit="return false" data-newsletter>
+        <input class="input" type="email" name="email" required autocomplete="email" placeholder="you@store.com" aria-label="Email address">
+        <button type="submit" class="btn btn--primary btn--md">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© 2027 YayCommerce Co., Ltd.</span>
+    <span class="site-footer__built"><img class="f-wplogo" src="assets/img/wordpress-logomark-mono.svg" alt="" width="16" height="16">Built for WordPress &amp; WooCommerce</span>
+
+    <div class="site-footer__social">
+      <a href="https://facebook.com/YayCommercePlugins" class="f-social" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+      <a href="https://x.com/YayCommerceHQ" class="f-social" aria-label="X"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.7H5.3L17.8 20z"/></svg></a>
+      <a href="https://youtube.com/@yaycommerce" class="f-social" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.2C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg></a>
+      <a href="https://www.instagram.com/YayCommerce/" class="f-social" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>
+      <a href="https://profiles.wordpress.org/yaycommerce/" class="f-social" aria-label="WordPress.org"><img class="f-wplogo" src="assets/img/wordpress-logomark-mono.svg" alt="" width="16" height="16"></a>
+    </div>
+  </div>
+
+  <p class="site-footer__legal">YayCommerce is an independent company, not affiliated with WooCommerce or Automattic. WordPress® and WooCommerce® are registered trademarks of their respective owners.</p>
+</footer>
+
+<script src="assets/js/site.js" onerror="document.documentElement.className='no-js'"></script>
+<script src="assets/js/post.js" onerror="document.documentElement.className='no-js'"></script>
+</body>
+</html>

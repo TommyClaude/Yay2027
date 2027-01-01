@@ -437,7 +437,10 @@ async function build() {
 
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
-  await cp(path.join(SRC, "assets"), path.join(OUT, "assets"), { recursive: true });
+  await cp(path.join(SRC, "assets"), path.join(OUT, "assets"), {
+    recursive: true,
+    filter: (file) => !LIVE || path.relative(SRC, file) !== path.join("assets", "img", "blog"),
+  });
 
   const files = (await readdir(path.join(SRC, "pages")))
     .filter((f) => f.endsWith(".html"))

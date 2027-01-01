@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = process.env.SITE_DIR || path.join(ROOT, 'docs');
 
-export const PAGES = ['index', 'shop', 'yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'yay-bulk-order', 'yaywholesale', 'yaysmtp', 'all-access', 'checkout', 'thank-you', 'account', 'docs', 'support', 'contact', 'privacy'];
+export const PAGES = ['index', 'shop', 'yaypricing', 'yayboost', 'yaymail', 'yaycheckout', 'yaymatik', 'yayswatches', 'yaymagic', 'yayextra', 'yaycurrency', 'yayreviews', 'yay-bulk-order', 'yaywholesale', 'yaysmtp', 'all-access', 'checkout', 'thank-you', 'account', 'docs', 'support', 'contact', 'privacy', 'blog', 'post-high-traffic-and-low-conversions'];
 
 // Playwright comes from the project (npm install), or from an install
 // elsewhere named by PLAYWRIGHT_PATH (the path of its index.js).

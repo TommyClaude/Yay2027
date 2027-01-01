@@ -1,0 +1,198 @@
+/* ===========================================================================
+   YayCommerce - Blog: the list and an article. The head of the list and its
+   tabs are the Shop's (shop.css). blog.responsive.css adapts both pages.
+
+   Every banner is 1200 x 628 and carries its own words, so a picture is
+   always shown whole, in a frame of that shape.
+   ======================================================================== */
+
+.blog-head__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.blog-head .shop-head__lede { margin-bottom: 0; }
+.blog-head .search { flex: none; width: 320px; }
+.blog-head .search > svg { left: 12px; }
+.blog-head .search .input { padding-left: 36px; font-size: 13.5px; }
+
+/* The cards --------------------------------------------------------------- */
+.blog-results { padding-block: 40px 96px; }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 28px;
+}
+
+.blog-card { display: flex; flex-direction: column; color: inherit; }
+.blog-card:hover { color: inherit; text-decoration: none; }
+
+.blog-card__pic {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-3);
+  aspect-ratio: 1200 / 628;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .05);
+  transition: box-shadow var(--fade);
+}
+
+.blog-card:hover .blog-card__pic { box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), var(--sh-lift); }
+.blog-card__pic img { width: 100%; height: 100%; object-fit: cover; }
+
+.blog-card__words { display: flex; flex-direction: column; flex: 1; padding-top: 16px; }
+.blog-card__cat { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+.blog-card__title {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.008em;
+  text-wrap: pretty;
+}
+
+.blog-card__text { display: none; }
+.blog-card__meta { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
+
+/* The front of the blog: the first article is as tall as the two beside it. */
+.is-front > .blog-card:first-child { grid-area: span 2 / span 2; }
+.is-front > .blog-card:first-child .blog-card__words { padding-top: 22px; }
+.is-front > .blog-card:first-child .blog-card__title { margin-top: 8px; font-size: 30px; line-height: 1.22; letter-spacing: -.018em; }
+.is-front > .blog-card:first-child .blog-card__text { display: block; max-width: 620px; margin-top: 12px; font-size: 16.5px; line-height: 1.55; color: #50575e; }
+.is-front > .blog-card:first-child .blog-card__meta { margin-top: 14px; font-size: 14px; }
+
+.blog-more { display: flex; justify-content: center; margin-top: 56px; }
+
+/* =========================================================================
+   An article
+   ====================================================================== */
+
+.post { padding-block: 56px 88px; }
+
+.post__head { max-width: 860px; margin-inline: auto; text-align: center; }
+
+.post__crumbs { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; }
+.post__crumbs a { color: #50575e; }
+.post__crumbs a:hover { color: var(--accent); }
+
+.post__head h1 {
+  margin-top: 16px;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+
+.post__by { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; text-align: left; }
+.post__face { flex: none; border-radius: 50%; object-fit: cover; }
+.post__author { font-size: 15px; font-weight: 600; }
+.post__date { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
+
+.post__banner {
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 40px auto 0;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .05);
+}
+
+.post__cols {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 720px) 220px;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 64px;
+}
+
+/* The parts ------------------------------------------------------------- */
+.post__side nav { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; }
+.post__toc-title { margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.post__side ol { display: grid; border-left: 2px solid var(--line-3); }
+.post__side li a { display: block; margin-left: -2px; padding: 6px 0 6px 14px; border-left: 2px solid transparent; font-size: 13.5px; line-height: 1.4; color: #50575e; }
+.post__side li a:hover { color: var(--accent); text-decoration: none; }
+.post__side li a.is-here { border-left-color: var(--accent); color: var(--ink); font-weight: 600; }
+.post__toc-phone { display: none; }
+
+/* The text: what WordPress puts in a post --------------------------------- */
+.post__body { font-size: 17px; line-height: 1.7; color: #3c434a; overflow-wrap: break-word; }
+.post__body > :first-child { margin-top: 0; }
+.post__body p { margin-top: 20px; }
+.post__body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.post__body strong { font-weight: 600; color: var(--ink); }
+
+.post__body :is(h2, h3, h4) { color: var(--ink); font-weight: 600; text-wrap: pretty; scroll-margin-top: 96px; }
+.post__body h2 { margin-top: 56px; font-size: 29px; line-height: 1.25; letter-spacing: -.016em; }
+.post__body h3 { margin-top: 36px; font-size: 21px; line-height: 1.35; letter-spacing: -.008em; }
+.post__body h4 { margin-top: 28px; font-size: 17px; line-height: 1.45; }
+.post__body :is(h2, h3, h4) + p { margin-top: 12px; }
+
+.post__body :is(ul, ol) { display: grid; gap: 10px; margin-top: 18px; padding-left: 24px; }
+.post__body ul { list-style: disc; }
+.post__body ol { list-style: decimal; }
+.post__body li::marker { color: var(--ink-3); }
+.post__body li > :is(ul, ol) { margin-top: 10px; }
+
+.post__body figure { margin-top: 28px; }
+.post__body img { max-width: 100%; height: auto; margin-inline: auto; border-radius: 10px; }
+.post__body figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: var(--ink-2); }
+.post__body :is(iframe, video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 28px; border: 0; border-radius: 10px; }
+
+.post__table { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.post__body table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.post__body :is(th, td) { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-3); }
+.post__body tr:last-child td { border-bottom: 0; }
+.post__body th { background: var(--sand); color: var(--ink); font-weight: 600; }
+
+.post__body blockquote { margin-top: 28px; padding-left: 20px; border-left: 3px solid var(--brand); font-size: 18px; color: var(--ink); }
+.post__body pre { margin-top: 24px; padding: 18px 20px; overflow-x: auto; border-radius: 10px; background: var(--sand); font: 14px/1.6 var(--font-mono); color: var(--ink); }
+.post__body :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--surface-3); font: .88em var(--font-mono); }
+
+.post__body a.btn { margin-top: 18px; text-decoration: none; }
+
+/* After the text --------------------------------------------------------- */
+.post__plugin {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 56px;
+  padding: 24px 26px;
+  border-radius: 12px;
+  background: var(--sand);
+  color: inherit;
+}
+
+.post__plugin:hover { color: inherit; text-decoration: none; }
+.post__plugin-icon { flex: none; width: 56px; height: 56px; border-radius: 12px; background: #fff center / cover no-repeat; }
+.post__plugin-words { flex: 1; font-size: 15px; line-height: 1.5; color: #50575e; }
+.post__plugin-words strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+
+.post__end { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+.post__writer { display: flex; gap: 16px; }
+.post__writer strong { font-size: 16px; font-weight: 600; }
+.post__writer p { margin-top: 4px; font-size: 15px; line-height: 1.55; color: #50575e; text-wrap: pretty; }
+.post__share { display: flex; flex: none; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.post__share span { margin-right: 4px; }
+
+/* Comments: closed until someone wants to write one. */
+.post__reply { margin-top: 32px; border: 1px solid var(--line); border-radius: 10px; }
+.post__reply summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.post__reply summary::-webkit-details-marker { display: none; }
+.post__reply[open] summary svg { transform: rotate(180deg); }
+.post__reply form { padding: 4px 20px 22px; }
+.post__reply textarea { min-height: 120px; }
+
+.post-next { padding-block: 0 104px; }
+.post-next__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.post-next h2 { font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.018em; }
+.post-next__head a { font-size: 15.5px; font-weight: 500; }
+
+.no-js .blog-head .search,
+.no-js .blog-head .shop-tabs { display: none; }
+.no-js .blog-head { padding-bottom: 16px; }

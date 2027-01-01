@@ -29,6 +29,8 @@ for (const part of ['build.mjs', 'src']) await cp(path.join(root, part), path.jo
 const file = path.join(work, 'src/site.json');
 const site = JSON.parse(await readFile(file, 'utf8'));
 const build = () => spawnSync(process.execPath, ['build.mjs', '--live'], { cwd: work, encoding: 'utf8' });
+// The blog has an address, but WordPress has its pages.
+const HERE = Object.keys(site.paths).filter((name) => name !== 'blog');
 const page = (name) => readFile(path.join(work, 'live', site.paths[name], 'index.html'), 'utf8');
 
 console.log('Live build');
@@ -58,16 +60,17 @@ await writeFile(file, JSON.stringify(site));
 await check('filled in, it builds every page but the sample checkout, thank-you page and account', async () => {
   const run = build();
   expect(run.status === 0, run.stderr);
-  for (const name of Object.keys(site.paths)) expect(existsSync(path.join(work, 'live', site.paths[name], 'index.html')), `${name} is missing`);
+  for (const name of HERE) expect(existsSync(path.join(work, 'live', site.paths[name], 'index.html')), `${name} is missing`);
   for (const name of ['checkout', 'thank-you', 'account']) expect(!existsSync(path.join(work, 'live', name)) && !existsSync(path.join(work, 'live', `${name}.html`)), `${name} is there`);
 });
 
 await check('every link to the site itself leads to a page or a file that is there, and no link leads nowhere', async () => {
   const bad = [];
-  for (const name of Object.keys(site.paths)) {
+  for (const name of HERE) {
     const html = await page(name);
     for (const [, value] of html.matchAll(/\s(?:href|src|srcset|action)="([^"]*)"/g)) {
       if (/^(https?:|mailto:|#[\w-])/.test(value)) continue;
+      if (value.split(/[?#]/)[0] === site.paths.blog) continue;
       const target = path.join(work, 'live', value.split(/[?#]/)[0]);
       if (!value.startsWith('/') || !existsSync(target)) bad.push(`${name}: "${value}"`);
     }
@@ -87,7 +90,7 @@ await check('buy buttons lead to the store, each with its own product and plan',
 });
 
 await check('each page has its own address, the tag manager and forms that go somewhere', async () => {
-  for (const name of Object.keys(site.paths)) {
+  for (const name of HERE) {
     const html = await page(name);
     expect(html.includes(`<link rel="canonical" href="${site.url}${site.paths[name]}">`), `${name}: canonical`);
     expect(html.includes('GTM-TEST') && !html.includes('noindex'), `${name}: head`);

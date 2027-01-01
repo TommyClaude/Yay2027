@@ -26,6 +26,7 @@ fifteen pages, built as plain static HTML, CSS and JavaScript.
 | [Checkout](https://tommyclaude.github.io/Yay2027/checkout.html) | Order bump, coupons, card / PayPal |
 | [Thank you](https://tommyclaude.github.io/Yay2027/thank-you.html) | Order, licence key, setup steps |
 | [My account](https://tommyclaude.github.io/Yay2027/account.html) | Dashboard, purchases, downloads, licences, profile |
+| [Blog](https://tommyclaude.github.io/Yay2027/blog.html) | List with topics and search; ten real articles open here, the others on yaycommerce.com |
 | [Docs](https://tommyclaude.github.io/Yay2027/docs.html) · [Support](https://tommyclaude.github.io/Yay2027/support.html) · [Contact](https://tommyclaude.github.io/Yay2027/contact.html) · [Privacy policy](https://tommyclaude.github.io/Yay2027/privacy.html) | |
 
 ## Working on it
@@ -45,6 +46,7 @@ straight from `main`, so pushing a rebuild publishes the site.
 src/pages/        one file per page: front matter + the <main> content
 src/partials/     shared chrome: head, promo bar, header, footer
 src/blocks/       parts of product pages made by the landing page tool (never edited here)
+src/posts/        sample of the blog: cards (posts.json) and articles, from tools/import-posts.py
 src/icons/        one file per icon, placed with <icon name="..." size="18">
 src/assets/       css, js, images
 src/site.json     the live site: page addresses, store links, forms

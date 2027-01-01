@@ -1,0 +1,498 @@
+{
+ "topics": [
+  "WooCommerce Tutorials",
+  "Boost Sales",
+  "eCommerce",
+  "WordPress",
+  "WooCommerce",
+  "Reviews",
+  "What's New"
+ ],
+ "authors": {
+  "Editorial Team": {
+   "photo": "45af50414208baa1c1243392726f3bf6212e7c125208b639b1b9bb4b6125eb6b.webp",
+   "bio": "Doing eCommerce is a race. We help you run faster. Yay!"
+  },
+  "Sreehari P Raju": {
+   "photo": "db4a8b7eff70f3885c431617e66e51f5076a03f235a4dfac038363c88b4b3d14.webp",
+   "bio": "The name is Sreehari (Rake) and I create product-led WordPress and WooCommerce content focused on helping business owners make better tool choices and use plugins effectively. My work covers feature deep dives, real-world use cases, and step-by-step implementation guides designed to support both user education and product adoption."
+  },
+  "Vicky Hoang": {
+   "photo": "52c97aba5041d8e8b21894c73c9ada38d56b94cc0a4562ad1ada5772e5c6bbf3.webp",
+   "bio": "Call me Vicky! I'm a blogger, a design lover, who is also a translator. I love exploring something new in the world. I like to share all things I have known with someone. That's why I'm here."
+  }
+ },
+ "plugins": {
+  "yayboost": {
+   "name": "YayBoost",
+   "line": "Free shipping bars, sales popups and countdowns for WooCommerce."
+  },
+  "yaypricing": {
+   "name": "YayPricing",
+   "line": "Discounts, deals and checkout fees for WooCommerce."
+  },
+  "yaymail": {
+   "name": "YayMail",
+   "line": "Drag-and-drop customizer for every WooCommerce email."
+  },
+  "yayreviews": {
+   "name": "YayReviews",
+   "line": "Photo reviews, reminders and rewards for WooCommerce."
+  }
+ },
+ "posts": [
+  {
+   "slug": "fastest-woocommerce-themes",
+   "title": "8 Fastest WooCommerce Themes in 2026: Find Your Perfect Theme",
+   "excerpt": "Find the fastest WooCommerce themes for your online store! Browse our top 8 picks for a lightweight theme that's optimized for speed.",
+   "author": "Editorial Team",
+   "image": "8-fastest-woocommerce-themes.webp",
+   "updated": "2026-11-02",
+   "cats": [
+    "Reviews",
+    "eCommerce",
+    "WooCommerce"
+   ],
+   "minutes": 14
+  },
+  {
+   "slug": "how-to-add-custom-fees-to-woocommerce-payment-gateways",
+   "title": "How to Add Custom Fees to WooCommerce Payment Gateways",
+   "excerpt": "Do you want to add custom fees to WooCommerce payment gateways? in this post, we will show you the best method to add fees!",
+   "author": "Editorial Team",
+   "image": "how-to-add-custom-fees-to-woocommerce-payment-gateways.webp",
+   "updated": "2026-08-10",
+   "cats": [
+    "WooCommerce Tutorials"
+   ],
+   "minutes": 5,
+   "plugin": "yaypricing"
+  },
+  {
+   "slug": "whats-new-in-yaymail-4-0",
+   "title": "What’s New in YayMail 4.0",
+   "excerpt": "Design faster with global header & footer, preview emails using actual WooCommerce order data, and more fantastic features in YayMail 4.0. Explore now!",
+   "author": "Editorial Team",
+   "image": "woocommerce-email-templates-yaymail-plugin-version-4.0.webp",
+   "updated": "2026-05-06",
+   "cats": [
+    "What's New",
+    "WooCommerce"
+   ],
+   "minutes": 5,
+   "plugin": "yaymail"
+  },
+  {
+   "slug": "whats-new-in-yaymail-4-4-9",
+   "title": "What’s New in YayMail 4.4.9: Health Check, Dates and Fixes",
+   "excerpt": "See what's new in YayMail 4.4.9: an experimental email health check, date shortcode formats, faster admin pages, and important fixes.",
+   "author": "Sreehari P Raju",
+   "image": "whats-new-in-yaymail-4.4.9.webp",
+   "updated": "2027-01-01",
+   "cats": [
+    "What's New"
+   ],
+   "minutes": 5,
+   "plugin": "yaymail"
+  },
+  {
+   "slug": "wordpress-image-optimization",
+   "title": "WordPress Image Optimization: Faster Pages, Sharper Photos",
+   "excerpt": "WordPress image optimization for stores: pick WebP or AVIF, size product photos right, lazy load safely, and pass Core Web Vitals.",
+   "author": "Sreehari P Raju",
+   "image": "wordpress-image-optimization.webp",
+   "updated": "2026-12-28",
+   "cats": [
+    "WordPress"
+   ],
+   "minutes": 17
+  },
+  {
+   "slug": "how-to-get-high-quality-backlinks",
+   "title": "How to Get High-Quality Backlinks Without Spammy Outreach",
+   "excerpt": "Learn how to get high-quality backlinks for your store with digital PR, original data, linkable assets, and outreach editors welcome.",
+   "author": "Sreehari P Raju",
+   "image": "how-to-get-high-quality-backlinks.webp",
+   "updated": "2026-12-28",
+   "cats": [
+    "WordPress"
+   ],
+   "minutes": 16
+  },
+  {
+   "slug": "high-traffic-and-low-conversions",
+   "title": "High Traffic and Low Conversions? Find the Leak Fast",
+   "excerpt": "High traffic low conversions? Diagnose why WooCommerce visitors don't buy, from bots and bad tracking to checkout friction, and fix it.",
+   "author": "Sreehari P Raju",
+   "image": "high-traffic-and-low-conversions.webp",
+   "updated": "2026-12-28",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ],
+   "minutes": 17,
+   "plugin": "yayboost"
+  },
+  {
+   "slug": "handle-customer-complaints",
+   "title": "How to Handle Customer Complaints and Win the Sale Back",
+   "excerpt": "Learn how to handle customer complaints in WooCommerce, reply to bad reviews within FTC rules, and turn upset buyers into repeat sales.",
+   "author": "Sreehari P Raju",
+   "image": "how-to-handle-customer-complaints-and-win-the-sale-back.webp",
+   "updated": "2026-12-27",
+   "cats": [
+    "eCommerce"
+   ],
+   "minutes": 17,
+   "plugin": "yayreviews"
+  },
+  {
+   "slug": "buyer-personas-for-online-stores",
+   "title": "Buyer Personas for Online Stores (Free Template + Example)",
+   "excerpt": "Build buyer personas for your online store from real order data, reviews, and interviews, plus a free template and WooCommerce example.",
+   "author": "Sreehari P Raju",
+   "image": "buyer-personas.webp",
+   "updated": "2026-12-27",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "how-to-boost-organic-traffic",
+   "title": "How to Boost Organic Traffic Without Writing More Posts",
+   "excerpt": "Boost organic traffic without new posts: refresh content, fix cannibalization, improve CTR, add internal links, and win AI answers.",
+   "author": "Sreehari P Raju",
+   "image": "boost-organic-traffic-without-writing-more-posts.webp",
+   "updated": "2026-12-26",
+   "cats": [
+    "WordPress"
+   ]
+  },
+  {
+   "slug": "optimize-woocommerce-shipping-cost",
+   "title": "How to Optimize WooCommerce Shipping Cost Without Scaring Buyers",
+   "excerpt": "Optimize WooCommerce shipping cost with smarter packaging, carrier choices, free shipping thresholds, and pricing that keeps buyers.",
+   "author": "Sreehari P Raju",
+   "image": "how-to-optimize-woocommerce-shipping-cost.webp",
+   "updated": "2026-12-26",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "holiday-newsletter-marketing",
+   "title": "Holiday Newsletter Marketing: Emails Shoppers Open",
+   "excerpt": "Holiday newsletter marketing tips for your store: email types, subject lines, segmentation, send timing, and deliverability advice.",
+   "author": "Sreehari P Raju",
+   "image": "holiday-newsletter-marketing.webp",
+   "updated": "2026-12-25",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "holiday-social-media-campaigns",
+   "title": "Holiday Social Media Campaigns That Don’t Feel Pushy",
+   "excerpt": "Plan holiday social media campaigns that feel helpful, not pushy, with platform tips, content ideas, a posting calendar, and creators.",
+   "author": "Sreehari P Raju",
+   "image": "holiday-social-media-campaigns-that-dont-feel-pushy.webp",
+   "updated": "2026-12-24",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "how-to-show-low-stock-messages-in-woocommerce",
+   "title": "How to Show Low-Stock Messages in WooCommerce",
+   "excerpt": "Learn how to show low-stock messages in WooCommerce using built-in settings or YayBoost, plus best practices and mistakes to avoid.",
+   "author": "Vicky Hoang",
+   "image": "how-to-show-low-stock-messages-in-woocommerce.webp",
+   "updated": "2026-12-24",
+   "cats": [
+    "WooCommerce Tutorials"
+   ],
+   "minutes": 16,
+   "plugin": "yayboost"
+  },
+  {
+   "slug": "ecommerce-holiday-planning-tips",
+   "title": "12 eCommerce Holiday Planning Tips: What to Do 8 Weeks Out",
+   "excerpt": "eCommerce holiday planning tips with a week-by-week checklist covering inventory, site speed, shipping, staffing, support, and returns.",
+   "author": "Sreehari P Raju",
+   "image": "ecommerce-holiday-planning-tips.webp",
+   "updated": "2026-12-24",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "holiday-remarketing-strategies",
+   "title": "Holiday Remarketing Strategies: Bring Back Browsers",
+   "excerpt": "Bring back browsers and cart abandoners with holiday remarketing strategies: smart audiences, exclusions, frequency caps, and consent.",
+   "author": "Sreehari P Raju",
+   "image": "holiday-remarketing-strategies.webp",
+   "updated": "2026-12-22",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "how-to-show-recently-viewed-products-in-woocommerce",
+   "title": "How to Show Recently Viewed Products in WooCommerce (2026)",
+   "excerpt": "Learn how to show recently viewed products in WooCommerce with YayBoost, plus placement, caching fixes, and tips to win back shoppers.",
+   "author": "Vicky Hoang",
+   "image": "how-to-show-recently-viewed-products-in-woocommerce.webp",
+   "updated": "2026-12-21",
+   "cats": [
+    "Boost Sales",
+    "eCommerce",
+    "WooCommerce"
+   ]
+  },
+  {
+   "slug": "holiday-seo-strategies",
+   "title": "Holiday SEO Strategies: Start Early So Gift Searchers Find You",
+   "excerpt": "Use these holiday SEO strategies and a month-by-month timeline to rank before gift shoppers search, plus quick fixes if you're late.",
+   "author": "Sreehari P Raju",
+   "image": "holiday-seo-strategies.webp",
+   "updated": "2026-12-22",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "holiday-marketing-campaign-strategies",
+   "title": "Holiday Marketing Campaign Strategies: A Plan Small Stores Can Run",
+   "excerpt": "Plan holiday marketing campaign strategies for your store: set goals, pick offers, map channels, build a season calendar, and measure.",
+   "author": "Sreehari P Raju",
+   "image": "holiday-marketing-campaign-strategies.webp",
+   "updated": "2026-12-21",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "increase-holiday-sales",
+   "title": "Increase Holiday Sales Without Slashing Every Price",
+   "excerpt": "Increase holiday sales without slashing every price, using bundles, gift cards, free shipping thresholds, upsells, and loyalty rewards.",
+   "author": "Sreehari P Raju",
+   "image": "increase-holiday-sales-without-slashing-price.webp",
+   "updated": "2026-12-18",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "christmas-marketing-ideas",
+   "title": "Christmas Marketing Ideas for Stores That Start Late",
+   "excerpt": "Late on Christmas? These Christmas marketing ideas help eCommerce stores launch bundles, gift guides, and gift cards in just days.",
+   "author": "Sreehari P Raju",
+   "image": "christmas-marketing-ideas-for-stores.webp",
+   "updated": "2026-12-17",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "add-latest-blog-posts-to-woocommerce-order-emails",
+   "title": "How to Add Latest Blog Posts to WooCommerce Order Emails (No Code)",
+   "excerpt": "Learn how to add latest blog posts to WooCommerce order emails with YayMail, pick the right emails, and turn every receipt into clicks.",
+   "author": "Vicky Hoang",
+   "image": "add-latest-blog-posts-to-woocommerce-order-emails.webp",
+   "updated": "2026-12-16",
+   "cats": [
+    "WordPress",
+    "eCommerce",
+    "WooCommerce"
+   ]
+  },
+  {
+   "slug": "fix-a-high-bounce-rate",
+   "title": "How to Fix a High Bounce Rate: Why Shoppers Leave in 10 Seconds",
+   "excerpt": "Fix high bounce rate on your WooCommerce store: read GA4 data right, pass Core Web Vitals, and fix the UX that makes shoppers leave.",
+   "author": "Sreehari P Raju",
+   "image": "how-to-fix-a-high-bounce-rate.webp",
+   "updated": "2026-12-16",
+   "cats": [
+    "WordPress",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "increase-domain-authority",
+   "title": "How to Increase Domain Authority Without Buying Links",
+   "excerpt": "Learn how to increase domain authority the right way, with topical depth, E-E-A-T, internal links, brand signals, and earned mentions.",
+   "author": "Sreehari P Raju",
+   "image": "how-to-increase-domain-authority.webp",
+   "updated": "2026-12-15",
+   "cats": [
+    "WordPress",
+    "WooCommerce"
+   ]
+  },
+  {
+   "slug": "customer-pain-points",
+   "title": "Customer Pain Points: Spot Them Before Shoppers Leave",
+   "excerpt": "Find customer pain points in reviews, tickets, and checkout data, then fix them in WooCommerce using a scoring framework and AI tips.",
+   "author": "Sreehari P Raju",
+   "image": "spot-customer-pain-points.webp",
+   "updated": "2026-12-14",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "how-to-check-product-market-demand",
+   "title": "How to Check Product Market Demand (and Skip Dead Stock)",
+   "excerpt": "Check product market demand before you buy stock: read search, social, and marketplace signals, run pre-orders, and do the profit math.",
+   "author": "Sreehari P Raju",
+   "image": "check-product-marketing-demand.webp",
+   "updated": "2026-12-13",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "urgency-marketing",
+   "title": "Urgency Marketing Without Fake Timers: What Actually Works",
+   "excerpt": "Urgency marketing works when it's real. Get honest scarcity tactics, WooCommerce setup steps, and the rules on fake countdown timers.",
+   "author": "Sreehari P Raju",
+   "image": "what-is-urgency-marketing.webp",
+   "updated": "2026-12-12",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "seo-trends",
+   "title": "SEO Trends 2026: 20 Changes Store Owners Can’t Ignore",
+   "excerpt": "SEO trends 2026 for online stores: 20 verified shifts, from AI Mode and agentic checkout to merchant listings, with store examples.",
+   "author": "Sreehari P Raju",
+   "image": "seo-trends.webp",
+   "updated": "2026-12-11",
+   "cats": [
+    "WooCommerce"
+   ]
+  },
+  {
+   "slug": "yaypricing-vs-yith-dynamic-pricing-discounts-woocommerce",
+   "title": "YayPricing vs YITH Dynamic Pricing & Discounts: Which WooCommerce Plugin Is Better?",
+   "excerpt": "In this guide, we'll compare YayPricing vs YITH Dynamic Pricing & Discounts, covering their features, pricing strategies, ease of use, flexibility, and real-world use cases. By the end, you'll have a clearer idea of which plugin fits your WooCommerce store.",
+   "author": "Vicky Hoang",
+   "image": "yaypricing-vs-yith-woocommerce-dynamic-pricing-plugin.webp",
+   "updated": "2026-12-10",
+   "cats": [
+    "Boost Sales",
+    "eCommerce",
+    "WooCommerce"
+   ]
+  },
+  {
+   "slug": "customer-segmentation-explained",
+   "title": "Customer Segmentation Explained: Types, Models, Examples",
+   "excerpt": "Customer segmentation groups shoppers by who they are & what they buy. Learn the types and models, see a store example, and build segments.",
+   "author": "Sreehari P Raju",
+   "image": "customer-segmentation-explained.webp",
+   "updated": "2026-12-09",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "marketing-funnel-explained",
+   "title": "Marketing Funnel Explained: Stages, Examples, and Tips",
+   "excerpt": "A marketing funnel maps how shoppers discover, purchase, and return to your store. Learn the five stages, see a worked example, and get tips.",
+   "author": "Sreehari P Raju",
+   "image": "marketing-funnel-explained.webp",
+   "updated": "2026-12-08",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "jewelry-ecommerce-explained",
+   "title": "Jewelry eCommerce Explained: Types, Examples, How to Start",
+   "excerpt": "Jewelry eCommerce means selling jewelry online. Learn the main types of jewelry stores, see real examples, and follow the steps now.",
+   "author": "Sreehari P Raju",
+   "image": "jewelry-ecommerce.webp",
+   "updated": "2026-12-09",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "sales-funnel-explained",
+   "title": "Sales Funnel Explained: Stages, Examples, and Template",
+   "excerpt": "Learn what a sales funnel is, its key stages, real examples, and a template to turn more visitors into paying customers for your online store.",
+   "author": "Sreehari P Raju",
+   "image": "sales-funnel-explained.webp",
+   "updated": "2026-12-07",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "subscription-vs-one-time-payment",
+   "title": "Subscription vs One-Time Payment: Which Pays You More?",
+   "excerpt": "Subscription vs one-time payment: compare revenue with LTV and churn math, discount examples, and a checklist to pick the right model.",
+   "author": "Sreehari P Raju",
+   "image": "subscription-vs-one-time-payment.webp",
+   "updated": "2026-12-10",
+   "cats": [
+    "Boost Sales",
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "how-to-auto-update-exchange-rates-in-woocommerce",
+   "title": "How to Auto-Update Exchange Rates in WooCommerce",
+   "excerpt": "Learn how to auto-update exchange rates in WooCommerce automatically. Stop manual updates, protect margins & keep prices accurate.",
+   "author": "Sreehari P Raju",
+   "image": "how-to-auto-update-exchange-rates-in-woocommerce.webp",
+   "updated": "2026-12-07",
+   "cats": [
+    "WooCommerce Tutorials"
+   ]
+  },
+  {
+   "slug": "conversion-rate-optimization",
+   "title": "Conversion Rate Optimization (CRO): Examples, Tools, Tips",
+   "excerpt": "Conversion rate optimization explained for online stores: the formula, real benchmarks, CRO examples, free tools, test math, and more.",
+   "author": "Sreehari P Raju",
+   "image": "conversion-rate-optimization.webp",
+   "updated": "2026-12-10",
+   "cats": [
+    "eCommerce"
+   ]
+  },
+  {
+   "slug": "best-woocommerce-store-credit-plugins",
+   "title": "6 Best WooCommerce Store Credit Plugins",
+   "excerpt": "Are you looking for the best WooCommerce store credit plugins? If you are, keep reading this article. Here, we will show you six best tools!",
+   "author": "Sreehari P Raju",
+   "image": "best-woocommerce-store-credit-plugins.webp",
+   "updated": "2026-09-16",
+   "cats": [
+    "WooCommerce"
+   ],
+   "minutes": 10
+  }
+ ]
+}

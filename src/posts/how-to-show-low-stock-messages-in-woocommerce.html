@@ -1,0 +1,196 @@
+<p>Do you want to show low-stock messages in WooCommerce so shoppers know when a product is about to sell out? A simple line like &#8220;Only 3 left in stock&#8221; gives hesitant buyers an honest reason to decide now rather than return to an empty shelf.</p>
+<p>This guide explains why low-stock messages work, then walks you through two ways to add them: WooCommerce&#8217;s built-in stock display settings and the Stock Scarcity feature in YayBoost.</p>
+<p>You will also find best practices, common mistakes to avoid, and answers to common questions.</p>
+<h2 id="h-key-takeaways">Key Takeaways</h2>
+<ul>
+<li>WooCommerce can show a basic &#8220;Only X left in stock&#8221; message with its built-in stock display settings, as long as stock management is enabled.</li>
+<li>The low-stock threshold controls low-stock email alerts for the store manager, while the stock display format controls what shoppers see on the storefront.</li>
+<li>YayBoost adds custom low-stock messages, an urgent message for very low quantities, progress bars, and display options for product, shop, and category pages.</li>
+<li>Low-stock messages only build trust when they reflect real inventory, so avoid fake scarcity or messages that appear on every product.</li>
+<li>Place the message near the price or Add to Cart button, and test it on mobile before busy sales periods.</li>
+</ul>
+<h2 id="h-why-should-you-show-low-stock-messages-in-woocommerce">Why Should You Show Low-Stock Messages in WooCommerce?</h2>
+<p>Low-stock messages in WooCommerce show shoppers that a product is running out of stock, creating genuine urgency, speeding up purchase decisions, and making availability clear. They work best on limited-edition, seasonal, and fast-selling items, as long as the quantity shown matches your real inventory and the message never exaggerates demand or popularity.</p>
+<p>Here are the main benefits of showing low-stock messages on your eCommerce store:</p>
+<ul>
+<li><strong>Create a sense of urgency:</strong> A shopper who likes a product may still delay the purchase because they assume it will always be available. A message such as &#8220;Only 3 left in stock!&#8221; or &#8220;Just 5 items remaining&#8221; shows that inventory is running low and gives interested buyers a real reason to act now. This works especially well for limited-edition products, seasonal collections, and fast-selling items.</li>
+<li><strong>Help customers decide faster:</strong> Shoppers often compare colors, sizes, prices, and brands before making a choice. When an option has limited availability, a low-stock message indicates they may not be able to buy it later, which makes the choice easier. The goal is not to pressure every visitor, but to share relevant inventory information that supports a more informed decision.</li>
+<li><strong>Highlight fast-selling products:</strong> Some products sell much faster than others, such as a popular summer dress or a headphone model that takes off after launch. Showing low-stock messages on these items helps shoppers notice limited availability, and you can pair them with <a href="https://yaycommerce.com/ways-to-build-social-proof-and-engage-customers/">social proof such as recent purchase notifications</a>. Just remember that low stock and popularity are not the same thing, so only use popularity claims when real sales data supports them.</li>
+<li><strong>Make availability transparent:</strong> Customers want to know whether a product is in stock before they add it to their cart. A clear stock message answers questions like &#8220;Are there only a few items remaining?&#8221; and &#8220;Should I buy it before it runs out?&#8221; instead of leaving shoppers to guess. This is especially helpful for stores with limited inventory or fluctuating stock levels.</li>
+<li><strong>Support seasonal campaigns:</strong> Demand often spikes during Black Friday and Cyber Monday, Christmas, Valentine&#8217;s Day, back-to-school season, and limited-edition launches. During these periods, some products sell out faster than usual, and accurate low-stock messages show shoppers which items are running low. Combined with other <a href="https://yaycommerce.com/urgency-marketing/">urgency marketing tactics</a> tied to real deadlines, they help your campaigns feel timely without coming across as pushy.</li>
+</ul>
+<h2 id="h-how-to-show-low-stock-messages-in-woocommerce">How to Show Low-Stock Messages in WooCommerce</h2>
+<p>Now, let&#8217;s move on to the practical tutorial.</p>
+<p>There are two common ways to display low-stock messages in WooCommerce:</p>
+<ol>
+<li>Use WooCommerce&#8217;s built-in stock display settings.</li>
+<li>Use a plugin such as YayBoost to create customizable stock scarcity messages and progress bars.</li>
+</ol>
+<p>Let&#8217;s explore both methods.</p>
+<h3 id="h-method-1-show-low-stock-messages-using-woocommerce-s-built-in-settings">Method 1: Show Low-Stock Messages Using WooCommerce&#8217;s Built-in Settings</h3>
+<p>WooCommerce already provides basic inventory display options. You don&#8217;t need an additional plugin if you only want to show the remaining stock quantity when inventory becomes low.</p>
+<p>However, you&#8217;ll need to enable stock management for the relevant products.</p>
+<h4 id="h-step-1-enable-stock-management">Step 1: Enable stock management</h4>
+<p>From your WordPress dashboard, go to WooCommerce → Settings → Products → Inventory. Tick the Enable stock management box. This setting allows WooCommerce to track product quantities as customers place orders.</p>
+<figure><img src="assets/img/blog/enable-stock-management-from-woocommerce.webp" alt="enable stock management from WooCommerce" width="1024" height="541" loading="lazy" decoding="async"></figure>
+<p>Once enabled, WooCommerce can automatically update product inventory when orders are processed, according to your store&#8217;s stock settings.</p>
+<h4 id="h-step-2-set-the-low-stock-threshold">Step 2: Set the Low-Stock Threshold</h4>
+<p>Next, find the Low stock threshold field.</p>
+<p>This setting determines the inventory quantity at which WooCommerce considers a product to be low in stock and sends a notification to the store manager.</p>
+<p>For example, if you set the threshold to 2, WooCommerce can notify you when a product&#8217;s managed stock reaches that level.</p>
+<p>You can also override the default threshold for individual products or variations where supported.</p>
+<figure><img src="assets/img/blog/set-the-low-stock-threshold.webp" alt="set the low stock threshold" width="1024" height="494" loading="lazy" decoding="async"></figure>
+<p>Remember that the low-stock threshold and the storefront stock display format serve different purposes. The threshold helps manage inventory notifications, while the stock display format determines what customers see on your website.</p>
+<h4 id="h-step-3-choose-a-stock-display-format">Step 3: Choose a Stock Display Format</h4>
+<p>While you&#8217;re on the Inventory settings page, find the <strong>Stock display format</strong> option.</p>
+<p>WooCommerce provides three main choices:</p>
+<div class="post__table" tabindex="0" role="region" aria-label="Table"><table><tbody><tr><td><strong>Option</strong></td><td><strong>What customers see</strong></td></tr><tr><td>Always show stock quantity</td><td>Displays the remaining quantity, such as &#8220;12 in stock.&#8221;</td></tr><tr><td>Only show stock quantity when low</td><td>Displays a message such as &#8220;Only 2 left in stock&#8221; when inventory is low.</td></tr><tr><td>Never show stock quantity</td><td>Hides the remaining stock amount from the storefront.</td></tr></tbody></table></div>
+<p>For this tutorial, select <strong>Only show stock quantity when low</strong>.</p>
+<p>This option is useful if you want customers to see a low-stock message without displaying exact inventory quantities for every product.</p>
+<figure><img src="assets/img/blog/choose-a-stock-display-format.webp" alt="Choose a stock display format" width="1302" height="403" loading="lazy" decoding="async"></figure>
+<p>Once you&#8217;ve selected your preferred option, save the changes.</p>
+<h4 id="h-step-4-add-stock-quantities-to-your-products">Step 4: Add stock quantities to your products</h4>
+<p><br>The global inventory settings are not enough by themselves. You also need to configure stock management for the products you want WooCommerce to track.</p>
+<p>Navigate to Products → All Products and edit a product. Find a product and click Edit.</p>
+<p>In the Product data section, open the Inventory tab. Tick the box to manage stock for this product. Then, enter the Quantity of this product. For example, let&#8217;s say you have 4 units of a product remaining.<br>Optionally, enter a Low stock threshold for this product. It overrides the store-wide number.</p>
+<figure><img src="assets/img/blog/configure-stock-quantity-of-woocommerce-products.webp" alt="Configure stock quantity of WooCommerce products" width="1440" height="949" loading="lazy" decoding="async"></figure>
+<p>Now, WooCommerce can use a product&#8217;s inventory information to determine whether to display a low-stock message.</p>
+<p>If you sell variable products, remember that stock can be managed at the parent product level or separately for individual variations. Make sure the inventory configuration matches how you manage your products.</p>
+<p>That&#8217;s it! You&#8217;ve configured WooCommerce&#8217;s built-in low-stock display.</p>
+<p>This method is suitable if you only need basic inventory messages. However, if you want more attractive urgency indicators, customized messages, progress bars, or control over where stock messages appear, you may want to explore the next method.</p>
+<h3 id="h-method-2-show-custom-low-stock-messages-in-woocommerce-with-yayboost">Method 2: Show Custom Low-Stock Messages in WooCommerce With YayBoost</h3>
+<p>If you want more control over your low-stock messages, YayBoost – Sales Booster for WooCommerce is a convenient option.</p>
+<p>YayBoost is a sales booster plugin developed by YayCommerce. It provides several tools to help WooCommerce store owners improve product discovery, communicate promotions, create urgency, and encourage customers to complete their purchases.</p>
+<p>One of its features is Stock Scarcity.</p>
+<p>With Stock Scarcity, you can display low-stock indicators and progress bars on product, shop, and category pages. You can also configure stock thresholds, customize messages, and manage which products display these indicators.</p>
+<p>Unlike the basic WooCommerce stock display, YayBoost gives you more flexibility over how stock scarcity is communicated throughout your store.</p>
+<p>Let&#8217;s see how to configure it.</p>
+<h4 id="h-step-1-install-and-activate-yayboost">Step 1: Install and Activate YayBoost</h4>
+<p>First, install and activate YayBoost on your WooCommerce website.</p>
+<p>From your WordPress dashboard, navigate to Plugins → Add New Plugin. Search for YayBoost. Click Install Now, then Activate.</p>
+<figure><img src="assets/img/blog/install-and-activate-yayboost.webp" alt="Install and activate YayBoost" width="1002" height="732" loading="lazy" decoding="async"></figure>
+<p>Once the plugin is activated, you&#8217;re ready to set up the Stock Scarcity feature.</p>
+<h4 id="h-step-2-open-the-stock-scarcity-feature">Step 2: Open the Stock Scarcity Feature</h4>
+<p><br>After activating YayBoost, navigate to its settings from your WordPress dashboard.</p>
+<p>Find the Stock Scarcity feature and open its configuration panel.</p>
+<p>Enable the feature to start displaying stock scarcity indicators on your WooCommerce store.</p>
+<p>YayBoost allows you to manage its sales booster features independently. This means you can activate Stock Scarcity without having to enable every other feature in the plugin.</p>
+<figure><img src="assets/img/blog/enable-stock-scarity-feature-of-yayboost.webp" alt="Enable Stock Scarity feature of YayBoost" width="751" height="342" loading="lazy" decoding="async"></figure>
+<p>You&#8217;ll also find a visual preview to help you see how the stock indicators look before displaying them to customers.</p>
+<h4 id="h-step-3-set-your-low-stock-threshold">Step 3: Set Your Low-Stock Threshold</h4>
+<p>Now, decide when the low-stock message should appear.</p>
+<p>The stock threshold determines the inventory quantity at which YayBoost starts displaying the low-stock indicator.</p>
+<p>For example, imagine your store has 20 units of a product available.</p>
+<p>In this example, setting the threshold to 10 means the low-stock indicator appears when available stock falls to 10 units or fewer.</p>
+<figure><img src="assets/img/blog/set-the-low-stock-threshold-for-your-store.webp" alt="set the low stock threshold for your store" width="1192" height="541" loading="lazy" decoding="async"></figure>
+<p>In addition, a stock message should be noticeable without disrupting <a href="https://wpbrandy.com/">your product page design</a>. YayBoost provides four indicator styles so you can choose how inventory alerts appear on your storefront.</p>
+<figure><img src="assets/img/blog/yayboost-provides-some-indicator-styles.webp" alt="YayBoost provides some Indicator styles" width="1132" height="1001" loading="lazy" decoding="async"></figure>
+<h4 id="h-step-4-customize-your-low-stock-messages">Step 4: Customize Your Low-Stock Messages</h4>
+<p>Instead of displaying the same message for every inventory level, YayBoost lets you create separate messages for regular and urgent stock alerts.</p>
+<p>In the <strong>Alert Messages</strong> section, enable the feature and customize the following fields:</p>
+<ul>
+<li><strong>Default message:</strong> The message displayed when a product reaches your regular low-stock threshold.</li>
+<li><strong>Urgent stock level:</strong> The inventory level at which the more urgent message should appear.</li>
+<li><strong>Urgent message:</strong> The alternative message displayed when stock becomes critically low.</li>
+</ul>
+<figure><img src="assets/img/blog/customize-low-stock-alert-messages.webp" alt="Customize low stock alert messages" width="1141" height="1163" loading="lazy" decoding="async"></figure>
+<p>The {stock} placeholder allows the message to display the product&#8217;s current remaining quantity automatically.</p>
+<p>Using two different messages also helps you communicate urgency more naturally. A product with 8 items remaining might show a regular low-stock notification, while a product with only 3 items left can display a stronger reminder.</p>
+<h4 id="h-step-5-customize-indicator-colors-and-progress-bar">Step 5: Customize Indicator Colors and Progress Bar</h4>
+<p>Your stock alerts should feel like part of your storefront, not an unrelated notification. YayBoost provides color and appearance settings to help you match the indicators to your brand.</p>
+<figure><img src="assets/img/blog/customize-indicator-colors-and-progress-bar.webp" alt="customize indicator colors and progress bar" width="1024" height="509" loading="lazy" decoding="async"></figure>
+<p>In the Colors section, you can choose between the available red and green themes or customize the accent color and progress bar background color.</p>
+<p>If you&#8217;re using an indicator style with a progress bar, you can also:</p>
+<ul>
+<li>Adjust the bar&#8217;s corner radius to match your website&#8217;s design.</li>
+<li>Enable or disable the progress bar.</li>
+<li>Set a fixed stock total as the reference for calculating the progress bar, if you want to use a consistent stock baseline.</li>
+</ul>
+<p>These options make it easier to create stock indicators that are both visually clear and consistent with your WooCommerce theme.</p>
+<h4>Step 6: Choose Where to Display Stock Messages</h4>
+<figure><img src="assets/img/blog/configure-display-location.webp" alt="Configure display location" width="1131" height="711" loading="lazy" decoding="async"></figure>
+<p>You don&#8217;t have to limit low-stock alerts to individual product pages. YayBoost lets you choose where the indicators appear so customers can notice product availability while browsing your store.</p>
+<p>Under <strong>Display Location</strong>, you can choose to show stock messages on:</p>
+<ul>
+<li><strong>Product pages:</strong> Display stock alerts on individual product pages.</li>
+<li><strong>Shop and category pages:</strong> Show stock indicators while customers browse your product catalog.</li>
+</ul>
+<p>For product pages, you can also select the indicator&#8217;s position:</p>
+<ul>
+<li>Below the product title</li>
+<li>Below the product price</li>
+<li>Below the Add to Cart button</li>
+<li>Through the Gutenberg block</li>
+</ul>
+<p>Think about where customers are most likely to make purchasing decisions. For example, placing a stock message near the product price or Add to Cart button can help shoppers notice limited availability before adding an item to their cart.</p>
+<h4>Step 7: Target Specific Products and Exclude Items</h4>
+<p>If you don&#8217;t want every product to display a low-stock message, YayBoost gives you additional targeting options.</p>
+<figure><img src="assets/img/blog/target-specific-products-and-exclude-items.webp" alt="Target specific products and exclude items" width="1130" height="882" loading="lazy" decoding="async"></figure>
+<p>In the <strong>Product Targeting</strong> section, choose how the feature should apply to your catalog:</p>
+<ul>
+<li><strong>All products:</strong> Display stock indicators across eligible products in your store.</li>
+<li><strong>Categories:</strong> Apply stock alerts to selected product categories.</li>
+<li><strong>Products:</strong> Choose individual products that should display stock messages.</li>
+</ul>
+<p>You can also configure exclusions to prevent selected categories or products from showing stock alerts. For example, you might want to display low-stock messages on seasonal collections while keeping them hidden on selected products.</p>
+<p>This flexibility helps you avoid unnecessary notifications and keep your storefront focused on the products you want to highlight.</p>
+<h4>Step 8: Save Changes and Preview Your Store</h4>
+<p>Once you&#8217;ve finished configuring the settings, save your changes and visit your storefront to check how the stock indicators appear.</p>
+<figure><img src="assets/img/blog/the-frontend-display-stock-scarity.webp" alt="The frontend display stock scarity" width="1440" height="901" loading="lazy" decoding="async"></figure>
+<p>That&#8217;s it! You&#8217;ve successfully configured custom low-stock messages in WooCommerce using YayBoost Stock Scarcity.</p>
+<p>With flexible stock thresholds, multiple indicator styles, customizable messages, and product-level targeting, you can communicate limited availability more effectively while keeping your store&#8217;s design consistent.</p>
+<h2 id="best-practices-for-showing-low-stock-messages-in-woocommerce">Best Practices for Showing Low-Stock Messages in WooCommerce</h2>
+<p>Once your low-stock messages are live, a few habits keep them helpful, trustworthy, and effective:</p>
+<ul>
+<li><strong>Keep every message accurate:</strong> Show the real remaining quantity and let it update automatically as orders come in. Shoppers who see a &#8220;low stock&#8221; warning on a product that is clearly well-stocked lose trust in your store. Accurate stock data also keeps your <a href="https://yaycommerce.com/woocommerce-stock-manager-plugins/">low-stock alerts</a> consistent with what customers see at checkout.</li>
+<li><strong>Set thresholds that fit each product:</strong> A threshold of 5 makes sense for a handmade item made in small batches, but it may be too low for a fast-moving accessory. Review how quickly each product or category sells, and override the store-wide threshold for individual products where needed. This keeps the message meaningful instead of appearing too early or too late.</li>
+<li><strong>Write short, specific messages:</strong> Clear wording such as &#8220;Only {stock} left in stock&#8221; is easier to scan than a long sentence. Use the {stock} placeholder so the number always matches current inventory. Save stronger wording like &#8220;Hurry, just {stock} left&#8221; for genuinely urgent quantities so it keeps its impact.</li>
+<li><strong>Place the message where decisions happen:</strong> A low-stock notice works best close to the price, the <a href="https://yaycommerce.com/how-to-display-product-variations-in-woocommerce/">variation selector</a>, or the Add to Cart button. On shop and category pages, a small indicator helps browsers notice when items are limited before they open the product page. Avoid placing several urgency elements in the same spot, or the page can feel cluttered.</li>
+<li><strong>Match the design to your store:</strong> Use colors and styles that fit your theme so the indicator looks like part of the product page. Keep enough contrast so the text stays readable, especially on mobile. A consistent look makes the message feel informative rather than like an intrusive ad.</li>
+<li><strong>Test before busy sales periods:</strong> Check product, shop, and category pages on desktop and mobile before Black Friday, holiday sales, or product launches. Confirm that messages appear at the right quantities and disappear when items are restocked or sold out. A quick test prevents confusing messages during your highest-traffic days.</li>
+</ul>
+<h2 id="common-mistakes-to-avoid-with-low-stock-messages">Common Mistakes to Avoid With Low-Stock Messages</h2>
+<p>Low-stock messages can backfire when they are set up carelessly. Watch out for these common mistakes:</p>
+<ul>
+<li><strong>Faking scarcity:</strong> Showing &#8220;Only 2 left&#8221; when you actually have plenty may briefly boost sales, but shoppers notice repeated or false urgency and stop trusting your store. Use real inventory numbers only, and turn the message off when stock is no longer low.</li>
+<li><strong>Showing low-stock messages on every product:</strong> If every item in your catalog says it is almost gone, the message loses meaning and starts to look like a gimmick. Limit stock scarcity messages to products that are genuinely running low, and exclude items where the alert adds no value.</li>
+<li><strong>Forgetting variable products:</strong> Stock for variable products can be managed on the parent product or on each variation. If the inventory setup doesn&#8217;t match how you track stock, shoppers may see the wrong quantity or no message at all for a specific size or color. Check each variation after setup.</li>
+<li><strong>Mixing up the threshold and the display format:</strong> In WooCommerce, the low-stock threshold triggers notifications for the store manager, while the stock display format decides what customers see. Changing one without checking the other can leave your storefront without the low-stock message you expected. Review both settings together.</li>
+<li><strong>Overloading the product page:</strong> Stacking low-stock alerts, countdown timers, sale badges, and popups around the Add to Cart button can distract shoppers rather than help them. Pick the one or two signals that matter most for each product, such as a stock message alongside clear <a href="https://yaycommerce.com/sale-badges-and-custom-woocommerce-product-labels/">sale badges and product labels</a>.</li>
+</ul>
+<h2 id="useful-plugins">Useful Plugins</h2>
+<p>These YayCommerce plugins can support low-stock messages and help turn that urgency into more completed orders:</p>
+<ul>
+<li><a href="yayboost.html"><strong>YayBoost</strong></a><strong>:</strong> YayBoost is the sales booster behind the Stock Scarcity feature in this guide so that you can show custom low-stock messages, urgent alerts, and progress bars without code. It also adds free shipping bars, Frequently Bought Together offers, and exit-intent popups to support shoppers at other points in their journey.</li>
+<li><a href="yaypricing.html"><strong>YayPricing</strong></a><strong>:</strong> When a low-stock item is also on promotion, YayPricing lets you set up dynamic pricing and discount rules such as quantity discounts or scheduled sales. Pairing a genuine discount with an accurate stock message gives hesitant buyers a clear reason to check out.</li>
+<li><a href="yayreviews.html"><strong>YayReviews</strong></a><strong>:</strong> Reviews reassure shoppers who are weighing whether a scarce product is worth buying now. YayReviews helps you collect and display customer reviews and photos, so a low-stock message is backed by real social proof.</li>
+<li><a href="yaymail.html"><strong>YayMail</strong></a><strong>:</strong> YayMail lets you customize WooCommerce emails with a drag-and-drop editor. You can use it to make order and back-in-stock emails match your brand, helping keep customers engaged when a popular item sells out.</li>
+</ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p>Here are some related frequently asked questions and answers about showing low-stock messages in WooCommerce.</p>
+<h3>How do I show low-stock messages in WooCommerce?</h3>
+<p>You can show low-stock messages using WooCommerce&#8217;s built-in stock display settings or a plugin such as YayBoost. For the built-in method, enable stock management, set your low-stock threshold, and choose &#8220;Only show stock quantity when low&#8221; under the inventory settings. For customizable messages, urgency levels, display locations, and progress bars, use the Stock Scarcity feature in YayBoost.</p>
+<h3>Does WooCommerce show low-stock messages by default?</h3>
+<p>WooCommerce includes a built-in stock display option that can show messages such as &#8220;Only 2 left in stock&#8221; when inventory is low. However, you need to enable stock management and configure the stock display format. If you want more control over message wording, urgency levels, and storefront placement, a plugin can provide additional options.</p>
+<h3>What is a low-stock threshold in WooCommerce?</h3>
+<p>A low-stock threshold is the inventory quantity at which a product is considered low in stock. WooCommerce uses this setting mainly to decide when to notify the store manager about low inventory. The storefront stock display format then controls whether customers see the remaining quantity, and only when stock is low if you choose that option.</p>
+<h3>Can I customize the low-stock message in WooCommerce?</h3>
+<p>WooCommerce provides basic stock display messages, and changing their wording usually requires custom code. For more flexibility without code, you can use a plugin such as YayBoost. Its Stock Scarcity feature supports customizable messages, including the {stock} placeholder to display the remaining quantity.</p>
+<h3>Can I show a low-stock message on the WooCommerce shop page?</h3>
+<p>Yes. YayBoost&#8217;s Stock Scarcity feature supports low-stock indicators on product, shop, and category pages. This lets customers notice limited product availability while browsing your catalog, without having to open every product individually.</p>
+<h3>Can I show different low-stock messages based on inventory quantity?</h3>
+<p>Yes. YayBoost supports a separate urgency threshold for products that are nearly out of stock. This lets you display a more urgent message when inventory drops below a specific quantity. For example, you might show &#8220;Only {stock} left in stock!&#8221; at the regular low-stock threshold and &#8220;Hurry! Just {stock} remaining&#8221; when inventory becomes very limited.</p>
+<h3>Why is my WooCommerce low-stock message not showing?</h3>
+<p>The most common reasons are that stock management is turned off, the product has no stock quantity entered, the stock display format is set to &#8220;Never show stock quantity,&#8221; or the remaining quantity is still above the low-stock level. For variable products, also check whether stock is managed on the parent product or on each variation. After changing settings, clear any page cache and reload the product page.</p>
+<h3>Do low-stock messages work with variable products?</h3>
+<p>Yes, as long as inventory is tracked correctly. WooCommerce can manage stock for the whole variable product or separately for each variation, and the low-stock message depends on the quantity of the selected option. Check each variation&#8217;s stock settings so shoppers see the right message when they pick a size or color.</p>
+<h3>Are low-stock messages allowed, or are they considered a dark pattern?</h3>
+<p>Low-stock messages are fine when they show real inventory levels, because they give shoppers useful information. They become a problem and can count as a dark pattern when the numbers are fake, artificially reset, or appear on products that are not actually running low. Keep every message tied to your actual stock data.</p>
+<h3>Can I hide low-stock messages on certain products?</h3>
+<p>Yes. With the built-in settings, you can adjust stock management for individual products, and with YayBoost you can use product targeting and exclusions. For example, you can show stock-scarcity messages for a seasonal collection while hiding them for made-to-order or digital products.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Learning how to show low-stock messages in WooCommerce is one of the simplest ways to turn product interest into completed orders.</p>
+<p>Start with the built-in inventory settings if you only need a basic &#8220;Only X left in stock&#8221; notice, then move to YayBoost when you want custom wording, urgent stock alerts, progress bars, and control over where each message appears.</p>
+<p>Whatever method you choose, keep every stock-scarcity message tied to real inventory, set thresholds that match how quickly each product sells, and place the alert near the price or Add to Cart button. Pair it with clear product details and genuine reviews, and test the result on desktop and mobile before big sales begin.</p>
+<p>Done right, low-stock messages give shoppers useful information, build trust, and help your eCommerce store recover sales that would otherwise be lost to hesitation and second thoughts.</p>
+<p>Start with the method that fits your store today.</p>

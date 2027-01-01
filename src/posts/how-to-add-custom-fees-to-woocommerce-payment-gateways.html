@@ -1,0 +1,64 @@
+<p><em>Do you want to add custom fees to WooCommerce payment gateways? If you are looking for a simple guide, keep reading. Here, we are going to show you the step-by-step guide on adding extra fees based on payment gateways.</em></p>
+<p>Adding custom fees to specific payment methods is a common requirement for many WooCommerce stores. Some store owners want to apply extra charges for certain payment gateways to cover transaction costs or processing fees.</p>
+<p>By strategically adding these fees, you can manage payment expenses while maintaining a smooth checkout experience for customers.</p>
+<p>WooCommerce allows store owners to extend its default functionality and customize how payment gateways behave during checkout. With the help of plugins like <a href="https://wordpress.org/plugins/yaypricing/">YayPricing</a>, you can easily create custom fees based on the selected payment method without writing complex code.</p>
+<p>This makes it easier to control pricing rules and apply gateway-specific charges automatically. In this guide, you will learn how to add custom fees to WooCommerce payment gateways and configure them properly for your store.</p>
+<p>First, let&#8217;s see why you should add custom fees to WooCommerce payment gateways.</p>
+<h2 id="why-you-should-add-custom-fees-to-woocommerce-payment-gateways">Why You Should Add Custom Fees to WooCommerce Payment Gateways</h2>
+<p>Adding custom fees to WooCommerce payment gateways can help store owners manage transaction costs and maintain better control over pricing at checkout.</p>
+<ul>
+<li>Cover additional processing charges that certain payment gateways apply to each transaction.</li>
+<li>Encourage customers to choose lower-fee payment methods by <a href="https://yaycommerce.com/how-to-set-up-woocommerce-custom-price-based-on-user-input/">adjusting pricing</a> at checkout.</li>
+<li>Maintain stable profit margins by passing a small portion of gateway costs to the customer.</li>
+<li>Customize checkout pricing rules in your WooCommerce store without modifying core functionality.</li>
+<li>Improve overall payment management by applying flexible fee rules based on the selected payment gateway.</li>
+</ul>
+<h2 id="how-to-add-custom-fees-to-woocommerce-payment-gateways">How to Add Custom Fees to WooCommerce Payment Gateways</h2>
+<p>Now, let&#8217;s move on to the tutorial. We will be using the <a href="yaypricing.html">YayPricing premium version</a> for this configuration. Once you have activated the plugin, you can see its configuration options on the left-hand side.</p>
+<figure><img src="assets/img/blog/yaypricing-settings.webp" alt="yaypricing settings" width="238" height="488" loading="lazy" decoding="async"></figure>
+<p>In the top bar, you can see options like</p>
+<ul>
+<li><a href="https://yaycommerce.com/display-lowest-product-prices/">Product pricing</a></li>
+<li>Cart discount</li>
+<li><a href="https://yaycommerce.com/how-to-add-a-handling-fee-to-woocommerce-checkout/">Checkout fee</a></li>
+<li>Exclusions</li>
+<li>Product collections</li>
+<li>Settings</li>
+</ul>
+<figure><img src="assets/img/blog/all-settings.webp" alt="all plugin settings" width="1440" height="463" loading="lazy" decoding="async"></figure>
+<p>To add fees to specific WooCommerce payment gateways, we will be using the <a href="https://yaycommerce.com/tips-to-display-woocommerce-variation-price-on-variable-products/">product pricing</a> rule. So, create a new blank campaign under the product pricing rule.</p>
+<figure><img src="assets/img/blog/add-black-campaign.webp" alt="add blank campaign" width="1440" height="895" loading="lazy" decoding="async"></figure>
+<p>Next, you need to name your campaign. Also, you need to choose the product fee as the rule type.</p>
+<figure><img src="assets/img/blog/name-and-rule-tyoe.webp" alt="name and rule type - add custom fees to WooCommerce payment gateways" width="786" height="359" loading="lazy" decoding="async"></figure>
+<p>Next, you have to choose the fee amount.</p>
+<figure><img src="assets/img/blog/fee-value.webp" alt="fee value - add custom fees to WooCommerce payment gateways" width="1014" height="461" loading="lazy" decoding="async"></figure>
+<p>You can either choose a flat fee or a percentage-based fee. If you choose the percentage-based fee, you can set a max cap on the fee, too. In this case, we will use a fixed fee of $10.</p>
+<p>Your next option is to add the products to this rule.</p>
+<figure><img src="assets/img/blog/add-product.webp" alt="add product - add custom fees to WooCommerce payment gateways" width="913" height="247" loading="lazy" decoding="async"></figure>
+<p>You can choose products based on multiple <a href="https://yaycommerce.com/best-woocommerce-product-filter-plugins/">filters</a>. Here, we will use all products.</p>
+<figure><img src="assets/img/blog/product-filters.webp" alt="product filters - add custom fees to WooCommerce payment gateways" width="1052" height="528" loading="lazy" decoding="async"></figure>
+<p>Now the fee is set. The next step is to apply these fees only when a customer uses a specific payment method. To do this, go to the conditions section and add a new condition.</p>
+<figure><img src="assets/img/blog/add-condition.webp" alt="add condition - add custom fees to WooCommerce payment gateways" width="980" height="293" loading="lazy" decoding="async"></figure>
+<p>From the dropdown, choose the payment method condition.</p>
+<figure><img src="assets/img/blog/payment-method-condition.webp" alt="payment method condition - add custom fees to WooCommerce payment gateways" width="476" height="575" loading="lazy" decoding="async"></figure>
+<p>Next, add the payment methods you need to include in this campaign to the box. In this case, we will add check payments.</p>
+<figure><img src="assets/img/blog/check-payments.webp" alt="check payments - add custom fees to WooCommerce payment gateways" width="1188" height="349" loading="lazy" decoding="async"></figure>
+<p>After adding it, save and activate the rule.</p>
+<figure><img src="assets/img/blog/save-rule.webp" alt="save rule" width="1440" height="299" loading="lazy" decoding="async"></figure>
+<p>Now it is time to test the configuration. Go to your store, add one product to the cart. As you can see, the product&#8217;s price is $69.99.</p>
+<figure><img src="assets/img/blog/item-in-cart.webp" alt="items in cart - add custom fees to WooCommerce payment gateways" width="1440" height="545" loading="lazy" decoding="async"></figure>
+<p>So when you use any payment gateway other than checks, you won&#8217;t be charged extra.</p>
+<figure><img src="assets/img/blog/payment-option-without-fees.webp" alt="payment without fee - add custom fees to WooCommerce payment gateways" width="1308" height="698" loading="lazy" decoding="async"></figure>
+<p>Now if you switch to the check payment method, the extra $10 would be added to the total.</p>
+<figure><img src="assets/img/blog/check-payments-extra-fee.webp" alt="check payments extra fee - add custom fees to WooCommerce payment gateways" width="1350" height="570" loading="lazy" decoding="async"></figure>
+<p>That&#8217;s it! This is how you can add custom fees to your WooCommerce payment gateways.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p>Now, let&#8217;s take a look at some frequently asked questions and answers about this topic.</p>
+<h3>Can you add extra fees to WooCommerce payment gateways?</h3> <p>Yes, WooCommerce allows store owners to add extra fees based on the selected payment gateway. This is usually done by modifying checkout behavior using custom code or a plugin. When a customer selects a payment method during checkout, the system can automatically apply an additional fee to the order total.</p>  <h3>What is the easiest way to add custom fees to WooCommerce payment methods?</h3> <p>The easiest way is to use a pricing or rule-based plugin that supports checkout conditions. For example, a tool like <strong>YayPricing</strong> allows store owners to create rules that apply additional charges when a specific payment gateway is selected. This approach avoids editing theme files or writing PHP code.</p>  <h3>Can custom payment gateway fees be added without coding in WooCommerce?</h3> <p>Yes, it is possible to add custom fees without coding. Several WooCommerce plugins provide rule-based pricing options that let you apply fees at checkout. These tools allow store owners to configure payment gateway settings through a visual interface, making setup much easier.</p>  <h3>Does adding payment gateway fees affect the checkout experience?</h3> <p>If implemented correctly, payment gateway fees should not negatively affect the checkout experience. Customers simply see the additional fee reflected in the order summary after choosing a payment method. Clear pricing helps maintain transparency during checkout.</p>  <h3>Can you apply different fees for different WooCommerce payment gateways?</h3> <p>Yes, WooCommerce stores can apply different fees for each payment gateway. For example, you may add a fee for credit card payments but not for bank transfers. Using rule-based pricing tools such as <a href="yaypricing.html">YayPricing</a> makes it easier to manage these gateway-specific fee conditions.</p>  <h3>Is it possible to add percentage-based or fixed fees to payment methods?</h3> <p>Yes, store owners can configure both fixed amount fees and percentage-based fees. This flexibility allows you to match the structure used by many payment processors that charge a percentage plus a fixed transaction cost.</p>  <h3>Why do WooCommerce stores charge extra fees for certain payment methods?</h3> <p>Some payment gateways charge higher processing fees, especially for credit cards or international transactions. Adding custom gateway fees helps store owners offset those costs and maintain consistent profit margins across different payment options.</p>  
+<h2 id="conclusion">Conclusion</h2>
+<p>Adding custom fees to WooCommerce payment gateways is a practical way to manage transaction costs and maintain better control over your store’s pricing strategy.</p>
+<p>Instead of absorbing every processing charge, store owners can apply small fees based on the selected payment method during checkout. This approach keeps pricing transparent while helping protect profit margins.</p>
+<p>WooCommerce provides flexible customization options, and with the right tools, implementing payment gateway based fees becomes much easier. Plugins such as YayPricing allow you to <a href="https://yaycommerce.com/how-to-create-conditional-fees-in-woocommerce/">create rule-based pricing conditions</a> without modifying code.</p>
+<p>By configuring these rules correctly, you can automate how fees are applied and ensure the checkout process remains smooth for customers while your store handles payment costs more efficiently.</p>
+<p>Which other condition would you configure?</p>
+<p>Let us know in the comments.</p>
