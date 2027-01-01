@@ -241,6 +241,96 @@ function placeIcons(html, icons, where) {
 }
 
 /* ------------------------------------------------------------------------
+   The blog
+
+   Posts are written in WordPress and stay there. The preview shows how the
+   list and an article look, with real posts: src/posts/posts.json holds the
+   cards, in the order of the blog, and src/posts/<slug>.html the text of the
+   few that open here. A card without its text links to the post on
+   yaycommerce.com. The live build leaves all of it to WordPress.
+
+     slug, title, excerpt, author, image, updated (YYYY-MM-DD)
+     cats      the topics, the first one is shown
+     minutes   reading time, for posts with their text here
+     plugin    optional: the product card after the text (PLUGIN_CARDS)
+   --------------------------------------------------------------------- */
+
+const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+async function loadBlog() {
+  const blog = JSON.parse(await readFile(path.join(SRC, "posts", "posts.json"), "utf8"));
+  for (const post of blog.posts) post.here = existsSync(path.join(SRC, "posts", `${post.slug}.html`));
+  return blog;
+}
+
+function postCard(post, { lazy = true } = {}) {
+  const href = post.here ? `post-${post.slug}.html` : `https://yaycommerce.com/${post.slug}/`;
+  return `<a href="${href}" class="blog-card" data-post data-cats="${esc(post.cats.join("|"))}">
+      <span class="blog-card__pic"><img src="assets/img/blog/${post.image}" alt="" width="1200" height="628"${lazy ? ' loading="lazy"' : ""} decoding="async"></span>
+      <span class="blog-card__words">
+        <span class="blog-card__cat">${esc(post.cats[0])}</span>
+        <span class="blog-card__title" role="heading" aria-level="${lazy === "related" ? 3 : 2}">${esc(post.title)}</span>
+        <span class="blog-card__text">${esc(post.excerpt)}</span>
+        <span class="blog-card__meta">${esc(post.author)} · <time datetime="${post.updated}">${longDate(post.updated)}</time></span>
+      </span>
+    </a>`;
+}
+
+function placeBlog(content, blog) {
+  if (!content.includes("<posts-cards>")) return content;
+  const tabs = ["All", ...blog.topics].map((topic, i) =>
+    `<button type="button" class="shop-tab${i ? "" : " is-active"}" data-topic="${esc(topic)}" aria-pressed="${!i}">${esc(topic)}</button>`);
+  return content
+    .replace("<posts-tabs>", () => tabs.join("\n    "))
+    .replace("<posts-cards>", () => blog.posts.map((post, i) => postCard(post, { lazy: i > 2 })).join("\n    "));
+}
+
+/* The article pages, as if each were a file in src/pages. */
+async function postPages(blog) {
+  const template = await partial("post");
+  const pages = [];
+  for (const post of blog.posts.filter((p) => p.here)) {
+    const body = (await readFile(path.join(SRC, "posts", `${post.slug}.html`), "utf8")).trim();
+    const heads = [...body.matchAll(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/g)];
+    const list = `<ol>${heads.map(([, id, text]) => `<li><a href="#${id}">${text.replace(/<[^>]+>/g, "")}</a></li>`).join("")}</ol>`;
+    const writer = blog.authors[post.author] || {};
+    const face = (size) => writer.photo ? `<img class="post__face" src="assets/img/blog/${writer.photo}" alt="" width="${size}" height="${size}">` : "";
+    const alike = blog.posts
+      .filter((p) => p !== post)
+      .map((p, i) => [p.cats.filter((cat) => post.cats.includes(cat)).length, -i, p])
+      .sort((a, b) => b[0] - a[0] || b[1] - a[1])
+      .slice(0, 3);
+    const card = blog.plugins[post.plugin];
+    const html = fill(template, {
+      cat: esc(post.cats[0]),
+      catQuery: encodeURIComponent(post.cats[0]),
+      title: esc(post.title),
+      author: esc(post.author),
+      avatar: face(44),
+      updatedIso: post.updated,
+      updated: longDate(post.updated),
+      minutes: post.minutes,
+      image: `assets/img/blog/${post.image}`,
+      toc: `<nav aria-label="On this page"><p class="post__toc-title">On this page</p>${list}</nav>`,
+      tocList: list,
+      body,
+      shareUrl: encodeURIComponent(`https://yaycommerce.com/${post.slug}/`),
+      plugin: card ? `<a href="${post.plugin}.html" class="post__plugin">
+        <span class="post__plugin-icon plugin-${post.plugin}"></span>
+        <span class="post__plugin-words"><strong>${esc(card.name)}</strong><span>${esc(card.line)}</span></span>
+        <span class="btn btn--primary btn--md">See ${esc(card.name)}</span>
+      </a>` : "",
+      writer: writer.bio ? `<div class="post__writer">${face(56)}<div><strong>${esc(post.author)}</strong><p>${esc(writer.bio)}</p></div></div>` : "<span></span>",
+      related: alike.map(([, , p]) => postCard(p, { lazy: "related" })).join("\n    "),
+    });
+    const meta = { title: `${esc(post.title)} - YayCommerce`, desc: esc(post.excerpt), css: ["blog"], js: ["post"], nav: "blog" };
+    pages.push([`post-${post.slug}.html`, meta, html]);
+  }
+  return pages;
+}
+
+/* ------------------------------------------------------------------------
    The live site
 
    The sample checkout, thank-you page and account stay out of it: the store
@@ -250,7 +340,7 @@ function placeIcons(html, icons, where) {
    half-connected site cannot go out unnoticed.
    --------------------------------------------------------------------- */
 
-const SAMPLE_PAGES = ["checkout", "thank-you", "account"];
+const SAMPLE_PAGES = ["checkout", "thank-you", "account", "blog"];
 
 const attr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -353,12 +443,14 @@ async function build() {
     .filter((f) => f.endsWith(".html"))
     .filter((f) => !LIVE || !SAMPLE_PAGES.includes(f.slice(0, -5)));
 
-  for (const file of files) {
+  const blog = await loadBlog();
+  const posts = LIVE ? [] : await postPages(blog);
+
+  for (const [file, postMeta, postBody] of [...files.map((f) => [f]), ...posts]) {
     const name = file.slice(0, -5);
     if (LIVE && !site.paths[name]) throw new Error(`src/site.json: paths has no "${name}"`);
-    const source = await readFile(path.join(SRC, "pages", file), "utf8");
-    const [meta, body] = parseFrontMatter(source);
-    const content = await placeBlocks(body, `src/pages/${file}`);
+    const [meta, body] = postMeta ? [postMeta, postBody] : parseFrontMatter(await readFile(path.join(SRC, "pages", file), "utf8"));
+    const content = placeBlog(await placeBlocks(body, `src/pages/${file}`), blog);
 
     const navVars = Object.fromEntries(
       NAV_KEYS.map((key) => [

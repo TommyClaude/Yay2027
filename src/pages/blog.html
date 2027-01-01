@@ -1,0 +1,50 @@
+<!--@
+{
+  "title": "WooCommerce Blog - Tutorials and Store Tips - YayCommerce",
+  "desc": "WooCommerce tutorials, WordPress tips, and practical ways to sell more, from the team behind the YayCommerce plugins.",
+  "css": ["shop", "access", "blog"],
+  "js": ["blog", "access"],
+  "nav": "blog"
+}
+@-->
+
+<!-- ====================================================================
+     Head - search and categories. The pieces are the Shop's (shop.css).
+     ================================================================= -->
+<section class="shop-head blog-head wrap--edge">
+  <div class="blog-head__row">
+    <div>
+      <h1>WooCommerce tips and tutorials</h1>
+      <p class="shop-head__lede">Practical guides to run your store and sell more.</p>
+    </div>
+    <div class="search" role="search">
+      <icon name="search" size="16" color="#757575">
+      <input class="input" type="search" name="q" placeholder="Search articles…" aria-label="Search articles" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" data-blog-search>
+    </div>
+  </div>
+
+  <div class="shop-tabs" role="group" aria-label="Filter by topic">
+    <posts-tabs>
+  </div>
+</section>
+
+<!-- ====================================================================
+     Articles. The cards come from src/posts/posts.json (see build.mjs).
+     ================================================================= -->
+<section class="blog-results wrap--edge" aria-label="Articles">
+  <p class="visually-hidden" role="status" data-blog-status></p>
+
+  <div class="blog-grid is-front" data-blog-grid>
+    <posts-cards>
+  </div>
+
+  <div class="shop-empty" data-blog-empty hidden>
+    <div class="shop-empty__title">No articles match "<span data-blog-empty-term></span>"</div>
+    <p class="shop-empty__body">Try another word or topic.</p>
+    <button type="button" class="btn btn--secondary shop-empty__clear" data-blog-clear>Show all articles</button>
+  </div>
+
+  <div class="blog-more">
+    <button type="button" class="btn btn--secondary btn--lg" data-blog-more hidden>Show more articles</button>
+  </div>
+</section>

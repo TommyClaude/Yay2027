@@ -1,0 +1,63 @@
+/* ===========================================================================
+   Blog - below the design width. Same steps as every other page.
+   ======================================================================== */
+
+@media (max-width: 1240px) {
+  .post__cols { grid-template-columns: 200px minmax(0, 720px); justify-content: center; gap: 56px; }
+}
+
+@media (max-width: 1024px) {
+  .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .is-front > .blog-card:first-child { grid-area: auto / 1 / auto / -1; }
+  .post-next .blog-card:nth-child(3) { display: none; }
+
+  /* The list of parts folds away above the text. */
+  .post__side { display: none; }
+  .post__cols { display: block; max-width: 720px; margin-inline: auto; margin-top: 48px; }
+  .post__toc-phone { display: block; margin-bottom: 36px; border-radius: 10px; background: var(--sand); }
+  .post__toc-phone summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 18px; font-size: 15.5px; font-weight: 600; cursor: pointer; list-style: none; }
+  .post__toc-phone summary::-webkit-details-marker { display: none; }
+  .post__toc-phone[open] summary svg { transform: rotate(180deg); }
+  .post__toc-phone ol { padding: 0 18px 14px; }
+  .post__toc-phone a { display: block; padding: 9px 0; font-size: 15px; line-height: 1.4; color: #50575e; }
+}
+
+@media (max-width: 860px) {
+  .blog-results { padding-block: 32px 72px; }
+  .post { padding-block: 36px 64px; }
+  .post__head h1 { font-size: 36px; }
+  .post-next { padding-bottom: 72px; }
+}
+
+@media (max-width: 720px) {
+  .blog-head__row { display: block; }
+  .blog-head .search { width: 100%; margin-top: 18px; }
+}
+
+@media (max-width: 620px) {
+  .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .is-front > .blog-card:first-child .blog-card__title { font-size: 23px; }
+  .is-front > .blog-card:first-child .blog-card__text { font-size: 15.5px; }
+  .blog-more { margin-top: 40px; }
+  .blog-more .btn { width: 100%; }
+
+  .post { padding-block: 24px 56px; }
+  .post__head { text-align: left; }
+  .post__crumbs { justify-content: flex-start; }
+  .post__head h1 { margin-top: 12px; font-size: 29px; }
+  .post__by { margin-top: 18px; }
+  .post__banner { margin-top: 24px; border-radius: 10px; }
+  .post__cols { margin-top: 28px; }
+  .post__toc-phone { margin-bottom: 28px; }
+  .post__body { font-size: 16.5px; line-height: 1.65; }
+  .post__body h2 { margin-top: 44px; font-size: 24px; }
+  .post__body h3 { margin-top: 30px; font-size: 19px; }
+  .post__body :is(th, td) { padding: 11px 12px; }
+  .post__body table { min-width: 480px; font-size: 14.5px; }
+
+  .post__plugin { flex-wrap: wrap; margin-top: 44px; padding: 20px; }
+  .post__plugin .btn { width: 100%; height: 46px; }
+  .post__end { display: grid; gap: 24px; }
+  .post-next h2 { font-size: 24px; }
+  .post-next .blog-card:nth-child(3) { display: flex; }
+}
