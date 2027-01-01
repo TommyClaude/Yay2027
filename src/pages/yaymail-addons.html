@@ -1,0 +1,185 @@
+<!--@
+{
+  "title": "YayMail Addons - design the emails of 80+ WooCommerce plugins",
+  "desc": "80+ addons that bring the emails of your other plugins into YayMail: Subscriptions, Bookings, Dokan, YITH, Germanized and more. Same builder, no code.",
+  "css": ["shop", "access", "blocks", "addons"],
+  "js": ["shop", "access"],
+  "nav": "plugins"
+}
+@-->
+
+<!-- ====================================================================
+     Head - what an addon does, search and the category tabs. The tabs and
+     the cards come from src/addons.json (see src/addons.mjs).
+     ================================================================= -->
+<section class="shop-head addons-head wrap--edge">
+  <div class="addons-head__top">
+    <div class="addons-head__words">
+      <nav class="addons-head__trail" aria-label="Breadcrumb">
+        <a href="shop.html">Plugins</a>
+        <icon name="chevron-right" size="14" color="#757575">
+        <span aria-current="page">YayMail Addons</span>
+      </nav>
+      <h1>Every plugin's emails, in your design</h1>
+      <p class="shop-head__lede">80+ addons bring the emails of your other plugins into YayMail. Same builder, same look, no code.</p>
+
+      <div class="shop-controls">
+        <div class="search">
+          <icon name="search" size="20" glyph="26" color="#757575">
+          <input class="input" type="search" name="q" placeholder="Which plugin do you use?" aria-label="Search addons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" data-shop-search>
+        </div>
+      </div>
+    </div>
+    <img class="addons-head__art" src="assets/img/addons/yaymail-addons-1.webp" alt="A subscription email in the look of its store, with the logos of other plugins around it" width="1128" height="900" decoding="async">
+  </div>
+
+  <div class="shop-tabs" role="group" aria-label="Filter by category">
+<addon-tabs>
+  </div>
+</section>
+
+<!-- ====================================================================
+     The addons
+     ================================================================= -->
+<section class="shop-results wrap--edge" aria-label="Addons">
+  <!-- What the filters left, said aloud: the grid changes silently otherwise. -->
+  <p class="visually-hidden" role="status" data-shop-status></p>
+
+  <!-- shop.js shows the first 24 until someone searches, filters or asks for all. -->
+  <div class="shop-grid" data-shop-grid data-noun="addon" data-limit="24">
+<addon-cards>
+
+    <!-- Fills the last row; shop.js keeps it last. -->
+    <div class="ask">
+      <div class="ask__in">
+        <span class="ask__icon"><icon name="chat" size="24" color="#fff"></span>
+        <div class="ask__text">
+          <p class="ask__title">Don't see your plugin?</p>
+          <p class="ask__note">Tell us which one you use and we'll look at its emails.</p>
+        </div>
+        <a href="support.html" class="btn btn--secondary">Ask our team</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="addons-more" data-shop-more hidden>
+    <button type="button" class="btn btn--secondary" data-shop-all>Show all 85 addons</button>
+  </div>
+
+  <div class="shop-empty" data-shop-empty hidden>
+    <h2 class="shop-empty__title">No addons match "<span data-shop-empty-term></span>"</h2>
+    <p class="shop-empty__body">Try the name of the plugin that sends the email, or ask our team about it.</p>
+    <button type="button" class="btn btn--secondary shop-empty__clear" data-shop-clear>Clear search</button>
+  </div>
+</section>
+
+<!-- ====================================================================
+     How it works - pictures of the landing page tool
+     ================================================================= -->
+<section class="addons-steps" aria-labelledby="steps-heading">
+  <div class="wrap--edge">
+    <div class="addons-steps__head">
+      <h2 id="steps-heading">Works right inside YayMail</h2>
+      <p>Install an addon next to YayMail and the plugin's emails appear in your list.</p>
+    </div>
+    <ol class="addons-steps__list">
+      <li class="addons-step">
+        <img src="assets/img/features/yaymail-addon-woocommerce-subscriptions/templates.webp" alt="Four subscription emails with a switch each" width="1400" height="940" loading="lazy" decoding="async">
+        <h3>1. Switch on the emails</h3>
+        <p>Choose the ones you want to design.</p>
+      </li>
+      <li class="addons-step">
+        <img src="assets/img/features/yaymail-addon-dokan/design.webp" alt="The YayMail builder with a vendor email open and a button selected" width="1400" height="940" loading="lazy" decoding="async">
+        <h3>2. Make them yours</h3>
+        <p>Drag in your logo, your words and the order.</p>
+      </li>
+      <li class="addons-step">
+        <img src="assets/img/features/yaymail-addon-woocommerce-subscriptions/test.webp" alt="A window that sends a test of the renewal reminder" width="1400" height="940" loading="lazy" decoding="async">
+        <h3>3. Send a test</h3>
+        <p>See the email in your inbox before anyone else.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====================================================================
+     The one addon that is for every store
+     ================================================================= -->
+<section class="addons-rule wrap--edge" aria-labelledby="rule-heading">
+  <div class="addons-rule__in">
+    <div class="addons-rule__words">
+      <h2 id="rule-heading">One email, the right words for everyone</h2>
+      <p>With YayMail Conditional Logic, each block can have a rule.</p>
+      <ul>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>By product, category or order total</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>By payment method or shipping method</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>By country or coupon code</span></li>
+      </ul>
+      <a href="yaymail-addon-conditional-logic.html" class="btn btn--secondary">See how it works</a>
+    </div>
+    <img src="assets/img/features/yaymail-addon-conditional-logic/all-any.webp" alt="Three conditions in one rule: product category, billing country and minimum order total" width="1400" height="940" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<!-- ====================================================================
+     Questions
+     ================================================================= -->
+<section class="addons-faq wrap--edge" aria-labelledby="faq-heading">
+  <div class="addons-faq__side">
+    <h2 id="faq-heading">Good to know</h2>
+    <p>Can't find your answer? We are on live chat 24/7.</p>
+    <a href="support.html" class="btn btn--secondary">Talk to support</a>
+  </div>
+  <div class="yay-page addons-faq__list">
+    <details class="yay-question" open><summary>Do I need YayMail to use an addon?</summary><p>Yes. An addon adds the emails of one plugin to the YayMail builder, so it needs YayMail and that plugin.</p></details>
+    <details class="yay-question"><summary>Do I need an addon for the WooCommerce emails?</summary><p>No. YayMail designs the emails of WooCommerce itself. An addon is for the emails that another plugin sends.</p></details>
+    <details class="yay-question"><summary>What is the difference between the plans?</summary><p>Only the number of sites: 1, 5 or unlimited. Every plan includes every email and every update.</p></details>
+    <details class="yay-question"><summary>Can I use several addons together?</summary><p>Yes. Each addon adds its own emails, and they all stand in one list.</p></details>
+    <details class="yay-question"><summary>How does the 30-day refund work?</summary><p>Try the addon on your store for up to 30 days. Not a fit? Tell our support team and we refund 100%, no questions asked. This covers new purchases, not renewals.</p></details>
+  </div>
+</section>
+
+<section class="addons-access wrap--edge">
+  <aside class="access" aria-label="All Access">
+    <!-- A license card. Its icons are one picture, in the order of this list;
+         each shows its name under the pointer or, through access.js, a tap. -->
+    <div class="license-box">
+      <div class="license">
+        <span class="license__shine" aria-hidden="true"></span>
+        <div class="license__top">
+          <img src="assets/img/yaycommerce-logo-navy.webp" alt="YayCommerce" width="566" height="110" loading="lazy" decoding="async">
+          <span aria-hidden="true">••••&ensp;2027</span>
+        </div>
+        <p class="license__name">All Access</p>
+        <ul class="license__icons">
+          <li><span class="license__tip">YayMail</span></li>
+          <li><span class="license__tip">YayPricing</span></li>
+          <li><span class="license__tip">YayBoost</span></li>
+          <li><span class="license__tip">YayCurrency</span></li>
+          <li><span class="license__tip">YaySwatches</span></li>
+          <li><span class="license__tip">YaySMTP</span></li>
+          <li><span class="license__tip">YayExtra</span></li>
+          <li><span class="license__tip">YayReviews</span></li>
+          <li><span class="license__tip">Yay Wholesale B2B</span></li>
+          <li><span class="license__tip">YayMatik</span></li>
+          <li><span class="license__tip">YayCheckout</span></li>
+          <li><span class="license__tip">YayMail Addons</span></li>
+          <li><span class="license__tip">Yay Bulk Order</span></li>
+          <li><span class="license__tip">YayMagic</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="access__words">
+      <h2>Need more than one? <span class="keep-together">Get all 14.</span></h2>
+      <p class="access__price"><strong>$299</strong> <span>/year</span> <em>Save 74%</em></p>
+      <p class="access__was"><span class="strike">$1,156</span> if bought separately</p>
+      <ul class="access__list">
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>All 14 plugins</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Up to 25 sites</span></li>
+        <li><span class="tick"><icon name="check-bold" size="11" color="#00a32a"></span><span>Every new plugin we ship</span></li>
+      </ul>
+      <a href="all-access.html" class="btn btn--primary btn--lg">Get All Access</a>
+    </div>
+  </aside>
+</section>

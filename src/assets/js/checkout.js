@@ -24,6 +24,16 @@
   var ACCESS = { annual: 299, lifetime: 999 };
   var PLUGINS = { yaypricing: "YayPricing Pro", yayboost: "YayBoost Pro", yaymail: "YayMail Pro", yaycheckout: "YayCheckout Pro", yaymatik: "YayMatik Pro", yayswatches: "YaySwatches Pro", yaymagic: "YayMagic Pro", yayextra: "YayExtra Pro", yaycurrency: "YayCurrency Pro", yayreviews: "YayReviews Pro", "yay-bulk-order": "Yay Bulk Order Pro", yaywholesale: "Yay Wholesale B2B Pro", yaysmtp: "YaySMTP Pro" };
 
+  /* YayMail's addons come from src/addons.json, which the build puts in the page. */
+  var addonPrices = document.querySelector("[data-addon-prices]");
+  if (addonPrices) {
+    var addons = JSON.parse(addonPrices.textContent);
+    Object.keys(addons).forEach(function (id) {
+      PLUGINS[id] = addons[id].name;
+      OWN_PLANS[id] = addons[id];
+    });
+  }
+
   /* The buy buttons say what was chosen (?item=yayboost&plan=1&period=lifetime,
      written by build.mjs and product.js). Anything unknown is the sample
      order: YayPricing Pro for 5 sites. */
@@ -79,7 +89,7 @@
      the same for as long as the page is open. */
   function renderItem() {
     var bundle = ITEM.id === BUNDLE.id;
-    el("[data-item-icon]").className = "summary__icon " + (bundle ? "summary__icon--bundle" : "plugin-" + ITEM.id);
+    el("[data-item-icon]").className = "summary__icon " + (bundle ? "summary__icon--bundle" : "plugin-" + (/^yaymail-addon-/.test(ITEM.id) ? "yaymail-addons" : ITEM.id));
     if (bundle) el("[data-item-icon]").appendChild(el("[data-line-bundle] svg").cloneNode(true));
     el("[data-item-name]").textContent = ITEM.name;
     el("[data-item-meta]").textContent = (bundle ? "14 plugins, " : "") + ITEM.sites + ", " + RENEWS;

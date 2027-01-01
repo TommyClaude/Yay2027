@@ -38,7 +38,7 @@
     document.getElementById("order-name").textContent = order.name;
 
     var icon = document.querySelector("[data-order-icon]");
-    icon.className = "order__icon " + (bundle ? "order__icon--bundle" : "plugin-" + order.id);
+    icon.className = "order__icon " + (bundle ? "order__icon--bundle" : "plugin-" + (/^yaymail-addon-/.test(order.id) ? "yaymail-addons" : order.id));
     if (bundle) icon.appendChild(document.querySelector("[data-bundle-star]").content.cloneNode(true));
 
     var licence = document.querySelector("[data-licence-key]");

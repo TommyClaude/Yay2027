@@ -1,0 +1,52 @@
+/* ===========================================================================
+   YayMail Addons - below the design width
+   ======================================================================== */
+
+@media (max-width: 1100px) {
+  .addons-head__top { grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; }
+  .addons-head h1 { font-size: 38px; }
+  .addons-rule__words { padding-left: 36px; }
+}
+
+@media (max-width: 860px) {
+  /* The picture would push the search and the addons off the first screen. */
+  .addons-head__top { grid-template-columns: minmax(0, 1fr); margin-bottom: 20px; }
+  .addons-head__art { display: none; }
+  .addons-head { padding-top: 28px; }
+
+  .addons-steps { padding-block: 64px; }
+  .addons-rule { padding-top: 64px; }
+  .addons-rule__in { grid-template-columns: minmax(0, 1fr); }
+  .addons-rule__words { padding: 36px 32px 8px; }
+  .addons-faq { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 64px; }
+  .addons-access { padding-bottom: 64px; }
+}
+
+@media (max-width: 700px) {
+  .addons-steps__list { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 440px; margin-inline: auto; }
+}
+
+@media (max-width: 620px) {
+  .addons-head h1 { font-size: 30px; }
+  .addons-head .shop-head__lede { margin-bottom: 20px; font-size: 15.5px; }
+  .addons-head .shop-controls .search { max-width: none; }
+  /* 16px keeps a phone from zooming in on the field. */
+  .addons-head .shop-controls .search .input { height: 48px; font-size: 16px; }
+
+  .addons-steps h2,
+  .addons-rule h2,
+  .addons-faq h2 { font-size: 26px; }
+  .addons-rule__words { padding: 28px 22px 4px; }
+  .addons-access .access h2 { font-size: clamp(22px, 7.4vw, 36px); }
+
+  .shop-card__top .addon-tile {
+    grid-area: 1 / 1 / span 2;
+    width: 44px !important;   /* over the size written on a tile without a logo */
+    height: 44px !important;
+  }
+
+  /* The trail starts at the list of addons, to stay on one line. */
+  .breadcrumb--addon .breadcrumb__first { display: none; }
+
+  .addon-lock ~ .buybox__head h1 { font-size: 23px; }
+}

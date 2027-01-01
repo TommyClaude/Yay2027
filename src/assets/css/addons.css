@@ -1,0 +1,179 @@
+/* ===========================================================================
+   YayCommerce - YayMail Addons: the list (with shop.css and access.css) and
+   the few parts of an addon's page that product.css does not have.
+   ======================================================================== */
+
+/* An addon's tile: the logo of its plugin, or the icon of its category. */
+.addon-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(20, 30, 60, .09);
+}
+
+.addon-tile--sky { background: #e8ecfd; color: #3858e9; }
+.addon-tile--mint { background: #e5f5ec; color: #1d7a4c; }
+.addon-tile--blush { background: #ffe9e2; color: #c2452b; }
+.addon-tile--lilac { background: #f3eafc; color: #7430e0; }
+
+/* =========================================================================
+   An addon's page: YayMail and the plugin above the name
+   ====================================================================== */
+
+.addon-lock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.addon-lock ~ .buybox__head h1 {
+  font-size: 25px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.addon-lock ~ .buybox__specs dt { white-space: nowrap; }
+
+/* =========================================================================
+   The list: head
+   ====================================================================== */
+
+.addons-head { padding-top: 36px; }
+
+.addons-head__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+  gap: 72px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.addons-head__trail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: var(--ink-band);
+}
+
+.addons-head__trail a { color: inherit; }
+.addons-head__trail a:hover { color: var(--accent); }
+
+.addons-head h1 {
+  margin-bottom: 14px;
+  font-size: 44px;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.addons-head .shop-head__lede { max-width: 500px; margin-bottom: 28px; text-wrap: pretty; }
+.addons-head .shop-controls { margin-bottom: 0; }
+.addons-head .shop-controls .search { width: 100%; max-width: 440px; }
+.addons-head .shop-controls .search > svg { left: 15px; }
+.addons-head .shop-controls .search .input { height: 48px; padding-left: 42px; font-size: 15px; }
+
+.addons-head__art { width: 100%; height: auto; }
+
+/* =========================================================================
+   The list: cards
+   ====================================================================== */
+
+/* Until shop.js has run, the same first 24 as it will leave. */
+.js .shop-grid[data-limit]:not([data-rest]) > .shop-card:nth-child(n + 25) { display: none; }
+
+.js .shop-grid[data-limit]:not([data-rest]) > .ask,
+.shop-grid[data-limit] > .ask[hidden] { display: none; }
+
+/* One quiet look for the second buttons of this page, as on the plugin pages. */
+:is(.addons-more, .addons-rule, .addons-faq) .btn--secondary {
+  height: 42px;
+  padding-inline: 18px;
+  box-shadow: inset 0 0 0 1px #949494;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+:is(.addons-more, .addons-rule, .addons-faq) .btn--secondary:hover { background: #f7f5f1; box-shadow: inset 0 0 0 1px #949494; color: var(--ink); }
+
+.addons-more { margin-top: 32px; text-align: center; }
+
+/* =========================================================================
+   The list: how it works, the rules, questions
+   ====================================================================== */
+
+.addons-steps { padding-block: 88px; background: #f7f5f1; }
+
+.addons-steps__head { max-width: 620px; margin: 0 auto 44px; text-align: center; }
+
+.addons-steps h2,
+.addons-rule h2,
+.addons-faq h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+
+.addons-steps__head p { margin-top: 12px; font-size: 16.5px; line-height: 1.6; color: #646970; text-wrap: balance; }
+
+.addons-steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.addons-step {
+  overflow: hidden;
+  padding-bottom: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--sh-soft);
+}
+
+.addons-step img { display: block; width: 100%; height: auto; margin-bottom: 20px; }
+.addons-step :is(h3, p) { padding-inline: 24px; }
+.addons-step h3 { font-size: 17px; font-weight: 600; letter-spacing: -.012em; }
+.addons-step p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: #50575e; }
+
+.addons-rule { padding-block: 88px 0; }
+
+.addons-rule__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8ecfd;
+}
+
+.addons-rule__words { padding: 40px 0 40px 56px; }
+.addons-rule__words > p { margin-top: 12px; font-size: 16.5px; line-height: 1.6; color: #50575e; }
+.addons-rule__words ul { display: grid; gap: 11px; margin: 22px 0 28px; }
+.addons-rule__words li { display: flex; gap: 10px; align-items: center; font-size: 15px; line-height: 1.5; color: #3c434a; }
+.addons-rule__words .tick { background: #fff; }
+.addons-rule img { display: block; width: 100%; height: auto; }
+
+.addons-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 64px;
+  padding-block: 88px;
+}
+
+.addons-faq__side p { margin: 12px 0 24px; font-size: 16px; line-height: 1.6; color: #646970; }
+
+.addons-faq .yay-question { padding-block: 18px; border-bottom: 1px solid #f0f0f0; font-size: 15px; line-height: 1.5; }
+.addons-faq .yay-question:first-child { padding-top: 6px; }
+.addons-faq .yay-question summary { font-weight: 600; }
+.addons-faq .yay-question p { margin-top: 10px; line-height: 1.65; color: #646970; }
+
+.addons-access { padding-bottom: 88px; }

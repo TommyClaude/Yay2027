@@ -38,7 +38,7 @@ and use its file name as `name`. To restyle one everywhere, edit its file.
 |---|---|
 | `bell` `cart` `dashboard` `download` `file` `globe` `help` `key` `link` `lock` `log-out` `receipt` `redo` `settings` `tag` `undo` `user` | [Lucide](https://lucide.dev), unchanged apart from the frame. ISC licence, see `LICENSE-lucide.txt` |
 | `badge-check` | Lucide's badge outline, filled, with the tick cut out of it |
-| `bag` `check` `check-bold` `chevron-down` `chevron-left` `chevron-right` `clock` `close` `eye` `flame` `image` `layers` `plus` `search` `star` `star-outline` `truck` | Drawn for this site on the geometry of the design's own icons, with round caps and joins |
+| `bag` `briefcase` `calendar` `card` `check` `check-bold` `chevron-down` `chevron-left` `chevron-right` `clock` `close` `eye` `flame` `image` `layers` `megaphone` `plus` `search` `star` `star-outline` `store` `truck` | Drawn for this site on the geometry of the design's own icons, with round caps and joins |
 
 The four social marks in the footer are the companies' own logos and are kept
 inline in `src/partials/footer.html`.

@@ -34,6 +34,7 @@
               cart); without it the header is a new visitor's: Log in and an
               empty cart
      bodyClass extra class on <body>
+     addon    on an addon's page, what only that addon says (src/addons.mjs)
      free     on a product page, true shows the links to the free version on
               wordpress.org: whatever the page puts between <!--free--> and
               <!--/free-->. Without it they are left out, as on every page now
@@ -44,6 +45,9 @@
 
    The part of a product page made by the landing page tool is put in with
    <blocks name="..."> (see placeBlocks below).
+
+   YayMail's addons come from one list, src/addons.json: src/addons.mjs makes
+   their cards and the frame of their pages from it.
 
    Icons are single files in src/icons, placed with <icon name="..." size="18">
    and written out as inline <svg> (see "Icons" below).
@@ -56,6 +60,7 @@ import { readFile, writeFile, readdir, mkdir, cp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { placeAddons } from "./src/addons.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(root, "src");
@@ -344,6 +349,7 @@ async function build() {
   const account = { in: await partial("header-account"), out: await partial("header-login") };
   const promo = await promoBars();
   const icons = await loadIcons();
+  const addons = JSON.parse(await readFile(path.join(SRC, "addons.json"), "utf8"));
 
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
@@ -358,7 +364,8 @@ async function build() {
     if (LIVE && !site.paths[name]) throw new Error(`src/site.json: paths has no "${name}"`);
     const source = await readFile(path.join(SRC, "pages", file), "utf8");
     const [meta, body] = parseFrontMatter(source);
-    const content = await placeBlocks(body, `src/pages/${file}`);
+    const framed = placeAddons(body, meta, addons, files.map((f) => f.slice(0, -5)), `src/pages/${file}`);
+    const content = await placeBlocks(framed, `src/pages/${file}`);
 
     const navVars = Object.fromEntries(
       NAV_KEYS.map((key) => [

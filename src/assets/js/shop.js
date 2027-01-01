@@ -1,7 +1,11 @@
 /* ===========================================================================
    YayCommerce - Shop filtering
 
-   All fourteen cards ship in the HTML, so the catalogue is complete without
+   Runs the Shop and the list of YayMail's addons (yaymail-addons.html), whose
+   grid says what it holds (data-noun) and how many cards it shows before a
+   visitor searches, filters or asks for all (data-limit).
+
+   All the cards ship in the HTML, so the catalogue is complete without
    JavaScript and readable by crawlers. This layer hides the ones that don't
    match and moves the rest into their sorted order, so nothing is rebuilt
    and the cards keep their markup.
@@ -27,7 +31,11 @@
   var clearButton = document.querySelector("[data-shop-clear]");
   var status = document.querySelector("[data-shop-status]");
 
-  var CATEGORIES = ["Marketing & Sales", "Emails & Notifications", "Product Page", "Payments & B2B"];
+  var CATEGORIES = tabs.map(function (tab) { return tab.dataset.cat; });
+  var noun = grid.dataset.noun || "plugin";
+  var limit = Number(grid.dataset.limit) || Infinity;
+  var more = document.querySelector("[data-shop-more]");
+  var showAll = document.querySelector("[data-shop-all]");
 
   /* Sorting -------------------------------------------------------------
      Ties fall back to the order the design lists the plugins in
@@ -49,7 +57,7 @@
      `q` is kept as typed (it is shown back in the empty state); matching
      uses it trimmed and in lower case. */
 
-  var state = { cat: "All", q: "", sort: "popular" };
+  var state = { cat: "All", q: "", sort: "popular", all: false };
 
   function readAddress() {
     try {
@@ -85,6 +93,12 @@
   function apply() {
     var needle = state.q.trim().toLowerCase();
     var visible = cards.filter(function (card) { return matches(card, needle); });
+
+    // The first ones of a long list, until someone looks for something.
+    var cut = !state.all && state.cat === "All" && !needle && visible.length > limit;
+    if (cut) visible = visible.slice(0, limit);
+    if (more) more.hidden = !cut;
+    if (ask) ask.hidden = cut;
 
     // The cards are moved in the document rather than reordered with CSS
     // `order`, so the Tab key and a screen reader meet them in the order
@@ -135,8 +149,8 @@
       var where = state.cat === "All" ? "" : " in " + state.cat;
       var term = state.q.trim();
       status.textContent = count === 0
-        ? "No plugins match \"" + term + "\"" + where + "."
-        : (count === 1 ? "1 plugin" : count + " plugins") + (term ? (count === 1 ? " matches \"" : " match \"") + term + "\"" : "") + where + ".";
+        ? "No " + noun + "s match \"" + term + "\"" + where + "."
+        : (count === 1 ? "1 " + noun : count + " " + noun + "s") + (term ? (count === 1 ? " matches \"" : " match \"") + term + "\"" : "") + where + ".";
     }, 350);
   }
 
@@ -194,6 +208,16 @@
     sortField.addEventListener("change", function () {
       if (COMPARATORS[sortField.value]) state.sort = sortField.value;
       update();
+    });
+  }
+
+  if (showAll) {
+    showAll.addEventListener("click", function () {
+      var next = cards[limit];
+      state.all = true;
+      update();
+      // The button is gone: the keyboard goes on with the first new card.
+      next.focus({ preventScroll: true });
     });
   }
 
