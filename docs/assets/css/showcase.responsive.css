@@ -14,7 +14,7 @@
   .goals,
   .basics,
   .versus,
-  .questions,
+  .questions { padding-block: 88px; }
 
   .questions { gap: 44px; }
   .closing h2 { font-size: 30px; }
@@ -80,7 +80,8 @@
   .goals__head { margin-bottom: 32px; }
   .basics,
   .versus,
-  .questions,
+  .questions { padding-block: 64px; }
+
   .closing {
     padding-block: 40px;
     background: radial-gradient(circle at 64% 100%, var(--brand) 70vw, #4a68ee 70.2vw, #4a68ee 90vw, var(--accent) 90.2vw);
@@ -201,7 +202,7 @@
 
   .basics,
   .versus,
-  .questions,
+  .questions { padding-block: 48px; }
 
   .questions { gap: 18px; }
   .questions h2,

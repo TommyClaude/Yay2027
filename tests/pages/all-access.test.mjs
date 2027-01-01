@@ -129,6 +129,17 @@ await check('no text is cut off by its box and no two blocks of a section overla
   expect(bad.length === 0, `${bad.length} found: ${bad.slice(0, 6).join(' ; ')}`);
 });
 
+await check('only the last band has the blue ground with the yellow disc, at every kind of width', async () => {
+  const bad = [];
+  for (const width of [390, 768, 1000, 1280, 1600]) {
+    const h = await open(browser, PAGE, { width });
+    const found = await h.page.evaluate(() => [...document.querySelectorAll('main > section:not(.aa-hero)')].filter((s) => getComputedStyle(s).backgroundImage !== 'none').map((s) => s.className.split(' ')[0]));
+    await close(h);
+    if (found.join() !== 'closing') bad.push(`${width}px: ${found.join(', ') || 'none'}`);
+  }
+  expect(bad.length === 0, bad.join(' ; '));
+});
+
 group('The bundle');
 
 await check('fourteen plugins, four, three or two across, the sum in the places left, and their prices add up to the $1,156 shown', async () => {
