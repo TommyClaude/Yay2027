@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "Yay Wholesale B2B - wholesale prices for WooCommerce",
-  "desc": "Sell retail and wholesale from one WooCommerce store: prices for each role, an application form, minimum orders and access rules.",
+  "title": "Yay Wholesale B2B - WooCommerce wholesale prices plugin",
+  "desc": "Sell retail and wholesale from one WooCommerce store: wholesale prices for each role, an application form, minimum orders and access rules.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,12 +62,14 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox">
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yay-wholesale-b2b.png" alt="" width="40" height="40">
-      <h1>Yay Wholesale B2B</h1>
+      <h1>
+        <span class="buybox__name">Yay Wholesale B2B</span>
+        <span class="buybox__tagline">Wholesale prices and B2B customers for WooCommerce</span>
+      </h1>
       <span class="chip-card chip-card--new">New</span>
     </div>
-    <p class="buybox__tagline">Wholesale prices and B2B customers for WooCommerce</p>
 
     <div class="billing" role="group" aria-label="Billing period">
       <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>

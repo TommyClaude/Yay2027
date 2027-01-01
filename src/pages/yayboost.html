@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "YayBoost - sales booster for WooCommerce",
-  "desc": "Free shipping bar, frequently bought together, order bumps, exit popups, social proof and next-order coupons for WooCommerce, in one plugin.",
+  "title": "YayBoost - WooCommerce upsell &amp; sales booster plugin",
+  "desc": "Upsell and sell more in WooCommerce: free shipping bar, frequently bought together, order bumps, exit popups, social proof and next-order coupons.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,12 +62,14 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox">
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yayboost.png" alt="" width="40" height="40">
-      <h1>YayBoost</h1>
+      <h1>
+        <span class="buybox__name">YayBoost</span>
+        <span class="buybox__tagline">Upsell &amp; sales booster for WooCommerce</span>
+      </h1>
       <span class="chip-card chip-card--new">New</span>
     </div>
-    <p class="buybox__tagline">Sales booster for WooCommerce</p>
 
     <div class="billing" role="group" aria-label="Billing period">
       <button type="button" class="is-active" data-billing="annual" aria-pressed="true">Annual</button>

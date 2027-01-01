@@ -1,7 +1,7 @@
 <!--@
 {
-  "title": "YayCurrency - multi-currency switcher for WooCommerce",
-  "desc": "Show WooCommerce prices in each shopper's own currency, by country or with a switcher, and let them pay in it.",
+  "title": "YayCurrency - WooCommerce multi-currency switcher",
+  "desc": "Multi-currency switcher for WooCommerce: show prices in each shopper's own currency, by country or with a switcher, and let them pay in it.",
   "css": ["product", "showcase", "blocks"],
   "js": ["product"],
   "nav": "plugins",
@@ -62,11 +62,13 @@
 
   <!-- A plain block, not an aside: it holds the page's heading and its one action. -->
   <div class="buybox">
-    <div class="buybox__head">
+    <div class="buybox__head buybox__head--full">
       <img src="assets/img/plugins/yaycurrency.png" alt="" width="40" height="40">
-      <h1>YayCurrency</h1>
+      <h1>
+        <span class="buybox__name">YayCurrency</span>
+        <span class="buybox__tagline">Multi-currency switcher for WooCommerce</span>
+      </h1>
     </div>
-    <p class="buybox__tagline">Currency switcher for WooCommerce</p>
     <div class="buybox__rating">
       <span class="stars" role="img" aria-label="Rated 4.8 out of 5"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"><icon name="star" size="16"></span>
       <span class="buybox__score"><strong>4.8</strong> <a href="#reviews">(116 ratings)</a></span>

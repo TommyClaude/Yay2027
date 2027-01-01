@@ -70,7 +70,8 @@ function loose({ oneLine, rows }) {
   for (const sel of rows) {
     for (const el of document.querySelectorAll(sel)) {
       if (!shown(el)) continue;
-      const mids = [...el.children].filter(shown).filter((c) => getComputedStyle(c).position !== 'absolute').map((c) => { const r = c.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+      // The buy box's heading holds the tagline too: its name is what shares the line.
+      const mids = [...el.children].map((c) => c.querySelector(':scope > .buybox__name') || c).filter(shown).filter((c) => getComputedStyle(c).position !== 'absolute').map((c) => { const r = c.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
       if (mids.length > 1 && Math.max(...mids) - Math.min(...mids) > 12) out.push(`${name(el)} is no longer one row`);
     }
   }
@@ -126,7 +127,7 @@ await check('no sideways scroll at every 10px from 320px to 1300px', async () =>
 // with the longest ones (lifetime, the tier that carries an old price).
 const ONE_LINE = [
   '.breadcrumb a', '.breadcrumb [aria-current]',
-  '.buybox__head h1', '.buybox__head .chip-card', '.buybox__score', '.buybox__installs',
+  '.buybox__name', '.buybox__head .chip-card', '.buybox__score', '.buybox__installs',
   '.billing button', '.tier__sites', '.tier__note', '.tier__flag', '.tier__price',
   '.buybox__bundle > *', '[data-cta-label]', '.buybox__save', '.buybox__guarantee', '.buybox__specs dt', '.buybox__specs dd',
   '.product-compat li',

@@ -161,7 +161,36 @@
   text-wrap: pretty;
 }
 
+/* Name and tagline are one heading, so that the page's title says what the
+   plugin does. The heading covers both rows of the grid; the icon and the
+   badge, which are no part of it, lie on its first row beside the name. */
+.buybox__head--full {
+  display: grid;
+  grid-template-columns: 40px auto minmax(min-content, 1fr);
+  gap: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.buybox__head--full h1 {
+  display: grid;
+  grid-area: 1 / 1 / 3 / -1;
+  grid-template: subgrid / subgrid;
+}
+
+.buybox__head--full img { grid-area: 1 / 1; }
+.buybox__head--full .chip-card { grid-area: 1 / 3; justify-self: start; }
+.buybox__name { grid-column: 2; align-self: center; }
+
+.buybox__head--full .buybox__tagline {
+  grid-area: 2 / 1 / 3 / -1;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
 /* A plugin without reviews yet has no rating row between the two. */
+.buybox__head--full + .billing { margin-top: 20px; }
 .buybox__tagline + .billing { margin-top: 20px; }
 
 .buybox__rating {
