@@ -95,7 +95,7 @@ and the pages stay editable from the admin.
 | 4 | Buy one plan of each product end to end on staging: plan, price, receipt, license, download | Developer |
 | 5 | Run `npm test`. The last full run was before the changes of December 30, 2026 | Developer |
 | 6 | Open the pages in Safari on an iPhone. They have only been seen in Chromium | Developer |
-| 7 | The five policies (refund, license, support, terms, privacy) are drafts rewritten from the current site, each with a "Draft for review" badge. Read them, take the badge out and set the date. The license terms are a new address, `/license-terms/` | Owner |
+| 7 | The five policies (refund, license, support, terms, privacy) are drafts rewritten from the current site, each with a "Draft for review" badge. Read them, take the badge out and set the date. The license terms are a new address, `/license-terms/`. They and the All Access page say that an upgrade to All Access costs only the price difference, so the store needs those upgrade paths | Owner |
 | 8 | YayMatik and YayCheckout have no page on docs.yaycommerce.com yet, so the Docs page leaves them out | Owner |
 | 9 | Four pictures load from the current site's `wp-content/uploads` (three on Support, one on Contact). They keep working as long as WordPress stays; otherwise copy them to `src/assets/img` | Developer |
 | 10 | Ask the search engines to read the three new pages (Shop, All Access, Docs): the sitemap WordPress makes does not know them | Developer |
