@@ -112,9 +112,11 @@
 .now-serve ul{grid-template-columns:minmax(0,1fr);gap:28px}.now-serve h2{font-size:28px;margin-bottom:24px}
 }
 @media(max-width:620px){.crew{grid-template-columns:minmax(0,1fr)}.crew li{padding:22px}.how li{padding-left:46px}.rates{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 0}.grow{--step:30px;width:84%;padding:14px 18px;gap:0 14px}.grow>p{margin-bottom:12px}.grow b{font-size:14.5px}}
-/* Closing: a few quiet words, no band of color */
-.about-section--last:has(+.bye){padding-bottom:40px}
-.bye{padding-block:56px 104px;text-align:center}
-.bye h2{font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.016em}.bye p{margin-top:8px;font-size:16.5px;line-height:1.6;color:#50575e;text-wrap:balance}
-.bye .btn{height:44px;margin-top:22px;padding-inline:20px;font-size:15px}
-@media(max-width:620px){.about-section--last:has(+.bye){padding-bottom:24px}.bye{padding-block:36px 64px}.bye h2{font-size:23px}}
+/* Closing: the layout of the plugin pages' blue band, as a softer, lower box */
+.about-section--last:has(+.bye){padding-bottom:56px}
+.bye{padding-bottom:96px}
+.bye__box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:center;overflow:hidden;padding:20px 84px 20px 56px;border-radius:18px;background:radial-gradient(circle at calc(100% - 304px) 112%,#ffd566 300px,#b9c7fb 301px,#b9c7fb 392px,#cbd5fc 393px)}
+.bye h2{font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.018em;text-wrap:balance}.bye p{margin-top:12px;font-size:17px;line-height:1.6;color:#2c3338;text-wrap:pretty}
+.bye .btn{margin-top:24px}.bye img{display:block;width:100%;height:auto}
+@media(max-width:1024px){.bye__box{grid-template-columns:minmax(0,1fr) minmax(0,380px);padding:16px 32px 16px 40px;background:radial-gradient(circle at calc(100% - 222px) 112%,#ffd566 260px,#b9c7fb 261px,#b9c7fb 340px,#cbd5fc 341px)}}
+@media(max-width:760px){.about-section--last:has(+.bye){padding-bottom:32px}.bye{padding-bottom:56px}.bye__box{grid-template-columns:minmax(0,1fr);gap:16px;padding:32px 24px 16px;background:radial-gradient(circle at 50% 100%,#ffd566 190px,#b9c7fb 191px,#b9c7fb 246px,#cbd5fc 247px)}.bye h2{font-size:27px}.bye p{font-size:16.5px}.bye img{max-width:360px;margin-inline:auto}}
